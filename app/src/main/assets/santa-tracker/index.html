@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1018" />
+  <title>North Pole Dispatch — Live ADS-B Santa Radar</title>
+
+  <!-- Keyless open-source mapping stack: Leaflet 1.9.4 + Leaflet.Terminator -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/@joergdietrich/leaflet.terminator@1.0.0/L.Terminator.js" crossorigin=""></script>
+
+  <style>
+    :root {
+      --bg-void: #0B1018;
+      --bg-panel: rgba(13, 18, 28, 0.94);
+      --bg-panel-solid: #0D121C;
+      --bg-hover: rgba(34, 46, 66, 0.9);
+      --border: rgba(148, 163, 184, 0.22);
+      --border-strong: rgba(148, 163, 184, 0.36);
+
+      --ink: #F1F5F9;
+      --ink-secondary: #94A3B8;
+      --ink-muted: #64748B;
+
+      --accent-green: #2D8A62;
+      --accent-green-soft: rgba(45, 138, 98, 0.16);
+      --accent-green-text: #4ADE80;
+      --accent-red: #DC2626;
+      --accent-amber: #F59E0B;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-void);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-bleed Map Viewport */
+    #map-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: #090E17;
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+      background: #090E17;
+    }
+
+    /* Built-in Zero-Key SVG Fallback Map (if CDN is blocked/offline) */
+    #fallback-map {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      background: #090E17;
+    }
+    #fallback-map.active {
+      display: block;
+    }
+
+    /* Hide default Leaflet attribution so we render a unified clean footer */
+    .leaflet-control-attribution {
+      display: none !important;
+    }
+
+    /* Compact Leaflet Zoom Controls */
+    .leaflet-top.leaflet-right {
+      top: calc(var(--safe-top) + 64px);
+      right: calc(var(--safe-right) + 12px);
+    }
+    .leaflet-bar {
+      border: 1px solid var(--border-strong) !important;
+      border-radius: 4px !important;
+      box-shadow: none !important;
+      overflow: hidden;
+    }
+    .leaflet-bar a {
+      background: var(--bg-panel) !important;
+      color: var(--ink) !important;
+      border-bottom: 1px solid var(--border) !important;
+      width: 34px !important;
+      height: 34px !important;
+      line-height: 34px !important;
+      font-family: var(--font-mono) !important;
+      font-size: 15px !important;
+    }
+    .leaflet-bar a:hover {
+      background: var(--bg-hover) !important;
+    }
+    .leaflet-bar a:last-child {
+      border-bottom: none !important;
+    }
+
+    .dispatch-tooltip {
+      background: var(--bg-panel-solid) !important;
+      border: 1px solid var(--border-strong) !important;
+      border-radius: 4px !important;
+      color: var(--ink) !important;
+      font-family: var(--font-mono) !important;
+      font-size: 11px !important;
+      padding: 4px 8px !important;
+      box-shadow: none !important;
+    }
+    .dispatch-tooltip::before {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       TOP FLOATING MASTHEAD BAR
+       ===================================================================== */
+    .top-bar {
+      position: fixed;
+      top: calc(var(--safe-top) + 10px);
+      left: calc(var(--safe-left) + 12px);
+      right: calc(var(--safe-right) + 12px);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--accent-green-text);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-secondary);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(9, 13, 20, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      min-height: 32px;
+      transition: background 150ms ease, color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-green);
+      color: #F8FAFC;
+    }
+
+    /* =====================================================================
+       MAIN FLOATING DISPATCH HUD
+       ===================================================================== */
+    .hud-dock {
+      position: fixed;
+      left: calc(var(--safe-left) + 12px);
+      bottom: calc(var(--safe-bottom) + 28px);
+      width: 392px;
+      max-width: calc(100vw - 24px - var(--safe-left) - var(--safe-right));
+      max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 104px);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .adsb-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(9, 13, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .adsb-callsign {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .adsb-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .signal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      background: var(--accent-green-soft);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent-green-text);
+      white-space: nowrap;
+    }
+
+    .signal-badge.satcom {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.14);
+      color: #FBBF24;
+    }
+
+    .signal-badge.mlat {
+      border-color: rgba(148, 163, 184, 0.4);
+      background: rgba(148, 163, 184, 0.14);
+      color: #CBD5E1;
+    }
+
+    .signal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 99px;
+      background: currentColor;
+    }
+
+    .collapse-btn {
+      display: none;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .hud-scroll {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .micro-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      line-height: 1.3;
+    }
+
+    .micro-label.accent {
+      color: var(--accent-green-text);
+    }
+
+    /* Prominent Countdown & Pre-Flight Status Panel */
+    .countdown-panel {
+      display: none;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 13, 20, 0.65);
+    }
+
+    .countdown-panel.visible {
+      display: block;
+    }
+
+    .standby-headline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .cd-unit {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.72);
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .cd-lbl {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    .launch-strip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent-green-text);
+      margin-top: 8px;
+    }
+
+    .preflight-box {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 9px 10px;
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .preflight-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .preflight-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent-green-text);
+    }
+
+    .preflight-summary {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .preflight-detail {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .preview-stage-row {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preview-chips {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(9, 13, 20, 0.75);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 7px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .chip-btn.active {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #F8FAFC;
+    }
+
+    .simulate-cta-btn {
+      margin-top: 10px;
+      width: 100%;
+      appearance: none;
+      border: 1px solid var(--accent-green);
+      background: var(--accent-green-soft);
+      color: var(--accent-green-text);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Active Corridor & Immediate Open-Meteo Weather Block */
+    .corridor-block {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .corridor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .corridor-city {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .corridor-coords {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      margin-top: 1px;
+    }
+
+    .utc-readout {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .utc-time {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .weather-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .weather-main {
+      min-width: 0;
+    }
+
+    .weather-value {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .unit-toggle {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(9, 13, 20, 0.85);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* Telemetry 2-Column Hairline Grid */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tele-cell {
+      padding: 9px 14px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .tele-cell:nth-child(2n) {
+      border-right: none;
+    }
+
+    .tele-cell:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+
+    .tele-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tele-val.sans {
+      font-family: var(--font-sans);
+      font-weight: 600;
+    }
+
+    .tele-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-secondary);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tele-inline-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .mini-unit-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--accent-green-text);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Playback & Camera Controls Strip */
+    .controls-bar {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(9, 13, 20, 0.72);
+    }
+
+    .controls-bar.hidden {
+      display: none;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(20, 27, 40, 0.9);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+    }
+
+    .ctrl-btn.primary {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #F8FAFC;
+    }
+
+    .ctrl-btn.active {
+      border-color: var(--accent-green-text);
+      background: var(--accent-green-soft);
+      color: var(--accent-green-text);
+    }
+
+    .speed-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .speed-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 6px 8px;
+      min-height: 34px;
+      cursor: pointer;
+    }
+
+    .speed-btn:last-child {
+      border-right: none;
+    }
+
+    .speed-btn.active {
+      background: var(--accent-green-soft);
+      color: var(--accent-green-text);
+    }
+
+    .scrubber-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="range"].scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 99px;
+      outline: none;
+    }
+
+    input[type="range"].scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-green-text);
+      border: 2px solid #0B1018;
+      cursor: pointer;
+    }
+
+    .stop-counter {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    /* Footer Attribution Strip */
+    .footer-attribution {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 28;
+      padding: 4px 12px calc(var(--safe-bottom) + 4px) 12px;
+      background: rgba(9, 13, 20, 0.92);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-attribution a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    @media (max-width: 720px) {
+      .top-bar {
+        top: calc(var(--safe-top) + 6px);
+        left: calc(var(--safe-left) + 8px);
+        right: calc(var(--safe-right) + 8px);
+        padding: 7px 10px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .leaflet-top.leaflet-right {
+        top: calc(var(--safe-top) + 56px);
+        right: calc(var(--safe-right) + 8px);
+      }
+
+      .hud-dock {
+        left: calc(var(--safe-left) + 8px);
+        right: calc(var(--safe-right) + 8px);
+        width: auto;
+        max-width: none;
+        bottom: calc(var(--safe-bottom) + 24px);
+        max-height: 58dvh;
+      }
+
+      .hud-dock.collapsed .hud-scroll {
+        display: none;
+      }
+
+      .collapse-btn {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .tele-cell {
+        padding: 8px 12px;
+      }
+
+      .footer-attribution {
+        font-size: 8.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-Viewport World Map + Built-In Keyless Vector Fallback -->
+  <div id="map-container">
+    <div id="map"></div>
+    <svg id="fallback-map" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-label="North Pole Dispatch World Radar"></svg>
+  </div>
+
+  <!-- Top Editorial Masthead & Mode Toggle -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div class="brand-text">
+        <div class="brand-title">North Pole Dispatch</div>
+        <div class="brand-sub">NORAD-SYNCED WESTWARD FLIGHT CORRIDOR</div>
+      </div>
+    </div>
+    <div class="mode-switch" role="tablist" aria-label="Tracker Mode">
+      <button id="btn-mode-countdown" class="mode-btn active" role="tab" aria-selected="true">Countdown</button>
+      <button id="btn-mode-simulate" class="mode-btn" role="tab" aria-selected="false">Simulate Live</button>
+    </div>
+  </header>
+
+  <!-- Floating Civil-Aviation / ADS-B Dispatch HUD -->
+  <aside id="hud-dock" class="hud-dock" aria-label="Flight Telemetry HUD">
+    <div class="adsb-strip">
+      <div class="adsb-callsign">NOEL-01 · SLEIGH-9 · SQUAWK 1225</div>
+      <div class="adsb-right">
+        <span id="signal-badge" class="signal-badge mlat"><span class="signal-dot"></span><span id="signal-text">MLAT EST.</span></span>
+        <button id="btn-collapse-hud" class="collapse-btn" aria-expanded="true">Hide</button>
+      </div>
+    </div>
+
+    <div class="hud-scroll">
+      <!-- Prominent Countdown Mode & Pre-Flight Status Feed (Default before Dec 24 11:00 UTC) -->
+      <section id="countdown-panel" class="countdown-panel visible">
+        <div class="standby-headline">
+          <div class="micro-label accent">SANTA AT NORTH POLE — LAUNCH COUNTDOWN</div>
+          <div class="micro-label">DEC 24, 2026</div>
+        </div>
+
+        <div class="countdown-grid" aria-live="polite">
+          <div class="cd-unit">
+            <div id="cd-days" class="cd-num">00</div>
+            <div class="cd-lbl">DAYS</div>
+          </div>
+          <div class="cd-unit">
+            <div id="cd-hours" class="cd-num">00</div>
+            <div class="cd-lbl">HOURS</div>
+          </div>
+          <div class="cd-unit">
+            <div id="cd-mins" class="cd-num">00</div>
+            <div class="cd-lbl">MINS</div>
+          </div>
+          <div class="cd-unit">
+            <div id="cd-secs" class="cd-num">00</div>
+            <div class="cd-lbl">SECS</div>
+          </div>
+        </div>
+
+        <div class="launch-strip">TAKEOFF: 11:00 UTC · 06:00 EST · 04:00 MST</div>
+
+        <div class="preflight-box">
+          <div class="preflight-head">
+            <span id="preflight-code" class="preflight-code">PREP-1 · LOGISTICS</span>
+            <span class="micro-label">PRE-FLIGHT STATUS</span>
+          </div>
+          <div id="preflight-summary" class="preflight-summary">Global manifest &amp; corridor waypoint lock</div>
+          <div id="preflight-detail" class="preflight-detail">Verifying westward timetable clearances across all 20 global checkpoints.</div>
+
+          <div class="preview-stage-row">
+            <span class="micro-label">PREVIEW STAGE</span>
+            <div class="preview-chips" id="preview-chips">
+              <button class="chip-btn active" data-stage="live">Live</button>
+              <button class="chip-btn" data-stage="86400">-24h</button>
+              <button class="chip-btn" data-stage="21600">-6h</button>
+              <button class="chip-btn" data-stage="3600">-1h</button>
+              <button class="chip-btn" data-stage="600">-10m</button>
+              <button class="chip-btn" data-stage="120">-2m</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-launch-sim-cta" class="simulate-cta-btn">PREVIEW LIVE FLIGHT SIMULATION →</button>
+      </section>
+
+      <!-- Active Corridor Location -->
+      <section class="corridor-block">
+        <div class="corridor-top">
+          <div style="min-width:0;">
+            <div id="hud-corridor-label" class="micro-label accent">STAGING BASE · STANDBY</div>
+            <div id="hud-location" class="corridor-city">North Pole, Arctic Circle</div>
+            <div id="hud-coords" class="corridor-coords">85.0000° N, 0.0000° E</div>
+          </div>
+          <div class="utc-readout">
+            <div id="hud-clock-mode" class="micro-label">LIVE UTC CLOCK</div>
+            <div id="hud-utc-time" class="utc-time">00:00:00 UTC</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Keyless Live Open-Meteo Weather Strip -->
+      <section class="weather-strip">
+        <div class="weather-main">
+          <div class="micro-label">LOCAL WEATHER AT SLEIGH · OPEN-METEO</div>
+          <div id="hud-weather" class="weather-value">Fetching Open-Meteo…</div>
+        </div>
+        <button id="btn-weather-unit" class="unit-toggle" title="Toggle temperature and wind units">°F / mph</button>
+      </section>
+
+      <!-- 2-Column ADS-B Telemetry Grid -->
+      <section class="telemetry-grid">
+        <div class="tele-cell">
+          <div class="micro-label">NEXT STOP</div>
+          <div id="hud-next-stop" class="tele-val sans">Provideniya</div>
+          <div id="hud-next-dist" class="tele-sub">-- mi remaining</div>
+        </div>
+        <div class="tele-cell">
+          <div class="micro-label">LOCAL TIME AT SLEIGH</div>
+          <div id="hud-local-time" class="tele-val">00:00:00</div>
+          <div id="hud-utc-offset" class="tele-sub">UTC+0</div>
+        </div>
+
+        <div class="tele-cell">
+          <div class="micro-label">HEADING / ALTITUDE</div>
+          <div id="hud-heading-alt" class="tele-val">000° · GND</div>
+          <div id="hud-alt-feet" class="tele-sub">Staging pad</div>
+        </div>
+        <div class="tele-cell">
+          <div class="micro-label">GROUNDSPEED (WIND)</div>
+          <div id="hud-groundspeed" class="tele-val">0 kt</div>
+          <div id="hud-wind-delta" class="tele-sub">Awaiting departure</div>
+        </div>
+
+        <div class="tele-cell">
+          <div class="tele-inline-row">
+            <span class="micro-label">DISTANCE TRAVELED</span>
+            <button id="btn-dist-unit" class="mini-unit-btn">MI</button>
+          </div>
+          <div id="hud-dist-traveled" class="tele-val">0 mi</div>
+          <div id="hud-route-pct" class="tele-sub">0.0% corridor</div>
+        </div>
+        <div class="tele-cell">
+          <div class="micro-label">GIFTS DELIVERED</div>
+          <div id="hud-gifts" class="tele-val">0</div>
+          <div id="hud-stops-done" class="tele-sub">0 / 20 stops</div>
+        </div>
+      </section>
+
+      <!-- Playback & Camera Controls (Shown in Simulate Live Flight Mode) -->
+      <section id="controls-bar" class="controls-bar hidden">
+        <div class="controls-row">
+          <button id="btn-play-pause" class="ctrl-btn primary">Pause</button>
+          <div class="speed-group" role="group" aria-label="Simulation Speed">
+            <button class="speed-btn active" data-speed="1">1x</button>
+            <button class="speed-btn" data-speed="5">5x</button>
+            <button class="speed-btn" data-speed="20">20x</button>
+          </div>
+          <button id="btn-follow" class="ctrl-btn active" aria-pressed="true">Follow Santa</button>
+        </div>
+        <div class="scrubber-wrap">
+          <input id="progress-scrubber" class="scrubber" type="range" min="0" max="1000" value="0" aria-label="Flight Progress" />
+          <span id="stop-counter" class="stop-counter">1/20</span>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Unified Attribution Footer -->
+  <footer class="footer-attribution">
+    <span>Basemap: Zero-Key Vector Radar + Esri Dark Gray</span>
+    <span>Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo (CC BY 4.0)</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. MASTER TIMETABLE & 20-STOP WESTWARD ROUTE (STARTS & ENDS AT [85, 0])
+      // =========================================================================
+      const LAUNCH_UTC_MS = Date.UTC(2026, 11, 24, 11, 0, 0); // Dec 24, 2026 11:00:00 UTC
+      const TOTAL_FLIGHT_SEC = 86400; // 24-hour global corridor
+      const EARTH_RADIUS_KM = 6371.0088;
+      const KM_TO_MI = 0.62137119;
+      const MPH_TO_KT = 0.86897624;
+
+      const ROUTE = [
+        { id: 'np_start',    name: 'North Pole',     country: 'Arctic Circle',  lat: 85.0000,  lon: 0.0000,    utcOffset: 0 },
+        { id: 'provideniya', name: 'Provideniya',    country: 'Russia',         lat: 64.4237,  lon: -173.2266, utcOffset: 12 },
+        { id: 'fiji',        name: 'Suva',           country: 'Fiji',           lat: -18.1416, lon: 178.4419,  utcOffset: 12 },
+        { id: 'auckland',    name: 'Auckland',       country: 'New Zealand',    lat: -36.8485, lon: 174.7633,  utcOffset: 13 },
+        { id: 'sydney',      name: 'Sydney',         country: 'Australia',      lat: -33.8688, lon: 151.2093,  utcOffset: 11 },
+        { id: 'tokyo',       name: 'Tokyo',          country: 'Japan',          lat: 35.6762,  lon: 139.6503,  utcOffset: 9 },
+        { id: 'beijing',     name: 'Beijing',        country: 'China',          lat: 39.9042,  lon: 116.4074,  utcOffset: 8 },
+        { id: 'mumbai',      name: 'Mumbai',         country: 'India',          lat: 19.0760,  lon: 72.8777,   utcOffset: 5.5 },
+        { id: 'dubai',       name: 'Dubai',          country: 'UAE',            lat: 25.2048,  lon: 55.2708,   utcOffset: 4 },
+        { id: 'moscow',      name: 'Moscow',         country: 'Russia',         lat: 55.7558,  lon: 37.6173,   utcOffset: 3 },
+        { id: 'cairo',       name: 'Cairo',          country: 'Egypt',          lat: 30.0444,  lon: 31.2357,   utcOffset: 2 },
+        { id: 'paris',       name: 'Paris',          country: 'France',         lat: 48.8566,  lon: 2.3522,    utcOffset: 1 },
+        { id: 'london',      name: 'London',         country: 'United Kingdom', lat: 51.5072,  lon: -0.1276,   utcOffset: 0 },
+        { id: 'reykjavik',   name: 'Reykjavik',      country: 'Iceland',        lat: 64.1466,  lon: -21.9426,  utcOffset: 0 },
+        { id: 'rio',         name: 'Rio de Janeiro', country: 'Brazil',         lat: -22.9068, lon: -43.1729,  utcOffset: -3 },
+        { id: 'new_york',    name: 'New York',       country: 'United States',  lat: 40.7128,  lon: -74.0060,  utcOffset: -5 },
+        { id: 'chicago',     name: 'Chicago',        country: 'United States',  lat: 41.8781,  lon: -87.6298,  utcOffset: -6 },
+        { id: 'denver',      name: 'Denver',         country: 'United States',  lat: 39.7392,  lon: -104.9903, utcOffset: -7 },
+        { id: 'los_angeles', name: 'Los Angeles',    country: 'United States',  lat: 34.0522,  lon: -118.2437, utcOffset: -8 },
+        { id: 'honolulu',    name: 'Honolulu',       country: 'United States',  lat: 21.3069,  lon: -157.8583, utcOffset: -10 },
+        { id: 'np_return',   name: 'North Pole',     country: 'Arctic Circle',  lat: 85.0000,  lon: 0.0000,    utcOffset: 0 }
+      ];
+
+      // =========================================================================
+      // 2. BUILT-IN ZERO-KEY VECTOR WORLD CONTINENTS (ALWAYS VISIBLE AT 0ms)
+      //    Pairs of [lon, lat] rendered natively in Leaflet GeoJSON AND SVG fallback
+      // =========================================================================
+      const WORLD_LANDMASSES = [
+        // North & Central America
+        [[-168,65.5],[-162,66.5],[-166,68.5],[-156.5,71.3],[-141,69.8],[-133,69.5],[-124,70],[-110,68.5],[-95,69],[-82,66.5],[-78,62.5],[-65,60],[-55.5,52],[-60,46.5],[-66.5,44.5],[-70,42],[-74,40.5],[-75.5,35.5],[-81,31],[-80.2,25.5],[-82.5,28],[-85,30],[-90,29.2],[-97.2,26],[-97.5,22],[-94,18.2],[-90,21.2],[-87,21.4],[-88.3,15.8],[-83.5,15],[-83,10],[-79.5,9],[-77.8,8.2],[-81,7.8],[-85.5,10.5],[-89.5,13.5],[-93,15.5],[-100,17],[-105.5,20.5],[-109.5,23.5],[-110,27.5],[-114.5,31.5],[-117.2,32.5],[-120.5,34.5],[-122.5,37.8],[-124.5,42.5],[-124.5,48.2],[-130,54.5],[-136.5,58.5],[-141,60],[-150,61],[-154,57.5],[-162.5,55],[-166,60],[-162,63.5],[-168,65.5]],
+        // Baffin Island
+        [[-82,70],[-76,73],[-68,70.5],[-62,66.5],[-65,62.5],[-72,64],[-78,66],[-82,70]],
+        // Greenland
+        [[-44,60],[-52,64],[-56,72],[-68,77],[-55,82],[-32,83.2],[-18,81],[-21,73],[-26,68],[-37,65],[-44,60]],
+        // Cuba & Hispaniola
+        [[-84.9,21.8],[-82,23.1],[-78,22],[-74.2,20.2],[-77.5,19.9],[-81.5,22],[-84.9,21.8]],
+        [[-74.4,18.4],[-72,19.8],[-68.4,18.6],[-70,18.2],[-73,18.2],[-74.4,18.4]],
+        // Iceland
+        [[-24,64],[-23.5,66.2],[-15,66.3],[-13.5,64.8],[-19,63.5],[-24,64]],
+        // South America
+        [[-77.8,8.2],[-75.5,10.8],[-71.5,11.8],[-66.5,10.5],[-61.5,10],[-58,6.8],[-52,4.5],[-49,0],[-41.5,-2.8],[-35,-5.5],[-34.8,-9],[-38.5,-13.5],[-40.5,-21.5],[-43,-23],[-48.5,-26.5],[-53.5,-33.5],[-57.5,-38],[-64.5,-41],[-65.5,-46],[-68.5,-52.5],[-66.5,-55],[-71,-55.5],[-75,-51],[-73.5,-43],[-72,-35],[-71.5,-28],[-70.5,-18.5],[-76.5,-14],[-81.2,-5],[-80,-1.5],[-78,3.5],[-77.8,8.2]],
+        // Great Britain & Ireland
+        [[-5.5,50.1],[-3.5,51.5],[-4.8,55],[-5.5,58.5],[-2,58.6],[-1.5,55.5],[1.7,52.5],[1.3,51],[-2.5,50.5],[-5.5,50.1]],
+        [[-10.2,51.8],[-9.8,54.4],[-6,55.2],[-6,52.2],[-10.2,51.8]],
+        // Eurasia (Europe + Middle East + Asia)
+        [[-9.5,37],[-9,43],[-2,43.5],[-4.5,48.3],[2,51],[5.5,53.3],[8.5,54],[8.5,57],[10.5,57.5],[12.5,55.5],[11,59],[5,60.5],[6.5,63],[14,68],[26,71],[31,70],[40,67],[44,66.5],[58,69.5],[70,72.5],[85,74],[105,77],[125,73.5],[145,71.5],[168,69.5],[179,66],[172,60.5],[162,58],[156.5,51],[159,56],[153,59.5],[142,59],[135.5,54],[141,52],[136,45],[131,42.5],[129,35],[126.2,34.5],[126.5,38],[124,40],[121,39],[118,38.5],[122,37],[120,34],[122,31],[120.5,27],[117,23.5],[113,22],[108,21.5],[109.2,13],[105,8.6],[103.5,10.5],[100.5,13.5],[101,8],[103.8,1.3],[100,5.5],[98.5,10.5],[97.5,16.5],[94.2,16.2],[92.2,21.5],[88.5,22],[85,19.5],[80.3,13],[77.5,8.1],[74.5,14.5],[72.8,19],[69,22.5],[67,25],[61.5,25.2],[56.5,27],[51,29.5],[48,30],[50.5,26],[56.2,25.8],[59.8,22.5],[53,16.5],[44,12.6],[42.5,16],[39,21.5],[35,29],[34,31.2],[35.5,34],[36,36.8],[30,36.5],[26.5,38.5],[29,41.2],[36,41.5],[41.5,41.5],[38,45],[31,46.5],[28.5,43],[26,40.5],[23,37],[20,39.5],[16,43.5],[13.5,45.5],[12.5,44],[16,41],[18.4,40],[15.8,38],[12,42],[8.8,44.4],[5,43.3],[3,42.2],[0,38.5],[-5.5,36],[-9.5,37]],
+        // Africa
+        [[-5.8,35.8],[3,36.8],[10.5,37.2],[11.5,33.2],[15.5,32],[20,32.8],[25,31.5],[32.5,31.2],[34.5,27.5],[38,20],[43.2,12],[51.2,11.8],[49,6],[41.5,-1.5],[39.5,-7],[40.5,-15],[35,-20],[32.8,-26],[28,-33],[20,-34.8],[18.4,-34],[14.5,-23],[12,-16],[13,-8],[9,-1],[9.5,4],[3.5,6.4],[-4,5.2],[-8,4.5],[-13.5,9],[-17.5,14.7],[-16.5,21],[-13,28],[-9.5,32],[-5.8,35.8]],
+        // Madagascar
+        [[49.2,-12],[50.4,-15.5],[47,-25],[44,-25.2],[44.2,-19.5],[47.5,-14.5],[49.2,-12]],
+        // Japan
+        [[130,31.2],[131.5,33.5],[135.5,33.6],[139.8,35.3],[141,38],[141.5,41.2],[145,43.5],[141.8,45.2],[140,42.5],[139.5,39],[136.5,36.8],[131,34.4],[130,31.2]],
+        // Philippines & Maritime SE Asia
+        [[120,18.4],[122.4,17.5],[124,13],[121,13.5],[119.8,15.5],[120,18.4]],
+        [[95.3,5.5],[99.5,3.5],[105.8,-5.8],[104.2,-6],[98,1],[95.3,5.5]],
+        [[105.5,-6.2],[114.5,-7.8],[114,-8.6],[106,-7],[105.5,-6.2]],
+        [[109,1.5],[117.5,6.8],[119,1],[116,-3.8],[111,-3],[109,1.5]],
+        [[131,-1.5],[136,-2],[141,-2.6],[147.5,-6.5],[150.5,-10.2],[146.5,-9.5],[141,-8.5],[137,-5],[132.5,-3.5],[131,-1.5]],
+        // Australia & Tasmania
+        [[114,-22],[122,-18],[129,-14.5],[132,-11.5],[136.5,-12.5],[136,-15.5],[141,-16.5],[142.5,-10.8],[146,-18],[153.5,-26.5],[153,-31.5],[150,-37.5],[145,-38.5],[138.5,-35.5],[135,-34.5],[129,-31.8],[122,-34],[115,-34.2],[115.5,-30],[113.5,-25],[114,-22]],
+        [[144.8,-40.8],[148.2,-41],[147.5,-43.4],[145.4,-42.8],[144.8,-40.8]],
+        // New Zealand
+        [[173,-34.5],[178.5,-37.7],[175.3,-41.4],[173.8,-39.2],[173,-34.5]],
+        [[172.8,-40.8],[174.2,-41.7],[170.6,-45.9],[167,-46.2],[170.5,-42.5],[172.8,-40.8]],
+        // Antarctica edge
+        [[-180,-78],[-150,-75],[-110,-73],[-75,-72],[-60,-64.5],[-56,-66],[-40,-76],[-10,-71],[25,-70],[65,-67.5],[105,-66.5],[145,-67],[170,-72],[180,-78],[180,-85],[-180,-85],[-180,-78]]
+      ];
+
+      // =========================================================================
+      // 3. SPHERICAL GREAT-CIRCLE MATH & DATE LINE SPLITTING
+      // =========================================================================
+      function toRad(deg) { return (deg * Math.PI) / 180; }
+      function toDeg(rad) { return (rad * 180) / Math.PI; }
+
+      function normalizeLon(lon) {
+        let v = (((lon + 180) % 360) + 360) % 360 - 180;
+        if (v === -180 && lon > 0) v = 180;
+        return v;
+      }
+
+      function haversineKm(a, b) {
+        const dLat = toRad(b.lat - a.lat);
+        const dLon = toRad(b.lon - a.lon);
+        const s1 = Math.sin(dLat / 2);
+        const s2 = Math.sin(dLon / 2);
+        const h = s1 * s1 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * s2 * s2;
+        return 2 * EARTH_RADIUS_KM * Math.atan2(Math.sqrt(Math.min(1, h)), Math.sqrt(Math.max(0, 1 - h)));
+      }
+
+      function slerpLatLon(a, b, tRaw) {
+        const t = Math.max(0, Math.min(1, tRaw));
+        if (t <= 0) return { lat: a.lat, lon: a.lon };
+        if (t >= 1) return { lat: b.lat, lon: b.lon };
+
+        const lat1 = toRad(a.lat), lon1 = toRad(a.lon);
+        const lat2 = toRad(b.lat), lon2 = toRad(b.lon);
+
+        const x1 = Math.cos(lat1) * Math.cos(lon1);
+        const y1 = Math.cos(lat1) * Math.sin(lon1);
+        const z1 = Math.sin(lat1);
+
+        const x2 = Math.cos(lat2) * Math.cos(lon2);
+        const y2 = Math.cos(lat2) * Math.sin(lon2);
+        const z2 = Math.sin(lat2);
+
+        const dot = Math.max(-1, Math.min(1, x1 * x2 + y1 * y2 + z1 * z2));
+        const omega = Math.acos(dot);
+        if (omega < 1e-6) return { lat: a.lat, lon: a.lon };
+
+        const sinO = Math.sin(omega);
+        const w1 = Math.sin((1 - t) * omega) / sinO;
+        const w2 = Math.sin(t * omega) / sinO;
+
+        const x = w1 * x1 + w2 * x2;
+        const y = w1 * y1 + w2 * y2;
+        const z = w1 * z1 + w2 * z2;
+
+        return {
+          lat: Math.max(-85, Math.min(85, toDeg(Math.atan2(z, Math.sqrt(x * x + y * y))))),
+          lon: normalizeLon(toDeg(Math.atan2(y, x)))
+        };
+      }
+
+      function bearingDegrees(from, to) {
+        const lat1 = toRad(from.lat), lat2 = toRad(to.lat);
+        const dLon = toRad(to.lon - from.lon);
+        const y = Math.sin(dLon) * Math.cos(lat2);
+        const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+        return (toDeg(Math.atan2(y, x)) + 360) % 360;
+      }
+
+      function splitGreatCircleSegments(a, b, steps) {
+        const pts = [];
+        for (let i = 0; i <= steps; i++) {
+          pts.push(slerpLatLon(a, b, i / steps));
+        }
+        const segments = [];
+        let current = [[pts[0].lat, pts[0].lon]];
+        for (let i = 1; i < pts.length; i++) {
+          const prev = pts[i - 1];
+          const next = pts[i];
+          const diff = next.lon - prev.lon;
+          if (Math.abs(diff) > 180) {
+            const edgePrev = prev.lon >= 0 ? 180 : -180;
+            const edgeNext = -edgePrev;
+            const adjustedNextLon = next.lon + (diff > 0 ? -360 : 360);
+            const frac = (edgePrev - prev.lon) / (adjustedNextLon - prev.lon);
+            const crossLat = prev.lat + (next.lat - prev.lat) * Math.max(0, Math.min(1, frac));
+            current.push([crossLat, edgePrev]);
+            segments.push(current);
+            current = [[crossLat, edgeNext], [next.lat, next.lon]];
+          } else {
+            current.push([next.lat, next.lon]);
+          }
+        }
+        if (current.length > 1) segments.push(current);
+        return segments;
+      }
+
+      // Precompute cumulative distances & 24-hour timetable offsets
+      const CUM_DIST_KM = [0];
+      const LEG_DIST_KM = [];
+      for (let i = 0; i < ROUTE.length - 1; i++) {
+        const d = haversineKm(ROUTE[i], ROUTE[i + 1]);
+        LEG_DIST_KM.push(d);
+        CUM_DIST_KM.push(CUM_DIST_KM[i] + d);
+      }
+
+      const TIMETABLE_SEC = [0];
+      let weightSum = 0;
+      const legWeights = LEG_DIST_KM.map((d) => {
+        const w = d * 0.72 + 1200;
+        weightSum += w;
+        return w;
+      });
+      let accSec = 0;
+      for (let i = 0; i < legWeights.length; i++) {
+        accSec += (legWeights[i] / weightSum) * TOTAL_FLIGHT_SEC;
+        TIMETABLE_SEC.push(i === legWeights.length - 1 ? TOTAL_FLIGHT_SEC : accSec);
+      }
+
+      const PRECOMPUTED_LEG_SEGMENTS = [];
+      for (let i = 0; i < ROUTE.length - 1; i++) {
+        PRECOMPUTED_LEG_SEGMENTS.push(splitGreatCircleSegments(ROUTE[i], ROUTE[i + 1], 18));
+      }
+
+      // =========================================================================
+      // 4. APPLICATION STATE (AUTOMATICALLY OPENS IN COUNTDOWN BEFORE LAUNCH!)
+      // =========================================================================
+      const hasAlreadyLaunched = Date.now() >= LAUNCH_UTC_MS;
+
+      const state = {
+        mode: hasAlreadyLaunched ? 'simulate' : 'countdown',
+        isLiveUtcLocked: hasAlreadyLaunched,
+        isPlaying: true,
+        speed: 1, // 1x, 5x, 20x
+        followSanta: hasAlreadyLaunched,
+        elapsedSec: hasAlreadyLaunched
+          ? Math.min(TOTAL_FLIGHT_SEC, Math.max(0, (Date.now() - LAUNCH_UTC_MS) / 1000))
+          : 0,
+        previewStage: 'live',
+        distUnit: 'mi',
+        weatherUnit: 'imperial',
+        lastWeatherKey: null,
+        weatherCache: new Map(),
+        currentWeather: null,
+        weatherDebounceTimer: null,
+        lastActiveIndex: -1,
+        lastTerminatorUpdateMs: 0,
+        lastHudUpdateMs: 0,
+        lastTrailIndex: -1,
+        usingFallbackMap: false
+      };
+
+      // =========================================================================
+      // 5. PRE-FLIGHT STATUS & WMO WEATHER MAPPERS
+      // =========================================================================
+      function resolvePreFlightStatus(remSec) {
+        if (remSec > 48 * 3600) {
+          return {
+            code: 'PREP-1 · LOGISTICS',
+            summary: 'Global manifest & regional waypoint lock',
+            detail: 'Validating 20 primary westward checkpoints, gift inventory allocation, and trans-polar clearance slots.'
+          };
+        }
+        if (remSec > 24 * 3600) {
+          return {
+            code: 'PREP-2 · AIRFRAME',
+            summary: 'Sleigh airframe & ADS-B transponder check',
+            detail: 'Runner calibration complete; NOEL-01 transponder (squawk 1225) and oceanic SATCOM relay testing nominal.'
+          };
+        }
+        if (remSec > 12 * 3600) {
+          return {
+            code: 'PREP-3 · WEATHER',
+            summary: 'Pacific & North Atlantic weather briefing',
+            detail: 'Evaluating upper-level jet stream vectors, polar inversion ceilings, and open-ocean crosswind telemetry.'
+          };
+        }
+        if (remSec > 6 * 3600) {
+          return {
+            code: 'PREP-4 · LOADING',
+            summary: 'Primary cargo stowage & balance trim',
+            detail: 'Loading South Pacific and Oceania containers first; sleigh weight-and-balance verified within flight envelope.'
+          };
+        }
+        if (remSec > 2 * 3600) {
+          return {
+            code: 'PREP-5 · HARNESSING',
+            summary: 'Flight team harness coupling & avionics warm-up',
+            detail: 'Reindeer team briefing underway; inertial reference unit synced to Dec 24 11:00:00 UTC master clock.'
+          };
+        }
+        if (remSec > 30 * 60) {
+          return {
+            code: 'LAUNCH-1 · PRE-FLIGHT',
+            summary: 'IFR clearance issued & squawk 1225 active',
+            detail: 'North Pole Dispatch cleared corridor entry; high-Arctic MLAT receivers tracking active beacon.'
+          };
+        }
+        if (remSec > 5 * 60) {
+          return {
+            code: 'LAUNCH-2 · TAXI',
+            summary: 'Taxiing to Runway 01 North',
+            detail: 'Final de-icing pass complete; nose aligned for International Date Line departure vector.'
+          };
+        }
+        return {
+          code: 'LAUNCH-3 · STANDBY',
+          summary: 'Holding short at departure threshold',
+          detail: 'All flight systems green; awaiting automatic 11:00:00 UTC release into westward night corridor.'
+        };
+      }
+
+      function wmoToLabel(code) {
+        if (code === 0) return 'Clear sky';
+        if (code === 1) return 'Mainly clear';
+        if (code === 2) return 'Partly cloudy';
+        if (code === 3) return 'Overcast';
+        if (code === 45 || code === 48) return 'Fog';
+        if (code >= 51 && code <= 55) return 'Drizzle';
+        if (code === 56 || code === 57) return 'Freezing drizzle';
+        if (code === 61) return 'Light rain';
+        if (code === 63) return 'Rain';
+        if (code === 65) return 'Heavy rain';
+        if (code === 66 || code === 67) return 'Freezing rain';
+        if (code >= 71 && code <= 77) return 'Snowfall';
+        if (code >= 80 && code <= 82) return 'Rain showers';
+        if (code >= 85 && code <= 86) return 'Snow showers';
+        if (code >= 95) return 'Thunderstorm';
+        return 'Variable cloud';
+      }
+
+      function degreesToCompass(deg) {
+        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+        return dirs[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
+      }
+
+      // =========================================================================
+      // 6. OPEN-METEO KEYLESS LIVE WEATHER WITH ROUNDED-COORDINATE CACHING
+      // =========================================================================
+      function fetchWeatherForStop(stop, immediate) {
+        const key = `${stop.lat.toFixed(1)},${stop.lon.toFixed(1)}`;
+        if (state.weatherCache.has(key)) {
+          state.currentWeather = { stopName: stop.name, data: state.weatherCache.get(key) };
+          state.lastWeatherKey = key;
+          renderWeatherDisplay();
+          return;
+        }
+        if (key === state.lastWeatherKey && state.weatherDebounceTimer) return;
+        state.lastWeatherKey = key;
+        if (state.weatherDebounceTimer) clearTimeout(state.weatherDebounceTimer);
+
+        const doFetch = () => {
+          state.weatherDebounceTimer = null;
+          document.getElementById('hud-weather').textContent = `Fetching Open-Meteo (${stop.name})…`;
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${stop.lat.toFixed(4)}&longitude=${stop.lon.toFixed(4)}&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto`;
+
+          fetch(url)
+            .then((res) => {
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              return res.json();
+            })
+            .then((json) => {
+              if (!json || !json.current) throw new Error('Invalid Open-Meteo payload');
+              const c = json.current;
+              const obs = {
+                tempF: Number(c.temperature_2m),
+                code: Number(c.weather_code),
+                windMph: Number(c.wind_speed_10m),
+                windDir: Number(c.wind_direction_10m || 0),
+                label: wmoToLabel(Number(c.weather_code)),
+                compass: degreesToCompass(Number(c.wind_direction_10m || 0))
+              };
+              state.weatherCache.set(key, obs);
+              state.currentWeather = { stopName: stop.name, data: obs };
+              renderWeatherDisplay();
+            })
+            .catch(() => {
+              document.getElementById('hud-weather').textContent = `${stop.name} · Surface report pending`;
+            });
+        };
+
+        if (immediate) doFetch();
+        else state.weatherDebounceTimer = setTimeout(doFetch, 350);
+      }
+
+      function renderWeatherDisplay() {
+        const el = document.getElementById('hud-weather');
+        if (!state.currentWeather || !state.currentWeather.data) return;
+        const obs = state.currentWeather.data;
+        if (state.weatherUnit === 'imperial') {
+          el.textContent = `${Math.round(obs.tempF)}°F · ${Math.round(obs.windMph)} mph ${obs.compass} · ${obs.label}`;
+        } else {
+          const tempC = (obs.tempF - 32) * 5 / 9;
+          const windKmh = obs.windMph * 1.60934;
+          el.textContent = `${Math.round(tempC)}°C · ${Math.round(windKmh)} km/h ${obs.compass} · ${obs.label}`;
+        }
+      }
+
+      // =========================================================================
+      // 7. INLINE SVG ICONS (SLEIGH & GIFT BOX MARKERS)
+      // =========================================================================
+      function createSleighSvgHtml(headingDeg, isStandby) {
+        const coreColor = isStandby ? '#F59E0B' : '#2D8A62';
+        const ringColor = isStandby ? '#FBBF24' : '#4ADE80';
+        const ringFill = isStandby ? 'rgba(245,158,11,0.18)' : 'rgba(45,138,98,0.18)';
+        return `
+          <div style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;position:relative;">
+            <svg width="36" height="36" viewBox="0 0 36 36" style="overflow:visible;">
+              <circle cx="18" cy="18" r="15" fill="${ringFill}" stroke="${ringColor}" stroke-width="1.4" />
+              <circle cx="18" cy="18" r="8.5" fill="${coreColor}" stroke="#0B1018" stroke-width="1.5" />
+              <g transform="rotate(${headingDeg.toFixed(1)} 18 18)">
+                <path d="M18 10.5 L22.5 21.5 L18 18.8 L13.5 21.5 Z" fill="#F8FAFC" />
+              </g>
+            </svg>
+          </div>
+        `;
+      }
+
+      function createGiftSvgHtml() {
+        return `
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="2" y="5" width="12" height="9" rx="1.5" fill="#DC2626" stroke="#F8FAFC" stroke-width="1.1" />
+            <rect x="1.5" y="3.5" width="13" height="2.8" rx="1" fill="#EF4444" stroke="#F8FAFC" stroke-width="0.9" />
+            <rect x="7.1" y="3.5" width="1.8" height="10.5" fill="#F8FAFC" />
+            <path d="M8 3.5 C6.2 1.2, 4.4 2.2, 6.2 3.5 M8 3.5 C9.8 1.2, 11.6 2.2, 9.8 3.5" fill="none" stroke="#F8FAFC" stroke-width="1.1" />
+          </svg>
+        `;
+      }
+
+      // =========================================================================
+      // 8. ZERO-KEY LEAFLET MAP (BUILT-IN VECTOR CONTINENTS + ESRI DARK GRAY)
+      //    Never displays "API Key Required" watermarks — works 100% keyless!
+      // =========================================================================
+      let map = null;
+      let terminatorLayer = null;
+      let visitedWhiteLayer = null;
+      let visitedRedLayer = null;
+      let giftLayerGroup = null;
+      let sleighMarker = null;
+
+      function buildWorldGeoJson() {
+        return {
+          type: 'FeatureCollection',
+          features: WORLD_LANDMASSES.map((ring) => ({
+            type: 'Feature',
+            geometry: {
+              type: 'Polygon',
+              coordinates: [ring]
+            },
+            properties: {}
+          }))
+        };
+      }
+
+      function initMap() {
+        if (typeof window.L === 'undefined') {
+          activateFallbackMap();
+          return;
+        }
+
+        try {
+          map = L.map('map', {
+            center: [28, 10],
+            zoom: 2,
+            minZoom: 2,
+            maxZoom: 16,
+            zoomControl: false,
+            worldCopyJump: false,
+            preferCanvas: true
+          });
+
+          L.control.zoom({ position: 'topright' }).addTo(map);
+
+          // 1. Instant 0ms Built-In Vector World Map Layer (100% keyless, never fails)
+          L.geoJSON(buildWorldGeoJson(), {
+            style: {
+              fillColor: '#162032',
+              fillOpacity: 1,
+              color: '#334155',
+              weight: 1,
+              opacity: 0.9
+            },
+            interactive: false
+          }).addTo(map);
+
+          // Subtle Graticule lines directly on Leaflet map
+          const graticuleSegs = [];
+          for (let lon = -150; lon <= 150; lon += 30) {
+            graticuleSegs.push([[-80, lon], [85, lon]]);
+          }
+          for (let lat = -60; lat <= 60; lat += 30) {
+            graticuleSegs.push([[lat, -180], [lat, 180]]);
+          }
+          L.polyline(graticuleSegs, {
+            color: '#334155',
+            weight: 0.6,
+            opacity: 0.28,
+            interactive: false
+          }).addTo(map);
+
+          // 2. Keyless Esri World Dark Gray Canvas tiles (zero API key required, no watermark)
+          const esriBase = L.tileLayer(
+            'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+            {
+              maxZoom: 16,
+              opacity: 0.92,
+              attribution: 'Esri'
+            }
+          );
+          esriBase.on('tileerror', () => {
+            // Silently keep the crisp built-in vector world map visible underneath
+          });
+          esriBase.addTo(map);
+
+          const esriLabels = L.tileLayer(
+            'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+            {
+              maxZoom: 16,
+              opacity: 0.82
+            }
+          );
+          esriLabels.addTo(map);
+
+          // 3. Live Solar Day/Night Terminator synced to active UTC/simulated clock
+          if (typeof L.terminator === 'function') {
+            terminatorLayer = L.terminator({
+              resolution: 2,
+              fillColor: '#020617',
+              fillOpacity: 0.42,
+              color: '#94A3B8',
+              weight: 1,
+              dashArray: '4 4',
+              opacity: 0.5
+            }).addTo(map);
+          }
+
+          // 4. Planned 20-stop westward route (subtle dashed slate)
+          L.polyline(PRECOMPUTED_LEG_SEGMENTS.flat(), {
+            color: '#94A3B8',
+            weight: 1.4,
+            opacity: 0.45,
+            dashArray: '5 6',
+            interactive: false
+          }).addTo(map);
+
+          // 5. Visited dashed red-and-white trail behind Santa
+          visitedWhiteLayer = L.polyline([], {
+            color: '#F8FAFC',
+            weight: 3,
+            opacity: 0.92,
+            dashArray: '7 7',
+            dashOffset: '0',
+            interactive: false
+          }).addTo(map);
+
+          visitedRedLayer = L.polyline([], {
+            color: '#DC2626',
+            weight: 3,
+            opacity: 0.96,
+            dashArray: '7 7',
+            dashOffset: '7',
+            interactive: false
+          }).addTo(map);
+
+          // 6. Checkpoint nodes
+          ROUTE.forEach((stop, idx) => {
+            if (idx === ROUTE.length - 1) return;
+            const m = L.circleMarker([stop.lat, stop.lon], {
+              radius: idx === 0 ? 5 : 3.5,
+              color: idx === 0 ? '#4ADE80' : '#94A3B8',
+              weight: 1.3,
+              fillColor: '#0D121C',
+              fillOpacity: 1
+            }).addTo(map);
+            m.bindTooltip(`${stop.name}, ${stop.country}`, { className: 'dispatch-tooltip', direction: 'top' });
+            m.on('click', () => {
+              state.mode = 'simulate';
+              state.isLiveUtcLocked = false;
+              state.elapsedSec = TIMETABLE_SEC[idx];
+              syncModeButtons();
+              updateAllVisuals(true);
+            });
+          });
+
+          // 7. Completed stop gift box drops
+          giftLayerGroup = L.layerGroup().addTo(map);
+
+          // 8. Custom Santa sleigh marker
+          sleighMarker = L.marker([ROUTE[0].lat, ROUTE[0].lon], {
+            icon: L.divIcon({
+              className: 'sleigh-div-icon',
+              html: createSleighSvgHtml(270, state.mode === 'countdown'),
+              iconSize: [36, 36],
+              iconAnchor: [18, 18]
+            }),
+            zIndexOffset: 1000
+          }).addTo(map);
+
+          map.on('dragstart', () => {
+            if (state.followSanta) {
+              state.followSanta = false;
+              syncFollowButton();
+            }
+          });
+        } catch (_err) {
+          activateFallbackMap();
+        }
+      }
+
+      function activateFallbackMap() {
+        state.usingFallbackMap = true;
+        document.getElementById('map').style.display = 'none';
+        document.getElementById('fallback-map').classList.add('active');
+      }
+
+      function renderFallbackSvg(pos, heading, activeIdx, activeUtcDate) {
+        const svg = document.getElementById('fallback-map');
+        const projX = (lon) => ((lon + 180) / 360) * 1000;
+        const projY = (lat) => ((85 - Math.max(-68, Math.min(85, lat))) / 153) * 500;
+
+        let html = '';
+        // Graticule
+        for (let lon = -150; lon <= 150; lon += 30) {
+          const x = projX(lon);
+          html += `<line x1="${x}" y1="0" x2="${x}" y2="500" stroke="rgba(148,163,184,0.12)" stroke-width="0.8"/>`;
+        }
+        for (let lat = -60; lat <= 60; lat += 30) {
+          const y = projY(lat);
+          html += `<line x1="0" y1="${y}" x2="1000" y2="${y}" stroke="rgba(148,163,184,0.12)" stroke-width="0.8"/>`;
+        }
+
+        // Built-in world landmasses
+        WORLD_LANDMASSES.forEach((ring) => {
+          const pts = ring.map((p) => `${projX(p[0]).toFixed(1)},${projY(p[1]).toFixed(1)}`).join(' ');
+          html += `<polygon points="${pts}" fill="#162032" stroke="#334155" stroke-width="0.9"/>`;
+        });
+
+        // Solar terminator curve (December declination -23.43 deg)
+        const utcHours = activeUtcDate.getUTCHours() + activeUtcDate.getUTCMinutes() / 60;
+        const subLon = normalizeLon((12 - utcHours) * 15);
+        const tanDec = Math.tan(toRad(-23.43));
+        let termPts = `0,0 `;
+        for (let i = 0; i <= 72; i++) {
+          const lon = -180 + (360 * i / 72);
+          const lat = toDeg(Math.atan(-Math.cos(toRad(lon - subLon)) / tanDec));
+          termPts += `${projX(lon).toFixed(1)},${projY(lat).toFixed(1)} `;
+        }
+        termPts += `1000,0`;
+        html += `<polygon points="${termPts}" fill="rgba(2,6,23,0.46)" stroke="rgba(148,163,184,0.4)" stroke-dasharray="4 4" stroke-width="1"/>`;
+
+        // Planned path
+        PRECOMPUTED_LEG_SEGMENTS.flat().forEach((seg) => {
+          const d = seg.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${projX(p[1]).toFixed(1)},${projY(p[0]).toFixed(1)}`).join(' ');
+          html += `<path d="${d}" fill="none" stroke="rgba(148,163,184,0.42)" stroke-width="1.3" stroke-dasharray="4 5"/>`;
+        });
+
+        // Visited trail (only during active flight/simulation)
+        if (state.mode !== 'countdown') {
+          const visitedSegs = buildVisitedSegments(activeIdx, pos);
+          visitedSegs.forEach((seg) => {
+            const d = seg.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${projX(p[1]).toFixed(1)},${projY(p[0]).toFixed(1)}`).join(' ');
+            html += `<path d="${d}" fill="none" stroke="#F8FAFC" stroke-width="2.6" stroke-dasharray="6 6"/>`;
+            html += `<path d="${d}" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="6 6" stroke-dashoffset="6"/>`;
+          });
+        }
+
+        // Stop & gift drop markers
+        for (let i = 0; i < ROUTE.length - 1; i++) {
+          const s = ROUTE[i];
+          const cx = projX(s.lon).toFixed(1);
+          const cy = projY(s.lat).toFixed(1);
+          if (state.mode !== 'countdown' && i > 0 && i <= activeIdx) {
+            html += `<rect x="${cx - 4}" y="${cy - 4}" width="8" height="8" rx="1" fill="#DC2626" stroke="#F8FAFC" stroke-width="1"/>`;
+          } else {
+            html += `<circle cx="${cx}" cy="${cy}" r="3" fill="#0D121C" stroke="#94A3B8" stroke-width="1"/>`;
+          }
+        }
+
+        // Sleigh marker
+        const sx = projX(pos.lon).toFixed(1);
+        const sy = projY(pos.lat).toFixed(1);
+        const coreCol = state.mode === 'countdown' ? '#F59E0B' : '#2D8A62';
+        const ringCol = state.mode === 'countdown' ? '#FBBF24' : '#4ADE80';
+        html += `<g transform="translate(${sx},${sy})">
+          <circle r="11" fill="rgba(45,138,98,0.22)" stroke="${ringCol}" stroke-width="1.2"/>
+          <circle r="5.5" fill="${coreCol}"/>
+          <g transform="rotate(${heading.toFixed(1)})"><path d="M0,-4.5 L3,3.5 L0,1.5 L-3,3.5 Z" fill="#F8FAFC"/></g>
+        </g>`;
+
+        svg.innerHTML = html;
+      }
+
+      function buildVisitedSegments(activeIdx, sleighPos) {
+        const segs = [];
+        for (let i = 0; i < activeIdx && i < PRECOMPUTED_LEG_SEGMENTS.length; i++) {
+          segs.push(...PRECOMPUTED_LEG_SEGMENTS[i]);
+        }
+        const activeStop = ROUTE[activeIdx];
+        if (activeStop && (Math.abs(activeStop.lat - sleighPos.lat) > 0.001 || Math.abs(activeStop.lon - sleighPos.lon) > 0.001)) {
+          segs.push(...splitGreatCircleSegments(activeStop, sleighPos, 10));
+        }
+        return segs;
+      }
+
+      // =========================================================================
+      // 9. TIMETABLE SOLVER & ADS-B FLIGHT TELEMETRY
+      // =========================================================================
+      function solveTimetable(elapsedSec) {
+        const clamped = Math.max(0, Math.min(TOTAL_FLIGHT_SEC, elapsedSec));
+        let lo = 0;
+        let hi = ROUTE.length - 2;
+        while (lo < hi) {
+          const mid = (lo + hi + 1) >> 1;
+          if (TIMETABLE_SEC[mid] <= clamped) lo = mid;
+          else hi = mid - 1;
+        }
+        const startT = TIMETABLE_SEC[lo];
+        const endT = TIMETABLE_SEC[lo + 1];
+        const frac = endT > startT ? Math.max(0, Math.min(1, (clamped - startT) / (endT - startT))) : 0;
+        const from = ROUTE[lo];
+        const to = ROUTE[lo + 1];
+        const pos = slerpLatLon(from, to, frac);
+        const heading = bearingDegrees(pos, to);
+        const legKm = LEG_DIST_KM[lo] || 0;
+        const distTraveledKm = CUM_DIST_KM[lo] + legKm * frac;
+        const distRemainingKm = Math.max(0, legKm * (1 - frac));
+        const progress = clamped / TOTAL_FLIGHT_SEC;
+
+        let signal = { label: 'ADS-B LOCK', cls: '' };
+        if (Math.abs(pos.lat) >= 66.5) {
+          signal = { label: 'MLAT EST.', cls: 'mlat' };
+        } else if (legKm >= 2400 && frac > 0.16 && frac < 0.84) {
+          signal = { label: 'SATCOM RELAY', cls: 'satcom' };
+        }
+
+        let fl = 380;
+        if (frac < 0.12 || frac > 0.88) fl = 220;
+        else if (signal.label === 'SATCOM RELAY') fl = 400;
+
+        const baseAirspeedKt = fl >= 380 ? 1940 : 1820;
+        let windCompKt = 0;
+        if (state.currentWeather && state.currentWeather.data) {
+          const wMph = state.currentWeather.data.windMph;
+          const wFrom = state.currentWeather.data.windDir;
+          const wToward = (wFrom + 180) % 360;
+          windCompKt = Math.round(wMph * MPH_TO_KT * Math.cos(toRad(wToward - heading)));
+        }
+
+        const gifts = Math.floor(Math.max(0, Math.min(1, progress)) * 7845000000);
+
+        return {
+          activeIdx: lo,
+          nextIdx: lo + 1,
+          frac,
+          from,
+          to,
+          pos,
+          heading,
+          distTraveledKm,
+          distRemainingKm,
+          progress,
+          signal,
+          fl,
+          groundSpeedKt: Math.max(1200, baseAirspeedKt + windCompKt),
+          windCompKt,
+          gifts
+        };
+      }
+
+      function formatCoords(lat, lon) {
+        return `${Math.abs(lat).toFixed(4)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(4)}° ${lon >= 0 ? 'E' : 'W'}`;
+      }
+
+      function formatUtcTime(date) {
+        return date.toISOString().substring(11, 19) + ' UTC';
+      }
+
+      function formatLocalTimeFromOffset(utcDate, offsetHours) {
+        const shifted = new Date(utcDate.getTime() + offsetHours * 3600 * 1000);
+        return shifted.toISOString().substring(11, 19);
+      }
+
+      function formatUtcOffset(offsetHours) {
+        const sign = offsetHours >= 0 ? '+' : '-';
+        const absH = Math.abs(offsetHours);
+        const hrs = Math.floor(absH);
+        const mins = Math.round((absH - hrs) * 60);
+        return mins === 0 ? `UTC${sign}${hrs}` : `UTC${sign}${hrs}:${String(mins).padStart(2, '0')}`;
+      }
+
+      function formatInt(n) {
+        return Math.round(n).toLocaleString('en-US');
+      }
+
+      // =========================================================================
+      // 10. RENDER & ANIMATION LOOP
+      // =========================================================================
+      function refreshGiftMarkers(completedCount) {
+        if (!giftLayerGroup || !window.L) return;
+        giftLayerGroup.clearLayers();
+        if (state.mode === 'countdown') return;
+        for (let i = 1; i <= completedCount && i < ROUTE.length - 1; i++) {
+          const stop = ROUTE[i];
+          const gm = L.marker([stop.lat, stop.lon], {
+            icon: L.divIcon({
+              className: 'gift-div-icon',
+              html: createGiftSvgHtml(),
+              iconSize: [16, 16],
+              iconAnchor: [8, 8]
+            })
+          }).addTo(giftLayerGroup);
+          gm.bindTooltip(`Gift Drop · ${stop.name}`, { className: 'dispatch-tooltip', direction: 'top' });
+        }
+      }
+
+      function updateCountdownUi() {
+        const nowMs = Date.now();
+        const realRemSec = Math.floor((LAUNCH_UTC_MS - nowMs) / 1000);
+
+        if (realRemSec <= 0 && state.mode === 'countdown' && state.previewStage === 'live') {
+          state.mode = 'simulate';
+          state.isLiveUtcLocked = true;
+          state.isPlaying = true;
+          state.followSanta = true;
+          state.elapsedSec = Math.min(TOTAL_FLIGHT_SEC, Math.max(0, (nowMs - LAUNCH_UTC_MS) / 1000));
+          syncModeButtons();
+          syncFollowButton();
+        }
+
+        const effectiveRem = state.previewStage === 'live'
+          ? Math.max(0, realRemSec)
+          : Number(state.previewStage);
+
+        const d = Math.floor(effectiveRem / 86400);
+        const h = Math.floor((effectiveRem % 86400) / 3600);
+        const m = Math.floor((effectiveRem % 3600) / 60);
+        const s = effectiveRem % 60;
+
+        document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+
+        const pf = resolvePreFlightStatus(effectiveRem);
+        document.getElementById('preflight-code').textContent = pf.code;
+        document.getElementById('preflight-summary').textContent = pf.summary;
+        document.getElementById('preflight-detail').textContent = pf.detail;
+      }
+
+      function updateAllVisuals(forceHeavy) {
+        const isCountdown = state.mode === 'countdown';
+        const activeUtcDate = isCountdown
+          ? new Date(Date.now())
+          : new Date(LAUNCH_UTC_MS + state.elapsedSec * 1000);
+
+        const solved = solveTimetable(isCountdown ? 0 : state.elapsedSec);
+
+        if (solved.activeIdx !== state.lastActiveIndex || forceHeavy) {
+          if (solved.activeIdx !== state.lastActiveIndex) {
+            state.lastActiveIndex = solved.activeIdx;
+            fetchWeatherForStop(solved.from, !!forceHeavy);
+          }
+          refreshGiftMarkers(solved.activeIdx);
+        }
+
+        const nowMs = performance.now();
+
+        if (state.usingFallbackMap) {
+          renderFallbackSvg(solved.pos, solved.heading, solved.activeIdx, activeUtcDate);
+        } else if (map && sleighMarker) {
+          sleighMarker.setLatLng([solved.pos.lat, solved.pos.lon]);
+          const iconEl = sleighMarker.getElement();
+          if (iconEl) {
+            iconEl.innerHTML = createSleighSvgHtml(solved.heading, isCountdown);
+          }
+
+          if (forceHeavy || nowMs - state.lastHudUpdateMs > 120 || solved.activeIdx !== state.lastTrailIndex) {
+            state.lastTrailIndex = solved.activeIdx;
+            if (isCountdown) {
+              visitedWhiteLayer.setLatLngs([]);
+              visitedRedLayer.setLatLngs([]);
+            } else {
+              const visitedSegs = buildVisitedSegments(solved.activeIdx, solved.pos);
+              visitedWhiteLayer.setLatLngs(visitedSegs);
+              visitedRedLayer.setLatLngs(visitedSegs);
+            }
+          }
+
+          if (!isCountdown && state.followSanta) {
+            map.panTo([solved.pos.lat, solved.pos.lon], { animate: false, noMoveStart: true });
+          }
+
+          if (terminatorLayer && (forceHeavy || nowMs - state.lastTerminatorUpdateMs > 1500)) {
+            state.lastTerminatorUpdateMs = nowMs;
+            terminatorLayer.setTime(activeUtcDate);
+          }
+        }
+
+        if (forceHeavy || nowMs - state.lastHudUpdateMs > 120) {
+          state.lastHudUpdateMs = nowMs;
+
+          const sigBadge = document.getElementById('signal-badge');
+          sigBadge.className = `signal-badge ${solved.signal.cls}`.trim();
+          document.getElementById('signal-text').textContent = isCountdown ? 'STANDBY · MLAT' : solved.signal.label;
+
+          document.getElementById('hud-corridor-label').textContent = isCountdown
+            ? 'STAGING BASE · STANDBY'
+            : 'ACTIVE CORRIDOR';
+          document.getElementById('hud-location').textContent = `${solved.from.name}, ${solved.from.country}`;
+          document.getElementById('hud-coords').textContent = formatCoords(solved.pos.lat, solved.pos.lon);
+          document.getElementById('hud-clock-mode').textContent = isCountdown
+            ? 'LIVE UTC CLOCK'
+            : (state.isLiveUtcLocked ? 'LIVE UTC LOCK' : 'SIMULATED UTC');
+          document.getElementById('hud-utc-time').textContent = formatUtcTime(activeUtcDate);
+
+          document.getElementById('hud-next-stop').textContent = solved.to.name;
+          const remVal = state.distUnit === 'mi' ? solved.distRemainingKm * KM_TO_MI : solved.distRemainingKm;
+          const travVal = state.distUnit === 'mi' ? solved.distTraveledKm * KM_TO_MI : solved.distTraveledKm;
+          document.getElementById('hud-next-dist').textContent = isCountdown
+            ? `First leg · ${formatInt(remVal)} ${state.distUnit}`
+            : `${formatInt(remVal)} ${state.distUnit} remaining`;
+
+          document.getElementById('hud-local-time').textContent = formatLocalTimeFromOffset(activeUtcDate, solved.from.utcOffset);
+          document.getElementById('hud-utc-offset').textContent = formatUtcOffset(solved.from.utcOffset);
+
+          if (isCountdown) {
+            document.getElementById('hud-heading-alt').textContent = '000° · GND';
+            document.getElementById('hud-alt-feet').textContent = 'Runway 01 North';
+            document.getElementById('hud-groundspeed').textContent = '0 kt';
+            document.getElementById('hud-wind-delta').textContent = 'Awaiting 11:00 UTC';
+            document.getElementById('hud-dist-traveled').textContent = `0 ${state.distUnit}`;
+            document.getElementById('hud-route-pct').textContent = '0.0% corridor';
+            document.getElementById('hud-gifts').textContent = '0';
+            document.getElementById('hud-stops-done').textContent = '0 / 20 stops';
+          } else {
+            const hdg = String(Math.round(solved.heading) % 360).padStart(3, '0');
+            document.getElementById('hud-heading-alt').textContent = `${hdg}° · FL${solved.fl}`;
+            document.getElementById('hud-alt-feet').textContent = `${formatInt(solved.fl * 100)} ft baro`;
+
+            document.getElementById('hud-groundspeed').textContent = `${formatInt(solved.groundSpeedKt)} kt`;
+            const windLabel = solved.windCompKt > 0
+              ? `+${solved.windCompKt} kt tailwind`
+              : solved.windCompKt < 0
+                ? `${solved.windCompKt} kt headwind`
+                : '0 kt crosswind';
+            document.getElementById('hud-wind-delta').textContent = windLabel;
+
+            document.getElementById('hud-dist-traveled').textContent = `${formatInt(travVal)} ${state.distUnit}`;
+            document.getElementById('hud-route-pct').textContent = `${(solved.progress * 100).toFixed(1)}% corridor`;
+
+            document.getElementById('hud-gifts').textContent = formatInt(solved.gifts);
+            document.getElementById('hud-stops-done').textContent = `${Math.min(20, solved.activeIdx)} / 20 stops`;
+
+            document.getElementById('progress-scrubber').value = Math.round(solved.progress * 1000);
+            document.getElementById('stop-counter').textContent = `${Math.min(20, solved.activeIdx + 1)}/20`;
+          }
+        }
+      }
+
+      let lastFrameMs = performance.now();
+      function animationLoop(nowMs) {
+        const dtSec = Math.min(0.25, Math.max(0, (nowMs - lastFrameMs) / 1000));
+        lastFrameMs = nowMs;
+
+        if (state.mode === 'simulate' && state.isPlaying) {
+          if (state.isLiveUtcLocked) {
+            state.elapsedSec = Math.min(TOTAL_FLIGHT_SEC, Math.max(0, (Date.now() - LAUNCH_UTC_MS) / 1000));
+          } else {
+            const baseSimSecPerRealSec = 42;
+            state.elapsedSec += dtSec * baseSimSecPerRealSec * state.speed;
+            if (state.elapsedSec >= TOTAL_FLIGHT_SEC) {
+              state.elapsedSec = 0;
+            }
+          }
+        }
+
+        updateAllVisuals(false);
+        requestAnimationFrame(animationLoop);
+      }
+
+      // =========================================================================
+      // 11. UI EVENT WIRING
+      // =========================================================================
+      function syncModeButtons() {
+        const isCd = state.mode === 'countdown';
+        document.getElementById('btn-mode-countdown').classList.toggle('active', isCd);
+        document.getElementById('btn-mode-countdown').setAttribute('aria-selected', String(isCd));
+        document.getElementById('btn-mode-simulate').classList.toggle('active', !isCd);
+        document.getElementById('btn-mode-simulate').setAttribute('aria-selected', String(!isCd));
+        document.getElementById('countdown-panel').classList.toggle('visible', isCd);
+        document.getElementById('controls-bar').classList.toggle('hidden', isCd);
+      }
+
+      function syncFollowButton() {
+        const btn = document.getElementById('btn-follow');
+        btn.classList.toggle('active', state.followSanta);
+        btn.setAttribute('aria-pressed', String(state.followSanta));
+      }
+
+      function enterSimulationMode() {
+        state.mode = 'simulate';
+        state.isLiveUtcLocked = false;
+        if (state.elapsedSec < 60) {
+          state.elapsedSec = 4200; // Start smoothly airborne on first leg for immediate visual action
+        }
+        state.isPlaying = true;
+        state.followSanta = true;
+        document.getElementById('btn-play-pause').textContent = 'Pause';
+        syncModeButtons();
+        syncFollowButton();
+        updateAllVisuals(true);
+      }
+
+      function wireUiEvents() {
+        document.getElementById('btn-mode-countdown').addEventListener('click', () => {
+          state.mode = 'countdown';
+          state.isLiveUtcLocked = false;
+          state.followSanta = false;
+          syncModeButtons();
+          syncFollowButton();
+          if (map) map.setView([28, 10], 2, { animate: true });
+          updateCountdownUi();
+          updateAllVisuals(true);
+        });
+
+        document.getElementById('btn-mode-simulate').addEventListener('click', enterSimulationMode);
+        document.getElementById('btn-launch-sim-cta').addEventListener('click', enterSimulationMode);
+
+        document.getElementById('btn-play-pause').addEventListener('click', (e) => {
+          state.mode = 'simulate';
+          state.isLiveUtcLocked = false;
+          state.isPlaying = !state.isPlaying;
+          e.currentTarget.textContent = state.isPlaying ? 'Pause' : 'Play';
+          syncModeButtons();
+        });
+
+        document.querySelectorAll('.speed-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.mode = 'simulate';
+            state.isLiveUtcLocked = false;
+            state.speed = Number(btn.dataset.speed);
+            document.querySelectorAll('.speed-btn').forEach((b) => b.classList.toggle('active', b === btn));
+            syncModeButtons();
+          });
+        });
+
+        document.getElementById('btn-follow').addEventListener('click', () => {
+          state.followSanta = !state.followSanta;
+          syncFollowButton();
+          if (state.followSanta) updateAllVisuals(true);
+        });
+
+        document.getElementById('progress-scrubber').addEventListener('input', (e) => {
+          state.mode = 'simulate';
+          state.isLiveUtcLocked = false;
+          state.elapsedSec = (Number(e.target.value) / 1000) * TOTAL_FLIGHT_SEC;
+          syncModeButtons();
+          updateAllVisuals(true);
+        });
+
+        document.getElementById('btn-weather-unit').addEventListener('click', (e) => {
+          state.weatherUnit = state.weatherUnit === 'imperial' ? 'metric' : 'imperial';
+          e.currentTarget.textContent = state.weatherUnit === 'imperial' ? '°F / mph' : '°C / km/h';
+          renderWeatherDisplay();
+        });
+
+        document.getElementById('btn-dist-unit').addEventListener('click', (e) => {
+          state.distUnit = state.distUnit === 'mi' ? 'km' : 'mi';
+          e.currentTarget.textContent = state.distUnit.toUpperCase();
+          updateAllVisuals(true);
+        });
+
+        document.querySelectorAll('#preview-chips .chip-btn').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            state.previewStage = chip.dataset.stage;
+            document.querySelectorAll('#preview-chips .chip-btn').forEach((c) => c.classList.toggle('active', c === chip));
+            updateCountdownUi();
+          });
+        });
+
+        document.getElementById('btn-collapse-hud').addEventListener('click', (e) => {
+          const dock = document.getElementById('hud-dock');
+          const collapsed = dock.classList.toggle('collapsed');
+          e.currentTarget.textContent = collapsed ? 'Radar' : 'Hide';
+          e.currentTarget.setAttribute('aria-expanded', String(!collapsed));
+        });
+      }
+
+      // =========================================================================
+      // 12. BOOTSTRAP
+      // =========================================================================
+      initMap();
+      wireUiEvents();
+      syncModeButtons();
+      syncFollowButton();
+      updateCountdownUi();
+      fetchWeatherForStop(ROUTE[0], true);
+      updateAllVisuals(true);
+
+      setInterval(updateCountdownUi, 1000);
+      requestAnimationFrame(animationLoop);
+    })();
+  </script>
+</body>
+</html>

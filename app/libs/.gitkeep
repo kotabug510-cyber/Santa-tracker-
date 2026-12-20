@@ -1,0 +1,2 @@
+# Place samsung-health-data-api-1.1.0.aar (or samsung-health-data-1.1.0.aar) in this directory.
+# Gradle automatically links all *.aar and *.jar files here and excludes the compile-time stub.

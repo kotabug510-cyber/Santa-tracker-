@@ -1,0 +1,6 @@
+{
+  "name": "North Pole Dispatch",
+  "description": "Continuous real-time worldwide Santa Tracker modeled after NORAD's westward flight corridor, featuring 240+ global checkpoints, dynamic weather rerouting, and live Open-Meteo telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
