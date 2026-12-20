@@ -82,7 +82,11 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
             """
             (function() {
               var openModal = document.querySelector('.modal-backdrop.open');
-              if (openModal) { openModal.classList.remove('open'); return 'closed'; }
+              if (openModal) {
+                openModal.classList.remove('open');
+                document.querySelectorAll('.m3-seg-btn.active').forEach(function(b) { b.classList.remove('active'); });
+                return 'closed';
+              }
               var drawer = document.getElementById('sideDrawer');
               if (drawer && drawer.classList.contains('open')) {
                 drawer.classList.remove('open');
@@ -125,7 +129,7 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF0C1624))
+            .background(Color(0xFF0F1511))
     ) {
         AndroidView(
             modifier = Modifier
@@ -137,7 +141,7 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                         ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.MATCH_PARENT
                     )
-                    setBackgroundColor(AndroidColor.parseColor("#0C1624"))
+                    setBackgroundColor(AndroidColor.parseColor("#0F1511"))
 
                     settings.apply {
                         javaScriptEnabled = true
@@ -208,7 +212,7 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color(0xFF0C1624))
+                    .background(Color(0xFF0F1511))
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
@@ -218,25 +222,25 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                     contentDescription = stringResource(id = R.string.app_name),
                     modifier = Modifier
                         .size(76.dp)
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(RoundedCornerShape(24.dp))
                 )
                 Spacer(modifier = Modifier.height(18.dp))
                 CircularProgressIndicator(
-                    color = Color(0xFF15803D),
+                    color = Color(0xFF8BD4A9),
                     strokeWidth = 3.dp
                 )
                 Spacer(modifier = Modifier.height(14.dp))
                 Text(
                     text = stringResource(id = R.string.globe_loading_title),
                     style = MaterialTheme.typography.titleMedium,
-                    color = Color.White,
+                    color = Color(0xFFDEE4DD),
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = stringResource(id = R.string.globe_loading_privacy),
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFF8B938B),
                     textAlign = TextAlign.Center
                 )
             }
@@ -246,7 +250,7 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color(0xFF0C1624))
+                    .background(Color(0xFF0F1511))
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
