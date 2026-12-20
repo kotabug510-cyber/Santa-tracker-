@@ -43,15 +43,22 @@ data class CountdownParts(
 )
 
 data class DispatchUiState(
-    val mode: TrackerMode = TrackerMode.SIMULATE_LIVE,
-    val isRealTimeLiveLocked: Boolean = false,
+    val mode: TrackerMode = if (Instant.now().isBefore(DEPARTURE_UTC.toInstant())) {
+        TrackerMode.COUNTDOWN
+    } else {
+        TrackerMode.SIMULATE_LIVE
+    },
+    val isRealTimeLiveLocked: Boolean = !Instant.now().isBefore(DEPARTURE_UTC.toInstant()),
     val isPlaying: Boolean = true,
     val playbackSpeed: PlaybackSpeed = PlaybackSpeed.X1,
     /**
      * Elapsed seconds since master departure (2026-12-24T11:00:00Z), in 0.0..86400.0.
-     * Drives sleigh position, timetable interpolation, solar terminator, and gift counter.
+     * Starts at 0.0 (North Pole staging) while in Countdown Mode before launch.
      */
-    val elapsedFlightSec: Double = 6_840.0, // Starts ~1h54m into corridor (South Pacific / Oceania entry)
+    val elapsedFlightSec: Double = if (Instant.now().isBefore(DEPARTURE_UTC.toInstant())) 0.0 else {
+        Duration.between(DEPARTURE_UTC.toInstant(), Instant.now()).seconds.toDouble()
+            .coerceIn(0.0, TOTAL_FLIGHT_DURATION_SEC)
+    },
     val route: List<Checkpoint> = RouteDatabase.baseCheckpoints,
     val cumulativeDistancesKm: List<Double> = RouteDatabase.computeCumulativeDistancesKm(RouteDatabase.baseCheckpoints),
     val timetableOffsetsSec: List<Double> = RouteDatabase.computeTimetableOffsetsSec(RouteDatabase.baseCheckpoints),
@@ -367,12 +374,21 @@ class DispatchViewModel(
     }
 
     fun setMode(mode: TrackerMode) {
-        _uiState.update {
-            it.copy(
+        _uiState.update { state ->
+            val nextElapsed = when {
+                mode == TrackerMode.COUNTDOWN -> 0.0
+                state.elapsedFlightSec < 60.0 -> 6_840.0
+                else -> state.elapsedFlightSec
+            }
+            val updated = state.copy(
                 mode = mode,
-                isRealTimeLiveLocked = false
+                isRealTimeLiveLocked = false,
+                isPlaying = true,
+                elapsedFlightSec = nextElapsed
             )
+            updated.copy(activeAdvisory = computeActiveAdvisory(updated))
         }
+        scheduleWeatherFetch(_uiState.value.activeCheckpoint, immediate = true)
     }
 
     fun setCountdownPreviewStage(stage: CountdownPreviewStage) {
