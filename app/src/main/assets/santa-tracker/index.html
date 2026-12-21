@@ -6,10 +6,7 @@
   <meta name="theme-color" content="#121316" />
   <title>NorthMesh Santa Tracker 2026 — Mission Control</title>
 
-  <!-- Keyless Open-Source 3D Globe Stack: MapLibre GL JS v5.2.0 (Zero API keys, Zero Backend) -->
-  <link href="https://unpkg.com/maplibre-gl@5.2.0/dist/maplibre-gl.css" rel="stylesheet" />
-  <script src="https://unpkg.com/maplibre-gl@5.2.0/dist/maplibre-gl.js"></script>
-
+  <!-- Keyless 3D Globe & Map Engine (MapLibre GL JS v5 + Keyless OSM/Esri Fallback — Loaded Non-Blocking) -->
   <style>
     /* =========================================================================
        MATERIAL 3 EXPRESSIVE (M3E) DARK MODE DESIGN SYSTEM (CUSTOM CSS)
@@ -179,10 +176,11 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    body.modal-page-open .hud-top,
-    body.modal-page-open .fab-stack,
-    body.modal-page-open .bottom-dock,
-    body.modal-page-open .layers-wrap {
+    body.modal-page-open .top-overlay,
+    body.modal-page-open .right-controls,
+    body.modal-page-open .bottom-dock-wrap,
+    body.modal-page-open .layers-anchor,
+    body.modal-page-open .radar-legend-bar {
       visibility: hidden;
       pointer-events: none;
     }
@@ -192,7 +190,7 @@
       font-feature-settings: "tnum" 1;
     }
 
-    /* Full-Screen Interactive 3D Globe (MapLibre GL JS v5) */
+    /* Full-Screen Interactive 3D Globe (MapLibre GL JS v5 + Keyless OSM/Esri Fallback) */
     #map {
       position: fixed;
       inset: 0;
@@ -203,7 +201,8 @@
       background: radial-gradient(circle at 50% 42%, #132234 0%, #09101a 68%, #060a10 100%);
     }
 
-    .maplibregl-ctrl-attrib {
+    .maplibregl-ctrl-attrib,
+    .leaflet-control-attribution {
       font-size: 10px !important;
       background: var(--md-container-low) !important;
       color: var(--md-on-surface-variant) !important;
@@ -211,7 +210,8 @@
       padding: 2px 8px !important;
     }
 
-    .maplibregl-ctrl-attrib a {
+    .maplibregl-ctrl-attrib a,
+    .leaflet-control-attribution a {
       color: var(--md-primary) !important;
     }
 
@@ -220,7 +220,8 @@
       max-width: 300px !important;
     }
 
-    .maplibregl-popup-content {
+    .maplibregl-popup-content,
+    .leaflet-popup-content-wrapper {
       background: var(--md-container-high) !important;
       color: var(--md-on-surface) !important;
       border: none !important;
@@ -229,6 +230,14 @@
       padding: 16px 18px !important;
       font-family: var(--font) !important;
       min-width: 225px;
+    }
+
+    .leaflet-popup-content {
+      margin: 0 !important;
+    }
+
+    .leaflet-popup-tip {
+      background: var(--md-container-high) !important;
     }
 
     .maplibregl-popup-anchor-top .maplibregl-popup-tip {
@@ -244,7 +253,8 @@
       border-left-color: var(--md-container-high) !important;
     }
 
-    .maplibregl-popup-close-button {
+    .maplibregl-popup-close-button,
+    .leaflet-popup-close-button {
       color: var(--md-on-surface-variant) !important;
       font-size: 20px !important;
       padding: 6px 10px !important;
@@ -253,13 +263,32 @@
       top: 4px !important;
     }
 
+    .leaflet-div-icon {
+      background: transparent !important;
+      border: none !important;
+    }
+
     /* Keyless OpenStreetMap CSS Filters for Snowy Dark & Snowy Light Themes (Zero API Keys) */
-    #map.map-theme-snowy-dark .maplibregl-canvas {
+    #map.map-theme-snowy-dark .maplibregl-canvas,
+    #map.map-theme-snowy-dark .leaflet-tile-pane {
       filter: invert(0.92) hue-rotate(180deg) saturate(0.76) brightness(0.95) contrast(1.06);
     }
-    #map.map-theme-snowy-light .maplibregl-canvas {
+    #map.map-theme-snowy-light .maplibregl-canvas,
+    #map.map-theme-snowy-light .leaflet-tile-pane {
       filter: saturate(0.48) brightness(1.07) contrast(0.96) hue-rotate(-8deg);
     }
+
+    /* Built-in Zero-Dependency 3D Canvas Globe Fallback (Offline / No-CDN Safety) */
+    .canvas-globe-fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    .canvas-globe-fallback:active { cursor: grabbing; }
 
     /* Non-Blocking Subtle Edge Snowfall */
     .snow-edge-layer {
@@ -602,6 +631,7 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      pointer-events: none;
     }
 
     .top-row-primary > *,
@@ -864,10 +894,12 @@
       left: 12px;
       bottom: calc(var(--safe-bottom) + 106px);
       z-index: 300;
+      pointer-events: none;
     }
 
     /* Expressive Squircle FAB that morphs into a Full Pill/Circle when expanded */
     .layers-btn {
+      pointer-events: auto;
       width: 62px;
       height: 62px;
       border-radius: 22px 12px 22px 22px;
@@ -920,13 +952,14 @@
       border-radius: var(--r-xl) var(--r-xl) var(--r-xl) 10px;
       padding: 18px;
       display: none;
+      pointer-events: none;
       flex-direction: column;
       gap: 14px;
       transform-origin: bottom left;
       animation: pop-spring 0.36s var(--spring-bouncy);
     }
 
-    .layers-popover.open { display: flex; }
+    .layers-popover.open { display: flex; pointer-events: auto; }
 
     @keyframes pop-spring {
       from { opacity: 0; transform: scale(0.86) translateY(14px); }
@@ -1001,9 +1034,11 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
+      pointer-events: none;
     }
 
     .ctrl-stack {
+      pointer-events: auto;
       background: var(--md-container);
       border: none;
       border-radius: var(--r-pill);
@@ -1257,9 +1292,10 @@
       z-index: 700;
       background: var(--scrim);
       display: none;
+      pointer-events: none;
     }
 
-    .drawer-backdrop.open { display: block; }
+    .drawer-backdrop.open { display: block; pointer-events: auto; }
 
     .side-drawer {
       position: fixed;
@@ -1279,6 +1315,8 @@
       flex-direction: column;
       padding-top: var(--safe-top);
       padding-bottom: var(--safe-bottom);
+      pointer-events: none;
+      visibility: hidden;
     }
 
     .side-drawer.open {
@@ -1290,6 +1328,8 @@
       min-height: 100dvh;
       height: auto;
       transform: none;
+      pointer-events: auto;
+      visibility: visible;
     }
 
     .drawer-header {
@@ -1444,6 +1484,7 @@
        ========================================================================= */
     .modal-backdrop {
       display: none;
+      pointer-events: none;
       position: relative;
       z-index: 900;
       width: 100%;
@@ -1457,7 +1498,7 @@
       padding-bottom: calc(var(--safe-bottom) + 28px);
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex; pointer-events: auto; }
 
     .modal-sheet {
       width: 100%;
@@ -5402,13 +5443,6 @@
       if (isSat) {
         return {
           version: 8,
-          projection: { type: state.isGlobe ? "globe" : "mercator" },
-          sky: {
-            "sky-color": "#07101d",
-            "horizon-color": "#1a3552",
-            "fog-color": "#0c192b",
-            "sky-horizon-blend": 0.55
-          },
           sources: {
             "esri-imagery": {
               type: "raster",
@@ -5436,10 +5470,6 @@
       // Standard keyless OpenStreetMap raster tiles (styled via CSS filters for Snowy Dark & Snowy Light)
       return {
         version: 8,
-        projection: { type: state.isGlobe ? "globe" : "mercator" },
-        sky: isSnowyDark
-          ? { "sky-color": "#eceff4", "horizon-color": "#cfdbe8", "fog-color": "#dde6f0", "sky-horizon-blend": 0.5 }
-          : { "sky-color": "#0c1726", "horizon-color": "#2b4d70", "fog-color": "#162a42", "sky-horizon-blend": 0.5 },
         sources: {
           "osm-tiles": {
             type: "raster",
@@ -5457,11 +5487,15 @@
     }
 
     function getNorthPoleBaseLngLat() {
-      return state.isGlobe ? NORTH_POLE_BASE_3D_LNGLAT : NORTH_POLE_BASE_2D_LNGLAT;
+      return state.isGlobe && mapEngine.kind === "maplibre"
+        ? NORTH_POLE_BASE_3D_LNGLAT
+        : NORTH_POLE_BASE_2D_LNGLAT;
     }
 
     function getSantaStagingLngLat() {
-      return state.isGlobe ? SANTA_STAGING_3D_LNGLAT : SANTA_STAGING_2D_LNGLAT;
+      return state.isGlobe && mapEngine.kind === "maplibre"
+        ? SANTA_STAGING_3D_LNGLAT
+        : SANTA_STAGING_2D_LNGLAT;
     }
 
     /* =========================================================================
@@ -5485,7 +5519,7 @@
       while (subSolarLon < -180) subSolarLon += 360;
 
       const tanDec = Math.tan(dec);
-      const maxLat = state.isGlobe ? 89.5 : 84.8;
+      const maxLat = (state.isGlobe && mapEngine.kind === "maplibre") ? 89.5 : 84.8;
       const ring = [];
       for (let lon = -180; lon <= 180; lon += 4) {
         const ha = (lon - subSolarLon) * RAD;
@@ -5569,27 +5603,65 @@
     }
 
     /* =========================================================================
-       INITIALIZE 3D INTERACTIVE GLOBE (MAPLIBRE GL JS v5)
+       CRASH-PROOF 3-TIER MAP ENGINE (NON-BLOCKING BOOT, TRY/CATCH PROTECTED)
+       1. Primary:  MapLibre GL JS v5 3D Interactive Globe (WebGL2 + Keyless OSM/Esri)
+       2. Fallback: Keyless OSM + Esri Interactive Map (WebViews without WebGL2)
+       3. Safety:   Zero-Dependency Built-in HTML5 Canvas 3D Globe (Offline)
+       UI buttons, modals, drawer, clocks & telemetry NEVER freeze on map error!
        ========================================================================= */
-    const map = new maplibregl.Map({
-      container: "map",
-      style: getMapStyleSpec(state.prefs.mapStyle || "snowy-dark"),
-      center: [-18, 42],
-      zoom: 1.85,
-      minZoom: 1.2,
-      maxZoom: 16,
-      attributionControl: true
-    });
-
-    // Safe viewport padding so camera centers and North Pole popups stay clear of top pills
     const SAFE_VIEW_PADDING = { top: 148, bottom: 136, left: 16, right: 16 };
-    try { map.setPadding(SAFE_VIEW_PADDING); } catch (_) {}
+    let map = null;
+    let northPolePopup = null;
+    let northPoleMarker = null;
+    let santaMarker = null;
+    let issMarker = null;
+    let giftMarkers = [];
+    let activeTownPopup = null;
+    let radarAnimTimer = null;
+
+    // Leaflet fallback runtime handles (used ONLY if WebGL2/MapLibre is unavailable)
+    const lfState = {
+      map: null,
+      baseLayer: null,
+      labelLayer: null,
+      iceCapGroup: null,
+      terminatorLayer: null,
+      visitedLayer: null,
+      issOrbitLayer: null,
+      issMarker: null,
+      townGroup: null,
+      giftGroup: null,
+      radarLayers: [],
+      radarFallbackGroup: null,
+      northPoleMarker: null,
+      santaMarker: null,
+      activePopup: null
+    };
+
+    // Canvas 3D globe fallback handles (used ONLY if completely offline)
+    const cvState = {
+      canvas: null,
+      ctx: null,
+      rotLon: -18,
+      rotLat: 38,
+      zoom: 1.0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0
+    };
+
+    const mapEngine = {
+      kind: "none", // "none" | "maplibre" | "leaflet" | "canvas"
+      ready: false
+    };
 
     function syncSnowyCanvasClasses(styleKey) {
       const spec = MAP_TILE_SPECS[styleKey] || MAP_TILE_SPECS["snowy-dark"];
       const mapEl = document.getElementById("map");
-      mapEl.classList.remove("map-theme-snowy-dark", "map-theme-snowy-light");
-      if (spec.cssClass) mapEl.classList.add(spec.cssClass);
+      if (mapEl) {
+        mapEl.classList.remove("map-theme-snowy-dark", "map-theme-snowy-light");
+        if (spec.cssClass) mapEl.classList.add(spec.cssClass);
+      }
       document.querySelectorAll(".style-opt").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.style === (MAP_TILE_SPECS[styleKey] ? styleKey : "snowy-dark"));
       });
@@ -5598,9 +5670,7 @@
     syncSnowyCanvasClasses(state.prefs.mapStyle || "snowy-dark");
 
     function getCanvasCompensatedColors() {
-      // In Snowy Dark mode, `.maplibregl-canvas` uses invert(0.92) hue-rotate(180deg),
-      // so dark canvas fills invert cleanly to snowy white while hues remain true!
-      const isInverted = (state.prefs.mapStyle || "snowy-dark") === "snowy-dark";
+      const isInverted = mapEngine.kind === "maplibre" && (state.prefs.mapStyle || "snowy-dark") === "snowy-dark";
       return {
         terminatorFill: isInverted ? "#f0ece4" : "#071022",
         terminatorOpacity: isInverted ? 0.28 : 0.30,
@@ -5616,10 +5686,143 @@
       };
     }
 
-    function attachCustomMapLayers() {
-      if (typeof map.setProjection === "function") {
-        map.setProjection({ type: state.isGlobe ? "globe" : "mercator" });
+    function getNorthPolePopupHtml() {
+      return `
+        <div class="stop-popup">
+          <h4>North Pole Home Base</h4>
+          <p>Santa&rsquo;s stylized Arctic island command center at 90&deg;N. 2026 liftoff locked to Dec 24, 2026 at 10:00 UTC (5:00 AM EST).</p>
+          <button class="popup-btn" onclick="openModal('northPoleModal')">Open North Pole Live</button>
+        </div>`;
+    }
+
+    function supportsWebGL2() {
+      try {
+        const c = document.createElement("canvas");
+        const gl = c.getContext("webgl2", { failIfMajorPerformanceCaveat: false });
+        if (!gl) return false;
+        try {
+          const ext = gl.getExtension("WEBGL_lose_context");
+          if (ext) ext.loseContext();
+        } catch (_) {}
+        return true;
+      } catch (_) {
+        return false;
       }
+    }
+
+    function loadCssLink(url) {
+      return new Promise(resolve => {
+        try {
+          const existing = document.querySelector(`link[href="${url}"]`);
+          if (existing) { resolve(true); return; }
+          const link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = url;
+          link.onload = () => resolve(true);
+          link.onerror = () => resolve(false);
+          document.head.appendChild(link);
+          setTimeout(() => resolve(true), 4500);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    function loadJsScript(url, timeoutMs = 6000) {
+      return new Promise(resolve => {
+        try {
+          let settled = false;
+          const finish = ok => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            resolve(ok);
+          };
+          const timer = setTimeout(() => finish(false), timeoutMs);
+          const s = document.createElement("script");
+          s.src = url;
+          s.async = true;
+          s.onload = () => finish(true);
+          s.onerror = () => finish(false);
+          document.head.appendChild(s);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function ensureMapLibreLoaded() {
+      if (typeof window.maplibregl !== "undefined" && window.maplibregl && typeof window.maplibregl.Map === "function") {
+        return true;
+      }
+      const cdns = [
+        {
+          css: "https://cdn.jsdelivr.net/npm/maplibre-gl@5.2.0/dist/maplibre-gl.css",
+          js: "https://cdn.jsdelivr.net/npm/maplibre-gl@5.2.0/dist/maplibre-gl.js"
+        },
+        {
+          css: "https://unpkg.com/maplibre-gl@5.2.0/dist/maplibre-gl.css",
+          js: "https://unpkg.com/maplibre-gl@5.2.0/dist/maplibre-gl.js"
+        }
+      ];
+      for (const cdn of cdns) {
+        loadCssLink(cdn.css);
+        const ok = await loadJsScript(cdn.js, 6500);
+        if (ok && typeof window.maplibregl !== "undefined" && typeof window.maplibregl.Map === "function") {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    async function ensureKeyless2DLibLoaded() {
+      if (typeof window.L !== "undefined" && window.L && typeof window.L.map === "function") {
+        return true;
+      }
+      const cdns = [
+        {
+          css: "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css",
+          js: "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+        },
+        {
+          css: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+          js: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        }
+      ];
+      for (const cdn of cdns) {
+        loadCssLink(cdn.css);
+        const ok = await loadJsScript(cdn.js, 6500);
+        if (ok && typeof window.L !== "undefined" && typeof window.L.map === "function") {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    /* =========================================================================
+       ENGINE 1: MAPLIBRE GL JS v5 3D INTERACTIVE GLOBE
+       ========================================================================= */
+    function attachCustomMapLayers() {
+      if (!map || mapEngine.kind !== "maplibre") return;
+      try {
+        if (typeof map.setProjection === "function") {
+          map.setProjection({ type: state.isGlobe ? "globe" : "mercator" });
+        }
+      } catch (_) {}
+      try {
+        if (typeof map.setSky === "function") {
+          const isSat = (state.prefs.mapStyle || "snowy-dark") === "satellite";
+          const isSnowyDark = (state.prefs.mapStyle || "snowy-dark") === "snowy-dark";
+          map.setSky(
+            isSat
+              ? { "sky-color": "#07101d", "horizon-color": "#1a3552", "fog-color": "#0c192b", "sky-horizon-blend": 0.55 }
+              : isSnowyDark
+                ? { "sky-color": "#eceff4", "horizon-color": "#cfdbe8", "fog-color": "#dde6f0", "sky-horizon-blend": 0.5 }
+                : { "sky-color": "#0c1726", "horizon-color": "#2b4d70", "fog-color": "#162a42", "sky-horizon-blend": 0.5 }
+          );
+        }
+      } catch (_) {}
+
       const colors = getCanvasCompensatedColors();
       const beforeLabels = map.getLayer("esri-labels-layer") ? "esri-labels-layer" : undefined;
 
@@ -5726,16 +5929,485 @@
       }
     }
 
-    map.on("style.load", attachCustomMapLayers);
+    function initMapLibreEngine() {
+      const container = document.getElementById("map");
+      if (!container || typeof window.maplibregl === "undefined") return false;
+      container.innerHTML = "";
+      try {
+        map = new window.maplibregl.Map({
+          container: "map",
+          style: getMapStyleSpec(state.prefs.mapStyle || "snowy-dark"),
+          center: [-18, 42],
+          zoom: 1.85,
+          minZoom: 1.2,
+          maxZoom: 16,
+          attributionControl: true,
+          canvasContextAttributes: { antialias: true, failIfMajorPerformanceCaveat: false }
+        });
+        mapEngine.kind = "maplibre";
+        mapEngine.ready = true;
+        try { map.setPadding(SAFE_VIEW_PADDING); } catch (_) {}
 
-    map.on("click", "route-towns-layer", e => {
-      const f = e.features && e.features[0];
-      if (!f || f.properties == null) return;
-      openTownForecastPopup(Number(f.properties.idx));
-    });
-    map.on("mouseenter", "route-towns-layer", () => { map.getCanvas().style.cursor = "pointer"; });
-    map.on("mouseleave", "route-towns-layer", () => { map.getCanvas().style.cursor = ""; });
+        map.on("style.load", () => {
+          try { attachCustomMapLayers(); } catch (_) {}
+        });
 
+        map.on("click", "route-towns-layer", e => {
+          const f = e.features && e.features[0];
+          if (!f || f.properties == null) return;
+          openTownForecastPopup(Number(f.properties.idx));
+        });
+        map.on("mouseenter", "route-towns-layer", () => { try { map.getCanvas().style.cursor = "pointer"; } catch (_) {} });
+        map.on("mouseleave", "route-towns-layer", () => { try { map.getCanvas().style.cursor = ""; } catch (_) {} });
+
+        // North Pole Home Base Marker (Scaled-Up Pole Icon, No Text Label, Clear Downward Popup)
+        const npEl = document.createElement("div");
+        npEl.className = "north-pole-pin";
+        npEl.innerHTML = `<div class="north-pole-sign-frame"><img src="${NORTH_POLE_ICON_URL}" alt="North Pole Home Base" /></div>`;
+
+        northPolePopup = new window.maplibregl.Popup({
+          anchor: "top",
+          offset: [0, 38],
+          maxWidth: "290px",
+          closeOnClick: true
+        }).setHTML(getNorthPolePopupHtml());
+
+        northPoleMarker = new window.maplibregl.Marker({ element: npEl, anchor: "center" })
+          .setLngLat(getNorthPoleBaseLngLat())
+          .setPopup(northPolePopup)
+          .addTo(map);
+
+        // Santa Live Marker (Offset from North Pole Base)
+        const santaEl = document.createElement("div");
+        santaEl.className = "santa-pin";
+        santaEl.innerHTML = `
+          <div class="santa-pin-square">
+            <div class="santa-pin-circle">
+              <img src="${SANTA_HEAD_ICON_URL}" alt="Santa Claus Live Position" />
+            </div>
+          </div>
+          <div class="santa-pin-triangle"></div>`;
+        santaEl.addEventListener("click", () => openTreatsModal(state.currentCountry));
+
+        santaMarker = new window.maplibregl.Marker({ element: santaEl, anchor: "bottom" })
+          .setLngLat(state.currentLngLat || getSantaStagingLngLat())
+          .addTo(map);
+
+        map.on("dragstart", () => {
+          state.cameraFlying = false;
+          if (state.followSanta) {
+            state.followSanta = false;
+            updateFollowUI();
+          }
+        });
+        map.on("zoom", scheduleGiftClustering);
+        map.on("moveend", () => {
+          state.cameraFlying = false;
+          const c = map.getCenter();
+          if (c) state.camLngLat = [c.lng, c.lat];
+          scheduleGiftClustering();
+        });
+
+        // If WebGL context is lost, automatically switch to keyless OSM fallback
+        const canvas = map.getCanvas();
+        if (canvas) {
+          canvas.addEventListener("webglcontextlost", () => {
+            try { map.remove(); } catch (_) {}
+            map = null;
+            mapEngine.kind = "none";
+            mapEngine.ready = false;
+            activateFallbackMapEngine();
+          }, { once: true });
+        }
+
+        const projBtn = document.getElementById("projBtn");
+        if (projBtn) {
+          projBtn.textContent = state.isGlobe ? "3D" : "2D";
+          projBtn.classList.toggle("active", state.isGlobe);
+        }
+        syncSnowyCanvasClasses(state.prefs.mapStyle || "snowy-dark");
+        return true;
+      } catch (err) {
+        console.warn("MapLibre 3D init failed; switching to keyless OSM fallback:", err);
+        try { if (map && typeof map.remove === "function") map.remove(); } catch (_) {}
+        map = null;
+        mapEngine.kind = "none";
+        mapEngine.ready = false;
+        return false;
+      }
+    }
+
+    /* =========================================================================
+       ENGINE 2: AUTOMATIC KEYLESS OSM + ESRI FALLBACK (WHEN WEBGL2 UNAVAILABLE)
+       ========================================================================= */
+    function applyLeafletStyle(styleKey) {
+      if (!lfState.map || typeof window.L === "undefined") return;
+      const resolvedKey = MAP_TILE_SPECS[styleKey] ? styleKey : "snowy-dark";
+      const isSat = resolvedKey === "satellite";
+      if (lfState.baseLayer) { lfState.map.removeLayer(lfState.baseLayer); lfState.baseLayer = null; }
+      if (lfState.labelLayer) { lfState.map.removeLayer(lfState.labelLayer); lfState.labelLayer = null; }
+
+      if (isSat) {
+        lfState.baseLayer = window.L.tileLayer(ESRI_IMAGERY_TILES[0], {
+          maxZoom: 16,
+          maxNativeZoom: 16,
+          attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics"
+        }).addTo(lfState.map);
+        lfState.labelLayer = window.L.tileLayer(ESRI_LABELS_TILES[0], {
+          maxZoom: 16,
+          maxNativeZoom: 16,
+          opacity: 0.96,
+          attribution: "Labels &copy; Esri"
+        }).addTo(lfState.map);
+      } else {
+        lfState.baseLayer = window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          subdomains: ["a", "b", "c"],
+          maxZoom: 16,
+          maxNativeZoom: 16,
+          attribution: "&copy; OpenStreetMap contributors"
+        }).addTo(lfState.map);
+      }
+      lfState.map.setMaxZoom(16);
+      if (lfState.map.getZoom() > 16) lfState.map.setZoom(16);
+    }
+
+    function initKeyless2DFallbackEngine() {
+      const container = document.getElementById("map");
+      if (!container || typeof window.L === "undefined") return false;
+      container.innerHTML = "";
+      try {
+        const L = window.L;
+        lfState.map = L.map("map", {
+          center: [42, -18],
+          zoom: 2,
+          minZoom: 2,
+          maxZoom: 16,
+          zoomControl: false,
+          worldCopyJump: true
+        });
+        mapEngine.kind = "leaflet";
+        mapEngine.ready = true;
+        state.isGlobe = false;
+        const projBtn = document.getElementById("projBtn");
+        if (projBtn) {
+          projBtn.textContent = "2D";
+          projBtn.classList.remove("active");
+          projBtn.title = "2D Keyless Map Mode (WebGL2 unavailable on this device)";
+        }
+
+        applyLeafletStyle(state.prefs.mapStyle || "snowy-dark");
+        syncSnowyCanvasClasses(state.prefs.mapStyle || "snowy-dark");
+
+        // North Pole Arctic Ice-Cap Polygon
+        lfState.iceCapGroup = L.layerGroup().addTo(lfState.map);
+        const cap = buildNorthPoleIceCapGeoJson(false);
+        const tierStyles = {
+          outer: { color: "#8dd4ff", fillColor: "#cdeeff", fillOpacity: 0.78, weight: 1 },
+          snow:  { color: "#ffffff", fillColor: "#f5fbff", fillOpacity: 0.92, weight: 1 },
+          core:  { color: "#1d6346", fillColor: "#1d6346", fillOpacity: 0.56, weight: 0 }
+        };
+        cap.features.forEach(f => {
+          const latLngs = f.geometry.coordinates[0].map(([lon, lat]) => [lat, lon]);
+          L.polygon(latLngs, tierStyles[f.properties.tier] || tierStyles.outer).addTo(lfState.iceCapGroup);
+        });
+
+        // Day/Night Terminator Polygon
+        const termGeo = computeTerminatorGeoJson();
+        const termRing = termGeo.features[0].geometry.coordinates[0].map(([lon, lat]) => [lat, lon]);
+        lfState.terminatorLayer = L.polygon(termRing, {
+          stroke: false,
+          fillColor: "#071022",
+          fillOpacity: state.showTerminator ? 0.30 : 0,
+          interactive: false
+        }).addTo(lfState.map);
+
+        // Visited Route Ribbon
+        lfState.visitedLayer = L.geoJSON(state.visitedGeoJson, {
+          style: { color: "#ff4d5a", weight: 3.5, opacity: 0.92 }
+        }).addTo(lfState.map);
+
+        // ISS Orbit Line
+        lfState.issOrbitLayer = L.geoJSON(state.issOrbitGeoJson, {
+          style: { color: "#9be7ff", weight: 2, dashArray: "6 6", opacity: state.showIss ? 0.72 : 0 }
+        }).addTo(lfState.map);
+
+        // Clickable Route Town Pins
+        lfState.townGroup = L.layerGroup().addTo(lfState.map);
+        ROUTE_STOPS.forEach((stop, idx) => {
+          if (idx === 0 || idx === ROUTE_STOPS.length - 1 || !stop.major) return;
+          const m = L.circleMarker([stop.lat, stop.lon], {
+            radius: 6,
+            color: "#121316",
+            weight: 1.6,
+            fillColor: "#ffd166",
+            fillOpacity: state.showTownPins ? 0.92 : 0,
+            opacity: state.showTownPins ? 0.95 : 0
+          });
+          m.on("click", () => openTownForecastPopup(idx));
+          m.addTo(lfState.townGroup);
+        });
+
+        // Gift Markers Group
+        lfState.giftGroup = L.layerGroup().addTo(lfState.map);
+
+        // North Pole Pole Icon (No text label, downward-friendly popup)
+        const npBase = getNorthPoleBaseLngLat();
+        const npIcon = L.divIcon({
+          className: "",
+          iconSize: [74, 74],
+          iconAnchor: [37, 37],
+          html: `<div class="north-pole-pin"><div class="north-pole-sign-frame"><img src="${NORTH_POLE_ICON_URL}" alt="North Pole Home Base" /></div></div>`
+        });
+        lfState.northPoleMarker = L.marker([npBase[1], npBase[0]], { icon: npIcon })
+          .bindPopup(getNorthPolePopupHtml(), { maxWidth: 290, autoPanPaddingTopLeft: [16, 155], autoPanPaddingBottomRight: [16, 136] })
+          .addTo(lfState.map);
+
+        // Santa Live Marker
+        const santaPos = state.currentLngLat || getSantaStagingLngLat();
+        const santaIcon = L.divIcon({
+          className: "",
+          iconSize: [54, 64],
+          iconAnchor: [27, 62],
+          html: `<div class="santa-pin"><div class="santa-pin-square"><div class="santa-pin-circle"><img src="${SANTA_HEAD_ICON_URL}" alt="Santa Claus Live Position" /></div></div><div class="santa-pin-triangle"></div></div>`
+        });
+        lfState.santaMarker = L.marker([santaPos[1], santaPos[0]], { icon: santaIcon, zIndexOffset: 500 })
+          .addTo(lfState.map);
+        lfState.santaMarker.on("click", () => openTreatsModal(state.currentCountry));
+
+        lfState.map.on("dragstart", () => {
+          state.cameraFlying = false;
+          if (state.followSanta) {
+            state.followSanta = false;
+            updateFollowUI();
+          }
+        });
+
+        pushTelemetryLog("SAT", "Keyless OpenStreetMap 2D compatibility map active (WebGL2 fallback)");
+        return true;
+      } catch (err) {
+        console.warn("Keyless 2D fallback init failed; switching to Canvas 3D Globe:", err);
+        lfState.map = null;
+        mapEngine.kind = "none";
+        mapEngine.ready = false;
+        return false;
+      }
+    }
+
+    /* =========================================================================
+       ENGINE 3: BUILT-IN ZERO-DEPENDENCY CANVAS 3D GLOBE (OFFLINE SAFETY NET)
+       ========================================================================= */
+    function renderCanvas3DGlobe() {
+      if (!cvState.canvas || !cvState.ctx || mapEngine.kind !== "canvas") return;
+      const c = cvState.canvas;
+      const ctx = cvState.ctx;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = c.clientWidth || window.innerWidth || 400;
+      const h = c.clientHeight || window.innerHeight || 700;
+      if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+        c.width = Math.round(w * dpr);
+        c.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const radius = Math.min(w, h) * 0.36 * cvState.zoom;
+      const RAD = Math.PI / 180;
+      const lam0 = cvState.rotLon * RAD;
+      const phi0 = cvState.rotLat * RAD;
+
+      const project = (lonDeg, latDeg) => {
+        const lam = lonDeg * RAD;
+        const phi = latDeg * RAD;
+        const cosC = Math.sin(phi0) * Math.sin(phi) + Math.cos(phi0) * Math.cos(phi) * Math.cos(lam - lam0);
+        const x = cx + radius * Math.cos(phi) * Math.sin(lam - lam0);
+        const y = cy - radius * (Math.cos(phi0) * Math.sin(phi) - Math.sin(phi0) * Math.cos(phi) * Math.cos(lam - lam0));
+        return { x, y, visible: cosC >= 0 };
+      };
+
+      // Curved Horizon Atmosphere Glow
+      const glow = ctx.createRadialGradient(cx, cy, radius * 0.85, cx, cy, radius * 1.18);
+      glow.addColorStop(0, "rgba(139, 228, 181, 0.22)");
+      glow.addColorStop(0.65, "rgba(95, 195, 255, 0.14)");
+      glow.addColorStop(1, "rgba(9, 16, 26, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 1.18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ocean Sphere
+      const sphereGrad = ctx.createRadialGradient(cx - radius * 0.28, cy - radius * 0.28, radius * 0.1, cx, cy, radius);
+      sphereGrad.addColorStop(0, "#1c3b57");
+      sphereGrad.addColorStop(0.7, "#0f2236");
+      sphereGrad.addColorStop(1, "#08121f");
+      ctx.fillStyle = sphereGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.clip();
+
+      // Graticule Grid
+      ctx.strokeStyle = "rgba(180, 220, 255, 0.14)";
+      ctx.lineWidth = 1;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        ctx.beginPath();
+        let started = false;
+        for (let lon = -180; lon <= 180; lon += 6) {
+          const p = project(lon, lat);
+          if (p.visible) {
+            if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+            else ctx.lineTo(p.x, p.y);
+          } else started = false;
+        }
+        ctx.stroke();
+      }
+      for (let lon = -180; lon < 180; lon += 30) {
+        ctx.beginPath();
+        let started = false;
+        for (let lat = -84; lat <= 84; lat += 6) {
+          const p = project(lon, lat);
+          if (p.visible) {
+            if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+            else ctx.lineTo(p.x, p.y);
+          } else started = false;
+        }
+        ctx.stroke();
+      }
+
+      // North Pole 90°N Ice Cap
+      const npP = project(0, 90);
+      if (npP.visible) {
+        ctx.fillStyle = "rgba(235, 248, 255, 0.88)";
+        ctx.beginPath();
+        ctx.arc(npP.x, npP.y, Math.max(12, radius * 0.12), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Major Route Towns
+      if (state.showTownPins) {
+        ctx.fillStyle = "#ffd166";
+        ROUTE_STOPS.forEach(s => {
+          if (!s.major) return;
+          const p = project(s.lon, s.lat);
+          if (!p.visible) return;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // Santa Live Marker
+      const [sLon, sLat] = state.currentLngLat || [22, 83.4];
+      const sp = project(sLon, sLat);
+      if (sp.visible) {
+        ctx.fillStyle = "#146c43";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // ISS Dot
+      if (state.showIss && state.issState) {
+        const ip = project(state.issState.lon, state.issState.lat);
+        if (ip.visible) {
+          ctx.fillStyle = "#9be7ff";
+          ctx.beginPath();
+          ctx.arc(ip.x, ip.y, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function initCanvas3DFallbackEngine() {
+      const container = document.getElementById("map");
+      if (!container) return false;
+      container.innerHTML = "";
+      const c = document.createElement("canvas");
+      c.className = "canvas-globe-fallback";
+      c.setAttribute("aria-label", "Interactive Offline 3D Santa Globe");
+      container.appendChild(c);
+      cvState.canvas = c;
+      cvState.ctx = c.getContext("2d");
+      mapEngine.kind = "canvas";
+      mapEngine.ready = true;
+
+      c.addEventListener("pointerdown", e => {
+        cvState.dragging = true;
+        cvState.lastX = e.clientX;
+        cvState.lastY = e.clientY;
+        state.followSanta = false;
+        updateFollowUI();
+      });
+      window.addEventListener("pointermove", e => {
+        if (!cvState.dragging || mapEngine.kind !== "canvas") return;
+        const dx = e.clientX - cvState.lastX;
+        const dy = e.clientY - cvState.lastY;
+        cvState.lastX = e.clientX;
+        cvState.lastY = e.clientY;
+        cvState.rotLon = ((cvState.rotLon - dx * 0.35 + 540) % 360) - 180;
+        cvState.rotLat = Math.max(-82, Math.min(82, cvState.rotLat + dy * 0.3));
+        renderCanvas3DGlobe();
+      });
+      window.addEventListener("pointerup", () => { cvState.dragging = false; });
+      window.addEventListener("resize", renderCanvas3DGlobe);
+      renderCanvas3DGlobe();
+      return true;
+    }
+
+    async function activateFallbackMapEngine() {
+      const loaded2D = await ensureKeyless2DLibLoaded();
+      if (loaded2D && initKeyless2DFallbackEngine()) {
+        syncAllMapStateAfterBoot();
+        return;
+      }
+      initCanvas3DFallbackEngine();
+      syncAllMapStateAfterBoot();
+    }
+
+    function syncAllMapStateAfterBoot() {
+      try {
+        const p = state.testFlightMode ? state.testProgress : getLiveMissionProgress(Date.now());
+        updateFlightPosition(p);
+        if (state.showIss) {
+          if (state.issState) renderIssOnMap(state.issState);
+          else pollIssPosition();
+        }
+        if (state.showRadar && state.radarFrames.length) {
+          mountRadarLayersOnMap();
+        }
+      } catch (_) {}
+    }
+
+    async function bootMapEngine() {
+      try {
+        if (supportsWebGL2()) {
+          const mlLoaded = await ensureMapLibreLoaded();
+          if (mlLoaded && initMapLibreEngine()) {
+            syncAllMapStateAfterBoot();
+            return;
+          }
+        }
+        await activateFallbackMapEngine();
+      } catch (err) {
+        console.warn("Map boot recovered with Canvas 3D Globe:", err);
+        initCanvas3DFallbackEngine();
+        syncAllMapStateAfterBoot();
+      }
+    }
+
+    /* =========================================================================
+       UNIFIED SAFE MAP API (WORKS ACROSS MAPLIBRE 3D, KEYLESS OSM 2D, & CANVAS)
+       ========================================================================= */
     function applyMapStyle(styleKey) {
       const spec = MAP_TILE_SPECS[styleKey] || MAP_TILE_SPECS["snowy-dark"];
       const resolvedKey = MAP_TILE_SPECS[styleKey] ? styleKey : "snowy-dark";
@@ -5743,68 +6415,30 @@
       saveLocalPrefs();
       syncSnowyCanvasClasses(resolvedKey);
 
-      // Clamp max zoom to active tile resolution so "Zoom Level Not Supported" never appears
-      map.setMaxZoom(spec.maxZoom);
-      if (map.getZoom() > spec.maxZoom) map.setZoom(spec.maxZoom);
-
-      map.setStyle(getMapStyleSpec(resolvedKey));
+      try {
+        if (mapEngine.kind === "maplibre" && map) {
+          map.setMaxZoom(spec.maxZoom);
+          if (map.getZoom() > spec.maxZoom) map.setZoom(spec.maxZoom);
+          map.setStyle(getMapStyleSpec(resolvedKey));
+        } else if (mapEngine.kind === "leaflet" && lfState.map) {
+          applyLeafletStyle(resolvedKey);
+        } else if (mapEngine.kind === "canvas") {
+          renderCanvas3DGlobe();
+        }
+      } catch (_) {}
     }
 
     setInterval(() => {
-      const src = map.getSource("terminator-src");
-      if (src) src.setData(computeTerminatorGeoJson());
+      try {
+        if (mapEngine.kind === "maplibre" && map) {
+          const src = map.getSource("terminator-src");
+          if (src) src.setData(computeTerminatorGeoJson());
+        } else if (mapEngine.kind === "leaflet" && lfState.terminatorLayer) {
+          const termRing = computeTerminatorGeoJson().features[0].geometry.coordinates[0].map(([lon, lat]) => [lat, lon]);
+          lfState.terminatorLayer.setLatLngs(termRing);
+        }
+      } catch (_) {}
     }, 60000);
-
-    /* =========================================================================
-       NORTH POLE HOME BASE MARKER (SCALED-UP POLE ICON, NO TEXT LABEL, CLEAR POPUP)
-       ========================================================================= */
-    const npEl = document.createElement("div");
-    npEl.className = "north-pole-pin";
-    npEl.innerHTML = `<div class="north-pole-sign-frame"><img src="${NORTH_POLE_ICON_URL}" alt="North Pole Home Base" /></div>`;
-
-    // Anchor "top" opens the popup downward below the North Pole icon so it NEVER clips behind top pills
-    const northPolePopup = new maplibregl.Popup({
-      anchor: "top",
-      offset: [0, 38],
-      maxWidth: "290px",
-      closeOnClick: true
-    }).setHTML(`
-      <div class="stop-popup">
-        <h4>North Pole Home Base</h4>
-        <p>Santa&rsquo;s stylized Arctic island command center at 90&deg;N. 2026 liftoff locked to Dec 24, 2026 at 10:00 UTC (5:00 AM EST).</p>
-        <button class="popup-btn" onclick="openModal('northPoleModal')">Open North Pole Live</button>
-      </div>`);
-
-    const northPoleMarker = new maplibregl.Marker({ element: npEl, anchor: "center" })
-      .setLngLat(getNorthPoleBaseLngLat())
-      .setPopup(northPolePopup)
-      .addTo(map);
-
-    /* =========================================================================
-       SANTA LIVE MARKER (OFFSET FROM NORTH POLE BASE)
-       ========================================================================= */
-    const santaEl = document.createElement("div");
-    santaEl.className = "santa-pin";
-    santaEl.innerHTML = `
-      <div class="santa-pin-square">
-        <div class="santa-pin-circle">
-          <img src="${SANTA_HEAD_ICON_URL}" alt="Santa Claus Live Position" />
-        </div>
-      </div>
-      <div class="santa-pin-triangle"></div>`;
-    santaEl.addEventListener("click", () => openTreatsModal(state.currentCountry));
-
-    const santaMarker = new maplibregl.Marker({ element: santaEl, anchor: "bottom" })
-      .setLngLat(getSantaStagingLngLat())
-      .addTo(map);
-
-    map.on("dragstart", () => {
-      state.cameraFlying = false;
-      if (state.followSanta) {
-        state.followSanta = false;
-        updateFollowUI();
-      }
-    });
 
     let clusterRafPending = false;
     function scheduleGiftClustering() {
@@ -5816,25 +6450,28 @@
       });
     }
 
-    map.on("zoom", scheduleGiftClustering);
-    map.on("moveend", () => {
-      state.cameraFlying = false;
-      const c = map.getCenter();
-      if (c) state.camLngLat = [c.lng, c.lat];
-      scheduleGiftClustering();
-    });
-
     function flyCameraSmooth(centerLngLat, minZoom, duration = 800, customPadding = SAFE_VIEW_PADDING) {
       state.cameraFlying = true;
       state.camLngLat = [...centerLngLat];
-      const clampedZoom = Math.min(map.getMaxZoom(), Math.max(map.getZoom(), minZoom));
-      map.flyTo({
-        center: centerLngLat,
-        zoom: clampedZoom,
-        padding: customPadding,
-        duration,
-        essential: true
-      });
+      try {
+        if (mapEngine.kind === "maplibre" && map) {
+          const clampedZoom = Math.min(map.getMaxZoom(), Math.max(map.getZoom(), minZoom));
+          map.flyTo({
+            center: centerLngLat,
+            zoom: clampedZoom,
+            padding: customPadding,
+            duration,
+            essential: true
+          });
+        } else if (mapEngine.kind === "leaflet" && lfState.map) {
+          const clampedZoom = Math.min(16, Math.max(lfState.map.getZoom(), Math.round(minZoom)));
+          lfState.map.flyTo([centerLngLat[1], centerLngLat[0]], clampedZoom, { duration: duration / 1000 });
+        } else if (mapEngine.kind === "canvas") {
+          cvState.rotLon = centerLngLat[0];
+          cvState.rotLat = Math.max(-80, Math.min(80, centerLngLat[1]));
+          renderCanvas3DGlobe();
+        }
+      } catch (_) {}
       setTimeout(() => { state.cameraFlying = false; }, duration + 100);
     }
 
@@ -5842,7 +6479,6 @@
        CLICKABLE TOWN WEATHER & FLIGHT-IMPACT POPUPS (WITH TEMPORAL GATING)
        ========================================================================= */
     const FORECAST_WINDOW_DAYS = 7;
-    let activeTownPopup = null;
 
     function computeFlightImpactNote(tempF, windMph, wmoCode) {
       if (wmoCode >= 95) return "Storm-cell detour active: sleigh climbs 12,000 ft above anvil cloud for smooth rooftop drop.";
@@ -5855,13 +6491,44 @@
       return "Calm sky corridor: optimal sleigh cruise and effortless rooftop landings.";
     }
 
+    function showTownPopupContent(stop, html) {
+      try {
+        if (mapEngine.kind === "maplibre" && map && typeof window.maplibregl !== "undefined") {
+          if (!activeTownPopup) {
+            let popupAnchor = undefined;
+            try {
+              const pt = map.project([stop.lon, stop.lat]);
+              if (pt && pt.y < 300) popupAnchor = "top";
+            } catch (_) {}
+            activeTownPopup = new window.maplibregl.Popup({
+              anchor: popupAnchor,
+              offset: 14,
+              maxWidth: "290px"
+            }).setLngLat([stop.lon, stop.lat]).setHTML(html).addTo(map);
+          } else {
+            activeTownPopup.setHTML(html);
+          }
+        } else if (mapEngine.kind === "leaflet" && lfState.map && typeof window.L !== "undefined") {
+          if (!lfState.activePopup) {
+            lfState.activePopup = window.L.popup({
+              maxWidth: 290,
+              autoPanPaddingTopLeft: [16, 155],
+              autoPanPaddingBottomRight: [16, 136]
+            }).setLatLng([stop.lat, stop.lon]).setContent(html).openOn(lfState.map);
+          } else {
+            lfState.activePopup.setContent(html);
+          }
+        }
+      } catch (_) {}
+    }
+
     window.openTownForecastPopup = async function(stopIdx) {
       const stop = ROUTE_STOPS[stopIdx];
       if (!stop) return;
-      if (activeTownPopup) {
-        activeTownPopup.remove();
-        activeTownPopup = null;
-      }
+      try {
+        if (activeTownPopup) { activeTownPopup.remove(); activeTownPopup = null; }
+        if (lfState.activePopup && lfState.map) { lfState.map.closePopup(lfState.activePopup); lfState.activePopup = null; }
+      } catch (_) {}
 
       const stopMs = SCHEDULE_UTC.LIFTOFF + stop.progress * MISSION_DURATION_MS;
       const nowMs = Date.now();
@@ -5869,23 +6536,9 @@
       const isTooFarOut = !state.testFlightMode && daysUntilArrival > FORECAST_WINDOW_DAYS;
       const safeCountry = stop.country.replace(/'/g, "\\'");
 
-      // Keep popup below top navigation pills if the stop sits in the upper viewport
-      let popupAnchor = undefined;
-      try {
-        const pt = map.project([stop.lon, stop.lat]);
-        if (pt && pt.y < 300) popupAnchor = "top";
-      } catch (_) {}
-
-      const popup = new maplibregl.Popup({
-        anchor: popupAnchor,
-        offset: 14,
-        maxWidth: "290px"
-      }).setLngLat([stop.lon, stop.lat]);
-      activeTownPopup = popup;
-
       if (isTooFarOut) {
         const roundedDays = Math.ceil(daysUntilArrival);
-        popup.setHTML(`
+        showTownPopupContent(stop, `
           <div class="stop-popup">
             <h4>${stop.name}</h4>
             <p><strong>${stop.region}</strong><br/>
@@ -5895,15 +6548,15 @@
               <strong>Forecast Temporally Gated:</strong> Arrival is ${roundedDays} days away — too far out to forecast accurately. Weather &amp; flight-impact notes unlock within ${FORECAST_WINDOW_DAYS} days of Dec 24 (or during Test Flight).
             </div>
             <button class="popup-btn" onclick="openTreatsModal('${safeCountry}')">What Santa Gets Here</button>
-          </div>`).addTo(map);
+          </div>`);
         return;
       }
 
-      popup.setHTML(`
+      showTownPopupContent(stop, `
         <div class="stop-popup">
           <h4>${stop.name}</h4>
           <p><strong>${stop.region}</strong><br/>Checking live Open-Meteo weather &amp; sleigh flight impact...</p>
-        </div>`).addTo(map);
+        </div>`);
 
       let wxData = null;
       const cacheKey = `town:${stop.name}`;
@@ -5937,7 +6590,7 @@
 
       const wmo = WMO_CODES[wxData.code] || WMO_CODES[0];
       const impact = computeFlightImpactNote(wxData.tempF, wxData.windMph, wxData.code);
-      popup.setHTML(`
+      showTownPopupContent(stop, `
         <div class="stop-popup">
           <h4>${stop.name}</h4>
           <p><strong>${stop.region}</strong><br/>
@@ -5953,111 +6606,139 @@
     /* =========================================================================
        VISITED GIFT MARKERS (3D GLOBE HEMISPHERE + ZOOM-AWARE DECLUTTERING)
        ========================================================================= */
-    let giftMarkers = [];
-
     function updateGiftMarkerClustering() {
-      if (!giftMarkers.length) return;
-      const zoom = map.getZoom();
-      const majorOnly = zoom < 3.0;
-      const minDistPx = zoom < 2.6 ? 40 : (zoom < 4.2 ? 30 : 20);
-      const pinScale = zoom < 2.6 ? 0.72 : (zoom < 4.2 ? 0.86 : 1.0);
-      const minDistSq = minDistPx * minDistPx;
+      if (mapEngine.kind !== "maplibre" || !map || !giftMarkers.length) return;
+      try {
+        const zoom = map.getZoom();
+        const majorOnly = zoom < 3.0;
+        const minDistPx = zoom < 2.6 ? 40 : (zoom < 4.2 ? 30 : 20);
+        const pinScale = zoom < 2.6 ? 0.72 : (zoom < 4.2 ? 0.86 : 1.0);
+        const minDistSq = minDistPx * minDistPx;
 
-      let santaPt = null;
-      try { santaPt = map.project(state.currentLngLat); } catch (_) {}
+        let santaPt = null;
+        try { santaPt = map.project(state.currentLngLat); } catch (_) {}
 
-      const camCenter = map.getCenter();
-      const RAD = Math.PI / 180;
-      const cLatR = camCenter ? camCenter.lat * RAD : 0;
-      const cLonR = camCenter ? camCenter.lng * RAD : 0;
+        const camCenter = map.getCenter();
+        const RAD = Math.PI / 180;
+        const cLatR = camCenter ? camCenter.lat * RAD : 0;
+        const cLonR = camCenter ? camCenter.lng * RAD : 0;
 
-      const ordered = [...giftMarkers].sort((a, b) => {
-        if (Boolean(b.stop.major) !== Boolean(a.stop.major)) return b.stop.major ? 1 : -1;
-        return b.idx - a.idx;
-      });
+        const ordered = [...giftMarkers].sort((a, b) => {
+          if (Boolean(b.stop.major) !== Boolean(a.stop.major)) return b.stop.major ? 1 : -1;
+          return b.idx - a.idx;
+        });
 
-      const placed = [];
-      for (const item of ordered) {
-        if (majorOnly && !item.stop.major) {
-          item.el.style.display = "none";
-          continue;
-        }
-        // In 3D globe mode, hide markers on the far hemisphere so they never stack behind front pins
-        if (state.isGlobe && camCenter) {
-          const sLatR = item.stop.lat * RAD;
-          const sLonR = item.stop.lon * RAD;
-          const cosAng = Math.sin(cLatR) * Math.sin(sLatR) + Math.cos(cLatR) * Math.cos(sLatR) * Math.cos(sLonR - cLonR);
-          if (cosAng < 0.05) {
+        const placed = [];
+        for (const item of ordered) {
+          if (majorOnly && !item.stop.major) {
             item.el.style.display = "none";
             continue;
           }
-        }
-        let pt;
-        try { pt = map.project([item.stop.lon, item.stop.lat]); } catch (_) { continue; }
-        if (!pt || !Number.isFinite(pt.x) || !Number.isFinite(pt.y)) {
-          item.el.style.display = "none";
-          continue;
-        }
-        if (santaPt) {
-          const sdx = pt.x - santaPt.x;
-          const sdy = pt.y - santaPt.y;
-          if (sdx * sdx + sdy * sdy < 26 * 26) {
+          if (state.isGlobe && camCenter) {
+            const sLatR = item.stop.lat * RAD;
+            const sLonR = item.stop.lon * RAD;
+            const cosAng = Math.sin(cLatR) * Math.sin(sLatR) + Math.cos(cLatR) * Math.cos(sLatR) * Math.cos(sLonR - cLonR);
+            if (cosAng < 0.05) {
+              item.el.style.display = "none";
+              continue;
+            }
+          }
+          let pt;
+          try { pt = map.project([item.stop.lon, item.stop.lat]); } catch (_) { continue; }
+          if (!pt || !Number.isFinite(pt.x) || !Number.isFinite(pt.y)) {
             item.el.style.display = "none";
             continue;
           }
-        }
-        let collides = false;
-        for (const p of placed) {
-          const dx = pt.x - p.x;
-          const dy = pt.y - p.y;
-          if (dx * dx + dy * dy < minDistSq) {
-            collides = true;
-            break;
+          if (santaPt) {
+            const sdx = pt.x - santaPt.x;
+            const sdy = pt.y - santaPt.y;
+            if (sdx * sdx + sdy * sdy < 26 * 26) {
+              item.el.style.display = "none";
+              continue;
+            }
+          }
+          let collides = false;
+          for (const p of placed) {
+            const dx = pt.x - p.x;
+            const dy = pt.y - p.y;
+            if (dx * dx + dy * dy < minDistSq) {
+              collides = true;
+              break;
+            }
+          }
+          if (collides) {
+            item.el.style.display = "none";
+          } else {
+            placed.push(pt);
+            item.el.style.display = "flex";
+            item.el.style.setProperty("--pin-scale", String(pinScale));
           }
         }
-        if (collides) {
-          item.el.style.display = "none";
-        } else {
-          placed.push(pt);
-          item.el.style.display = "flex";
-          item.el.style.setProperty("--pin-scale", String(pinScale));
-        }
-      }
+      } catch (_) {}
     }
 
     function rebuildGiftMarkers(visitedIdx) {
-      giftMarkers.forEach(item => item.marker.remove());
-      giftMarkers = [];
-      for (let i = 1; i <= visitedIdx; i++) {
-        const stop = ROUTE_STOPS[i];
-        if (stop.country === "North Pole") continue;
-        const el = document.createElement("div");
-        el.className = "gift-pin";
-        el.innerHTML = `<img src="${GIFT_MARKER_ICON_URL}" alt="Visited Stop" />`;
-        el.addEventListener("click", ev => {
-          ev.stopPropagation();
-          openTownForecastPopup(i);
-        });
-        const mk = new maplibregl.Marker({ element: el, anchor: "center" })
-          .setLngLat([stop.lon, stop.lat])
-          .addTo(map);
-        giftMarkers.push({ marker: mk, el, stop, idx: i });
-      }
-      updateGiftMarkerClustering();
+      try {
+        giftMarkers.forEach(item => { try { item.marker.remove(); } catch (_) {} });
+        giftMarkers = [];
+        if (lfState.giftGroup) lfState.giftGroup.clearLayers();
+
+        if (mapEngine.kind === "maplibre" && map && typeof window.maplibregl !== "undefined") {
+          for (let i = 1; i <= visitedIdx; i++) {
+            const stop = ROUTE_STOPS[i];
+            if (stop.country === "North Pole") continue;
+            const el = document.createElement("div");
+            el.className = "gift-pin";
+            el.innerHTML = `<img src="${GIFT_MARKER_ICON_URL}" alt="Visited Stop" />`;
+            el.addEventListener("click", ev => {
+              ev.stopPropagation();
+              openTownForecastPopup(i);
+            });
+            const mk = new window.maplibregl.Marker({ element: el, anchor: "center" })
+              .setLngLat([stop.lon, stop.lat])
+              .addTo(map);
+            giftMarkers.push({ marker: mk, el, stop, idx: i });
+          }
+          updateGiftMarkerClustering();
+        } else if (mapEngine.kind === "leaflet" && lfState.giftGroup && typeof window.L !== "undefined") {
+          for (let i = 1; i <= visitedIdx; i++) {
+            const stop = ROUTE_STOPS[i];
+            if (stop.country === "North Pole" || !stop.major) continue;
+            const icon = window.L.divIcon({
+              className: "",
+              iconSize: [22, 22],
+              iconAnchor: [11, 11],
+              html: `<div class="gift-pin"><img src="${GIFT_MARKER_ICON_URL}" alt="Visited Stop" /></div>`
+            });
+            const mk = window.L.marker([stop.lat, stop.lon], { icon }).addTo(lfState.giftGroup);
+            mk.on("click", () => openTownForecastPopup(i));
+          }
+        }
+      } catch (_) {}
     }
 
     /* =========================================================================
        TIME-STEPPED ANIMATED WEATHER RADAR (KEYLESS RAINVIEWER + OFFLINE FALLBACK)
        ========================================================================= */
-    let radarAnimTimer = null;
-
     function removeRadarLayersFromMap() {
-      for (let i = 0; i < 12; i++) {
-        if (map.getLayer(`rv-layer-${i}`)) map.removeLayer(`rv-layer-${i}`);
-        if (map.getSource(`rv-src-${i}`)) map.removeSource(`rv-src-${i}`);
-      }
-      if (map.getLayer("rv-fallback-fill")) map.removeLayer("rv-fallback-fill");
-      if (map.getSource("rv-fallback-src")) map.removeSource("rv-fallback-src");
+      try {
+        if (mapEngine.kind === "maplibre" && map) {
+          for (let i = 0; i < 12; i++) {
+            if (map.getLayer(`rv-layer-${i}`)) map.removeLayer(`rv-layer-${i}`);
+            if (map.getSource(`rv-src-${i}`)) map.removeSource(`rv-src-${i}`);
+          }
+          if (map.getLayer("rv-fallback-fill")) map.removeLayer("rv-fallback-fill");
+          if (map.getSource("rv-fallback-src")) map.removeSource("rv-fallback-src");
+        }
+        if (lfState.map) {
+          lfState.radarLayers.forEach(l => { try { lfState.map.removeLayer(l); } catch (_) {} });
+          lfState.radarLayers = [];
+          if (lfState.radarFallbackGroup) {
+            try { lfState.map.removeLayer(lfState.radarFallbackGroup); } catch (_) {}
+            lfState.radarFallbackGroup = null;
+          }
+        }
+      } catch (_) {}
     }
 
     function clearRadarLayers() {
@@ -6068,7 +6749,8 @@
       removeRadarLayersFromMap();
       state.radarFrames = [];
       state.radarUsingFallback = false;
-      document.getElementById("radarLegendBar").classList.remove("visible");
+      const bar = document.getElementById("radarLegendBar");
+      if (bar) bar.classList.remove("visible");
     }
 
     function buildOfflineStormGeoJson(stepIdx) {
@@ -6099,60 +6781,89 @@
 
     function mountRadarLayersOnMap() {
       removeRadarLayersFromMap();
-      const beforeLayer = map.getLayer("esri-labels-layer")
-        ? "esri-labels-layer"
-        : (map.getLayer("visited-flight-ribbon") ? "visited-flight-ribbon" : undefined);
+      try {
+        if (mapEngine.kind === "maplibre" && map) {
+          const beforeLayer = map.getLayer("esri-labels-layer")
+            ? "esri-labels-layer"
+            : (map.getLayer("visited-flight-ribbon") ? "visited-flight-ribbon" : undefined);
 
-      if (state.radarUsingFallback) {
-        map.addSource("rv-fallback-src", {
-          type: "geojson",
-          data: buildOfflineStormGeoJson(state.radarFrameIdx)
-        });
-        map.addLayer({
-          id: "rv-fallback-fill",
-          type: "fill",
-          source: "rv-fallback-src",
-          paint: {
-            "fill-color": ["get", "color"],
-            "fill-opacity": 0.44
+          if (state.radarUsingFallback) {
+            map.addSource("rv-fallback-src", {
+              type: "geojson",
+              data: buildOfflineStormGeoJson(state.radarFrameIdx)
+            });
+            map.addLayer({
+              id: "rv-fallback-fill",
+              type: "fill",
+              source: "rv-fallback-src",
+              paint: { "fill-color": ["get", "color"], "fill-opacity": 0.44 }
+            }, beforeLayer);
+            return;
           }
-        }, beforeLayer);
-        return;
-      }
 
-      state.radarFrames.forEach((f, idx) => {
-        map.addSource(`rv-src-${idx}`, {
-          type: "raster",
-          tiles: [f.tileUrl],
-          tileSize: 256,
-          maxzoom: 6,
-          attribution: "Radar &copy; RainViewer"
-        });
-        map.addLayer({
-          id: `rv-layer-${idx}`,
-          type: "raster",
-          source: `rv-src-${idx}`,
-          paint: {
-            "raster-opacity": idx === state.radarFrameIdx ? 0.58 : 0,
-            "raster-opacity-transition": { duration: 240 }
+          state.radarFrames.forEach((f, idx) => {
+            map.addSource(`rv-src-${idx}`, {
+              type: "raster",
+              tiles: [f.tileUrl],
+              tileSize: 256,
+              maxzoom: 6,
+              attribution: "Radar &copy; RainViewer"
+            });
+            map.addLayer({
+              id: `rv-layer-${idx}`,
+              type: "raster",
+              source: `rv-src-${idx}`,
+              paint: {
+                "raster-opacity": idx === state.radarFrameIdx ? 0.58 : 0,
+                "raster-opacity-transition": { duration: 240 }
+              }
+            }, beforeLayer);
+          });
+        } else if (mapEngine.kind === "leaflet" && lfState.map && typeof window.L !== "undefined") {
+          if (state.radarUsingFallback) {
+            lfState.radarFallbackGroup = window.L.geoJSON(buildOfflineStormGeoJson(state.radarFrameIdx), {
+              style: f => ({ stroke: false, fillColor: f.properties.color, fillOpacity: 0.44 })
+            }).addTo(lfState.map);
+            return;
           }
-        }, beforeLayer);
-      });
+          lfState.radarLayers = state.radarFrames.map((f, idx) =>
+            window.L.tileLayer(f.tileUrl, {
+              maxZoom: 16,
+              maxNativeZoom: 6,
+              opacity: idx === state.radarFrameIdx ? 0.58 : 0,
+              attribution: "Radar &copy; RainViewer"
+            }).addTo(lfState.map)
+          );
+        }
+      } catch (_) {}
     }
 
     function renderRadarFrame(index) {
       if (!state.radarFrames.length) return;
       state.radarFrameIdx = ((index % state.radarFrames.length) + state.radarFrames.length) % state.radarFrames.length;
-      if (state.radarUsingFallback) {
-        const src = map.getSource("rv-fallback-src");
-        if (src) src.setData(buildOfflineStormGeoJson(state.radarFrameIdx));
-      } else {
-        state.radarFrames.forEach((_, idx) => {
-          if (map.getLayer(`rv-layer-${idx}`)) {
-            map.setPaintProperty(`rv-layer-${idx}`, "raster-opacity", idx === state.radarFrameIdx ? 0.58 : 0);
+      try {
+        if (mapEngine.kind === "maplibre" && map) {
+          if (state.radarUsingFallback) {
+            const src = map.getSource("rv-fallback-src");
+            if (src) src.setData(buildOfflineStormGeoJson(state.radarFrameIdx));
+          } else {
+            state.radarFrames.forEach((_, idx) => {
+              if (map.getLayer(`rv-layer-${idx}`)) {
+                map.setPaintProperty(`rv-layer-${idx}`, "raster-opacity", idx === state.radarFrameIdx ? 0.58 : 0);
+              }
+            });
           }
-        });
-      }
+        } else if (mapEngine.kind === "leaflet" && lfState.map) {
+          if (state.radarUsingFallback && lfState.radarFallbackGroup) {
+            lfState.radarFallbackGroup.clearLayers();
+            lfState.radarFallbackGroup.addData(buildOfflineStormGeoJson(state.radarFrameIdx));
+          } else {
+            lfState.radarLayers.forEach((layer, idx) => {
+              layer.setOpacity(idx === state.radarFrameIdx ? 0.58 : 0);
+            });
+          }
+        }
+      } catch (_) {}
       const active = state.radarFrames[state.radarFrameIdx];
       const lbl = document.getElementById("radarFrameLabel");
       if (lbl && active) lbl.textContent = active.label;
@@ -6223,7 +6934,11 @@
 
       if (state.showRadar) {
         state.radarFrameIdx = 0;
-        if (map.isStyleLoaded()) mountRadarLayersOnMap();
+        if (mapEngine.kind === "maplibre" && map) {
+          if (map.isStyleLoaded()) mountRadarLayersOnMap();
+        } else {
+          mountRadarLayersOnMap();
+        }
         startRadarAnimation();
       } else {
         clearRadarLayers();
@@ -6233,8 +6948,6 @@
     /* =========================================================================
        LIVE ISS ORBITAL TRACKING ON THE 3D GLOBE (KEYLESS API + KEPLERIAN FALLBACK)
        ========================================================================= */
-    let issMarker = null;
-
     function computeIssFallbackPosition(nowMs) {
       const periodSec = 5561;
       const tSec = nowMs / 1000;
@@ -6264,40 +6977,68 @@
 
     function renderIssOnMap(iss) {
       state.issState = iss;
-      if (issMarker) {
-        issMarker.remove();
-        issMarker = null;
-      }
+      try {
+        if (issMarker) { issMarker.remove(); issMarker = null; }
+        if (lfState.issMarker && lfState.map) { lfState.map.removeLayer(lfState.issMarker); lfState.issMarker = null; }
+      } catch (_) {}
+
       if (!state.showIss || !iss) {
         state.issOrbitGeoJson = { type: "FeatureCollection", features: [] };
-        const src = map.getSource("iss-orbit-src");
-        if (src) src.setData(state.issOrbitGeoJson);
+        try {
+          if (mapEngine.kind === "maplibre" && map) {
+            const src = map.getSource("iss-orbit-src");
+            if (src) src.setData(state.issOrbitGeoJson);
+          } else if (mapEngine.kind === "leaflet" && lfState.issOrbitLayer) {
+            lfState.issOrbitLayer.clearLayers();
+          } else if (mapEngine.kind === "canvas") {
+            renderCanvas3DGlobe();
+          }
+        } catch (_) {}
         return;
       }
 
       state.issOrbitGeoJson = buildIssOrbitGeoJson(iss.lat, iss.lon);
-      const src = map.getSource("iss-orbit-src");
-      if (src) src.setData(state.issOrbitGeoJson);
-
-      const issEl = document.createElement("div");
-      issEl.className = "iss-pin";
-      issEl.innerHTML = `<span class="iss-dot"></span><span>ISS</span>`;
-
       const altMi = Math.round(iss.altitudeKm * 0.621371);
       const speedMph = Math.round(iss.velocityKmh * 0.621371);
-      const issPopup = new maplibregl.Popup({ offset: 14, maxWidth: "280px" }).setHTML(`
+      const issHtml = `
         <div class="stop-popup">
           <h4>International Space Station (ISS)</h4>
           <p><strong>Live Orbital Relay (${iss.live ? "WhereTheISS API" : "Orbital Ephemeris"})</strong><br/>
           Coords: ${iss.lat.toFixed(2)}&deg;, ${iss.lon.toFixed(2)}&deg;<br/>
           Altitude: ${iss.altitudeKm.toFixed(1)} km (${altMi} mi)<br/>
           Speed: ${speedMph.toLocaleString()} mph &bull; Astronaut crew cheering on NOEL-01!</p>
-        </div>`);
+        </div>`;
 
-      issMarker = new maplibregl.Marker({ element: issEl, anchor: "center" })
-        .setLngLat([iss.lon, iss.lat])
-        .setPopup(issPopup)
-        .addTo(map);
+      try {
+        if (mapEngine.kind === "maplibre" && map && typeof window.maplibregl !== "undefined") {
+          const src = map.getSource("iss-orbit-src");
+          if (src) src.setData(state.issOrbitGeoJson);
+          const issEl = document.createElement("div");
+          issEl.className = "iss-pin";
+          issEl.innerHTML = `<span class="iss-dot"></span><span>ISS</span>`;
+          const issPopup = new window.maplibregl.Popup({ offset: 14, maxWidth: "280px" }).setHTML(issHtml);
+          issMarker = new window.maplibregl.Marker({ element: issEl, anchor: "center" })
+            .setLngLat([iss.lon, iss.lat])
+            .setPopup(issPopup)
+            .addTo(map);
+        } else if (mapEngine.kind === "leaflet" && lfState.map && typeof window.L !== "undefined") {
+          if (lfState.issOrbitLayer) {
+            lfState.issOrbitLayer.clearLayers();
+            lfState.issOrbitLayer.addData(state.issOrbitGeoJson);
+          }
+          const icon = window.L.divIcon({
+            className: "",
+            iconSize: [52, 24],
+            iconAnchor: [26, 12],
+            html: `<div class="iss-pin"><span class="iss-dot"></span><span>ISS</span></div>`
+          });
+          lfState.issMarker = window.L.marker([iss.lat, iss.lon], { icon })
+            .bindPopup(issHtml, { maxWidth: 280 })
+            .addTo(lfState.map);
+        } else if (mapEngine.kind === "canvas") {
+          renderCanvas3DGlobe();
+        }
+      } catch (_) {}
     }
 
     async function pollIssPosition() {
@@ -7802,21 +8543,42 @@
       }
 
       state.currentLngLat = [lon, lat];
-      santaMarker.setLngLat([lon, lat]);
+      try {
+        if (mapEngine.kind === "maplibre" && santaMarker) {
+          santaMarker.setLngLat([lon, lat]);
+        } else if (mapEngine.kind === "leaflet" && lfState.santaMarker) {
+          lfState.santaMarker.setLatLng([lat, lon]);
+        } else if (mapEngine.kind === "canvas") {
+          renderCanvas3DGlobe();
+        }
+      } catch (_) {}
 
       // Update curved visited flight ribbon cleanly (throttled to meaningful deltas)
       if (clamped > 0.0005) {
         if (Math.abs(clamped - lastRibbonProgress) > 0.00035 || idx !== lastRenderedVisitedCount) {
           lastRibbonProgress = clamped;
           state.visitedGeoJson = buildGreatCircleVisitedSegments(idx, [lon, lat], easedT);
-          const visitedSrc = map.getSource("visited-route-src");
-          if (visitedSrc) visitedSrc.setData(state.visitedGeoJson);
+          try {
+            if (mapEngine.kind === "maplibre" && map) {
+              const visitedSrc = map.getSource("visited-route-src");
+              if (visitedSrc) visitedSrc.setData(state.visitedGeoJson);
+            } else if (mapEngine.kind === "leaflet" && lfState.visitedLayer) {
+              lfState.visitedLayer.clearLayers();
+              lfState.visitedLayer.addData(state.visitedGeoJson);
+            }
+          } catch (_) {}
         }
       } else if (lastRibbonProgress !== 0) {
         lastRibbonProgress = 0;
         state.visitedGeoJson = { type: "FeatureCollection", features: [] };
-        const visitedSrc = map.getSource("visited-route-src");
-        if (visitedSrc) visitedSrc.setData(state.visitedGeoJson);
+        try {
+          if (mapEngine.kind === "maplibre" && map) {
+            const visitedSrc = map.getSource("visited-route-src");
+            if (visitedSrc) visitedSrc.setData(state.visitedGeoJson);
+          } else if (mapEngine.kind === "leaflet" && lfState.visitedLayer) {
+            lfState.visitedLayer.clearLayers();
+          }
+        } catch (_) {}
       }
 
       // Sync active country & weather context with Santa's actual live position
@@ -7847,18 +8609,35 @@
       };
       renderLiveHeaderAndDock();
 
-      // Smooth damped 60fps camera follow on the 3D globe
+      // Smooth damped 60fps camera follow on the active map/globe
       if (state.followSanta && !state.cameraFlying) {
-        if (!state.camLngLat) {
-          const c = map.getCenter();
-          state.camLngLat = c ? [c.lng, c.lat] : [lon, lat];
-        }
-        const alpha = 1 - Math.exp(-8 * Math.max(0.008, dtSec));
-        const nextCamLon = interpolateLongitude(state.camLngLat[0], lon, alpha);
-        const nextCamLat = state.camLngLat[1] + (lat - state.camLngLat[1]) * alpha;
-        state.camLngLat = [nextCamLon, nextCamLat];
-        map.setCenter(state.camLngLat);
-        scheduleGiftClustering();
+        try {
+          if (!state.camLngLat) {
+            if (mapEngine.kind === "maplibre" && map) {
+              const c = map.getCenter();
+              state.camLngLat = c ? [c.lng, c.lat] : [lon, lat];
+            } else if (mapEngine.kind === "leaflet" && lfState.map) {
+              const c = lfState.map.getCenter();
+              state.camLngLat = c ? [c.lng, c.lat] : [lon, lat];
+            } else {
+              state.camLngLat = [lon, lat];
+            }
+          }
+          const alpha = 1 - Math.exp(-8 * Math.max(0.008, dtSec));
+          const nextCamLon = interpolateLongitude(state.camLngLat[0], lon, alpha);
+          const nextCamLat = state.camLngLat[1] + (lat - state.camLngLat[1]) * alpha;
+          state.camLngLat = [nextCamLon, nextCamLat];
+          if (mapEngine.kind === "maplibre" && map) {
+            map.setCenter(state.camLngLat);
+            scheduleGiftClustering();
+          } else if (mapEngine.kind === "leaflet" && lfState.map) {
+            lfState.map.setView([nextCamLat, nextCamLon], lfState.map.getZoom(), { animate: false });
+          } else if (mapEngine.kind === "canvas") {
+            cvState.rotLon = nextCamLon;
+            cvState.rotLat = Math.max(-80, Math.min(80, nextCamLat));
+            renderCanvas3DGlobe();
+          }
+        } catch (_) {}
       }
     }
 
@@ -8217,10 +8996,14 @@
 
     document.getElementById("chkTerminator").addEventListener("change", e => {
       state.showTerminator = e.target.checked;
-      if (map.getLayer("terminator-fill")) {
-        const colors = getCanvasCompensatedColors();
-        map.setPaintProperty("terminator-fill", "fill-opacity", state.showTerminator ? colors.terminatorOpacity : 0);
-      }
+      try {
+        if (mapEngine.kind === "maplibre" && map && map.getLayer("terminator-fill")) {
+          const colors = getCanvasCompensatedColors();
+          map.setPaintProperty("terminator-fill", "fill-opacity", state.showTerminator ? colors.terminatorOpacity : 0);
+        } else if (mapEngine.kind === "leaflet" && lfState.terminatorLayer) {
+          lfState.terminatorLayer.setStyle({ fillOpacity: state.showTerminator ? 0.30 : 0 });
+        }
+      } catch (_) {}
     });
 
     document.getElementById("chkRadar").addEventListener("change", async e => {
@@ -8239,9 +9022,13 @@
 
     document.getElementById("chkIss").addEventListener("change", e => {
       state.showIss = e.target.checked;
-      if (map.getLayer("iss-orbit-line")) {
-        map.setPaintProperty("iss-orbit-line", "line-opacity", state.showIss ? 0.72 : 0);
-      }
+      try {
+        if (mapEngine.kind === "maplibre" && map && map.getLayer("iss-orbit-line")) {
+          map.setPaintProperty("iss-orbit-line", "line-opacity", state.showIss ? 0.72 : 0);
+        } else if (mapEngine.kind === "leaflet" && lfState.issOrbitLayer) {
+          lfState.issOrbitLayer.setStyle({ opacity: state.showIss ? 0.72 : 0 });
+        }
+      } catch (_) {}
       if (state.showIss) {
         pollIssPosition();
       } else {
@@ -8251,10 +9038,21 @@
 
     document.getElementById("chkTownPins").addEventListener("change", e => {
       state.showTownPins = e.target.checked;
-      if (map.getLayer("route-towns-layer")) {
-        map.setPaintProperty("route-towns-layer", "circle-opacity", state.showTownPins ? 0.92 : 0);
-        map.setPaintProperty("route-towns-layer", "circle-stroke-opacity", state.showTownPins ? 0.95 : 0);
-      }
+      try {
+        if (mapEngine.kind === "maplibre" && map && map.getLayer("route-towns-layer")) {
+          map.setPaintProperty("route-towns-layer", "circle-opacity", state.showTownPins ? 0.92 : 0);
+          map.setPaintProperty("route-towns-layer", "circle-stroke-opacity", state.showTownPins ? 0.95 : 0);
+        } else if (mapEngine.kind === "leaflet" && lfState.townGroup) {
+          lfState.townGroup.eachLayer(layer => {
+            layer.setStyle({
+              fillOpacity: state.showTownPins ? 0.92 : 0,
+              opacity: state.showTownPins ? 0.95 : 0
+            });
+          });
+        } else if (mapEngine.kind === "canvas") {
+          renderCanvas3DGlobe();
+        }
+      } catch (_) {}
     });
 
     document.getElementById("chkSnow").addEventListener("change", e => {
@@ -8264,25 +9062,36 @@
     });
 
     document.getElementById("projBtn").addEventListener("click", () => {
-      state.isGlobe = !state.isGlobe;
       const btn = document.getElementById("projBtn");
-      btn.textContent = state.isGlobe ? "3D" : "2D";
-      btn.classList.toggle("active", state.isGlobe);
-      if (typeof map.setProjection === "function") {
-        map.setProjection({ type: state.isGlobe ? "globe" : "mercator" });
+      if (mapEngine.kind === "maplibre" && map) {
+        state.isGlobe = !state.isGlobe;
+        btn.textContent = state.isGlobe ? "3D" : "2D";
+        btn.classList.toggle("active", state.isGlobe);
+        try {
+          if (typeof map.setProjection === "function") {
+            map.setProjection({ type: state.isGlobe ? "globe" : "mercator" });
+          }
+          const capSrc = map.getSource("np-icecap-src");
+          if (capSrc) capSrc.setData(buildNorthPoleIceCapGeoJson(state.isGlobe));
+          const termSrc = map.getSource("terminator-src");
+          if (termSrc) termSrc.setData(computeTerminatorGeoJson());
+          if (northPoleMarker) northPoleMarker.setLngLat(getNorthPoleBaseLngLat());
+          if (state.flightState.phase === "preflight" || state.flightState.phase === "complete") {
+            const stage = getSantaStagingLngLat();
+            state.currentLngLat = [...stage];
+            if (santaMarker) santaMarker.setLngLat(stage);
+          }
+          scheduleGiftClustering();
+        } catch (_) {}
+      } else if (mapEngine.kind === "leaflet") {
+        btn.textContent = "2D";
+        btn.classList.remove("active");
+        pushTelemetryLog("SAT", "Running in 2D keyless OpenStreetMap mode (WebGL2 unavailable on this device)");
+      } else if (mapEngine.kind === "canvas") {
+        cvState.rotLon = -18;
+        cvState.rotLat = 38;
+        renderCanvas3DGlobe();
       }
-      // Keep the 90°N Arctic ice-cap polygon & North Pole anchor sharp in both 3D Globe & 2D Mercator
-      const capSrc = map.getSource("np-icecap-src");
-      if (capSrc) capSrc.setData(buildNorthPoleIceCapGeoJson(state.isGlobe));
-      const termSrc = map.getSource("terminator-src");
-      if (termSrc) termSrc.setData(computeTerminatorGeoJson());
-      northPoleMarker.setLngLat(getNorthPoleBaseLngLat());
-      if (state.flightState.phase === "preflight" || state.flightState.phase === "complete") {
-        const stage = getSantaStagingLngLat();
-        state.currentLngLat = [...stage];
-        santaMarker.setLngLat(stage);
-      }
-      scheduleGiftClustering();
     });
 
     document.getElementById("homeBaseBtn").addEventListener("click", () => {
@@ -8291,7 +9100,13 @@
       const baseLngLat = getNorthPoleBaseLngLat();
       flyCameraSmooth(baseLngLat, 3.0, 850, { top: 185, bottom: 130, left: 16, right: 16 });
       setTimeout(() => {
-        if (!northPolePopup.isOpen()) northPoleMarker.togglePopup();
+        try {
+          if (mapEngine.kind === "maplibre" && northPolePopup && northPoleMarker && !northPolePopup.isOpen()) {
+            northPoleMarker.togglePopup();
+          } else if (mapEngine.kind === "leaflet" && lfState.northPoleMarker) {
+            lfState.northPoleMarker.openPopup();
+          }
+        } catch (_) {}
       }, 650);
     });
 
@@ -8304,9 +9119,29 @@
     });
 
     document.getElementById("zoomInBtn").addEventListener("click", () => {
-      if (map.getZoom() < map.getMaxZoom()) map.zoomIn({ duration: 250 });
+      try {
+        if (mapEngine.kind === "maplibre" && map) {
+          if (map.getZoom() < map.getMaxZoom()) map.zoomIn({ duration: 250 });
+        } else if (mapEngine.kind === "leaflet" && lfState.map) {
+          if (lfState.map.getZoom() < 16) lfState.map.zoomIn();
+        } else if (mapEngine.kind === "canvas") {
+          cvState.zoom = Math.min(2.4, cvState.zoom + 0.2);
+          renderCanvas3DGlobe();
+        }
+      } catch (_) {}
     });
-    document.getElementById("zoomOutBtn").addEventListener("click", () => map.zoomOut({ duration: 250 }));
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      try {
+        if (mapEngine.kind === "maplibre" && map) {
+          map.zoomOut({ duration: 250 });
+        } else if (mapEngine.kind === "leaflet" && lfState.map) {
+          lfState.map.zoomOut();
+        } else if (mapEngine.kind === "canvas") {
+          cvState.zoom = Math.max(0.7, cvState.zoom - 0.2);
+          renderCanvas3DGlobe();
+        }
+      } catch (_) {}
+    });
 
     document.getElementById("testFlightBtn").addEventListener("click", () => enableTestFlightMode(!state.testFlightMode));
     document.getElementById("stopTestFlightQuickBtn").addEventListener("click", () => enableTestFlightMode(false));
@@ -8343,17 +9178,16 @@
     });
 
     /* =========================================================================
-       BOOTSTRAP
+       BOOTSTRAP (UI IMMEDIATELY LIVE & CLICKABLE — MAP LOADS ASYNC & SAFE)
        ========================================================================= */
-    syncScreeningCountBadges();
-    initSnowfall();
-    renderWmoReferenceList(0);
-    populateRegionAndSchedule();
-    renderNorthPoleLive();
-    renderScreeningRoom();
-    renderSeasonTimelineAndParade();
-    updateCountdownAndBedtime();
-    pollIssPosition();
+    try { syncScreeningCountBadges(); } catch (_) {}
+    try { initSnowfall(); } catch (_) {}
+    try { renderWmoReferenceList(0); } catch (_) {}
+    try { populateRegionAndSchedule(); } catch (_) {}
+    try { renderNorthPoleLive(); } catch (_) {}
+    try { renderScreeningRoom(); } catch (_) {}
+    try { renderSeasonTimelineAndParade(); } catch (_) {}
+    try { updateCountdownAndBedtime(); } catch (_) {}
 
     pushTelemetryLog("AI", "Routing logic standby (2–5% gap-fill calibrated for westward path)");
     pushTelemetryLog("IOT", "Household coalition online: PurpleAir, Ring/Arlo/Wyze, Ecobee, Sense, Alexa, HomePod");
@@ -8363,27 +9197,34 @@
 
     let lastRenderedMinuteKey = "";
     setInterval(() => {
-      updateCountdownAndBedtime();
-      const akst = getNorthPoleAkstParts(new Date());
-      document.getElementById("npLiveClock").textContent = `${akst.timeStr} AKST`;
-      document.getElementById("drawerAkstClock").textContent = akst.timeStr;
-      const minuteKey = `${akst.dateKey}:${akst.minsOfDay}`;
-      if (minuteKey !== lastRenderedMinuteKey) {
-        lastRenderedMinuteKey = minuteKey;
-        renderNorthPoleLive();
-        if (document.getElementById("screeningRoomModal").classList.contains("open")) {
-          renderScreeningRoom();
+      try {
+        updateCountdownAndBedtime();
+        const akst = getNorthPoleAkstParts(new Date());
+        document.getElementById("npLiveClock").textContent = `${akst.timeStr} AKST`;
+        document.getElementById("drawerAkstClock").textContent = akst.timeStr;
+        const minuteKey = `${akst.dateKey}:${akst.minsOfDay}`;
+        if (minuteKey !== lastRenderedMinuteKey) {
+          lastRenderedMinuteKey = minuteKey;
+          renderNorthPoleLive();
+          if (document.getElementById("screeningRoomModal").classList.contains("open")) {
+            renderScreeningRoom();
+          }
         }
-      }
+      } catch (_) {}
     }, 1000);
 
     setInterval(() => {
-      const stop = ROUTE_STOPS[state.currentStopIdx];
-      if (stop) generateContextualSensorLog(stop);
+      try {
+        const stop = ROUTE_STOPS[state.currentStopIdx];
+        if (stop) generateContextualSensorLog(stop);
+      } catch (_) {}
     }, 9500);
 
-    updateFlightPosition(getLiveMissionProgress(Date.now()));
+    try { updateFlightPosition(getLiveMissionProgress(Date.now())); } catch (_) {}
     requestAnimationFrame(tickLoop);
+
+    // Boot 3D Globe / Keyless OSM Map asynchronously AFTER all UI controls are live & clickable
+    bootMapEngine();
   </script>
 </body>
 </html>

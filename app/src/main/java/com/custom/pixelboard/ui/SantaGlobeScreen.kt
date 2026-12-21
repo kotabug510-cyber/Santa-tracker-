@@ -3,7 +3,10 @@ package com.custom.pixelboard.ui
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.graphics.Color as AndroidColor
+import android.util.Log
+import android.view.View
 import android.view.ViewGroup
+import android.webkit.ConsoleMessage
 import android.webkit.GeolocationPermissions
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
@@ -13,6 +16,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
+import kotlinx.coroutines.delay
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -146,6 +150,12 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
         }
     }
 
+    // Safety timeout so the loading splash can NEVER remain stuck blocking touches
+    LaunchedEffect(Unit) {
+        delay(2200)
+        isPageLoaded = true
+    }
+
     // Inject system bar safe-area insets into CSS custom properties so controls never clip
     LaunchedEffect(isPageLoaded, statusBarTopDp, navBarBottomDp) {
         if (isPageLoaded) {
@@ -186,12 +196,14 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                     isHorizontalScrollBarEnabled = false
                     overScrollMode = WebView.OVER_SCROLL_IF_CONTENT_SCROLLS
 
+                    setLayerType(View.LAYER_TYPE_HARDWARE, null)
                     settings.apply {
                         javaScriptEnabled = true
                         domStorageEnabled = true
                         databaseEnabled = true
                         mediaPlaybackRequiresUserGesture = false
                         cacheMode = WebSettings.LOAD_DEFAULT
+                        mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
                         useWideViewPort = true
                         loadWithOverviewMode = true
                         setSupportZoom(false)
@@ -207,6 +219,16 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                             callback: GeolocationPermissions.Callback?
                         ) {
                             callback?.invoke(origin, false, false)
+                        }
+
+                        override fun onConsoleMessage(consoleMessage: ConsoleMessage?): Boolean {
+                            if (consoleMessage != null) {
+                                Log.d(
+                                    "SantaGlobeWebView",
+                                    "${consoleMessage.messageLevel()}: ${consoleMessage.message()} (line ${consoleMessage.lineNumber()})"
+                                )
+                            }
+                            return super.onConsoleMessage(consoleMessage)
                         }
                     }
 
