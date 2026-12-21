@@ -118,7 +118,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      width: 100vw;
+      width: 100%;
       height: 100vh;
       height: 100dvh;
       overflow: hidden;
@@ -128,6 +128,26 @@
       font-size: 14px;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-document scroll mode for Android "Capture more" scrolling screenshots */
+    html.page-scroll-active,
+    body.page-scroll-active {
+      width: 100%;
+      height: auto !important;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body.modal-page-open .hud-top,
+    body.modal-page-open .fab-stack,
+    body.modal-page-open .bottom-dock,
+    body.modal-page-open .layers-wrap {
+      visibility: hidden;
+      pointer-events: none;
     }
 
     .tabular {
@@ -1038,7 +1058,16 @@
       padding-bottom: var(--safe-bottom);
     }
 
-    .side-drawer.open { transform: translateX(0); }
+    .side-drawer.open {
+      position: relative;
+      top: auto;
+      left: auto;
+      bottom: auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      height: auto;
+      transform: none;
+    }
 
     .drawer-header {
       padding: 18px 18px 12px;
@@ -1066,6 +1095,11 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+    }
+
+    .side-drawer.open .drawer-scroll {
+      flex: none;
+      overflow: visible;
     }
 
     /* Theme Toggle Card at Top of Navigation Drawer */
@@ -1183,19 +1217,21 @@
     }
 
     /* =========================================================================
-       MODALS — SINGLE-SCROLL M3E SHEETS (TONAL ELEVATION, NO HARD LINES)
+       MODALS — FULL-DOCUMENT FLOW M3E SHEETS (ANDROID "CAPTURE MORE" READY)
        ========================================================================= */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 900;
-      background: var(--scrim);
       display: none;
-      align-items: center;
+      position: relative;
+      z-index: 900;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--scrim);
+      align-items: flex-start;
       justify-content: center;
       padding: 14px;
       padding-top: calc(var(--safe-top) + 14px);
-      padding-bottom: calc(var(--safe-bottom) + 14px);
+      padding-bottom: calc(var(--safe-bottom) + 28px);
     }
 
     .modal-backdrop.open { display: flex; }
@@ -1203,13 +1239,13 @@
     .modal-sheet {
       width: 100%;
       max-width: 740px;
-      max-height: 88vh;
+      height: auto;
+      max-height: none;
       background: var(--md-container-low);
       border: none;
       border-radius: var(--r-2xl);
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      animation: pop-spring 0.36s var(--spring-bouncy);
+      overflow: visible;
+      animation: pop-spring 0.32s var(--spring-bouncy);
     }
 
     .modal-header {
@@ -1231,11 +1267,33 @@
     }
 
     .modal-body {
-      padding: 8px 20px 28px;
+      padding: 8px 20px 24px;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
+
+    .modal-footer-close {
+      padding: 0 20px 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .modal-footer-btn {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: var(--r-pill);
+      background: var(--md-container-high);
+      color: var(--md-on-surface);
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.25s var(--spring);
+    }
+
+    .modal-footer-btn:active { transform: scale(0.97); }
 
     /* 5-Layer Tracking Hierarchy */
     .layer-stack {
@@ -1668,6 +1726,11 @@
       color: var(--md-on-tertiary-container);
     }
 
+    .status-pill.scheduled-today {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
     .status-pill.up-next {
       background: var(--md-secondary-container);
       color: var(--md-on-secondary-container);
@@ -1677,6 +1740,47 @@
       background: var(--md-container-highest);
       color: var(--md-on-surface-variant);
       font-weight: 600;
+    }
+
+    .now-playing-strip {
+      padding: 16px 18px;
+      border-radius: 26px 12px 26px 26px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      line-height: 1.45;
+    }
+
+    .now-playing-strip.is-idle {
+      border-radius: 24px;
+      background: var(--md-container-high);
+      color: var(--md-on-surface);
+    }
+
+    .now-playing-strip.is-sleeping {
+      border-radius: 24px;
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
+
+    .now-playing-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .now-playing-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .live-pulse-dot {
@@ -2173,7 +2277,7 @@
             <span>North Pole Live</span><span class="drawer-nav-sub" id="drawerAkstClock">AKST</span>
           </button>
           <button class="drawer-nav-btn" data-open="screeningRoomModal" type="button">
-            <span>North Pole Screening Room</span><span class="drawer-nav-sub">63 titles</span>
+            <span>North Pole Screening Room</span><span class="drawer-nav-sub" id="drawerScreeningCount">101 titles</span>
           </button>
           <button class="drawer-nav-btn" data-open="timelineModal" type="button">
             <span>2026 Season Timeline</span><span class="drawer-nav-sub">Nov 1 &ndash; Dec 24</span>
@@ -2262,7 +2366,7 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 1B: NORTH POLE SCREENING ROOM (3-TRACK 63-TITLE CATALOG)
+       MODAL 1B: NORTH POLE SCREENING ROOM (3-TRACK HOLIDAY CATALOG)
        ========================================================================= -->
   <div id="screeningRoomModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
@@ -2273,10 +2377,12 @@
       <div class="modal-body">
         <div id="screeningTonightBanner"></div>
 
-        <div class="sub-tabs" id="screeningTabs" role="tablist" aria-label="Screening Room Tracks">
-          <button class="sub-tab-btn active" data-sctab="track1" type="button">Santa &amp; Mrs. Claus Movie Nights</button>
-          <button class="sub-tab-btn" data-sctab="track2" type="button">Elf Workshop TV Breaks</button>
-          <button class="sub-tab-btn" data-sctab="track3" type="button">Special Reflections (The Chosen)</button>
+        <div class="sub-tabs" id="screeningTabs" role="tablist" aria-label="Screening Room Library">
+          <button class="sub-tab-btn active" data-sctab="all" id="scTabAll" type="button">All Library (101)</button>
+          <button class="sub-tab-btn" data-sctab="track2" id="scTabTrack2" type="button">Main Breakroom (54)</button>
+          <button class="sub-tab-btn" data-sctab="junior" id="scTabJunior" type="button">Junior Elves (25)</button>
+          <button class="sub-tab-btn" data-sctab="track1" id="scTabTrack1" type="button">Movie Nights (20)</button>
+          <button class="sub-tab-btn" data-sctab="track3" id="scTabTrack3" type="button">The Chosen (4)</button>
         </div>
 
         <div id="screeningCatFilterWrap" style="display:none;">
@@ -2828,7 +2934,8 @@
     }
 
     /* =========================================================================
-       NORTH POLE SCREENING ROOM: EXACT 63-ITEM CATALOG & SEASONAL SCHEDULER
+       NORTH POLE SCREENING ROOM: 101-ITEM CATALOG & DUAL 24/7 SEASONAL SCHEDULER
+       (Main Elf Breakroom 24/7 + Junior Elves Screening Room 24/7 + Movies + The Chosen)
        ========================================================================= */
     const SCREENING_CATALOG = [
       // TRACK 1: SANTA & MRS. CLAUS MOVIE NIGHTS (1–20)
@@ -2850,58 +2957,58 @@
       { id: 16, track: 1, trackBadge: "Santa & Mrs. Claus", title: "It's a Wonderful Life", tag: "1946", category: "Timeless Classic", note: "Timeless holiday classic about gratitude, kindness, and every ringing bell." },
       { id: 17, track: 1, trackBadge: "Santa & Mrs. Claus", title: "Miracle on 34th Street", tag: "1947", category: "Timeless Classic", note: "Classic courtroom belief-in-Santa story watched with warm gingerbread by the fireplace." },
       { id: 18, track: 1, trackBadge: "Santa & Mrs. Claus", title: "Jingle All the Way", tag: "1996", category: "Live-Action", note: "Holiday toy-hunting comedy — Santa makes sure the workshop always stocks extra Turbo-Man figures." },
-      { id: 19, track: 1, trackBadge: "Santa & Mrs. Claus", title: "Christmas Eve on Sesame Street", tag: "1978", category: "TV Special", note: "Heartwarming holiday TV special with ice-skating, thoughtful gift swaps, and Big Bird's chimney mystery." },
+      { id: 19, track: 1, feeds: ["junior"], trackBadge: "Movie Night + Junior Elves", title: "Sesame Street: \"Christmas Eve on Sesame Street\"", tag: "1978", category: "Sesame Street", audienceTag: "Family & Junior Elves", note: "Beloved 1978 holiday TV special with ice-skating, gift swaps, and Big Bird's chimney mystery — featured both on Movie Nights and in the Junior Elves Screening Room." },
       { id: 20, track: 1, trackBadge: "Santa & Mrs. Claus", title: "Rudolph and Frosty's Christmas in July", tag: "1979", category: "Stop-Motion Classic", note: "Rankin/Bass crossover uniting the North Pole's two most celebrated snowy legends." },
 
-      // TRACK 2: ELF WORKSHOP TV BREAKS & HALF-HOUR SPECIALS (21–59)
+      // TRACK 2 — MAIN ELF BREAKROOM (OLDER ELVES / WORKSHOP CREW)
       // Power Rangers Holiday Specials (21–32)
-      { id: 21, track: 2, trackBadge: "Elf Breakroom", title: "Mighty Morphin Power Rangers: Alpha's Magical Christmas", tag: "1994", category: "Power Rangers", note: "Direct-to-video musical special — elves sing along with Alpha 5 while tightening wooden train wheels." },
-      { id: 22, track: 2, trackBadge: "Elf Breakroom", title: "Mighty Morphin Power Rangers: \"I'm Dreaming of a White Ranger\"", tag: "S3E16", category: "Power Rangers", note: "Elves cheer in the breakroom as the Rangers protect the workshop from Lord Zedd's holiday scheme." },
-      { id: 23, track: 2, trackBadge: "Elf Breakroom", title: "Power Rangers Zeo: \"A Season to Remember\"", tag: "Christmas Ep.", category: "Power Rangers", note: "Zeo holiday special celebrating winter traditions from around the world during midday gift sorting." },
-      { id: 24, track: 2, trackBadge: "Elf Breakroom", title: "Power Rangers Samurai: \"Christmas Together, Friends Forever\"", tag: "E23", category: "Power Rangers", note: "Samurai Rangers reflect on friendship while the wrapping crew shares warm cider." },
-      { id: 25, track: 2, trackBadge: "Elf Breakroom", title: "Power Rangers Super Samurai: \"Stuck on Christmas\"", tag: "Holiday Special", category: "Power Rangers", note: "Megazord holiday pit-stop keeps the toy-building elves laughing over lunch." },
-      { id: 26, track: 2, trackBadge: "Elf Breakroom", title: "Power Rangers Megaforce: \"The Robo Knight Before Christmas\"", tag: "E22", category: "Power Rangers", note: "Robo Knight discovers the spirit of Christmas giving right alongside the afternoon assembly shift." },
-      { id: 27, track: 2, trackBadge: "Elf Breakroom", title: "Power Rangers Dino Charge: \"Race to Rescue Christmas\"", tag: "Holiday Special", category: "Power Rangers", note: "North Pole IT elves root hard for the Dino Charge team to recover Santa's stolen computer." },
-      { id: 28, track: 2, trackBadge: "Elf Breakroom", title: "Power Rangers Dino Super Charge: \"Here Comes Heximas\"", tag: "Holiday Special", category: "Power Rangers", note: "Holiday coal showdown playing in the breakroom while shiny gift bows are tied." },
-      { id: 29, track: 2, trackBadge: "Elf Breakroom", title: "Power Rangers Ninja Steel: \"Past, Present, and Future\"", tag: "E22", category: "Power Rangers", note: "Time-traveling Christmas rescue keeping the toy-finishing shift energized." },
-      { id: 30, track: 2, trackBadge: "Elf Breakroom", title: "Power Rangers Super Ninja Steel: \"The Poisy Show\"", tag: "Holiday Special", category: "Power Rangers", note: "Sledge & Preston crash the holidays and the Rangers team up with Santa and magic." },
-      { id: 31, track: 2, trackBadge: "Elf Breakroom", title: "Power Rangers Beast Morphers: \"Scrozzle's Revenge\"", tag: "E22", category: "Power Rangers", note: "Breakroom elves cheer as the Beast Morphers outsmart Scrozzle's holiday trap." },
-      { id: 32, track: 2, trackBadge: "Elf Breakroom", title: "Power Rangers Dino Fury: \"Secret Santa\"", tag: "Holiday Special", category: "Power Rangers", note: "Secret Santa gift-swap comedy that sparks the workshop's own annual elf exchange." },
+      { id: 21, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Mighty Morphin Power Rangers: Alpha's Magical Christmas", tag: "1994", category: "Power Rangers", note: "Direct-to-video musical special — elves sing along with Alpha 5 while tightening wooden train wheels." },
+      { id: 22, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Mighty Morphin Power Rangers: \"I'm Dreaming of a White Ranger\"", tag: "S3E16", category: "Power Rangers", note: "Elves cheer in the breakroom as the Rangers protect the workshop from Lord Zedd's holiday scheme." },
+      { id: 23, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Power Rangers Zeo: \"A Season to Remember\"", tag: "Christmas Ep.", category: "Power Rangers", note: "Zeo holiday special celebrating winter traditions from around the world during midday gift sorting." },
+      { id: 24, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Power Rangers Samurai: \"Christmas Together, Friends Forever\"", tag: "E23", category: "Power Rangers", note: "Samurai Rangers reflect on friendship while the wrapping crew shares warm cider." },
+      { id: 25, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Power Rangers Super Samurai: \"Stuck on Christmas\"", tag: "Holiday Special", category: "Power Rangers", note: "Megazord holiday pit-stop keeps the toy-building elves laughing over lunch." },
+      { id: 26, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Power Rangers Megaforce: \"The Robo Knight Before Christmas\"", tag: "E22", category: "Power Rangers", note: "Robo Knight discovers the spirit of Christmas giving right alongside the afternoon assembly shift." },
+      { id: 27, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Power Rangers Dino Charge: \"Race to Rescue Christmas\"", tag: "Holiday Special", category: "Power Rangers", note: "North Pole IT elves root hard for the Dino Charge team to recover Santa's stolen computer." },
+      { id: 28, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Power Rangers Dino Super Charge: \"Here Comes Heximas\"", tag: "Holiday Special", category: "Power Rangers", note: "Holiday coal showdown playing in the breakroom while shiny gift bows are tied." },
+      { id: 29, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Power Rangers Ninja Steel: \"Past, Present, and Future\"", tag: "E22", category: "Power Rangers", note: "Time-traveling Christmas rescue keeping the toy-finishing shift energized." },
+      { id: 30, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Power Rangers Super Ninja Steel: \"The Poisy Show\"", tag: "Holiday Special", category: "Power Rangers", note: "Sledge & Preston crash the holidays and the Rangers team up with Santa and magic." },
+      { id: 31, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Power Rangers Beast Morphers: \"Scrozzle's Revenge\"", tag: "E22", category: "Power Rangers", note: "Breakroom elves cheer as the Beast Morphers outsmart Scrozzle's holiday trap." },
+      { id: 32, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Power Rangers Dino Fury: \"Secret Santa\"", tag: "Holiday Special", category: "Power Rangers", note: "Secret Santa gift-swap comedy that sparks the workshop's own annual elf exchange." },
 
       // Classic Cartoons, SpongeBob & YouTube (33–45)
-      { id: 33, track: 2, trackBadge: "Elf Breakroom", title: "SpongeBob SquarePants: \"Christmas Who?\"", tag: "S2E15", category: "Classic Cartoons", note: "Original Bikini Bottom Christmas special — workshop elves hum \"The Very First Christmas\" all afternoon." },
-      { id: 34, track: 2, trackBadge: "Elf Breakroom", title: "SpongeBob SquarePants: \"It's a SpongeBob Christmas!\"", tag: "S8E23", category: "Stop-Motion Special", note: "Stop-motion special where Plankton's jerktonium fruitcake fails to spoil holiday cheer." },
-      { id: 35, track: 2, trackBadge: "Elf Breakroom", title: "Fred on Christmas", tag: "YouTube Ep. 7", category: "YouTube Classic", note: "Original Fred YouTube Series Ep. 7 — Fred stays up late to catch Santa and gets a karaoke machine." },
-      { id: 36, track: 2, trackBadge: "Elf Breakroom", title: "The Fairly OddParents: \"Christmas Every Day!\"", tag: "Holiday Special", category: "Classic Cartoons", note: "Timmy wishes for Christmas every day — the elves laugh gratefully that Dec 24 only comes once a year." },
-      { id: 37, track: 2, trackBadge: "Elf Breakroom", title: "The Fairly OddParents: \"Merry Wishmas!\"", tag: "Holiday Special", category: "Classic Cartoons", note: "Wishmas adventure playing on the breakroom screen during the gift-wrapping shift." },
-      { id: 38, track: 2, trackBadge: "Elf Breakroom", title: "The Amazing World of Gumball: \"Christmas\"", tag: "Holiday Special", category: "Cartoon Network", note: "The Wattersons accidentally run over Santa and give him amnesia — a huge hit in the breakroom." },
-      { id: 39, track: 2, trackBadge: "Elf Breakroom", title: "The Wonderful World of Gumball: \"The Sheepmas\"", tag: "Revival Series", category: "Cartoon Network", note: "Newer revival series holiday special playing in the workshop while elves wrap gifts." },
-      { id: 40, track: 2, trackBadge: "Elf Breakroom", title: "Chowder: \"Hey, Hey It's Knishmas!\"", tag: "S2E5", category: "Cartoon Network", note: "Marzipan City's Knishmas kitchen chaos — Mrs. Claus's baking elves adore this episode." },
-      { id: 41, track: 2, trackBadge: "Elf Breakroom", title: "The Grim Adventures of Billy & Mandy: \"Billy & Mandy Save Christmas\"", tag: "S4E14", category: "Cartoon Network", note: "Wild North Pole rescue playing during the afternoon toy-painting break." },
-      { id: 42, track: 2, trackBadge: "Elf Breakroom", title: "Regular Show: \"The Christmas Special\"", tag: "Holiday Special", category: "Cartoon Network", note: "Mordecai, Rigby, and Santa race to stop a cursed gift box while elves sip hot cocoa." },
-      { id: 43, track: 2, trackBadge: "Elf Breakroom", title: "Ed, Edd n Eddy: \"Jingle Jingle Jangle\"", tag: "S5E23", category: "Cartoon Network", note: "Holiday special cul-de-sac antics playing near the sleigh-polishing bay." },
-      { id: 44, track: 2, trackBadge: "Elf Breakroom", title: "The Adventures of Jimmy Neutron, Boy Genius: \"Holly Jolly Jimmy\"", tag: "S2E8", category: "Classic Cartoons", note: "Jimmy tries to scientifically explain Santa — the Micro Mesh telemetry elves chuckle along." },
-      { id: 45, track: 2, trackBadge: "Elf Breakroom", title: "The Penguins of Madagascar: \"The All Nighter Before Christmas\"", tag: "S2E19", category: "Classic Cartoons", note: "Tactical holiday rescue playing in the background of the regional gift-sorting tables." },
+      { id: 33, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "SpongeBob SquarePants: \"Christmas Who?\"", tag: "S2E15", category: "Classic Cartoons", note: "Original Bikini Bottom Christmas special — workshop elves hum \"The Very First Christmas\" all afternoon." },
+      { id: 34, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "SpongeBob SquarePants: \"It's a SpongeBob Christmas!\"", tag: "S8E23", category: "Stop-Motion Special", note: "Stop-motion special where Plankton's jerktonium fruitcake fails to spoil holiday cheer." },
+      { id: 35, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Fred on Christmas", tag: "YouTube Ep. 7", category: "YouTube Classic", note: "Original Fred YouTube Series Ep. 7 — Fred stays up late to catch Santa and gets a karaoke machine." },
+      { id: 36, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "The Fairly OddParents: \"Christmas Every Day!\"", tag: "Holiday Special", category: "Classic Cartoons", note: "Timmy wishes for Christmas every day — the elves laugh gratefully that Dec 24 only comes once a year." },
+      { id: 37, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "The Fairly OddParents: \"Merry Wishmas!\"", tag: "Holiday Special", category: "Classic Cartoons", note: "Wishmas adventure playing on the breakroom screen during the gift-wrapping shift." },
+      { id: 38, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "The Amazing World of Gumball: \"Christmas\"", tag: "Holiday Special", category: "Cartoon Network", note: "The Wattersons accidentally run over Santa and give him amnesia — a huge hit in the breakroom." },
+      { id: 39, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "The Wonderful World of Gumball: \"The Sheepmas\"", tag: "Revival Series", category: "Cartoon Network", note: "Newer revival series holiday special playing in the workshop while elves wrap gifts." },
+      { id: 40, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Chowder: \"Hey, Hey It's Knishmas!\"", tag: "S2E5", category: "Cartoon Network", note: "Marzipan City's Knishmas kitchen chaos — Mrs. Claus's baking elves adore this episode." },
+      { id: 41, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "The Grim Adventures of Billy & Mandy: \"Billy & Mandy Save Christmas\"", tag: "S4E14", category: "Cartoon Network", note: "Wild North Pole rescue playing during the afternoon toy-painting break." },
+      { id: 42, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Regular Show: \"The Christmas Special\"", tag: "Holiday Special", category: "Cartoon Network", note: "Mordecai, Rigby, and Santa race to stop a cursed gift box while elves sip hot cocoa." },
+      { id: 43, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Ed, Edd n Eddy: \"Jingle Jingle Jangle\"", tag: "S5E23", category: "Cartoon Network", note: "Holiday special cul-de-sac antics playing near the sleigh-polishing bay." },
+      { id: 44, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "The Adventures of Jimmy Neutron, Boy Genius: \"Holly Jolly Jimmy\"", tag: "S2E8", category: "Classic Cartoons", note: "Jimmy tries to scientifically explain Santa — the Micro Mesh telemetry elves chuckle along." },
+      { id: 45, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "The Penguins of Madagascar: \"The All Nighter Before Christmas\"", tag: "S2E19", category: "Classic Cartoons", note: "Tactical holiday rescue playing in the background of the regional gift-sorting tables." },
 
       // Cartoon Network Cozy Favorites (46–49)
-      { id: 46, track: 2, trackBadge: "Elf Breakroom", title: "Foster's Home for Imaginary Friends: \"A Lost Claus\"", tag: "S3E10", category: "Cartoon Network", note: "Cozy debate over the many mall Santas while workshop elves enjoy gingerbread snacks." },
-      { id: 47, track: 2, trackBadge: "Elf Breakroom", title: "We Bare Bears: \"Christmas Parties\"", tag: "S2E22", category: "Cartoon Network", note: "Grizz, Panda, and Ice Bear juggle holiday parties during the elves' lunch break." },
-      { id: 48, track: 2, trackBadge: "Elf Breakroom", title: "We Bare Bears: \"Christmas Movies\"", tag: "S4E25", category: "Cartoon Network", note: "Baby Bears run a cozy video rental shop on Christmas Eve — an instant breakroom favorite." },
-      { id: 49, track: 2, trackBadge: "Elf Breakroom", title: "Adventure Time: \"Holly Jolly Secrets\" Parts 1 & 2", tag: "S3E19–20", category: "Cartoon Network", note: "Cozy sweater party in the Tree Fort while Arctic flurries drift past the workshop windows." },
+      { id: 46, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Foster's Home for Imaginary Friends: \"A Lost Claus\"", tag: "S3E10", category: "Cartoon Network", note: "Cozy debate over the many mall Santas while workshop elves enjoy gingerbread snacks." },
+      { id: 47, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "We Bare Bears: \"Christmas Parties\"", tag: "S2E22", category: "Cartoon Network", note: "Grizz, Panda, and Ice Bear juggle holiday parties during the elves' lunch break." },
+      { id: 48, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "We Bare Bears: \"Christmas Movies\"", tag: "S4E25", category: "Cartoon Network", note: "Baby Bears run a cozy video rental shop on Christmas Eve — an instant breakroom favorite." },
+      { id: 49, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Adventure Time: \"Holly Jolly Secrets\" Parts 1 & 2", tag: "S3E19–20", category: "Cartoon Network", note: "Cozy sweater party in the Tree Fort while Arctic flurries drift past the workshop windows." },
 
-      // Nick Jr. Cozy Holiday Specials (50–54)
-      { id: 50, track: 2, trackBadge: "Elf Breakroom", title: "Blue's Clues: \"Blue's Big Holiday\"", tag: "S3E19", category: "Nick Jr.", note: "Cozy clue-hunting holiday special playing softly during the morning wrapping break." },
-      { id: 51, track: 2, trackBadge: "Elf Breakroom", title: "Dora the Explorer: \"Dora's Christmas Carol Adventure\"", tag: "S5E17", category: "Nick Jr.", note: "Swiper learns the true spirit of Christmas — scheduled for exactly 3 special airings this season.", exactSeasonCap: 3 },
-      { id: 52, track: 2, trackBadge: "Elf Breakroom", title: "PAW Patrol: \"Pups Save Christmas\"", tag: "S1E11", category: "Nick Jr.", note: "Ryder and the pups rescue Santa's sleigh — scheduled for exactly 2 special airings this season.", exactSeasonCap: 2 },
-      { id: 53, track: 2, trackBadge: "Elf Breakroom", title: "Bubble Guppies: \"Happy Holidays, Mr. Grumpfish!\"", tag: "S2E2", category: "Nick Jr.", note: "Snowy holiday cheer in Bubbletucky — scheduled for exactly 2 special airings this season.", exactSeasonCap: 2 },
-      { id: 54, track: 2, trackBadge: "Elf Breakroom", title: "The Backyardigans: \"The Action Elves Save Christmas Eve\"", tag: "S4E12", category: "Nick Jr.", note: "Workshop elves cheer on fellow Action Elves during a daring gift-sack rescue." },
+      // JUNIOR ELVES / LITTLE ELVES SCREENING ROOM — BLUE'S CLUES, NICK JR. & PBS KIDS (50–59)
+      { id: 50, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Blue's Clues: \"Blue's Big Holiday\"", tag: "S3E10 · 1999", category: "Blue's Clues", audienceTag: "Junior Elves", note: "Season 3, Episode 10 (1999), hosted by Steve — cozy clue-hunting holiday special playing in the Junior Elves Screening Room." },
+      { id: 51, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Dora the Explorer: \"Dora's Christmas Carol Adventure\"", tag: "S5 Special", category: "Nick Jr. & Preschool", audienceTag: "Junior Elves", note: "Season 5 special where Swiper learns the true spirit of Christmas — scheduled for exactly 3 special airings this season.", exactSeasonCap: 3 },
+      { id: 52, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "PAW Patrol: \"Pups Save Christmas\"", tag: "S1E11", category: "Nick Jr. & Preschool", audienceTag: "Junior Elves", note: "Ryder and the pups rescue Santa's sleigh — scheduled for exactly 2 special airings this season.", exactSeasonCap: 2 },
+      { id: 53, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Bubble Guppies: \"Happy Holidays, Mr. Grumpfish!\"", tag: "S2E2", category: "Nick Jr. & Preschool", audienceTag: "Junior Elves", note: "Snowy holiday cheer in Bubbletucky — scheduled for exactly 2 special airings this season.", exactSeasonCap: 2 },
+      { id: 54, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "The Backyardigans: \"The Action Elves Save Christmas Eve\"", tag: "S4E12", category: "Nick Jr. & Preschool", audienceTag: "Junior Elves", note: "Little elves cheer on fellow Action Elves during a daring gift-sack rescue." },
 
-      // PBS Kids Winter & Holiday Classics (55–59)
-      { id: 55, track: 2, trackBadge: "Elf Breakroom", title: "Arthur: \"Arthur's Perfect Christmas\"", tag: "2000 Special", category: "PBS Kids", note: "Hour-long Elwood City special celebrating Christmas, Hanukkah, Kwanzaa, and Baxter Day." },
-      { id: 56, track: 2, trackBadge: "Elf Breakroom", title: "Curious George: \"Curious George: A Very Monkey Christmas\"", tag: "2009 Special", category: "PBS Kids", note: "George hunts for the perfect gift while the woodshop elves sand rocking horses." },
-      { id: 57, track: 2, trackBadge: "Elf Breakroom", title: "Daniel Tiger's Neighborhood: \"Snowflake Day!\"", tag: "S1E33", category: "PBS Kids", note: "Gentle Snowflake Day celebration playing during the afternoon peppermint cocoa break." },
-      { id: 58, track: 2, trackBadge: "Elf Breakroom", title: "The Cat in the Hat Knows a Lot About Christmas!", tag: "2012 Special", category: "PBS Kids", note: "Reindeer-flying journey around the globe that the stable elves love watching together." },
-      { id: 59, track: 2, trackBadge: "Elf Breakroom", title: "Wild Kratts: \"A Creature Christmas\"", tag: "S4E6", category: "PBS Kids", note: "The Kratt brothers rescue baby animals on Christmas — a favorite in the reindeer barn breakroom." },
+      // PBS Kids Winter & Holiday Classics (55–59 — Junior Elves)
+      { id: 55, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Arthur: \"Arthur's Perfect Christmas\"", tag: "2000 Special", category: "PBS Kids", audienceTag: "Junior Elves", note: "Beloved 2000 Elwood City special celebrating Christmas, Hanukkah, Kwanzaa, and Baxter Day in the Junior Elves lounge." },
+      { id: 56, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Curious George: \"Curious George: A Very Monkey Christmas\"", tag: "2009 Special", category: "PBS Kids", audienceTag: "Junior Elves", note: "George hunts for the perfect gift while the little elves practice tying holiday bows." },
+      { id: 57, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Daniel Tiger's Neighborhood: \"Snowflake Day!\"", tag: "S1E33", category: "PBS Kids", audienceTag: "Junior Elves", note: "Gentle Snowflake Day celebration playing during the little elves' peppermint cocoa break." },
+      { id: 58, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "The Cat in the Hat Knows a Lot About Christmas!", tag: "2012 Special", category: "PBS Kids", audienceTag: "Junior Elves", note: "Reindeer-flying journey around the globe that the younger elves love watching together." },
+      { id: 59, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Wild Kratts: \"A Creature Christmas\"", tag: "S4E6", category: "PBS Kids", audienceTag: "Junior Elves", note: "The Kratt brothers rescue baby animals on Christmas — a favorite in the Junior Elves Screening Room." },
 
       // TRACK 3: SPECIAL REFLECTIONS — THE CHOSEN (60–63)
       {
@@ -2923,7 +3030,49 @@
         id: 63, track: 3, trackBadge: "Special Reflection", title: "The Chosen: The Three Kings", tag: "2026", category: "The Chosen",
         note: "The newest chapter following the Magi, Simeon, Anna, and King Herod. Santa's reminder: Jesus is the reason for the season.",
         santaMessage: "Special Message from Santa: We're taking a quiet moment with The Chosen: The Three Kings (2026). Even here at the workshop, we never forget that Jesus is the reason for the season."
-      }
+      },
+
+      // EXPANDED MAIN BREAKROOM & JUNIOR ELVES HOLIDAY ROTATION (64–95) — CHRISTMAS-FIRST FOCUS
+      { id: 64, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Clarence: \"Merry Moochmas\"", tag: "Holiday Ep.", category: "Cartoon Network", note: "Mary Tyler Moore Show-style holiday nod as Clarence tries to bring snowy Christmas spirit to Aberdale." },
+      { id: 65, track: 2, feeds: ["main", "junior"], trackBadge: "Main + Junior Elves", title: "Rugrats: \"The Santa Experience\"", tag: "S2E14", category: "Nickelodeon", audienceTag: "Main & Junior Elves", note: "Classic Season 2, Episode 14 cabin Christmas where Angelica tries to stay off the Naughty List — tagged for both the Main Breakroom and Junior Elves Screening Room." },
+      { id: 66, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "All Grown Up!: \"The Finster Who Stole Christmas\"", tag: "S2", category: "Nickelodeon", note: "Season 2 holiday special where Chuckie accidentally swaps a very important Christmas tree." },
+      { id: 67, track: 2, feeds: ["junior"], trackBadge: "Junior Elves · 50m", title: "Franklin: \"Franklin's Magic Christmas\"", tag: "50-Min Movie", category: "Nick Jr. & Preschool", audienceTag: "Junior Elves · 50m Movie", durationMins: 50, note: "50-minute holiday movie specially scheduled in the Junior Elves Screening Room for the younger elves not yet working on the workshop floor." },
+      { id: 68, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Franklin: \"Franklin's Christmas Gift\"", tag: "Holiday Ep.", category: "Nick Jr. & Preschool", audienceTag: "Junior Elves", note: "Standard-length regular holiday episode in the Junior Elves Screening Room as Franklin picks out a gift for the toy drive." },
+      { id: 69, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Wow! Wow! Wubbzy!: \"A Great and Grumpy Holiday / The Super Special Gift\"", tag: "S2E13", category: "Nick Jr. & Preschool", audienceTag: "Junior Elves", note: "Season 2, Episode 13 Christmas double special full of Wuzzleburg holiday cheer for the younger elves." },
+      { id: 70, track: 2, feeds: ["junior"], trackBadge: "Junior · Winter", title: "Wow! Wow! Wubbzy!: \"O Figgity Fig Tree\"", tag: "S1 · Winter", category: "Nick Jr. & Preschool", audienceTag: "Junior Elves", winterTheme: true, note: "Season 1 winter-themed decorating episode — occasional winter break in the Junior Elves Screening Room." },
+      { id: 71, track: 2, feeds: ["junior"], trackBadge: "Junior · Low Priority", title: "Wow! Wow! Wubbzy!: \"Snow Day\"", tag: "Winter Ep.", category: "Nick Jr. & Preschool", audienceTag: "Junior Elves", winterTheme: true, lowPriority: true, note: "Winter-themed snow-day episode — scheduled at lower priority so Christmas episodes stay front and center." },
+      { id: 72, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Wonder Pets!: \"Save the Reindeer!\"", tag: "S1 · Dec 8, 2006", category: "Nick Jr. & Preschool", audienceTag: "Junior Elves", note: "Season 1 Christmas rescue (aired Dec 8, 2006) — a huge favorite for little elves visiting the reindeer barn." },
+      { id: 73, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Wonder Pets!: \"Save the Nutcracker!\"", tag: "Mouse King Ep.", category: "Nick Jr. & Preschool", audienceTag: "Junior Elves", note: "Musical holiday rescue as Linny, Tuck, and Ming-Ming face the Mouse King in the Junior Elves Screening Room." },
+      { id: 74, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "CatDog: \"A Very CatDog Christmas\"", tag: "Holiday Special", category: "Nickelodeon", note: "CatDog discovers the true heart of Christmas giving after holiday greed takes over Nearburg." },
+      { id: 75, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Aaahh!!! Real Monsters: \"Gone Shoppin'\"", tag: "Holiday Ep.", category: "Nickelodeon", note: "Ickis, Oblina, and Krumm brave holiday department-store crowds while elves wrap gift boxes." },
+      { id: 76, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "ChalkZone: \"When Santas Collide\"", tag: "S3E15 / Ep. 8", category: "Nickelodeon", note: "Season 3, Episode 15 (also listed as Episode 8 on Apple TV) — Rudy's magic chalk brings holiday Santas together." },
+      { id: 77, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Fanboy & Chum Chum: \"A Very Brrry-Icemas\"", tag: "S2E17", category: "Nickelodeon", note: "Season 2, Episode 17 snowy Icemas chaos keeping the late toy-finishing shift laughing." },
+      { id: 78, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "iCarly: \"iChristmas\"", tag: "Holiday Special", category: "Nickelodeon Live", note: "Spencer's wild magnetic Christmas tree sparks a classic holiday alternate-reality twist." },
+      { id: 79, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Victorious: \"A Christmas Tori\"", tag: "Holiday Special", category: "Nickelodeon Live", note: "Hollywood Arts Secret Santa musical challenge playing during the elves' cocoa break." },
+      { id: 80, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Codename: Kids Next Door: \"Operation: N.A.U.G.H.T.Y.\"", tag: "Holiday Special", category: "Cartoon Network", note: "Sector V teams up to protect Santa's top-secret holiday gear from the Delightful Children." },
+      { id: 81, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "The Powerpuff Girls (1998): \"'Twas the Fight Before Christmas\"", tag: "1998 Special", category: "Cartoon Network", note: "Blossom, Bubbles, and Buttercup race to stop Princess Morbucks from hijacking Santa's Nice List." },
+      { id: 82, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Courage the Cowardly Dog: \"The Nutcracker\"", tag: "Holiday Ep.", category: "Cartoon Network", note: "Classic Nutcracker holiday caper in Nowhere keeping the overnight wrapping shift smiling." },
+      { id: 83, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Dexter's Laboratory: \"Dexter vs. Santa's Claws\"", tag: "Holiday Special", category: "Cartoon Network", note: "Dexter sets out to prove Santa isn't real — the Micro Mesh telemetry elves chuckle every time." },
+      { id: 84, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Johnny Bravo: \"A Johnny Bravo Christmas\"", tag: "Holiday Special", category: "Cartoon Network", note: "Johnny stows away for the North Pole to deliver his wish list in person before Christmas Eve." },
+      { id: 85, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Ben 10: \"Merry Christmas\"", tag: "Holiday Ep.", category: "Cartoon Network", note: "Ben, Gwen, and Grandpa Max stumble into a year-round Christmas village in the middle of the desert." },
+      { id: 86, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Uncle Grandpa: \"Secret Santa\"", tag: "Holiday Special", category: "Cartoon Network", note: "Uncle Grandpa and Santa Claus join forces after a hilarious sleigh-prep mix-up." },
+      { id: 87, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Camp Lazlo: \"Kamp Kringle\"", tag: "Holiday Special", category: "Cartoon Network", note: "Santa takes a quick vacation at Camp Kidney while the Bean Scouts rally to save Christmas." },
+      { id: 88, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Rocko's Modern Life: \"Rocko's Modern Christmas\"", tag: "Holiday Special", category: "Nickelodeon", note: "Classic 90s O-Town Christmas Eve party with Rocko, Heffer, and the Elf-friendly snowstorm." },
+      { id: 89, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Hey Arnold!: \"Arnold's Christmas\"", tag: "Holiday Special", category: "Nickelodeon", note: "Heartfelt holiday classic where Arnold and Helga help reunite Mr. Hyunh with his daughter." },
+      { id: 90, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Invader Zim: \"The Most Horrible X-Mas Ever\"", tag: "Holiday Special", category: "Nickelodeon", note: "Zim builds an over-the-top mechanical Santa suit in a classic holiday sci-fi comedy." },
+      { id: 91, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Danny Phantom: \"The Fright Before Christmas\"", tag: "Holiday Special", category: "Nickelodeon", note: "Rhyming Ghost Zone holiday truce reminding Danny why Christmas warmth beats winter blues." },
+      { id: 92, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "My Life as a Teenage Robot: \"A Robot for All Seasons\"", tag: "Holiday Special", category: "Nickelodeon", note: "Jenny protects holiday traditions across Tremorton while the robotics elves polish toy gears." },
+      { id: 93, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "As Told by Ginger: \"An Even Steven Holiday Special\"", tag: "Holiday Special", category: "Nickelodeon", note: "Cozy holiday episode celebrating family traditions during the December rush." },
+      { id: 94, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Doug: \"Doug's Christmas Story\"", tag: "Holiday Special", category: "Nickelodeon", note: "Classic Bluffington holiday special where Doug stands up for Porkchop before Christmas." },
+      { id: 95, track: 2, feeds: ["main"], trackBadge: "Main Breakroom", title: "Big Time Rush: \"Big Time Christmas\"", tag: "Holiday Special", category: "Nickelodeon Live", note: "Snowy holiday music special playing on the Main Breakroom speakers during gift-crate loading." },
+
+      // JUNIOR ELVES / LITTLE ELVES SCREENING ROOM ADDITIONS (96–101)
+      { id: 96, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Blue's Clues: \"Blue's First Holiday\"", tag: "S5E32 · 2003", category: "Blue's Clues", audienceTag: "Junior Elves", note: "Season 5, Episode 32 (2003), hosted by Joe — cozy flashback to Blue's very first winter holiday in the Junior Elves Screening Room." },
+      { id: 97, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Blue's Clues & You!: \"Blue's Night Before Christmas\"", tag: "S2E6 · 2020", category: "Blue's Clues", audienceTag: "Junior Elves", note: "Season 2, Episode 6 (2020), hosted by Josh with Steve & Joe — special three-host Christmas Eve reunion for the little elves." },
+      { id: 98, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Blue's Clues & You!: \"A Blue Christmas with You!\"", tag: "S4E2 · 2022", category: "Blue's Clues", audienceTag: "Junior Elves", note: "Season 4, Episode 2 (2022), hosted by Josh — musical Christmas celebration with Lola and family in the Junior Elves lounge." },
+      { id: 99, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Sesame Street: \"Elmo Saves Christmas\"", tag: "1996 Special", category: "Sesame Street", audienceTag: "Junior Elves", note: "1996 Sesame Street holiday special where Elmo rescues Santa and discovers why Christmas is special once a year." },
+      { id: 100, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Sesame Street: \"Elmo's Christmas Countdown\"", tag: "2007 Special", category: "Sesame Street", audienceTag: "Junior Elves", note: "2007 musical holiday countdown as Elmo, Abby, and Stiller the Elf help restore the Christmas Counter-Downer." },
+      { id: 101, track: 2, feeds: ["junior"], trackBadge: "Junior Elves", title: "Dora the Explorer: \"A Present for Santa\"", tag: "S2E15", category: "Nick Jr. & Preschool", audienceTag: "Junior Elves", note: "Season 2, Episode 15 — Dora and Boots trek all the way to the North Pole to bring Santa a surprise Christmas gift." }
     ];
 
     const SCREENING_BY_ID = Object.fromEntries(SCREENING_CATALOG.map(item => [item.id, item]));
@@ -2951,12 +3100,68 @@
       return copy;
     }
 
+    function formatMinsTo12h(totalMins) {
+      const m = ((totalMins % 1440) + 1440) % 1440;
+      const h24 = Math.floor(m / 60);
+      const min = m % 60;
+      const ampm = h24 >= 12 ? "PM" : "AM";
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${String(min).padStart(2, "0")} ${ampm}`;
+    }
+
+    function getBreakroomShiftInfo(startMins) {
+      if (startMins < 360)  return { shiftLabel: "Overnight Toy Shift",   activity: "polishing sleigh bells and stocking overnight toy bins" };
+      if (startMins < 540)  return { shiftLabel: "Early Morning Prep",    activity: "warming up the toy benches with hot cocoa" };
+      if (startMins < 720)  return { shiftLabel: "Morning Workshop",      activity: "painting wooden trains and sorting wish lists" };
+      if (startMins < 900)  return { shiftLabel: "Midday Lunch Shift",    activity: "sharing lunch and wrapping holiday gifts" };
+      if (startMins < 1080) return { shiftLabel: "Afternoon Assembly",    activity: "building toys and tying satin ribbons" };
+      if (startMins < 1260) return { shiftLabel: "Evening Breakroom",     activity: "unwinding in the elf lounge after dinner" };
+      return { shiftLabel: "Late-Night Bakery Shift", activity: "frosting gingerbread cookies and prepping morning crates" };
+    }
+
+    function getJuniorRoomShiftInfo(startMins) {
+      if (startMins < 360)  return { shiftLabel: "Starlight Cozy Lounge",  activity: "watching quiet snow-night classics in flannel pajamas" };
+      if (startMins < 540)  return { shiftLabel: "Cocoa & Cartoon Morning", activity: "sipping warm marshmallows before little-elf storytime" };
+      if (startMins < 720)  return { shiftLabel: "Morning Playroom",       activity: "coloring wish-list cards and building pillow forts" };
+      if (startMins < 900)  return { shiftLabel: "Midday Matinee",         activity: "sharing gingerbread snacks in the Junior Elves lounge" };
+      if (startMins < 1080) return { shiftLabel: "Afternoon Storytime",    activity: "practicing candy-cane crafts and singing carols" };
+      if (startMins < 1260) return { shiftLabel: "Evening Pajama Screen",  activity: "winding down with cozy holiday specials before bedtime" };
+      return { shiftLabel: "Late-Night Snow Lounge", activity: "keeping gentle holiday specials on for night-owl little elves" };
+    }
+
+    function dedupeNearby(arr) {
+      for (let i = 1; i < arr.length; i++) {
+        if (arr[i] === arr[i - 1] || (i >= 2 && arr[i] === arr[i - 2])) {
+          for (let k = i + 2; k < arr.length; k++) {
+            const cand = arr[k];
+            if (
+              cand !== arr[i - 1] &&
+              (i < 2 || cand !== arr[i - 2]) &&
+              cand !== arr[i + 1] &&
+              arr[i] !== arr[k - 1] &&
+              (k + 1 >= arr.length || arr[i] !== arr[k + 1])
+            ) {
+              [arr[i], arr[k]] = [arr[k], arr[i]];
+              break;
+            }
+          }
+        }
+      }
+      return arr;
+    }
+
+    const QUIET_NIGHT_ACTIVITIES = [
+      "Sipping peppermint cocoa and reading newly arrived children's letters by the hearth — no movie tonight.",
+      "Baking cinnamon gingerbread together and wrapping special ribbon spools before turning in early.",
+      "Playing a cozy round of cribbage by the fireplace — taking a quiet night off from movies before bed.",
+      "Reviewing the reindeer harness notes and listening to the Arctic wind outside the cabin before turning in."
+    ];
+
     function buildDeterministicSeasonScreeningSchedule() {
       const dateKeys = buildSeasonDateKeys2026(); // 54 days: 2026-11-01 .. 2026-12-24
-      const rng = createSeededRng("northpole-screening-2026-season-v1");
+      const rng = createSeededRng("northpole-screening-2026-dual-24x7-v4");
 
-      // Track 3 (The Chosen): Plays LESS often than Tracks 1 & 2 — 8 Sunday/special reflection evenings
-      // (2 airings per title across Nov 1 - Dec 24, including Sunday Dec 20)
+      // Track 3 (The Chosen): 8 Sunday/special reflection evenings — NEVER overlaps any Track 1 movie
       const reflectionDates = [
         "2026-11-01", "2026-11-08", "2026-11-15", "2026-11-22",
         "2026-11-29", "2026-12-06", "2026-12-13", "2026-12-20"
@@ -2965,58 +3170,99 @@
       const reflectionByDate = {};
       reflectionDates.forEach((dk, idx) => { reflectionByDate[dk] = reflectionIds[idx]; });
 
-      // Track 1 (20 Movies): Fill all 44 non-reflection, non-Dec-23, non-Dec-24 movie nights
-      // Every Track 1 movie guaranteed >= 2 airings across the season
-      const movieDates = dateKeys.filter(dk => !reflectionByDate[dk] && dk !== "2026-12-23" && dk !== "2026-12-24");
-      const track1Ids = SCREENING_CATALOG.filter(x => x.track === 1).map(x => x.id);
+      // Track 1 (20 Movies): Santa & Mrs. Claus watch a before-bed movie on 32 nights, with 12 cozy quiet nights off
+      const openEveningDates = dateKeys.filter(dk => !reflectionByDate[dk] && dk !== "2026-12-23" && dk !== "2026-12-24");
+      const quietNightSet = new Set();
+      for (let i = 0; i < 12; i++) {
+        const pickIdx = Math.min(openEveningDates.length - 1, Math.floor((i + 0.5) * (openEveningDates.length / 12)));
+        quietNightSet.add(openEveningDates[pickIdx]);
+      }
+
+      const movieDates = openEveningDates.filter(dk => !quietNightSet.has(dk)); // 32 movie nights
+      const track1Ids = SCREENING_CATALOG.filter(x => x.track === 1).map(x => x.id); // 20 movies
       const track1Pool = [
         ...seededShuffle(track1Ids, rng),
-        ...seededShuffle(track1Ids, rng),
-        ...seededShuffle(track1Ids, rng).slice(0, Math.max(0, movieDates.length - track1Ids.length * 2))
+        ...seededShuffle(track1Ids, rng).slice(0, Math.max(0, movieDates.length - track1Ids.length))
       ].slice(0, movieDates.length);
       const movieByDate = {};
       movieDates.forEach((dk, idx) => { movieByDate[dk] = track1Pool[idx]; });
 
-      // Track 2 (39 Elf Workshop TV Breaks): 2 breaks per day = 108 total season slots
-      // Enforces EXACT mention counts:
-      //   PAW Patrol (#52): EXACTLY 2
-      //   Bubble Guppies (#53): EXACTLY 2
-      //   Dora the Explorer (#51): EXACTLY 3
-      //   All other 36 Track 2 shows (including Blue's Clues #50): >= 1 (specifically 2-3 each)
-      const totalTrack2Slots = dateKeys.length * 2; // 108
-      const exactCaps = { 52: 2, 53: 2, 51: 3 };
-      const flexibleTrack2Ids = SCREENING_CATALOG
-        .filter(x => x.track === 2 && !exactCaps[x.id])
-        .map(x => x.id); // 36 titles
+      // FEED 1 — MAIN ELF BREAKROOM (54 workshop crew titles, 24/7 contiguous 30-min blocks, ZERO GAPS)
+      const mainCoreIds = SCREENING_CATALOG
+        .filter(x => x.feeds && x.feeds.includes("main"))
+        .map(x => x.id); // 54 shows (includes Rugrats #65 dual-tagged for both feeds)
 
-      const track2Bag = [];
-      Object.entries(exactCaps).forEach(([idStr, count]) => {
-        for (let c = 0; c < count; c++) track2Bag.push(Number(idStr));
+      const mainDaySlotSpecs = dateKeys.map(() => {
+        const slots = [];
+        for (let cursor = 0; cursor < 1440; cursor += 30) {
+          slots.push({ startMins: cursor, endMins: cursor + 30, fixedId: null, isPreschoolMovie: false });
+        }
+        return slots;
       });
-      // Every flexible title gets at least 2 slots (36 * 2 = 72)
-      const flexPass1 = seededShuffle(flexibleTrack2Ids, rng);
-      const flexPass2 = seededShuffle(flexibleTrack2Ids, rng);
-      track2Bag.push(...flexPass1, ...flexPass2);
-      // Fill remaining slots (108 - 7 - 72 = 29) from flexible titles only (never touching capped titles)
-      const remainingSlots = totalTrack2Slots - track2Bag.length;
-      const flexExtra = seededShuffle(flexibleTrack2Ids, rng).slice(0, remainingSlots);
-      track2Bag.push(...flexExtra);
 
-      // Shuffle all 108 slots deterministically and guarantee lunch !== afternoon on every single day
-      const shuffledT2 = seededShuffle(track2Bag, rng);
-      for (let d = 0; d < dateKeys.length; d++) {
-        const aIdx = d * 2;
-        const bIdx = d * 2 + 1;
-        if (shuffledT2[aIdx] === shuffledT2[bIdx]) {
-          for (let k = 0; k < shuffledT2.length; k++) {
-            const partner = k % 2 === 0 ? k + 1 : k - 1;
-            if (shuffledT2[k] !== shuffledT2[aIdx] && shuffledT2[partner] !== shuffledT2[bIdx]) {
-              [shuffledT2[bIdx], shuffledT2[k]] = [shuffledT2[k], shuffledT2[bIdx]];
-              break;
-            }
+      const totalMainSlots = mainDaySlotSpecs.reduce((sum, slots) => sum + slots.length, 0); // 2,592 slots
+      const mainBag = [];
+      const mainPasses = Math.floor(totalMainSlots / mainCoreIds.length);
+      const mainExtra = totalMainSlots % mainCoreIds.length;
+      for (let p = 0; p < mainPasses; p++) {
+        mainBag.push(...seededShuffle(mainCoreIds, rng));
+      }
+      if (mainExtra > 0) mainBag.push(...seededShuffle(mainCoreIds, rng).slice(0, mainExtra));
+      const shuffledMain = dedupeNearby(seededShuffle(mainBag, rng));
+
+      // FEED 2 — JUNIOR ELVES / LITTLE ELVES SCREENING ROOM (25 family & preschool titles, 24/7, ZERO GAPS)
+      //   - Franklin's Magic Christmas (#67, 50-min movie): 8 daytime 50-min screenings (+ 40-min companion slot = 90 mins)
+      //   - Exact seasonal caps preserved: PAW Patrol (#52) = 2, Bubble Guppies (#53) = 2, Dora (#51) = 3
+      //   - Winter-only episodes stay lower priority: Wubbzy "Snow Day" (#71) = 4, "O Figgity Fig Tree" (#70) = 6
+      //   - Remaining 19 core Christmas Junior Elves titles carry the main 24/7 Junior Elves feed (~134 airings each)
+      const franklinMovieDayIndices = new Set([2, 9, 16, 23, 30, 37, 44, 50]); // 8 daytime 50-min screenings
+      const juniorDaySlotSpecs = dateKeys.map((dk, dayIdx) => {
+        const slots = [];
+        const hasFranklinMovie = franklinMovieDayIndices.has(dayIdx);
+        const franklinStart = (dayIdx % 2 === 0) ? 600 : 780; // 10:00 AM or 1:00 PM AKST
+        let cursor = 0;
+        while (cursor < 1440) {
+          if (hasFranklinMovie && cursor === franklinStart) {
+            slots.push({ startMins: cursor, endMins: cursor + 50, fixedId: 67, isPreschoolMovie: true });
+            cursor += 50;
+            slots.push({ startMins: cursor, endMins: cursor + 40, fixedId: null, isPreschoolMovie: false });
+            cursor += 40;
+          } else {
+            slots.push({ startMins: cursor, endMins: cursor + 30, fixedId: null, isPreschoolMovie: false });
+            cursor += 30;
           }
         }
+        return slots;
+      });
+
+      const totalJuniorFlexibleSlots = juniorDaySlotSpecs.reduce(
+        (sum, slots) => sum + slots.filter(s => s.fixedId === null).length,
+        0
+      ); // 2,576 flexible slots across 54 days
+
+      const juniorFixedCounts = {
+        52: 2, // PAW Patrol: exact 2
+        53: 2, // Bubble Guppies: exact 2
+        51: 3, // Dora's Christmas Carol Adventure: exact 3
+        71: 4, // Wubbzy "Snow Day": lower-priority winter episode
+        70: 6  // Wubbzy "O Figgity Fig Tree": winter-themed
+      };
+      const juniorCoreIds = SCREENING_CATALOG
+        .filter(x => x.feeds && x.feeds.includes("junior") && x.id !== 67 && !juniorFixedCounts[x.id])
+        .map(x => x.id); // 19 core Christmas Junior Elves titles
+
+      const juniorBag = [];
+      Object.entries(juniorFixedCounts).forEach(([idStr, count]) => {
+        for (let c = 0; c < count; c++) juniorBag.push(Number(idStr));
+      });
+      const remainingJunior = totalJuniorFlexibleSlots - juniorBag.length;
+      const juniorPasses = Math.floor(remainingJunior / juniorCoreIds.length);
+      const juniorExtra = remainingJunior % juniorCoreIds.length;
+      for (let p = 0; p < juniorPasses; p++) {
+        juniorBag.push(...seededShuffle(juniorCoreIds, rng));
       }
+      if (juniorExtra > 0) juniorBag.push(...seededShuffle(juniorCoreIds, rng).slice(0, juniorExtra));
+      const shuffledJunior = dedupeNearby(seededShuffle(juniorBag, rng));
 
       const byDate = {};
       const seasonCounts = {};
@@ -3026,18 +3272,16 @@
         seasonDatesById[item.id] = [];
       });
 
+      let mainCursor = 0;
+      let juniorCursor = 0;
       dateKeys.forEach((dk, idx) => {
-        const lunchId = shuffledT2[idx * 2];
-        const afternoonId = shuffledT2[idx * 2 + 1];
-        seasonCounts[lunchId]++;
-        seasonCounts[afternoonId]++;
-        seasonDatesById[lunchId].push(`${dk.slice(5)} (12:00 PM)`);
-        seasonDatesById[afternoonId].push(`${dk.slice(5)} (3:00 PM)`);
-
         let eveningType = "movie";
         let eveningId = null;
-        let eveningStartMins = 1170; // 7:30 PM AKST default
-        let eveningTimeLabel = "7:30 PM";
+        let eveningStartMins = 1200; // 8:00 PM AKST before-bed default
+        let eveningEndMins = 1315;
+        let eveningTimeLabel = "8:00 PM";
+        let eveningEndLabel = "9:55 PM";
+        let quietNote = "";
 
         if (dk === "2026-12-23") {
           eveningType = "bedtime_skip";
@@ -3046,30 +3290,95 @@
         } else if (reflectionByDate[dk]) {
           eveningType = "reflection";
           eveningId = reflectionByDate[dk];
-          eveningStartMins = 1155; // 7:15 PM AKST quiet evening reflection
+          eveningStartMins = 1155; // 7:15 PM – 8:50 PM AKST quiet evening reflection (never overlaps Track 1 movies)
+          eveningEndMins = 1250;
           eveningTimeLabel = "7:15 PM";
+          eveningEndLabel = "8:50 PM";
           seasonCounts[eveningId]++;
-          seasonDatesById[eveningId].push(`${dk.slice(5)} (7:15 PM)`);
+          seasonDatesById[eveningId].push(`${dk.slice(5)} (${eveningTimeLabel})`);
+        } else if (quietNightSet.has(dk)) {
+          eveningType = "quiet_night";
+          quietNote = QUIET_NIGHT_ACTIVITIES[idx % QUIET_NIGHT_ACTIVITIES.length];
         } else {
           eveningType = "movie";
           eveningId = movieByDate[dk];
-          const use8pm = (idx % 2 === 1);
-          eveningStartMins = use8pm ? 1200 : 1170;
-          eveningTimeLabel = use8pm ? "8:00 PM" : "7:30 PM";
+          const use830 = (idx % 2 === 1);
+          eveningStartMins = use830 ? 1230 : 1200;
+          eveningEndMins = eveningStartMins + 115;
+          eveningTimeLabel = use830 ? "8:30 PM" : "8:00 PM";
+          eveningEndLabel = use830 ? "10:25 PM" : "9:55 PM";
           seasonCounts[eveningId]++;
           seasonDatesById[eveningId].push(`${dk.slice(5)} (${eveningTimeLabel})`);
         }
 
+        // Build contiguous 24-hour Main Elf Breakroom slots (00:00 – 24:00 AKST, ZERO GAPS)
+        const mainTvSlots = mainDaySlotSpecs[idx].map(spec => {
+          const showId = shuffledMain[mainCursor++];
+          const item = SCREENING_BY_ID[showId];
+          const shiftInfo = getBreakroomShiftInfo(spec.startMins);
+          const timeLabel = formatMinsTo12h(spec.startMins);
+          const endLabel = formatMinsTo12h(spec.endMins);
+          seasonCounts[showId]++;
+          if (seasonDatesById[showId].length < 8) {
+            seasonDatesById[showId].push(`${dk.slice(5)} (${timeLabel})`);
+          }
+          return {
+            feed: "main",
+            startMins: spec.startMins,
+            endMins: spec.endMins,
+            timeLabel,
+            endLabel,
+            shiftLabel: shiftInfo.shiftLabel,
+            activity: shiftInfo.activity,
+            isPreschoolMovie: false,
+            item
+          };
+        });
+
+        // Build contiguous 24-hour Junior Elves Screening Room slots (00:00 – 24:00 AKST, ZERO GAPS)
+        const juniorTvSlots = juniorDaySlotSpecs[idx].map(spec => {
+          const showId = spec.fixedId !== null ? spec.fixedId : shuffledJunior[juniorCursor++];
+          const item = SCREENING_BY_ID[showId];
+          const shiftInfo = spec.isPreschoolMovie
+            ? { shiftLabel: "Junior Elves · 50m Movie Matinee", activity: "gathering the younger elves for Franklin's 50-minute holiday movie" }
+            : getJuniorRoomShiftInfo(spec.startMins);
+          const timeLabel = formatMinsTo12h(spec.startMins);
+          const endLabel = formatMinsTo12h(spec.endMins);
+          seasonCounts[showId]++;
+          if (seasonDatesById[showId].length < 8) {
+            seasonDatesById[showId].push(`${dk.slice(5)} (${timeLabel})`);
+          }
+          return {
+            feed: "junior",
+            startMins: spec.startMins,
+            endMins: spec.endMins,
+            timeLabel,
+            endLabel,
+            shiftLabel: shiftInfo.shiftLabel,
+            activity: shiftInfo.activity,
+            isPreschoolMovie: spec.isPreschoolMovie,
+            item
+          };
+        });
+
+        const lunchSlot = mainTvSlots.find(s => s.startMins <= 720 && s.endMins > 720) || mainTvSlots[0];
+        const afternoonSlot = mainTvSlots.find(s => s.startMins <= 900 && s.endMins > 900) || mainTvSlots[1];
+
         byDate[dk] = {
           dateKey: dk,
           dayIdx: idx,
-          lunchShow: SCREENING_BY_ID[lunchId],
-          afternoonShow: SCREENING_BY_ID[afternoonId],
+          tvSlots: mainTvSlots,
+          mainTvSlots,
+          juniorTvSlots,
+          lunchShow: lunchSlot.item,
+          afternoonShow: afternoonSlot.item,
           eveningType,
           eveningItem: eveningId ? SCREENING_BY_ID[eveningId] : null,
           eveningStartMins,
-          eveningEndMins: eveningStartMins + 115,
-          eveningTimeLabel
+          eveningEndMins,
+          eveningTimeLabel,
+          eveningEndLabel,
+          quietNote
         };
       });
 
@@ -3080,25 +3389,24 @@
 
     function getScreeningForDateKey(dateKey) {
       if (SEASON_SCREENING.byDate[dateKey]) return SEASON_SCREENING.byDate[dateKey];
-      // Deterministic fallback for dates outside Nov 1 – Dec 24 so every day maps cleanly
       const idx = hashStringToSeed(`screening-fallback-${dateKey}`) % SEASON_SCREENING.dateKeys.length;
       const mappedKey = SEASON_SCREENING.dateKeys[idx];
       return { ...SEASON_SCREENING.byDate[mappedKey], dateKey };
     }
 
     function formatItemTitleWithTag(item) {
-      return /^\d{4}$/.test(item.tag) ? `${item.title} (${item.tag})` : `${item.title} (${item.tag})`;
+      return `${item.title} (${item.tag})`;
     }
 
     function formatSantaMovieSentence(item) {
-      return `Santa is watching ${formatItemTitleWithTag(item)} with Mrs. Claus.`;
+      return `Santa & Mrs. Claus are winding down before bed with ${formatItemTitleWithTag(item)}.`;
     }
 
-    function formatElfBreakSentence(item, slotLabel) {
-      if (slotLabel === "lunch") {
-        return `Workshop elves have ${item.title} on in the breakroom during their 12:00 PM lunch break while wrapping gifts.`;
+    function formatElfSlotSentence(slot) {
+      if (slot.feed === "junior") {
+        return `Younger elves have ${slot.item.title} playing in the Junior Elves Screening Room (${slot.timeLabel}–${slot.endLabel} AKST · ${slot.shiftLabel}) while ${slot.activity}.`;
       }
-      return `The toy-making elves are watching ${item.title} during their 3:00 PM afternoon break while building toys.`;
+      return `Workshop elves have ${slot.item.title} on in the Main Breakroom (${slot.timeLabel}–${slot.endLabel} AKST · ${slot.shiftLabel}) while ${slot.activity}.`;
     }
 
     function getNextScheduledByTrack(currentDateKey, trackNum, afterToday = false) {
@@ -3114,8 +3422,11 @@
         if (trackNum === 3 && entry.eveningType === "reflection" && entry.eveningItem) {
           return { dateKey: dk, item: entry.eveningItem, timeLabel: entry.eveningTimeLabel };
         }
-        if (trackNum === 2) {
-          return { dateKey: dk, item: entry.lunchShow, timeLabel: "12:00 PM" };
+        if (trackNum === 2 && entry.mainTvSlots && entry.mainTvSlots.length) {
+          return { dateKey: dk, item: entry.mainTvSlots[0].item, timeLabel: entry.mainTvSlots[0].timeLabel };
+        }
+        if (trackNum === "junior" && entry.juniorTvSlots && entry.juniorTvSlots.length) {
+          return { dateKey: dk, item: entry.juniorTvSlots[0].item, timeLabel: entry.juniorTvSlots[0].timeLabel };
         }
       }
       return null;
@@ -3125,78 +3436,244 @@
       const today = getScreeningForDateKey(akst.dateKey);
       const m = akst.minsOfDay;
       const statusMap = {}; // id -> { status, cls, slotText }
+      const nowPlayingList = [];
 
-      // Track 2: Elf Breakroom Lunch (12:00 PM - 1:00 PM) & Afternoon (3:00 PM - 4:00 PM)
-      const tomorrowT2 = getNextScheduledByTrack(today.dateKey, 2, true);
-      if (m >= 720 && m < 780) {
-        statusMap[today.lunchShow.id] = { status: "Playing Now", cls: "playing-now", slotText: "Elf Breakroom • 12:00 PM Lunch" };
-        statusMap[today.afternoonShow.id] = { status: "Up Next", cls: "up-next", slotText: "Elf Breakroom • 3:00 PM Shift Break" };
-      } else if (m >= 900 && m < 960) {
-        statusMap[today.afternoonShow.id] = { status: "Playing Now", cls: "playing-now", slotText: "Elf Breakroom • 3:00 PM Afternoon Break" };
-        if (tomorrowT2 && !statusMap[tomorrowT2.item.id]) {
-          statusMap[tomorrowT2.item.id] = { status: "Up Next", cls: "up-next", slotText: `Tomorrow • ${tomorrowT2.timeLabel}` };
+      const STATUS_PRIORITY = {
+        "Playing Now": 0,
+        "Tonight Before Bed": 1,
+        "Watching Tonight": 1,
+        "Up Next": 2,
+        "Scheduled Today": 3,
+        "Aired Earlier": 4
+      };
+      function setItemStatus(id, nextEntry) {
+        const existing = statusMap[id];
+        if (!existing) {
+          statusMap[id] = nextEntry;
+          return;
         }
-      } else if (m < 720) {
-        statusMap[today.lunchShow.id] = { status: "Up Next", cls: "up-next", slotText: "Today • 12:00 PM Lunch Break" };
-        statusMap[today.afternoonShow.id] = { status: "Watching Tonight", cls: "watching-tonight", slotText: "Today • 3:00 PM Afternoon Break" };
-      } else if (m >= 780 && m < 900) {
-        statusMap[today.afternoonShow.id] = { status: "Up Next", cls: "up-next", slotText: "Today • 3:00 PM Afternoon Break" };
-      } else if (tomorrowT2) {
-        statusMap[tomorrowT2.item.id] = { status: "Up Next", cls: "up-next", slotText: `Tomorrow • ${tomorrowT2.timeLabel}` };
-      }
-
-      // Track 1 (Movie Night) & Track 3 (Special Reflection)
-      if (today.eveningType === "movie" && today.eveningItem) {
-        if (m >= today.eveningStartMins && m < today.eveningEndMins) {
-          statusMap[today.eveningItem.id] = { status: "Playing Now", cls: "playing-now", slotText: `Tonight • ${today.eveningTimeLabel} AKST` };
-        } else if (m < today.eveningStartMins) {
-          statusMap[today.eveningItem.id] = { status: "Watching Tonight", cls: "watching-tonight", slotText: `Tonight • ${today.eveningTimeLabel} AKST` };
-        }
-        const nextMovie = getNextScheduledByTrack(today.dateKey, 1, true);
-        if (nextMovie && !statusMap[nextMovie.item.id]) {
-          statusMap[nextMovie.item.id] = { status: "Up Next", cls: "up-next", slotText: `${nextMovie.dateKey.slice(5)} • ${nextMovie.timeLabel}` };
-        }
-        const nextRefl = getNextScheduledByTrack(today.dateKey, 3, true);
-        if (nextRefl && !statusMap[nextRefl.item.id]) {
-          statusMap[nextRefl.item.id] = { status: "Up Next", cls: "up-next", slotText: `Next Reflection • ${nextRefl.dateKey.slice(5)}` };
-        }
-      } else if (today.eveningType === "reflection" && today.eveningItem) {
-        if (m >= today.eveningStartMins && m < today.eveningEndMins) {
-          statusMap[today.eveningItem.id] = { status: "Playing Now", cls: "playing-now", slotText: `Tonight • ${today.eveningTimeLabel} AKST` };
-        } else if (m < today.eveningStartMins) {
-          statusMap[today.eveningItem.id] = { status: "Watching Tonight", cls: "watching-tonight", slotText: `Tonight • ${today.eveningTimeLabel} AKST` };
-        }
-        const nextMovie = getNextScheduledByTrack(today.dateKey, 1, true);
-        if (nextMovie && !statusMap[nextMovie.item.id]) {
-          statusMap[nextMovie.item.id] = { status: "Up Next", cls: "up-next", slotText: `Next Movie Night • ${nextMovie.dateKey.slice(5)}` };
-        }
-        const nextRefl = getNextScheduledByTrack(today.dateKey, 3, true);
-        if (nextRefl && !statusMap[nextRefl.item.id]) {
-          statusMap[nextRefl.item.id] = { status: "Up Next", cls: "up-next", slotText: `Next Reflection • ${nextRefl.dateKey.slice(5)}` };
-        }
-      } else {
-        // Dec 23 (early bedtime) or Dec 24 (airborne)
-        const nextMovie = getNextScheduledByTrack(today.dateKey, 1, true);
-        if (nextMovie && !statusMap[nextMovie.item.id]) {
-          statusMap[nextMovie.item.id] = { status: "Up Next", cls: "up-next", slotText: `Next Movie Night • ${nextMovie.dateKey.slice(5)}` };
-        }
-        const nextRefl = getNextScheduledByTrack(today.dateKey, 3, true);
-        if (nextRefl && !statusMap[nextRefl.item.id]) {
-          statusMap[nextRefl.item.id] = { status: "Up Next", cls: "up-next", slotText: `Next Reflection • ${nextRefl.dateKey.slice(5)}` };
+        const curP = STATUS_PRIORITY[existing.status] ?? 5;
+        const newP = STATUS_PRIORITY[nextEntry.status] ?? 5;
+        if (newP < curP) {
+          statusMap[id] = nextEntry;
+        } else if (newP === curP && existing.status === "Playing Now" && !existing.slotText.includes(nextEntry.slotText)) {
+          statusMap[id] = { ...existing, slotText: `${existing.slotText} + ${nextEntry.slotText}` };
         }
       }
 
-      return { today, statusMap };
+      // 1A. FEED 1: Main Elf Breakroom (24/7 — older elves / workshop crew, ZERO gaps)
+      let activeMainIdx = today.mainTvSlots.findIndex(slot => m >= slot.startMins && m < slot.endMins);
+      if (activeMainIdx === -1) activeMainIdx = 0;
+      const activeMainSlot = today.mainTvSlots[activeMainIdx];
+      const nextMainSlot = activeMainIdx + 1 < today.mainTvSlots.length
+        ? today.mainTvSlots[activeMainIdx + 1]
+        : (() => {
+            const tmrw = getNextScheduledByTrack(today.dateKey, 2, true);
+            if (!tmrw) return null;
+            return {
+              feed: "main",
+              item: tmrw.item,
+              timeLabel: tmrw.timeLabel,
+              endLabel: "12:30 AM",
+              shiftLabel: "Overnight Toy Shift",
+              isTomorrow: true
+            };
+          })();
+
+      setItemStatus(activeMainSlot.item.id, {
+        status: "Playing Now",
+        cls: "playing-now",
+        slotText: `Main Breakroom 24/7 • ${activeMainSlot.timeLabel}–${activeMainSlot.endLabel} AKST (${activeMainSlot.shiftLabel})`
+      });
+      nowPlayingList.push({
+        item: activeMainSlot.item,
+        track: 2,
+        feed: "main",
+        label: `Main Elf Breakroom (${activeMainSlot.shiftLabel})`,
+        windowText: `${activeMainSlot.timeLabel} – ${activeMainSlot.endLabel} AKST`,
+        slot: activeMainSlot
+      });
+
+      if (nextMainSlot) {
+        setItemStatus(nextMainSlot.item.id, {
+          status: "Up Next",
+          cls: "up-next",
+          slotText: `Main Breakroom ${nextMainSlot.isTomorrow ? "Tomorrow" : "Up Next"} • ${nextMainSlot.timeLabel} AKST`
+        });
+      }
+      for (let i = activeMainIdx + 2; i < Math.min(today.mainTvSlots.length, activeMainIdx + 8); i++) {
+        const s = today.mainTvSlots[i];
+        setItemStatus(s.item.id, {
+          status: "Scheduled Today",
+          cls: "scheduled-today",
+          slotText: `Main Breakroom • ${s.timeLabel}–${s.endLabel} AKST`
+        });
+      }
+
+      // 1B. FEED 2: Junior Elves / Little Elves Screening Room (24/7 — younger elves, ZERO gaps)
+      let activeJuniorIdx = today.juniorTvSlots.findIndex(slot => m >= slot.startMins && m < slot.endMins);
+      if (activeJuniorIdx === -1) activeJuniorIdx = 0;
+      const activeJuniorSlot = today.juniorTvSlots[activeJuniorIdx];
+      const nextJuniorSlot = activeJuniorIdx + 1 < today.juniorTvSlots.length
+        ? today.juniorTvSlots[activeJuniorIdx + 1]
+        : (() => {
+            const tmrw = getNextScheduledByTrack(today.dateKey, "junior", true);
+            if (!tmrw) return null;
+            return {
+              feed: "junior",
+              item: tmrw.item,
+              timeLabel: tmrw.timeLabel,
+              endLabel: "12:30 AM",
+              shiftLabel: "Starlight Cozy Lounge",
+              isTomorrow: true
+            };
+          })();
+
+      setItemStatus(activeJuniorSlot.item.id, {
+        status: "Playing Now",
+        cls: "playing-now",
+        slotText: `Junior Elves Room 24/7 • ${activeJuniorSlot.timeLabel}–${activeJuniorSlot.endLabel} AKST (${activeJuniorSlot.shiftLabel})`
+      });
+      nowPlayingList.push({
+        item: activeJuniorSlot.item,
+        track: 2,
+        feed: "junior",
+        label: activeJuniorSlot.isPreschoolMovie
+          ? "Junior Elves Screening Room · 50m Movie"
+          : `Junior Elves Screening Room (${activeJuniorSlot.shiftLabel})`,
+        windowText: `${activeJuniorSlot.timeLabel} – ${activeJuniorSlot.endLabel} AKST`,
+        slot: activeJuniorSlot
+      });
+
+      if (nextJuniorSlot) {
+        setItemStatus(nextJuniorSlot.item.id, {
+          status: "Up Next",
+          cls: "up-next",
+          slotText: `Junior Elves ${nextJuniorSlot.isTomorrow ? "Tomorrow" : "Up Next"} • ${nextJuniorSlot.timeLabel} AKST`
+        });
+      }
+      for (let i = activeJuniorIdx + 2; i < Math.min(today.juniorTvSlots.length, activeJuniorIdx + 8); i++) {
+        const s = today.juniorTvSlots[i];
+        setItemStatus(s.item.id, {
+          status: "Scheduled Today",
+          cls: "scheduled-today",
+          slotText: `Junior Elves Room • ${s.timeLabel}–${s.endLabel} AKST`
+        });
+      }
+
+      // 2. Track 3 (The Chosen) & Track 1 (Santa & Mrs. Claus Before-Bed Movie) — strictly mutually exclusive!
+      const reflectionPlayingNow = (
+        today.eveningType === "reflection" &&
+        today.eveningItem &&
+        m >= today.eveningStartMins &&
+        m < today.eveningEndMins
+      );
+
+      if (today.eveningType === "reflection" && today.eveningItem) {
+        if (reflectionPlayingNow) {
+          setItemStatus(today.eveningItem.id, {
+            status: "Playing Now",
+            cls: "playing-now",
+            slotText: `Special Reflection • ${today.eveningTimeLabel}–${today.eveningEndLabel} AKST`
+          });
+          nowPlayingList.unshift({
+            item: today.eveningItem,
+            track: 3,
+            feed: "reflection",
+            label: "Special Reflection (The Chosen)",
+            windowText: `${today.eveningTimeLabel} – ${today.eveningEndLabel} AKST`
+          });
+        } else if (m < today.eveningStartMins) {
+          setItemStatus(today.eveningItem.id, {
+            status: "Watching Tonight",
+            cls: "watching-tonight",
+            slotText: `Tonight • ${today.eveningTimeLabel}–${today.eveningEndLabel} AKST`
+          });
+        } else {
+          setItemStatus(today.eveningItem.id, {
+            status: "Aired Earlier",
+            cls: "in-library",
+            slotText: `Aired Tonight • ${today.eveningTimeLabel} AKST`
+          });
+        }
+      } else if (today.eveningType === "movie" && today.eveningItem && !reflectionPlayingNow) {
+        if (m >= today.eveningStartMins && m < today.eveningEndMins) {
+          setItemStatus(today.eveningItem.id, {
+            status: "Playing Now",
+            cls: "playing-now",
+            slotText: `Before-Bed Movie • ${today.eveningTimeLabel}–${today.eveningEndLabel} AKST`
+          });
+          nowPlayingList.unshift({
+            item: today.eveningItem,
+            track: 1,
+            feed: "movie",
+            label: "Santa & Mrs. Claus Before-Bed Movie",
+            windowText: `${today.eveningTimeLabel} – ${today.eveningEndLabel} AKST`
+          });
+        } else if (m < today.eveningStartMins) {
+          setItemStatus(today.eveningItem.id, {
+            status: "Tonight Before Bed",
+            cls: "watching-tonight",
+            slotText: `Tonight Before Bed • ${today.eveningTimeLabel}–${today.eveningEndLabel} AKST`
+          });
+        } else {
+          setItemStatus(today.eveningItem.id, {
+            status: "Aired Earlier",
+            cls: "in-library",
+            slotText: `Watched Before Bed • ${today.eveningTimeLabel} AKST`
+          });
+        }
+      }
+
+      // Mark next upcoming Movie Night & next Special Reflection across the season
+      const nextMovie = getNextScheduledByTrack(today.dateKey, 1, true);
+      if (nextMovie) {
+        setItemStatus(nextMovie.item.id, {
+          status: "Up Next",
+          cls: "up-next",
+          slotText: `Next Movie Night • ${nextMovie.dateKey.slice(5)} at ${nextMovie.timeLabel} AKST`
+        });
+      }
+      const nextRefl = getNextScheduledByTrack(today.dateKey, 3, true);
+      if (nextRefl) {
+        setItemStatus(nextRefl.item.id, {
+          status: "Up Next",
+          cls: "up-next",
+          slotText: `Next Reflection • ${nextRefl.dateKey.slice(5)} at ${nextRefl.timeLabel} AKST`
+        });
+      }
+
+      return {
+        today,
+        statusMap,
+        nowPlayingList,
+        activeTvSlot: activeMainSlot,
+        nextTvSlot: nextMainSlot,
+        activeIdx: activeMainIdx,
+        activeMainSlot,
+        nextMainSlot,
+        activeMainIdx,
+        activeJuniorSlot,
+        nextJuniorSlot,
+        activeJuniorIdx
+      };
     }
 
     function buildDailyMrsClausRoutine(akst) {
       const today = getScreeningForDateKey(akst.dateKey);
+      let eveningTitle = "Before-Bed Wind-Down";
       let eveningDetail = "Knitting winter scarves by the fireplace before turning in early.";
       if (today.eveningType === "movie" && today.eveningItem) {
-        eveningDetail = `Relaxing by the fireplace with Santa for ${formatItemTitleWithTag(today.eveningItem)} at ${today.eveningTimeLabel} AKST.`;
+        eveningTitle = `Before-Bed Movie (${today.eveningTimeLabel})`;
+        eveningDetail = `Cozying up by the fireplace with Santa before bed for ${formatItemTitleWithTag(today.eveningItem)} (${today.eveningTimeLabel}–${today.eveningEndLabel} AKST).`;
       } else if (today.eveningType === "reflection" && today.eveningItem) {
-        eveningDetail = `Quiet Special Reflection with Santa: ${formatItemTitleWithTag(today.eveningItem)} at ${today.eveningTimeLabel} AKST — remembering that Jesus is the reason for the season.`;
+        eveningTitle = `Special Reflection (${today.eveningTimeLabel})`;
+        eveningDetail = `Quiet Special Reflection with Santa: ${formatItemTitleWithTag(today.eveningItem)} (${today.eveningTimeLabel}–${today.eveningEndLabel} AKST) — remembering that Jesus is the reason for the season.`;
+      } else if (today.eveningType === "quiet_night") {
+        eveningTitle = "Quiet Evening (No Movie Tonight)";
+        eveningDetail = today.quietNote;
       } else if (today.eveningType === "bedtime_skip") {
+        eveningTitle = "Early Bedtime Prep";
         eveningDetail = "Helping Santa wind down early for his 8:00 PM Christmas Eve-Eve bedtime (Movie Night skipped tonight).";
       }
       return [
@@ -3207,7 +3684,7 @@
         { mins: 780, time: "1:00 PM", title: "Workshop Kitchen Check", detail: "Delivering warm cider and snacks to the toy-making benches." },
         { mins: 900, time: "3:00 PM", title: "Afternoon Refreshments", detail: "Tea, cookies, and sleigh crew thermos prep." },
         { mins: 1080, time: "6:00 PM", title: "Dinner with Santa", detail: "Evening meal and checking the final delivery weather chart." },
-        { mins: 1140, time: "7:00 PM", title: "Evening Relaxation", detail: eveningDetail }
+        { mins: today.eveningType === "movie" || today.eveningType === "reflection" ? today.eveningStartMins : 1200, time: today.eveningType === "movie" || today.eveningType === "reflection" ? today.eveningTimeLabel : "8:00 PM", title: eveningTitle, detail: eveningDetail }
       ];
     }
 
@@ -3243,7 +3720,7 @@
     function buildDailyRandomActivities(akst) {
       const rng = createSeededRng(`santa-activities-${akst.dateKey}`);
       const featuredReindeer = pickSeeded(REINDEER_NAMES, rng);
-      const todayScreening = getScreeningForDateKey(akst.dateKey);
+      const { today: todayScreening, activeMainSlot, activeJuniorSlot } = computeScreeningStatusMap(akst);
 
       const bonusPool = [
         { mins: 990, time: "4:30 PM", title: "Playing a Board Game with Elves", detail: "Friendly match of North Pole Checkers in the breakroom." },
@@ -3256,18 +3733,18 @@
         { mins: 630, time: "10:30 AM", title: "Visiting the Toy Workshop", detail: "Inspecting wooden trains, bikes, and electronics benches." },
         { mins: 660, time: "11:00 AM", title: "Checking on the Elves", detail: "Sharing encouragement and hot cocoa with shift leaders." },
         {
-          mins: 720,
-          time: "12:00 PM",
-          title: `Elf Breakroom Lunch: ${todayScreening.lunchShow.title}`,
-          detail: formatElfBreakSentence(todayScreening.lunchShow, "lunch")
+          mins: activeMainSlot.startMins,
+          time: activeMainSlot.timeLabel,
+          title: `Main Breakroom On Air: ${activeMainSlot.item.title}`,
+          detail: formatElfSlotSentence(activeMainSlot)
+        },
+        {
+          mins: activeJuniorSlot.startMins,
+          time: activeJuniorSlot.timeLabel,
+          title: `Junior Elves Room On Air: ${activeJuniorSlot.item.title}`,
+          detail: formatElfSlotSentence(activeJuniorSlot)
         },
         { mins: 840, time: "2:00 PM", title: "Walking Around the North Pole", detail: "Strolling past the candy-cane plaza and wrapping annex." },
-        {
-          mins: 900,
-          time: "3:00 PM",
-          title: `Elf Workshop Break: ${todayScreening.afternoonShow.title}`,
-          detail: formatElfBreakSentence(todayScreening.afternoonShow, "afternoon")
-        },
         { mins: 930, time: "3:30 PM", title: `Visiting ${featuredReindeer}`, detail: `Spending one-on-one carrot and grooming time with ${featuredReindeer} at the stables.` },
         bonusPick
       ];
@@ -3276,7 +3753,7 @@
         rows.push({
           mins: todayScreening.eveningStartMins,
           time: todayScreening.eveningTimeLabel,
-          title: `Movie Night: ${formatItemTitleWithTag(todayScreening.eveningItem)}`,
+          title: `Before-Bed Movie: ${formatItemTitleWithTag(todayScreening.eveningItem)}`,
           detail: formatSantaMovieSentence(todayScreening.eveningItem)
         });
       } else if (todayScreening.eveningType === "reflection" && todayScreening.eveningItem) {
@@ -3285,6 +3762,13 @@
           time: todayScreening.eveningTimeLabel,
           title: `Special Reflection: ${formatItemTitleWithTag(todayScreening.eveningItem)}`,
           detail: todayScreening.eveningItem.santaMessage
+        });
+      } else if (todayScreening.eveningType === "quiet_night") {
+        rows.push({
+          mins: 1200,
+          time: "8:00 PM",
+          title: "Quiet Night (No Movie Tonight)",
+          detail: todayScreening.quietNote
         });
       } else if (todayScreening.eveningType === "bedtime_skip") {
         rows.push({
@@ -3299,35 +3783,48 @@
     }
 
     function buildDailyViewingRows(akst) {
-      const today = getScreeningForDateKey(akst.dateKey);
+      const { today, activeMainIdx, activeJuniorIdx } = computeScreeningStatusMap(akst);
+      // Show live + upcoming slots for BOTH 24/7 rooms: Main Elf Breakroom & Junior Elves Screening Room
+      const mainWindow = today.mainTvSlots.slice(activeMainIdx, Math.min(today.mainTvSlots.length, activeMainIdx + 4));
+      const juniorWindow = today.juniorTvSlots.slice(activeJuniorIdx, Math.min(today.juniorTvSlots.length, activeJuniorIdx + 4));
+
       const rows = [
-        {
-          mins: 720,
-          time: "12:00 PM",
-          title: `Elf Breakroom · ${today.lunchShow.title} (${today.lunchShow.tag})`,
-          detail: formatElfBreakSentence(today.lunchShow, "lunch")
-        },
-        {
-          mins: 900,
-          time: "3:00 PM",
-          title: `Elf Breakroom · ${today.afternoonShow.title} (${today.afternoonShow.tag})`,
-          detail: formatElfBreakSentence(today.afternoonShow, "afternoon")
-        }
+        ...mainWindow.map((slot, i) => ({
+          mins: slot.startMins,
+          time: `${slot.timeLabel}–${slot.endLabel}`,
+          title: `${i === 0 ? "ON AIR NOW" : "Up Next"} · Main Elf Breakroom (${slot.shiftLabel}) · ${slot.item.title} (${slot.item.tag})`,
+          detail: formatElfSlotSentence(slot),
+          isLiveSlot: i === 0
+        })),
+        ...juniorWindow.map((slot, i) => ({
+          mins: slot.startMins,
+          time: `${slot.timeLabel}–${slot.endLabel}`,
+          title: `${i === 0 ? "ON AIR NOW" : "Up Next"} · Junior Elves Room (${slot.shiftLabel}) · ${slot.item.title} (${slot.item.tag})`,
+          detail: formatElfSlotSentence(slot),
+          isLiveSlot: i === 0
+        }))
       ];
 
       if (today.eveningType === "movie" && today.eveningItem) {
         rows.push({
           mins: today.eveningStartMins,
-          time: today.eveningTimeLabel,
-          title: `Santa & Mrs. Claus · ${formatItemTitleWithTag(today.eveningItem)}`,
+          time: `${today.eveningTimeLabel}–${today.eveningEndLabel}`,
+          title: `Before-Bed Movie · Santa & Mrs. Claus · ${formatItemTitleWithTag(today.eveningItem)}`,
           detail: formatSantaMovieSentence(today.eveningItem)
         });
       } else if (today.eveningType === "reflection" && today.eveningItem) {
         rows.push({
           mins: today.eveningStartMins,
-          time: today.eveningTimeLabel,
+          time: `${today.eveningTimeLabel}–${today.eveningEndLabel}`,
           title: `Special Reflection (The Chosen) · ${formatItemTitleWithTag(today.eveningItem)}`,
           detail: today.eveningItem.santaMessage
+        });
+      } else if (today.eveningType === "quiet_night") {
+        rows.push({
+          mins: 1200,
+          time: "8:00 PM",
+          title: "Quiet Night · No Before-Bed Movie Tonight",
+          detail: today.quietNote
         });
       } else if (today.eveningType === "bedtime_skip") {
         rows.push({
@@ -3338,12 +3835,13 @@
         });
       } else {
         rows.push({
-          mins: 1170,
+          mins: 1200,
           time: "Evening",
           title: "Christmas Eve Flight Underway",
           detail: "Santa and the reindeer are airborne delivering gifts across the globe!"
         });
       }
+
       return rows;
     }
 
@@ -3615,7 +4113,7 @@
     const state = {
       prefs: loadLocalPrefs(),
       activeNpTab: "meals",
-      activeScreeningTab: "track1",
+      activeScreeningTab: "all",
       activeScreeningCat: "All",
       isGlobe: true,
       showTerminator: true,
@@ -4452,33 +4950,51 @@
 
       const meals = buildDailySantaMenu(akst);
       const activities = buildDailyRandomActivities(akst);
-      const todayScreening = getScreeningForDateKey(akst.dateKey);
-      const activeAct = getCurrentRoutineItem(activities, akst.minsOfDay);
+      const {
+        today: todayScreening,
+        nowPlayingList,
+        activeMainSlot,
+        nextMainSlot,
+        activeJuniorSlot,
+        nextJuniorSlot
+      } = computeScreeningStatusMap(akst);
       const activeReindeer = getCurrentRoutineItem(REINDEER_ROUTINE, akst.minsOfDay);
 
       if (akst.month === 12 && akst.day === 23 && akst.minsOfDay >= 1200) {
         document.getElementById("npCurrentStatusPill").textContent = "Lights Out · Sleeping";
         document.getElementById("npLiveSummary").textContent = "Santa is resting (8:00 PM–5:00 AM AKST) ahead of Christmas Eve liftoff.";
       } else {
-        document.getElementById("npCurrentStatusPill").textContent = "Workshop Active";
-        document.getElementById("npLiveSummary").textContent = `${activeAct.title} • Reindeer: ${activeReindeer.title}`;
+        document.getElementById("npCurrentStatusPill").textContent = "Workshop Active 24/7";
+        document.getElementById("npLiveSummary").textContent = `Main Breakroom: ${activeMainSlot.item.title} • Junior Elves: ${activeJuniorSlot.item.title} • Reindeer: ${activeReindeer.title}`;
       }
 
-      // Today in the Screening Room Spotlight inside North Pole Live
+      // Today in the Screening Room Spotlight inside North Pole Live (Dual 24/7 Feeds)
       const spotEl = document.getElementById("npScreeningSpotlight");
       if (spotEl) {
+        const nowPlayingHtml = nowPlayingList.map(active => `
+          <div class="now-playing-strip">
+            <div class="now-playing-eyebrow"><span class="live-pulse-dot" aria-hidden="true"></span> On Air Now &bull; ${active.label}</div>
+            <div style="font-weight:800;font-size:14px;">${formatItemTitleWithTag(active.item)}</div>
+            <div style="font-size:12px;opacity:0.9;">${active.windowText} &bull; ${active.item.category}${active.item.audienceTag ? ` &bull; ${active.item.audienceTag}` : ""}</div>
+          </div>`).join("");
+
         let eveningHtml = "";
         if (todayScreening.eveningType === "reflection" && todayScreening.eveningItem) {
           eveningHtml = `
             <div class="santa-reflection-banner">
-              <div class="santa-reflection-eyebrow">Special Reflection Tonight (${todayScreening.eveningTimeLabel} AKST) &bull; The Chosen</div>
+              <div class="santa-reflection-eyebrow">Special Reflection Tonight (${todayScreening.eveningTimeLabel}–${todayScreening.eveningEndLabel} AKST) &bull; The Chosen &bull; No Movie Tonight</div>
               <div style="font-weight:700;font-size:13.5px;">${formatItemTitleWithTag(todayScreening.eveningItem)}</div>
               <div style="font-size:12.5px;">${todayScreening.eveningItem.santaMessage}</div>
             </div>`;
         } else if (todayScreening.eveningType === "movie" && todayScreening.eveningItem) {
           eveningHtml = `
             <div style="font-size:12.5px;color:var(--md-on-surface);">
-              <strong>Santa &amp; Mrs. Claus (${todayScreening.eveningTimeLabel} AKST):</strong> ${formatSantaMovieSentence(todayScreening.eveningItem)}
+              <strong>Santa &amp; Mrs. Claus Before Bed (${todayScreening.eveningTimeLabel}–${todayScreening.eveningEndLabel} AKST):</strong> ${formatSantaMovieSentence(todayScreening.eveningItem)}
+            </div>`;
+        } else if (todayScreening.eveningType === "quiet_night") {
+          eveningHtml = `
+            <div style="font-size:12.5px;color:var(--md-on-surface);">
+              <strong>Quiet Night (No Movie Tonight):</strong> ${todayScreening.quietNote}
             </div>`;
         } else if (todayScreening.eveningType === "bedtime_skip") {
           eveningHtml = `
@@ -4488,23 +5004,26 @@
         } else {
           eveningHtml = `
             <div style="font-size:12.5px;color:var(--md-on-surface);">
-              <strong>Christmas Eve:</strong> Sleigh is airborne! Elf Breakroom stays cozy back at the North Pole.
+              <strong>Christmas Eve:</strong> Sleigh is airborne! Both the Main Breakroom and Junior Elves Screening Room stay live 24/7 at the North Pole.
             </div>`;
         }
+
+        const upNextLines = [
+          nextMainSlot ? `<strong>Up Next &bull; Main Breakroom (${nextMainSlot.timeLabel} AKST):</strong> ${nextMainSlot.item.title} (${nextMainSlot.item.tag})` : "",
+          nextJuniorSlot ? `<strong>Up Next &bull; Junior Elves (${nextJuniorSlot.timeLabel} AKST):</strong> ${nextJuniorSlot.item.title} (${nextJuniorSlot.item.tag})` : ""
+        ].filter(Boolean).join("<br/>");
 
         spotEl.innerHTML = `
           <div class="np-screening-row">
             <div>
               <div class="section-eyebrow" style="margin-bottom:2px;">Today in the North Pole Screening Room</div>
-              <div style="font-size:12px;color:var(--md-on-surface-variant);">Deterministic daily rotation &bull; 63 curated titles</div>
+              <div style="font-size:12px;color:var(--md-on-surface-variant);">${SCREENING_CATALOG.length} curated titles &bull; Dual 24/7 feeds: Main Breakroom &amp; Junior Elves Room</div>
             </div>
-            <button type="button" class="inline-link-btn" onclick="openModal('screeningRoomModal')">Open Screening Room &rarr;</button>
+            <button type="button" class="inline-link-btn" onclick="openModal('screeningRoomModal')">Open Full Library &rarr;</button>
           </div>
+          ${nowPlayingHtml}
           ${eveningHtml}
-          <div style="font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.45;">
-            <strong>Elf Breakroom (12:00 PM):</strong> ${todayScreening.lunchShow.title} (${todayScreening.lunchShow.tag})<br/>
-            <strong>Elf Breakroom (3:00 PM):</strong> ${todayScreening.afternoonShow.title} (${todayScreening.afternoonShow.tag})
-          </div>`;
+          ${upNextLines ? `<div style="font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.55;">${upNextLines}</div>` : ""}`;
       }
 
       // Readiness progress bars
@@ -4535,12 +5054,12 @@
       else if (tab === "mrsclaus") rows = buildDailyMrsClausRoutine(akst);
       else if (tab === "reindeer") rows = REINDEER_ROUTINE;
       else if (tab === "activities") rows = activities;
-      else if (tab === "viewing") rows = buildDailyViewingRows(akst);
+      else if (tab === "viewing") { rows = buildDailyViewingRows(akst); highlightNow = false; }
       else if (tab === "sleep") { rows = DEC_23_24_SLEEP_SCHEDULE; highlightNow = false; }
 
       const activeItem = highlightNow ? getCurrentRoutineItem(rows, akst.minsOfDay) : null;
       container.innerHTML = rows.map(r => `
-        <div class="routine-row ${activeItem && activeItem.time === r.time ? "now" : ""}">
+        <div class="routine-row ${(r.isLiveSlot || (activeItem && activeItem.time === r.time)) ? "now" : ""}">
           <div class="routine-time tabular">${r.time}</div>
           <div>
             <div style="font-weight:700;font-size:13.5px;">${r.title}</div>
@@ -4549,58 +5068,162 @@
         </div>`).join("");
     }
 
+    function syncScreeningCountBadges() {
+      const total = SCREENING_CATALOG.length;
+      const t1Count = SCREENING_CATALOG.filter(x => x.track === 1).length;
+      const mainCount = SCREENING_CATALOG.filter(x => x.feeds && x.feeds.includes("main")).length;
+      const juniorCount = SCREENING_CATALOG.filter(x => x.feeds && x.feeds.includes("junior")).length;
+      const t3Count = SCREENING_CATALOG.filter(x => x.track === 3).length;
+      const drawerBadge = document.getElementById("drawerScreeningCount");
+      if (drawerBadge) drawerBadge.textContent = `${total} titles`;
+      const tabAll = document.getElementById("scTabAll");
+      const tab1 = document.getElementById("scTabTrack1");
+      const tab2 = document.getElementById("scTabTrack2");
+      const tabJunior = document.getElementById("scTabJunior");
+      const tab3 = document.getElementById("scTabTrack3");
+      if (tabAll) tabAll.textContent = `All Library (${total})`;
+      if (tab2) tab2.textContent = `Main Breakroom (${mainCount})`;
+      if (tabJunior) tabJunior.textContent = `Junior Elves (${juniorCount})`;
+      if (tab1) tab1.textContent = `Movie Nights (${t1Count})`;
+      if (tab3) tab3.textContent = `The Chosen (${t3Count})`;
+    }
+
     /* =========================================================================
-       NORTH POLE SCREENING ROOM MODAL RENDERER (3 TRACKS, 63 TITLES)
+       NORTH POLE SCREENING ROOM MODAL RENDERER (DYNAMIC CATALOG + DUAL 24/7 FEEDS)
        ========================================================================= */
     function renderScreeningRoom() {
+      syncScreeningCountBadges();
       const akst = getNorthPoleAkstParts(new Date());
-      const { today, statusMap } = computeScreeningStatusMap(akst);
+      const { today, statusMap, nowPlayingList, nextMainSlot, nextJuniorSlot } = computeScreeningStatusMap(akst);
       const bannerEl = document.getElementById("screeningTonightBanner");
 
-      // Top live banner (always shows Santa's Jesus-is-the-reason message whenever Track 3 plays!)
+      // 1. Live "What Is Playing Right Now" header strips (BOTH 24/7 rooms + any live movie/reflection!)
+      const liveStripHtml = nowPlayingList.map(np => `
+        <div class="now-playing-strip">
+          <div class="now-playing-strip-head">
+            <div class="now-playing-eyebrow"><span class="live-pulse-dot" aria-hidden="true"></span> Playing Now at the North Pole &bull; ${akst.timeStr} AKST</div>
+            <span class="pill-tag ${np.feed === "junior" || np.track === 3 ? "tertiary" : "primary"}">${np.label}</span>
+          </div>
+          <div style="font-size:16px;font-weight:900;letter-spacing:-0.015em;">${formatItemTitleWithTag(np.item)}</div>
+          <div style="font-size:12.5px;opacity:0.92;">Air time: ${np.windowText} &bull; ${np.item.category}${np.item.audienceTag ? ` &bull; ${np.item.audienceTag}` : ""}</div>
+        </div>`).join("");
+
+      // 2. Today's residence evening schedule + Up Next in BOTH 24/7 rooms
+      const upNextHtml = [
+        nextMainSlot ? `<strong>Up Next &bull; Main Breakroom (${nextMainSlot.timeLabel} AKST):</strong> ${nextMainSlot.item.title} (${nextMainSlot.item.tag})` : "",
+        nextJuniorSlot ? `<strong>Up Next &bull; Junior Elves (${nextJuniorSlot.timeLabel} AKST):</strong> ${nextJuniorSlot.item.title} (${nextJuniorSlot.item.tag})` : ""
+      ].filter(Boolean).join("<br/>");
+
+      let todayScheduleHtml = "";
       if (today.eveningType === "reflection" && today.eveningItem) {
-        bannerEl.innerHTML = `
+        todayScheduleHtml = `
           <div class="santa-reflection-banner">
-            <div class="santa-reflection-eyebrow">Tonight&rsquo;s Special Reflection &bull; ${today.eveningTimeLabel} AKST &bull; ${akst.datePretty}</div>
+            <div class="santa-reflection-eyebrow">Tonight&rsquo;s Special Reflection &bull; ${today.eveningTimeLabel}–${today.eveningEndLabel} AKST &bull; ${akst.datePretty} &bull; No Movie Tonight</div>
             <div style="font-size:15px;font-weight:800;">${formatItemTitleWithTag(today.eveningItem)}</div>
             <div style="font-size:13px;">${today.eveningItem.santaMessage}</div>
-            <div style="font-size:12px;opacity:0.9;margin-top:2px;">
-              <strong>Elf Breakroom Today:</strong> 12:00 PM ${today.lunchShow.title} &bull; 3:00 PM ${today.afternoonShow.title}
-            </div>
+            ${upNextHtml ? `<div style="font-size:12px;opacity:0.9;margin-top:4px;line-height:1.5;">${upNextHtml}</div>` : ""}
           </div>`;
       } else if (today.eveningType === "movie" && today.eveningItem) {
-        bannerEl.innerHTML = `
+        todayScheduleHtml = `
           <div class="tonal-card primary">
-            <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;">Tonight&rsquo;s Lineup &bull; ${akst.datePretty} (AKST)</div>
-            <div style="font-size:14.5px;font-weight:800;margin-top:4px;">${formatSantaMovieSentence(today.eveningItem)} (${today.eveningTimeLabel} AKST)</div>
-            <div style="font-size:12.5px;margin-top:5px;opacity:0.92;">
-              <strong>Elf Breakroom (12:00 PM):</strong> ${today.lunchShow.title} &bull; <strong>(3:00 PM):</strong> ${today.afternoonShow.title}
-            </div>
+            <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;">Tonight Before Bed &bull; ${akst.datePretty} (AKST)</div>
+            <div style="font-size:14.5px;font-weight:800;margin-top:4px;">${formatSantaMovieSentence(today.eveningItem)} (${today.eveningTimeLabel}–${today.eveningEndLabel} AKST)</div>
+            ${upNextHtml ? `<div style="font-size:12.5px;margin-top:6px;opacity:0.92;line-height:1.5;">${upNextHtml}</div>` : ""}
+          </div>`;
+      } else if (today.eveningType === "quiet_night") {
+        todayScheduleHtml = `
+          <div class="tonal-card">
+            <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--md-primary);">Quiet Evening &bull; No Movie Tonight &bull; ${akst.datePretty} (AKST)</div>
+            <div style="font-size:14px;font-weight:800;margin-top:4px;color:var(--md-on-surface);">Santa &amp; Mrs. Claus are taking a night off from movies before bed.</div>
+            <div style="font-size:12.5px;margin-top:4px;color:var(--md-on-surface-variant);">${today.quietNote}</div>
+            ${upNextHtml ? `<div style="font-size:12.5px;margin-top:6px;color:var(--md-on-surface-variant);line-height:1.5;">${upNextHtml}</div>` : ""}
           </div>`;
       } else {
-        bannerEl.innerHTML = `
+        todayScheduleHtml = `
           <div class="tonal-card primary">
             <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;">${akst.datePretty} (AKST)</div>
             <div style="font-size:14px;font-weight:800;margin-top:4px;">${today.eveningType === "bedtime_skip" ? "Dec 23 Early Bedtime: Movie Night skipped so Santa gets 9 hours of rest at 8:00 PM AKST." : "Christmas Eve Flight Night: Sleigh is airborne!"}</div>
-            <div style="font-size:12.5px;margin-top:5px;opacity:0.92;">
-              <strong>Elf Breakroom (12:00 PM):</strong> ${today.lunchShow.title} &bull; <strong>(3:00 PM):</strong> ${today.afternoonShow.title}
-            </div>
+            ${upNextHtml ? `<div style="font-size:12.5px;margin-top:5px;opacity:0.92;line-height:1.5;">${upNextHtml}</div>` : ""}
           </div>`;
       }
 
-      const trackNum = state.activeScreeningTab === "track1" ? 1 : (state.activeScreeningTab === "track2" ? 2 : 3);
+      bannerEl.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">${liveStripHtml}${todayScheduleHtml}</div>`;
+
+      const tabKey = state.activeScreeningTab || "all";
       const filterWrap = document.getElementById("screeningCatFilterWrap");
       const filterRow = document.getElementById("screeningCatFilters");
       const introEl = document.getElementById("screeningTrackIntro");
 
-      let items = SCREENING_CATALOG.filter(x => x.track === trackNum);
+      const totalCount = SCREENING_CATALOG.length;
+      const t1Count = SCREENING_CATALOG.filter(x => x.track === 1).length;
+      const mainAll = SCREENING_CATALOG.filter(x => x.feeds && x.feeds.includes("main"));
+      const juniorAll = SCREENING_CATALOG.filter(x => x.feeds && x.feeds.includes("junior"));
+      const t3Count = SCREENING_CATALOG.filter(x => x.track === 3).length;
 
-      if (trackNum === 1) {
-        filterWrap.style.display = "none";
-        introEl.textContent = "20 feature films & holiday classics watched by Santa & Mrs. Claus at 7:30 PM or 8:00 PM AKST (skipped Dec 23 for early 8:00 PM bedtime). Every title plays at least once across Nov 1 – Dec 24.";
-      } else if (trackNum === 2) {
+      let items = [...SCREENING_CATALOG];
+
+      if (tabKey === "all") {
         filterWrap.style.display = "block";
-        const categories = ["All", "Power Rangers", "Classic Cartoons", "Stop-Motion Special", "Cartoon Network", "Nick Jr.", "PBS Kids", "YouTube Classic"];
+        const catCount = cat => SCREENING_CATALOG.filter(x => x.category === cat).length;
+        const allChips = [
+          { key: "All", label: `All (${totalCount})` },
+          { key: "Today", label: "On Air / Up Next" },
+          { key: "MainFeed", label: `Main Breakroom (${mainAll.length})` },
+          { key: "JuniorFeed", label: `Junior Elves (${juniorAll.length})` },
+          { key: "Blue's Clues", label: `Blue's Clues (${catCount("Blue's Clues")})` },
+          { key: "Sesame Street", label: `Sesame Street (${catCount("Sesame Street")})` },
+          { key: "Movies", label: `Movie Nights (${t1Count})` },
+          { key: "Nickelodeon", label: `Nickelodeon (${catCount("Nickelodeon")})` },
+          { key: "Cartoon Network", label: `Cartoon Network (${catCount("Cartoon Network")})` },
+          { key: "Nick Jr. & Preschool", label: `Nick Jr. & Preschool (${catCount("Nick Jr. & Preschool")})` },
+          { key: "Power Rangers", label: `Power Rangers (${catCount("Power Rangers")})` },
+          { key: "PBS Kids", label: `PBS Kids (${catCount("PBS Kids")})` },
+          { key: "Nickelodeon Live", label: `Nick Live (${catCount("Nickelodeon Live")})` },
+          { key: "The Chosen", label: `The Chosen (${t3Count})` }
+        ];
+        filterRow.innerHTML = allChips.map(c =>
+          `<button type="button" class="cat-chip ${state.activeScreeningCat === c.key ? "active" : ""}" data-sccat="${c.key}">${c.label}</button>`
+        ).join("");
+        filterRow.querySelectorAll(".cat-chip").forEach(chip => {
+          chip.addEventListener("click", () => {
+            state.activeScreeningCat = chip.dataset.sccat;
+            renderScreeningRoom();
+          });
+        });
+        if (state.activeScreeningCat === "Today") {
+          items = items.filter(x => {
+            const st = statusMap[x.id];
+            return st && (st.status === "Playing Now" || st.status === "Tonight Before Bed" || st.status === "Watching Tonight" || st.status === "Scheduled Today" || st.status === "Up Next");
+          });
+        } else if (state.activeScreeningCat === "MainFeed") {
+          items = [...mainAll];
+        } else if (state.activeScreeningCat === "JuniorFeed") {
+          items = [...juniorAll];
+        } else if (state.activeScreeningCat === "Movies") {
+          items = items.filter(x => x.track === 1);
+        } else if (state.activeScreeningCat === "The Chosen") {
+          items = items.filter(x => x.track === 3);
+        } else if (state.activeScreeningCat !== "All") {
+          items = items.filter(x => x.category === state.activeScreeningCat);
+        }
+        introEl.textContent = `Complete ${totalCount}-title North Pole library running two 24/7 feeds — the Main Elf Breakroom (${mainAll.length} titles for the workshop crew) and the Junior Elves Screening Room (${juniorAll.length} titles for younger elves not yet old enough for the workshop floor), plus Santa & Mrs. Claus before-bed movies and The Chosen special reflections.`;
+      } else if (tabKey === "track1") {
+        items = items.filter(x => x.track === 1);
+        filterWrap.style.display = "none";
+        introEl.textContent = `${t1Count} holiday movies watched by Santa & Mrs. Claus before bed (8:00 PM or 8:30 PM AKST) on most nights — with cozy quiet nights off in between (never on The Chosen reflection evenings or Dec 23 early bedtime). Every movie airs at least once across Nov 1 – Dec 24.`;
+      } else if (tabKey === "track2") {
+        items = [...mainAll];
+        filterWrap.style.display = "block";
+        const categories = [
+          "All",
+          "Cartoon Network",
+          "Nickelodeon",
+          "Power Rangers",
+          "Classic Cartoons",
+          "Nickelodeon Live",
+          "Stop-Motion Special",
+          "YouTube Classic"
+        ];
         filterRow.innerHTML = categories.map(cat => {
           const cnt = cat === "All" ? items.length : items.filter(x => x.category === cat).length;
           return `<button type="button" class="cat-chip ${state.activeScreeningCat === cat ? "active" : ""}" data-sccat="${cat}">${cat} (${cnt})</button>`;
@@ -4614,18 +5237,46 @@
         if (state.activeScreeningCat !== "All") {
           items = items.filter(x => x.category === state.activeScreeningCat);
         }
-        introEl.textContent = "39 half-hour specials playing in the Elf Workshop breakroom at 12:00 PM lunch & 3:00 PM afternoon shifts. Exact seasonal caps enforced: PAW Patrol (2), Bubble Guppies (2), Dora (3); every other title airs at least once.";
+        introEl.textContent = `${mainAll.length} Main Elf Breakroom titles airing 24/7 around the clock with zero empty gaps for the older elves and workshop crew (Rugrats: "The Santa Experience" is shared with the Junior Elves room, while All Grown Up! plays here).`;
+      } else if (tabKey === "junior") {
+        items = [...juniorAll];
+        filterWrap.style.display = "block";
+        const categories = [
+          "All",
+          "Blue's Clues",
+          "Sesame Street",
+          "Nick Jr. & Preschool",
+          "PBS Kids",
+          "Nickelodeon"
+        ];
+        filterRow.innerHTML = categories.map(cat => {
+          const cnt = cat === "All" ? items.length : items.filter(x => x.category === cat).length;
+          return `<button type="button" class="cat-chip ${state.activeScreeningCat === cat ? "active" : ""}" data-sccat="${cat}">${cat} (${cnt})</button>`;
+        }).join("");
+        filterRow.querySelectorAll(".cat-chip").forEach(chip => {
+          chip.addEventListener("click", () => {
+            state.activeScreeningCat = chip.dataset.sccat;
+            renderScreeningRoom();
+          });
+        });
+        if (state.activeScreeningCat !== "All") {
+          items = items.filter(x => x.category === state.activeScreeningCat);
+        }
+        introEl.textContent = `${juniorAll.length} Junior Elves / Little Elves Screening Room titles airing 24/7 for the younger elves not yet old enough to build toys or work in the workshop economy — featuring Blue's Clues (Steve, Joe & Josh), Sesame Street, Franklin's 50-minute movie, Wonder Pets!, Wubbzy, Arthur, Dora, and Rugrats (with PAW Patrol: 2, Bubble Guppies: 2, Dora Christmas Carol: 3, and Wubbzy Snow Day at lower winter priority).`;
       } else {
+        items = items.filter(x => x.track === 3);
         filterWrap.style.display = "none";
-        introEl.textContent = "4 Special Reflections from The Chosen — scheduled less frequently than regular movies and TV breaks, and always paired with Santa's reminder that Jesus is the reason for the season.";
+        introEl.textContent = `${t3Count} Special Reflections from The Chosen — scheduled less often than regular movies and TV shows, NEVER playing at the same time as any movie, and always paired with Santa's reminder that Jesus is the reason for the season.`;
       }
 
       const rankOf = st => {
-        if (!st) return 3;
+        if (!st) return 5;
         if (st.status === "Playing Now") return 0;
-        if (st.status === "Watching Tonight") return 1;
+        if (st.status === "Tonight Before Bed" || st.status === "Watching Tonight") return 1;
         if (st.status === "Up Next") return 2;
-        return 3;
+        if (st.status === "Scheduled Today") return 3;
+        if (st.status === "Aired Earlier") return 4;
+        return 5;
       };
 
       const sorted = [...items].sort((a, b) => {
@@ -4636,13 +5287,19 @@
       });
 
       const gridEl = document.getElementById("screeningCardsGrid");
+      if (!sorted.length) {
+        gridEl.innerHTML = `<div class="tonal-card" style="grid-column:1/-1;text-align:center;color:var(--md-on-surface-variant);">No titles match this filter right now. Switch to <strong>All (${totalCount})</strong> to browse the entire North Pole library.</div>`;
+        return;
+      }
+
       gridEl.innerHTML = sorted.map(item => {
         const st = statusMap[item.id] || { status: "In the Library", cls: "in-library", slotText: "" };
-        const trackPillCls = item.track === 1 ? "primary" : (item.track === 3 ? "tertiary" : "secondary");
+        const isJuniorOnly = item.feeds && item.feeds.includes("junior") && !item.feeds.includes("main") && item.track !== 1;
+        const trackPillCls = item.track === 1 ? "primary" : (item.track === 3 || isJuniorOnly ? "tertiary" : "secondary");
         const seasonCount = SEASON_SCREENING.seasonCounts[item.id] || 0;
         const capText = item.exactSeasonCap
           ? `Exact season cap: ${seasonCount}/${item.exactSeasonCap} airings`
-          : `2026 Season airings: ${seasonCount}x`;
+          : (item.lowPriority ? `Lower-priority winter pick: ${seasonCount}x this season` : `2026 Season airings: ${seasonCount}x`);
         const livePulse = st.cls === "playing-now" ? `<span class="live-pulse-dot" aria-hidden="true"></span>` : "";
 
         return `
@@ -5055,15 +5712,35 @@
       document.getElementById("chkSnow").checked = state.prefs.snowEnabled;
     }
 
+    function syncDocumentScrollMode() {
+      const anyModalOpen = !!document.querySelector(".modal-backdrop.open");
+      const drawerOpen = document.getElementById("sideDrawer").classList.contains("open");
+      const active = anyModalOpen || drawerOpen;
+      document.documentElement.classList.toggle("page-scroll-active", active);
+      document.body.classList.toggle("page-scroll-active", active);
+      document.documentElement.classList.toggle("modal-page-open", anyModalOpen);
+      document.body.classList.toggle("modal-page-open", anyModalOpen);
+      document.documentElement.classList.toggle("drawer-page-open", drawerOpen);
+      document.body.classList.toggle("drawer-page-open", drawerOpen);
+      if (!active) window.scrollTo(0, 0);
+    }
+
     function openDrawer() {
+      document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+      syncConnectedButtons(null);
       document.getElementById("sideDrawer").classList.add("open");
       document.getElementById("drawerBackdrop").classList.add("open");
+      syncDocumentScrollMode();
+      window.scrollTo(0, 0);
     }
+    window.openDrawer = openDrawer;
 
     function closeDrawer() {
       document.getElementById("sideDrawer").classList.remove("open");
       document.getElementById("drawerBackdrop").classList.remove("open");
+      syncDocumentScrollMode();
     }
+    window.closeDrawer = closeDrawer;
 
     function syncConnectedButtons(activeModalId) {
       document.querySelectorAll(".m3-seg-btn").forEach(btn => {
@@ -5083,18 +5760,28 @@
       if (id === "routeModal") populateRouteModal();
       const el = document.getElementById(id);
       if (el) {
-        el.classList.add("open");
         const sheet = el.querySelector(".modal-sheet");
-        if (sheet) sheet.scrollTop = 0;
+        if (sheet && !sheet.querySelector(".modal-footer-close")) {
+          const footer = document.createElement("div");
+          footer.className = "modal-footer-close";
+          footer.innerHTML = `<button type="button" class="modal-footer-btn">Return to 3D Globe</button>`;
+          footer.querySelector("button").addEventListener("click", () => closeModal(id));
+          sheet.appendChild(footer);
+        }
+        el.classList.add("open");
       }
+      syncDocumentScrollMode();
+      window.scrollTo(0, 0);
       syncConnectedButtons(id);
     };
 
     function closeModal(id) {
-      const el = document.getElementById(id);
+      const el = id ? document.getElementById(id) : document.querySelector(".modal-backdrop.open");
       if (el) el.classList.remove("open");
+      syncDocumentScrollMode();
       syncConnectedButtons(null);
     }
+    window.closeModal = closeModal;
 
     document.querySelectorAll("[data-close]").forEach(btn => {
       btn.addEventListener("click", () => closeModal(btn.dataset.close));
@@ -5371,6 +6058,7 @@
     /* =========================================================================
        BOOTSTRAP
        ========================================================================= */
+    syncScreeningCountBadges();
     initSnowfall();
     renderWmoReferenceList(0);
     populateRegionAndSchedule();
@@ -5385,11 +6073,19 @@
     pushTelemetryLog("AIR", "OpenSky ADS-B transponder corridor ready across JFK, Heathrow, Haneda & Sydney");
     pushTelemetryLog("SAT", "SAT-IR lock confirmed at North Pole Command — 650nm Rudolph beacon nominal");
 
+    let lastRenderedMinuteKey = "";
     setInterval(() => {
       updateCountdownAndBedtime();
-      renderNorthPoleLive();
-      if (document.getElementById("screeningRoomModal").classList.contains("open")) {
-        renderScreeningRoom();
+      const akst = getNorthPoleAkstParts(new Date());
+      document.getElementById("npLiveClock").textContent = `${akst.timeStr} AKST`;
+      document.getElementById("drawerAkstClock").textContent = akst.timeStr;
+      const minuteKey = `${akst.dateKey}:${akst.minsOfDay}`;
+      if (minuteKey !== lastRenderedMinuteKey) {
+        lastRenderedMinuteKey = minuteKey;
+        renderNorthPoleLive();
+        if (document.getElementById("screeningRoomModal").classList.contains("open")) {
+          renderScreeningRoom();
+        }
       }
     }, 1000);
 

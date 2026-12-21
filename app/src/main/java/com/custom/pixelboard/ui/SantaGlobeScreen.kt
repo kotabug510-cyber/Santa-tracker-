@@ -105,15 +105,28 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
             (function() {
               var openModal = document.querySelector('.modal-backdrop.open');
               if (openModal) {
-                openModal.classList.remove('open');
-                document.querySelectorAll('.m3-seg-btn.active').forEach(function(b) { b.classList.remove('active'); });
+                if (typeof window.closeModal === 'function') {
+                  window.closeModal(openModal.id);
+                } else {
+                  openModal.classList.remove('open');
+                  document.documentElement.classList.remove('page-scroll-active', 'modal-page-open');
+                  document.body.classList.remove('page-scroll-active', 'modal-page-open');
+                  window.scrollTo(0, 0);
+                }
                 return 'closed';
               }
               var drawer = document.getElementById('sideDrawer');
               if (drawer && drawer.classList.contains('open')) {
-                drawer.classList.remove('open');
-                var bd = document.getElementById('drawerBackdrop');
-                if (bd) bd.classList.remove('open');
+                if (typeof window.closeDrawer === 'function') {
+                  window.closeDrawer();
+                } else {
+                  drawer.classList.remove('open');
+                  var bd = document.getElementById('drawerBackdrop');
+                  if (bd) bd.classList.remove('open');
+                  document.documentElement.classList.remove('page-scroll-active', 'drawer-page-open');
+                  document.body.classList.remove('page-scroll-active', 'drawer-page-open');
+                  window.scrollTo(0, 0);
+                }
                 return 'closed';
               }
               var pop = document.getElementById('layersPopover');
@@ -169,6 +182,9 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                         ViewGroup.LayoutParams.MATCH_PARENT
                     )
                     setBackgroundColor(AndroidColor.parseColor("#121316"))
+                    isVerticalScrollBarEnabled = true
+                    isHorizontalScrollBarEnabled = false
+                    overScrollMode = WebView.OVER_SCROLL_IF_CONTENT_SCROLLS
 
                     settings.apply {
                         javaScriptEnabled = true
