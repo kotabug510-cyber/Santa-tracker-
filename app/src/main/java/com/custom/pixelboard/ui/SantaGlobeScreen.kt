@@ -14,7 +14,14 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -31,7 +38,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,18 +52,33 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewAssetLoader
 import com.custom.pixelboard.R
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 private const val LOCAL_GLOBE_URL =
     "https://appassets.androidplatform.net/assets/santa-tracker/index.html"
+
+private val M3EDarkSurface = Color(0xFF121316)
+private val M3EDarkContainer = Color(0xFF1C1F24)
+private val M3EDarkPrimary = Color(0xFF8BE4B5)
+private val M3EDarkOnPrimary = Color(0xFF003820)
+private val M3EDarkOnSurface = Color(0xFFE4E6EC)
+private val M3EDarkOnSurfaceVariant = Color(0xFFB8BEC8)
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -95,7 +117,12 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                 return 'closed';
               }
               var pop = document.getElementById('layersPopover');
-              if (pop && pop.classList.contains('open')) { pop.classList.remove('open'); return 'closed'; }
+              if (pop && pop.classList.contains('open')) {
+                pop.classList.remove('open');
+                var lb = document.getElementById('layersBtn');
+                if (lb) lb.classList.remove('active');
+                return 'closed';
+              }
               return 'none';
             })();
             """.trimIndent()
@@ -129,7 +156,7 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF0F1511))
+            .background(M3EDarkSurface)
     ) {
         AndroidView(
             modifier = Modifier
@@ -141,7 +168,7 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                         ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.MATCH_PARENT
                     )
-                    setBackgroundColor(AndroidColor.parseColor("#0F1511"))
+                    setBackgroundColor(AndroidColor.parseColor("#121316"))
 
                     settings.apply {
                         javaScriptEnabled = true
@@ -212,35 +239,54 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color(0xFF0F1511))
+                    .background(M3EDarkSurface)
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-                Image(
-                    painter = painterResource(id = R.drawable.ic_santa_launcher),
-                    contentDescription = stringResource(id = R.string.app_name),
+                Box(
                     modifier = Modifier
-                        .size(76.dp)
-                        .clip(RoundedCornerShape(24.dp))
+                        .size(96.dp)
+                        .clip(
+                            RoundedCornerShape(
+                                topStart = 32.dp,
+                                topEnd = 14.dp,
+                                bottomEnd = 32.dp,
+                                bottomStart = 32.dp
+                            )
+                        )
+                        .background(M3EDarkContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_santa_launcher),
+                        contentDescription = stringResource(id = R.string.app_name),
+                        modifier = Modifier
+                            .size(70.dp)
+                            .clip(RoundedCornerShape(22.dp))
+                    )
+                }
+                Spacer(modifier = Modifier.height(22.dp))
+                M3EPolygonLoader(
+                    size = 46.dp,
+                    containerColor = M3EDarkContainer,
+                    polygonColor = M3EDarkPrimary
                 )
                 Spacer(modifier = Modifier.height(18.dp))
-                CircularProgressIndicator(
-                    color = Color(0xFF8BD4A9),
-                    strokeWidth = 3.dp
-                )
-                Spacer(modifier = Modifier.height(14.dp))
                 Text(
                     text = stringResource(id = R.string.globe_loading_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = Color(0xFFDEE4DD),
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = (-0.5).sp
+                    ),
+                    color = M3EDarkOnSurface,
                     textAlign = TextAlign.Center
                 )
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = stringResource(id = R.string.globe_loading_privacy),
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF8B938B),
+                    color = M3EDarkOnSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
             }
@@ -250,36 +296,115 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color(0xFF0F1511))
+                    .background(M3EDarkSurface)
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
                 Text(
                     text = stringResource(id = R.string.globe_error_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Color.White,
+                    style = MaterialTheme.typography.headlineSmall.copy(
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = (-0.6).sp
+                    ),
+                    color = M3EDarkOnSurface,
                     textAlign = TextAlign.Center
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     text = stringResource(id = R.string.globe_error_desc),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color(0xFFCBD5E1),
+                    color = M3EDarkOnSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(22.dp))
                 Button(
                     onClick = {
                         hasMainFrameError = false
                         isPageLoaded = false
                         webViewRef?.loadUrl(LOCAL_GLOBE_URL)
                     },
-                    modifier = Modifier.testTag("retry_globe_button")
+                    shape = RoundedCornerShape(999.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = M3EDarkPrimary,
+                        contentColor = M3EDarkOnPrimary
+                    ),
+                    modifier = Modifier
+                        .height(50.dp)
+                        .testTag("retry_globe_button")
                 ) {
-                    Text(text = stringResource(id = R.string.globe_retry_action))
+                    Text(
+                        text = stringResource(id = R.string.globe_retry_action),
+                        fontWeight = FontWeight.ExtraBold
+                    )
                 }
             }
         }
     }
 }
+
+/**
+ * Material 3 Expressive shape-morphing organic polygon loader:
+ * smoothly blends between an 8-petal scalloped clover and a 4-lobe soft diamond while rotating.
+ */
+@Composable
+private fun M3EPolygonLoader(
+    size: Dp,
+    containerColor: Color,
+    polygonColor: Color,
+    modifier: Modifier = Modifier
+) {
+    val infiniteTransition = rememberInfiniteTransition(label = "m3e_polygon_loader")
+    val rotationDeg by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 2800, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "m3e_polygon_rotation"
+    )
+    val morphPhase by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = (2.0 * PI).toFloat(),
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1900, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "m3e_polygon_morph"
+    )
+
+    Box(
+        modifier = modifier
+            .size(size + 18.dp)
+            .clip(RoundedCornerShape(999.dp))
+            .background(containerColor),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.size(size)) {
+            val cx = this.size.width / 2f
+            val cy = this.size.height / 2f
+            val baseRadius = this.size.minDimension * 0.38f
+            val blend = (sin(morphPhase) + 1f) * 0.5f // 0..1 smooth morph
+
+            val path = Path()
+            val samples = 96
+            for (i in 0..samples) {
+                val theta = (i.toFloat() / samples) * (2.0 * PI)
+                // Blend between 4-lobe soft clover/diamond and 8-petal scalloped starburst
+                val lobe4 = 0.16f * cos(4.0 * theta).toFloat()
+                val lobe8 = 0.11f * cos(8.0 * theta).toFloat()
+                val r = baseRadius * (1f + (1f - blend) * lobe4 + blend * lobe8)
+                val x = cx + r * cos(theta).toFloat()
+                val y = cy + r * sin(theta).toFloat()
+                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+            path.close()
+
+            rotate(degrees = rotationDeg, pivot = center) {
+                drawPath(path = path, color = polygonColor)
+            }
+        }
+    }
+}
+

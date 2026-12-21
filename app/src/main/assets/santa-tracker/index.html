@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0F1511" />
+  <meta name="theme-color" content="#121316" />
   <title>NorthMesh Santa Tracker 2026 — Interactive 3D Globe</title>
 
   <!-- Keyless Open-Source 3D Globe Stack: MapLibre GL JS v5 (Zero API keys, Zero Backend) -->
@@ -12,88 +12,97 @@
 
   <style>
     /* =========================================================================
-       MATERIAL 3 EXPRESSIVE DESIGN SYSTEM (CUSTOM CSS — ZERO TAILWIND)
-       Tonal elevation, 24px-28px expressive corners, full pills, tabular
-       numerals, spring motion, Light & Dark themes saved in localStorage.
+       MATERIAL 3 EXPRESSIVE (M3E) DARK MODE DESIGN SYSTEM (CUSTOM CSS)
+       Tonal container elevation (no pure black, no hard 1px divider lines),
+       luminous pastel accents, asymmetric & polygon shapes, high-contrast
+       display typography, wavy progress bars, split buttons & spring physics.
        ========================================================================= */
     :root,
     [data-theme="dark"] {
-      --md-surface: #0f1511;
-      --md-surface-dim: #0b100d;
-      --md-container-low: #171d18;
-      --md-container: #1b221c;
-      --md-container-high: #252c26;
-      --md-container-highest: #303831;
+      /* Deep low-chroma dark slate surfaces — strictly no #000000 pure black */
+      --md-surface: #121316;
+      --md-surface-dim: #0d0f11;
+      --md-container-lowest: #0c0e10;
+      --md-container-low: #17191d;
+      --md-container: #1c1f24;
+      --md-container-high: #262a31;
+      --md-container-highest: #31363f;
 
-      --md-primary: #8bd4a9;
-      --md-on-primary: #003822;
-      --md-primary-container: #0c5132;
-      --md-on-primary-container: #a7f1c4;
+      /* High-chroma luminous pastel accents & rich saturated containers */
+      --md-primary: #8be4b5;
+      --md-on-primary: #003820;
+      --md-primary-container: #0b5234;
+      --md-on-primary-container: #b5f8d2;
 
-      --md-secondary: #ffb4ab;
-      --md-on-secondary: #690005;
-      --md-secondary-container: #631618;
-      --md-on-secondary-container: #ffdad6;
+      --md-secondary: #ffb3ae;
+      --md-on-secondary: #680008;
+      --md-secondary-container: #7d1b20;
+      --md-on-secondary-container: #ffdad7;
 
-      --md-tertiary: #f7be48;
-      --md-on-tertiary: #422c00;
-      --md-tertiary-container: #5c4000;
-      --md-on-tertiary-container: #ffdfa0;
+      --md-tertiary: #ffd166;
+      --md-on-tertiary: #412d00;
+      --md-tertiary-container: #5e4200;
+      --md-on-tertiary-container: #ffe6a8;
 
-      --md-on-surface: #dee4dd;
-      --md-on-surface-variant: #b3beb4;
-      --md-outline: #404941;
-      --md-outline-variant: #2c342d;
+      --md-on-surface: #e6e8ec;
+      --md-on-surface-variant: #b8bec8;
+      --md-outline: #474d57;
+      --md-outline-variant: transparent;
 
-      --blueprint-bg: #10201a;
-      --blueprint-grid: rgba(139, 212, 169, 0.14);
-      --blueprint-ink: #b9f3cf;
-      --scrim: rgba(4, 8, 5, 0.62);
-      --tonal-shadow: 0 2px 10px rgba(0, 0, 0, 0.34);
+      --blueprint-bg: #142220;
+      --blueprint-grid: rgba(139, 228, 181, 0.14);
+      --blueprint-ink: #c6fae0;
+      --scrim: rgba(12, 14, 16, 0.68);
+      --tonal-shadow: none;
     }
 
     [data-theme="light"] {
-      --md-surface: #f6fbf5;
-      --md-surface-dim: #e7efe7;
-      --md-container-low: #edf5ec;
-      --md-container: #e4ede3;
-      --md-container-high: #dbe6da;
-      --md-container-highest: #cfdcd0;
+      --md-surface: #f4f6f9;
+      --md-surface-dim: #e7ebf0;
+      --md-container-lowest: #ffffff;
+      --md-container-low: #edf0f5;
+      --md-container: #e3e8ef;
+      --md-container-high: #d9dfe8;
+      --md-container-highest: #cdd5e0;
 
-      --md-primary: #146c43;
+      --md-primary: #0f6d43;
       --md-on-primary: #ffffff;
-      --md-primary-container: #c7f0d4;
+      --md-primary-container: #c4f5d9;
       --md-on-primary-container: #002112;
 
-      --md-secondary: #ba1a1a;
+      --md-secondary: #b81d24;
       --md-on-secondary: #ffffff;
-      --md-secondary-container: #ffdad6;
-      --md-on-secondary-container: #410002;
+      --md-secondary-container: #ffdad7;
+      --md-on-secondary-container: #410003;
 
-      --md-tertiary: #7c5800;
+      --md-tertiary: #7d5700;
       --md-on-tertiary: #ffffff;
-      --md-tertiary-container: #ffdfa0;
-      --md-on-tertiary-container: #271900;
+      --md-tertiary-container: #ffe4a3;
+      --md-on-tertiary-container: #281900;
 
-      --md-on-surface: #181d19;
-      --md-on-surface-variant: #444d45;
-      --md-outline: #727c73;
-      --md-outline-variant: #c2ccc2;
+      --md-on-surface: #17191d;
+      --md-on-surface-variant: #464c56;
+      --md-outline: #747b87;
+      --md-outline-variant: transparent;
 
-      --blueprint-bg: #133124;
+      --blueprint-bg: #132c26;
       --blueprint-grid: rgba(167, 241, 196, 0.16);
       --blueprint-ink: #d5f9e3;
-      --scrim: rgba(15, 21, 17, 0.44);
-      --tonal-shadow: 0 2px 10px rgba(20, 32, 23, 0.12);
+      --scrim: rgba(18, 19, 22, 0.44);
+      --tonal-shadow: none;
     }
 
     :root {
+      /* Authentic M3E Spring Motion Physics */
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --spring-bouncy: cubic-bezier(0.22, 1.68, 0.36, 1);
+      --spring-settle: cubic-bezier(0.18, 1.32, 0.42, 1);
       --ease-out: cubic-bezier(0.2, 0, 0, 1);
+      --r-2xl: 34px;
       --r-xl: 28px;
       --r-lg: 24px;
-      --r-md: 16px;
-      --r-sm: 10px;
+      --r-md: 18px;
+      --r-sm: 12px;
       --r-pill: 9999px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -118,6 +127,7 @@
       font-family: var(--font);
       font-size: 14px;
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
     .tabular {
@@ -133,14 +143,14 @@
       height: 100vh;
       height: 100dvh;
       z-index: 1;
-      background: #0a1216;
+      background: #121316;
     }
 
     .maplibregl-ctrl-attrib {
       font-size: 10px !important;
       background: var(--md-container-low) !important;
       color: var(--md-on-surface-variant) !important;
-      border-top-left-radius: 10px;
+      border-top-left-radius: 14px;
     }
 
     .maplibregl-ctrl-attrib a {
@@ -150,10 +160,10 @@
     .maplibregl-popup-content {
       background: var(--md-container-high) !important;
       color: var(--md-on-surface) !important;
-      border: 1px solid var(--md-outline-variant);
-      border-radius: 20px !important;
-      box-shadow: var(--tonal-shadow) !important;
-      padding: 14px 16px !important;
+      border: none !important;
+      border-radius: 26px !important;
+      box-shadow: none !important;
+      padding: 16px 18px !important;
       font-family: var(--font) !important;
     }
 
@@ -165,7 +175,7 @@
     .maplibregl-popup-close-button {
       color: var(--md-on-surface-variant) !important;
       font-size: 18px;
-      padding: 6px 10px;
+      padding: 8px 12px;
     }
 
     /* Non-Blocking Subtle Edge Snowfall */
@@ -210,6 +220,7 @@
       flex-direction: column;
       align-items: center;
       cursor: pointer;
+      z-index: 25;
       filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.4));
     }
 
@@ -274,6 +285,7 @@
       align-items: center;
       cursor: pointer;
       pointer-events: auto;
+      z-index: 16;
     }
 
     .north-pole-sign-frame {
@@ -310,17 +322,23 @@
       width: 24px;
       height: 24px;
       cursor: pointer;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .gift-pin img {
       width: 24px;
       height: 24px;
       object-fit: contain;
+      transform: scale(var(--pin-scale, 1));
+      transition: transform 0.22s ease;
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
     }
 
     /* =========================================================================
-       TOP OVERLAY: M3 EXPRESSIVE HEADER BAR + CONNECTED BUTTON GROUP
+       TOP OVERLAY: M3E FLOATING PILL TOOLBAR + CONNECTED BUTTON GROUP
        ========================================================================= */
     .top-overlay {
       position: fixed;
@@ -331,7 +349,7 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 8px;
+      gap: 9px;
       pointer-events: none;
     }
 
@@ -353,54 +371,60 @@
       align-items: center;
       gap: 8px;
       background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
-      border-radius: var(--r-xl);
-      padding: 5px 8px;
-      min-height: 52px;
-      max-width: 460px;
+      border: none;
+      border-radius: var(--r-pill);
+      padding: 6px 8px;
+      min-height: 56px;
+      max-width: 470px;
       flex: 1 1 280px;
-      box-shadow: var(--tonal-shadow);
+      transition: transform 0.34s var(--spring), background 0.2s ease;
     }
 
     .m3-icon-btn {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border: none;
       border-radius: var(--r-pill);
-      background: transparent;
+      background: var(--md-container-high);
       color: var(--md-on-surface);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.18s var(--ease-out), transform 0.28s var(--spring);
+      transition:
+        background 0.2s var(--ease-out),
+        border-radius 0.34s var(--spring-bouncy),
+        transform 0.32s var(--spring);
     }
 
-    .m3-icon-btn:hover { background: var(--md-container-high); }
-    .m3-icon-btn:active { transform: scale(0.92); }
+    .m3-icon-btn:hover { background: var(--md-container-highest); transform: scale(1.04); }
+    .m3-icon-btn:active { transform: scale(0.90); border-radius: 14px; }
     .m3-icon-btn.active {
       background: var(--md-primary-container);
       color: var(--md-on-primary-container);
+      border-radius: 16px;
     }
 
     .header-status-click {
       flex: 1;
       min-width: 0;
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 14px;
-      transition: background 0.15s ease;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      transition: background 0.18s ease, transform 0.28s var(--spring);
     }
 
     .header-status-click:hover { background: var(--md-container-high); }
+    .header-status-click:active { transform: scale(0.98); }
 
     .header-line-1 {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 14.5px;
-      font-weight: 700;
+      gap: 7px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
       color: var(--md-on-surface);
       white-space: nowrap;
       overflow: hidden;
@@ -408,14 +432,15 @@
     }
 
     .header-line-1 img {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       object-fit: contain;
       flex-shrink: 0;
     }
 
     .header-line-2 {
       font-size: 12px;
+      font-weight: 600;
       color: var(--md-on-surface-variant);
       white-space: nowrap;
       overflow: hidden;
@@ -426,8 +451,8 @@
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--md-tertiary);
       flex-shrink: 0;
@@ -438,26 +463,88 @@
     .top-weather-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      height: 42px;
-      padding: 0 16px;
+      gap: 8px;
+      min-height: 46px;
+      padding: 8px 18px;
       border-radius: var(--r-pill);
-      border: 1px solid var(--md-outline-variant);
-      background: var(--md-container);
+      border: none;
+      background: var(--md-container-high);
       color: var(--md-on-surface);
       font-family: var(--font);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       cursor: pointer;
-      box-shadow: var(--tonal-shadow);
-      transition: transform 0.3s var(--spring), background 0.18s ease;
+      max-width: 100%;
+      flex-shrink: 0;
+      transition: transform 0.34s var(--spring-bouncy), background 0.18s ease, border-radius 0.3s var(--spring);
       white-space: nowrap;
     }
 
-    .top-weather-chip:hover { background: var(--md-container-high); }
-    .top-weather-chip:active { transform: scale(0.95); }
+    .top-weather-chip:hover { background: var(--md-container-highest); transform: translateY(-1px); }
+    .top-weather-chip:active { transform: scale(0.93); border-radius: 16px; }
 
-    /* M3 Expressive Connected Button Group (5 Pills That Morph Corner Radius When Active) */
+    /* M3E Shape-Morphing Polygon Loader (Inline SVG + CSS spring morph) */
+    .m3e-morph-loader {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .m3e-morph-loader svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--md-tertiary);
+      animation: m3e-polygon-spin 4.4s var(--spring-settle) infinite;
+    }
+
+    @keyframes m3e-polygon-spin {
+      0%   { transform: rotate(0deg) scale(1); border-radius: 30%; }
+      25%  { transform: rotate(90deg) scale(0.88); }
+      50%  { transform: rotate(180deg) scale(1.08); }
+      75%  { transform: rotate(270deg) scale(0.92); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    /* M3E Organic Scalloped Polygon Cutout Frame */
+    .m3e-scallop-badge {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      clip-path: polygon(
+        50% 0%, 63% 7%, 78% 4%, 86% 17%, 98% 25%, 94% 39%,
+        100% 52%, 92% 65%, 95% 80%, 82% 87%, 73% 98%, 59% 93%,
+        47% 100%, 35% 93%, 21% 96%, 14% 83%, 2% 75%, 6% 61%,
+        0% 48%, 8% 35%, 5% 20%, 18% 13%, 27% 2%, 41% 7%
+      );
+      animation: m3e-gentle-float 6s ease-in-out infinite;
+    }
+
+    .m3e-scallop-badge.gold {
+      background: var(--md-tertiary);
+      color: var(--md-on-tertiary);
+    }
+
+    .m3e-scallop-badge img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    @keyframes m3e-gentle-float {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.04); }
+    }
+
+    /* M3 Expressive Connected Button Group (Morphing Corner Radii) */
     .connected-group-wrap {
       display: flex;
       align-items: center;
@@ -471,41 +558,42 @@
     .m3-connected-group {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding: 4px;
+      gap: 4px;
+      padding: 5px;
       background: var(--md-container-low);
-      border: 1px solid var(--md-outline-variant);
+      border: none;
       border-radius: var(--r-pill);
-      box-shadow: var(--tonal-shadow);
     }
 
     .m3-seg-btn {
-      height: 36px;
-      padding: 0 14px;
+      height: 38px;
+      padding: 0 15px;
       border: none;
       background: var(--md-container-high);
       color: var(--md-on-surface);
       font-family: var(--font);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       cursor: pointer;
       white-space: nowrap;
-      border-radius: 8px;
+      border-radius: 10px;
       transition:
-        border-radius 0.34s var(--spring),
-        background 0.2s var(--ease-out),
-        color 0.2s var(--ease-out),
-        transform 0.28s var(--spring);
+        border-radius 0.38s var(--spring-bouncy),
+        background 0.22s var(--ease-out),
+        color 0.22s var(--ease-out),
+        transform 0.32s var(--spring),
+        padding 0.32s var(--spring);
     }
 
     .m3-seg-btn:first-child {
-      border-top-left-radius: 20px;
-      border-bottom-left-radius: 20px;
+      border-top-left-radius: 22px;
+      border-bottom-left-radius: 22px;
     }
 
     .m3-seg-btn:last-child {
-      border-top-right-radius: 20px;
-      border-bottom-right-radius: 20px;
+      border-top-right-radius: 22px;
+      border-bottom-right-radius: 22px;
     }
 
     .m3-seg-btn:hover {
@@ -513,35 +601,36 @@
     }
 
     .m3-seg-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.93);
     }
 
-    /* Active pill morphs cleanly to full pill radius */
+    /* Active pill morphs dramatically to full pill radius with luminous primary fill */
     .m3-seg-btn.active {
       background: var(--md-primary);
       color: var(--md-on-primary);
       border-radius: var(--r-pill) !important;
-      padding: 0 16px;
+      padding: 0 19px;
+      transform: scale(1.02);
     }
 
     /* =========================================================================
-       BOTTOM CONTROLS: LAYERS SVG BUTTON, FLOATING TELEMETRY DOCK & RIGHT CTRL
+       BOTTOM CONTROLS: EXPANDABLE EXPRESSIVE FAB, RIGHT PILLS & FLOATING DOCK
        ========================================================================= */
     .layers-anchor {
       position: fixed;
       left: 12px;
-      bottom: calc(var(--safe-bottom) + 98px);
+      bottom: calc(var(--safe-bottom) + 106px);
       z-index: 300;
     }
 
+    /* Expressive Squircle FAB that morphs into a Full Pill/Circle when expanded */
     .layers-btn {
-      width: 58px;
-      height: 58px;
-      border-radius: 20px;
-      border: 1px solid var(--md-outline-variant);
-      background: var(--md-container);
-      color: var(--md-on-surface);
-      box-shadow: var(--tonal-shadow);
+      width: 62px;
+      height: 62px;
+      border-radius: 22px 12px 22px 22px;
+      border: none;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -550,19 +639,30 @@
       gap: 3px;
       font-family: var(--font);
       font-size: 10.5px;
-      font-weight: 700;
-      transition: transform 0.3s var(--spring), background 0.18s ease;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      transition:
+        transform 0.36s var(--spring-bouncy),
+        border-radius 0.38s var(--spring-bouncy),
+        background 0.2s ease,
+        color 0.2s ease;
     }
 
-    .layers-btn:hover { background: var(--md-container-high); }
-    .layers-btn:active { transform: scale(0.93); }
+    .layers-btn:hover { transform: scale(1.06); }
+    .layers-btn:active { transform: scale(0.90); }
+    .layers-btn.active {
+      border-radius: var(--r-pill);
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      transform: rotate(-4deg) scale(1.04);
+    }
 
     .layers-btn svg {
       width: 22px;
       height: 22px;
-      stroke: var(--md-primary);
+      stroke: currentColor;
       fill: none;
-      stroke-width: 2;
+      stroke-width: 2.2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -570,59 +670,59 @@
     .layers-popover {
       position: absolute;
       left: 0;
-      bottom: 68px;
-      width: 268px;
+      bottom: 72px;
+      width: 280px;
       background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
-      border-radius: var(--r-lg);
-      box-shadow: var(--tonal-shadow);
-      padding: 16px;
+      border: none;
+      border-radius: var(--r-xl) var(--r-xl) var(--r-xl) 10px;
+      padding: 18px;
       display: none;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       transform-origin: bottom left;
-      animation: pop-spring 0.28s var(--spring);
+      animation: pop-spring 0.36s var(--spring-bouncy);
     }
 
     .layers-popover.open { display: flex; }
 
     @keyframes pop-spring {
-      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      from { opacity: 0; transform: scale(0.86) translateY(14px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .pop-heading {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--md-on-surface-variant);
     }
 
     .style-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 8px;
     }
 
     .style-opt {
-      padding: 9px 8px;
-      border: 1px solid var(--md-outline-variant);
-      border-radius: var(--r-pill);
-      background: var(--md-container-low);
+      padding: 10px 8px;
+      border: none;
+      border-radius: 14px;
+      background: var(--md-container-high);
       color: var(--md-on-surface);
       font-family: var(--font);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease;
+      transition: background 0.18s ease, border-radius 0.34s var(--spring-bouncy), transform 0.28s var(--spring);
     }
 
-    .style-opt:hover { background: var(--md-container-high); }
+    .style-opt:hover { background: var(--md-container-highest); }
+    .style-opt:active { transform: scale(0.94); }
     .style-opt.active {
-      background: var(--md-primary-container);
-      color: var(--md-on-primary-container);
-      border-color: var(--md-primary);
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      border-radius: var(--r-pill);
     }
 
     .check-row {
@@ -630,65 +730,71 @@
       align-items: center;
       justify-content: space-between;
       font-size: 13px;
+      font-weight: 600;
       color: var(--md-on-surface);
       cursor: pointer;
-      padding: 2px 0;
+      padding: 6px 10px;
+      border-radius: 14px;
+      background: var(--md-container-low);
+      transition: background 0.18s ease;
     }
 
+    .check-row:hover { background: var(--md-container-high); }
+
     .check-row input {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       accent-color: var(--md-primary);
       cursor: pointer;
     }
 
-    /* Right Vertical Controls */
+    /* Right Vertical Floating Pill Controls */
     .right-controls {
       position: fixed;
       right: 12px;
-      bottom: calc(var(--safe-bottom) + 98px);
+      bottom: calc(var(--safe-bottom) + 106px);
       z-index: 300;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .ctrl-stack {
       background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
-      border-radius: 20px;
-      box-shadow: var(--tonal-shadow);
-      overflow: hidden;
+      border: none;
+      border-radius: var(--r-pill);
+      padding: 4px;
       display: flex;
       flex-direction: column;
+      gap: 4px;
     }
 
     .ctrl-btn {
       width: 44px;
       height: 44px;
       border: none;
-      border-bottom: 1px solid var(--md-outline-variant);
-      background: transparent;
+      border-radius: var(--r-pill);
+      background: var(--md-container-high);
       color: var(--md-on-surface);
       font-family: var(--font);
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s ease;
+      transition: background 0.18s ease, transform 0.32s var(--spring-bouncy), border-radius 0.3s var(--spring);
     }
 
-    .ctrl-btn:last-child { border-bottom: none; }
-    .ctrl-btn:hover { background: var(--md-container-high); }
+    .ctrl-btn:hover { background: var(--md-container-highest); transform: scale(1.05); }
+    .ctrl-btn:active { transform: scale(0.90); border-radius: 14px; }
     .ctrl-btn.active {
-      background: var(--md-primary-container);
-      color: var(--md-on-primary-container);
+      background: var(--md-primary);
+      color: var(--md-on-primary);
     }
 
-    /* Floating Bottom Telemetry Dock ("Gifts Delivered" & "Current Location" side-by-side + Test Flight) */
+    /* Floating Bottom Telemetry Dock — Oversized M3E Pill Dock + Split Button */
     .bottom-dock-wrap {
       position: fixed;
       left: 12px;
@@ -703,97 +809,154 @@
     .telemetry-dock {
       pointer-events: auto;
       width: 100%;
-      max-width: 680px;
+      max-width: 710px;
       background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
-      border-radius: var(--r-xl);
-      box-shadow: var(--tonal-shadow);
-      padding: 10px 14px;
+      border: none;
+      border-radius: var(--r-2xl);
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: all 0.3s var(--spring);
+      transition: all 0.38s var(--spring-settle);
     }
 
     .dock-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .dock-metrics-pair {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
       min-width: 0;
     }
 
     .dock-metric-cell {
-      background: var(--md-container-low);
-      border-radius: 16px;
-      padding: 8px 12px;
+      background: var(--md-container-high);
+      border-radius: 22px;
+      padding: 9px 14px;
       min-width: 0;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: background 0.16s ease, border-color 0.16s ease;
+      border: none;
+      transition: background 0.18s ease, transform 0.32s var(--spring);
     }
 
-    .dock-metric-cell:hover {
-      background: var(--md-container-high);
-      border-color: var(--md-outline-variant);
-    }
+    .dock-metric-cell:hover { background: var(--md-container-highest); }
+    .dock-metric-cell:active { transform: scale(0.96); }
 
     .dock-metric-k {
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--md-on-surface-variant);
     }
 
     .dock-metric-v {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
       color: var(--md-on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .dock-metric-v.gold {
+      font-size: 19px;
+      color: var(--md-tertiary);
+    }
+
+    .dock-metric-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--md-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       margin-top: 2px;
     }
 
-    .dock-metric-v.gold { color: var(--md-tertiary); }
-
-    .test-flight-toggle {
-      height: 44px;
-      padding: 0 16px;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--md-outline-variant);
-      background: var(--md-container-high);
-      color: var(--md-on-surface);
-      font-family: var(--font);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+    /* M3E Expressive Split Button (Primary Action + Attached Chevron Toggle) */
+    .m3e-split-btn {
+      display: inline-flex;
+      align-items: stretch;
+      gap: 3px;
       flex-shrink: 0;
-      transition: transform 0.28s var(--spring), background 0.18s ease;
     }
 
-    .test-flight-toggle:active { transform: scale(0.95); }
+    .test-flight-toggle {
+      height: 48px;
+      padding: 0 18px;
+      border-radius: var(--r-pill) 10px 10px var(--r-pill);
+      border: none;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.32s var(--spring-bouncy), background 0.2s ease, border-radius 0.32s var(--spring);
+    }
+
+    .test-flight-toggle:active { transform: scale(0.94); }
     .test-flight-toggle.active {
       background: var(--md-secondary);
       color: var(--md-on-secondary);
-      border-color: transparent;
     }
+
+    .split-chevron-btn {
+      width: 42px;
+      height: 48px;
+      border-radius: 10px var(--r-pill) var(--r-pill) 10px;
+      border: none;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.34s var(--spring-bouncy), background 0.2s ease, border-radius 0.32s var(--spring);
+    }
+
+    .split-chevron-btn:hover { background: var(--md-container-highest); color: var(--md-on-surface); }
+    .split-chevron-btn:active { transform: scale(0.92); }
+    .split-chevron-btn.active {
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+      border-radius: var(--r-pill);
+    }
+
+    .split-chevron-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.34s var(--spring-bouncy);
+    }
+
+    .split-chevron-btn.active svg { transform: rotate(180deg); }
 
     .scrubber-bar {
       display: none;
       align-items: center;
       gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--md-outline-variant);
+      padding: 10px 12px;
+      border-radius: 22px;
+      background: var(--md-container-low);
+      animation: pop-spring 0.32s var(--spring-bouncy);
     }
 
     .scrubber-bar.visible { display: flex; }
@@ -807,26 +970,27 @@
 
     .speed-group {
       display: inline-flex;
-      gap: 2px;
-      background: var(--md-container-low);
+      gap: 3px;
+      background: var(--md-container-high);
       padding: 3px;
       border-radius: var(--r-pill);
     }
 
     .speed-btn {
-      height: 30px;
-      min-width: 38px;
+      height: 32px;
+      min-width: 40px;
       border: none;
       border-radius: var(--r-pill);
       background: transparent;
       color: var(--md-on-surface-variant);
       font-family: var(--mono);
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.28s var(--spring);
     }
 
+    .speed-btn:active { transform: scale(0.92); }
     .speed-btn.active {
       background: var(--md-primary);
       color: var(--md-on-primary);
@@ -834,14 +998,15 @@
 
     .scrubber-pct {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--md-on-surface-variant);
-      min-width: 40px;
+      min-width: 44px;
       text-align: right;
     }
 
     /* =========================================================================
-       NAVIGATION DRAWER (WITH LIGHT/DARK TOGGLE AT TOP)
+       NAVIGATION DRAWER — TONAL CONTAINER STEPPING (ZERO 1PX DIVIDER LINES)
        ========================================================================= */
     .drawer-backdrop {
       position: fixed;
@@ -859,14 +1024,14 @@
       left: 0;
       bottom: 0;
       z-index: 710;
-      width: 356px;
+      width: 360px;
       max-width: 90vw;
       background: var(--md-container-low);
-      border-right: 1px solid var(--md-outline-variant);
-      border-top-right-radius: var(--r-xl);
-      border-bottom-right-radius: var(--r-xl);
+      border: none;
+      border-top-right-radius: var(--r-2xl);
+      border-bottom-right-radius: var(--r-2xl);
       transform: translateX(-105%);
-      transition: transform 0.34s var(--spring);
+      transition: transform 0.42s var(--spring-settle);
       display: flex;
       flex-direction: column;
       padding-top: var(--safe-top);
@@ -876,31 +1041,31 @@
     .side-drawer.open { transform: translateX(0); }
 
     .drawer-header {
-      padding: 16px 18px 12px;
+      padding: 18px 18px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--md-outline-variant);
     }
 
     .drawer-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 16px;
-      font-weight: 700;
+      gap: 11px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
       color: var(--md-on-surface);
     }
 
-    .drawer-brand img { width: 28px; height: 28px; object-fit: contain; }
+    .drawer-brand img { width: 32px; height: 32px; object-fit: contain; }
 
     .drawer-scroll {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 16px 26px;
+      padding: 8px 16px 28px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     /* Theme Toggle Card at Top of Navigation Drawer */
@@ -909,34 +1074,35 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
-      border-radius: 20px;
+      padding: 12px 16px;
+      border-radius: 24px;
       background: var(--md-container-high);
-      border: 1px solid var(--md-outline-variant);
+      border: none;
     }
 
     .theme-seg {
       display: inline-flex;
       gap: 3px;
       background: var(--md-container-low);
-      padding: 3px;
+      padding: 4px;
       border-radius: var(--r-pill);
     }
 
     .theme-opt-btn {
-      height: 32px;
-      padding: 0 12px;
+      height: 34px;
+      padding: 0 14px;
       border: none;
       border-radius: var(--r-pill);
       background: transparent;
       color: var(--md-on-surface-variant);
       font-family: var(--font);
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.28s var(--spring);
     }
 
+    .theme-opt-btn:active { transform: scale(0.93); }
     .theme-opt-btn.active {
       background: var(--md-primary);
       color: var(--md-on-primary);
@@ -944,71 +1110,80 @@
 
     .section-eyebrow {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--md-on-surface-variant);
-      margin: 2px 0 6px;
+      margin: 2px 4px 8px;
     }
 
     .tonal-card {
-      padding: 14px 16px;
-      border-radius: var(--r-lg);
+      padding: 16px 18px;
+      border-radius: var(--r-xl);
       background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
+      border: none;
       color: var(--md-on-surface);
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
+    /* Asymmetric expressive organic framing on hero tonal containers */
     .tonal-card.primary {
       background: var(--md-primary-container);
       color: var(--md-on-primary-container);
-      border-color: transparent;
+      border-radius: 30px 14px 30px 30px;
     }
 
     .tonal-card.secondary {
       background: var(--md-secondary-container);
       color: var(--md-on-secondary-container);
-      border-color: transparent;
+      border-radius: 14px 30px 30px 30px;
     }
 
     .tonal-card.tertiary {
       background: var(--md-tertiary-container);
       color: var(--md-on-tertiary-container);
-      border-color: transparent;
+      border-radius: 30px 30px 14px 30px;
     }
 
     .drawer-nav-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .drawer-nav-btn {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 18px;
-      border: 1px solid var(--md-outline-variant);
+      padding: 14px 16px;
+      border-radius: 22px;
+      border: none;
       background: var(--md-container);
       color: var(--md-on-surface);
       font-family: var(--font);
-      font-size: 13.5px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      transition: background 0.16s ease, transform 0.26s var(--spring);
+      transition: background 0.18s ease, border-radius 0.34s var(--spring-bouncy), transform 0.3s var(--spring);
     }
 
-    .drawer-nav-btn:hover { background: var(--md-container-high); }
-    .drawer-nav-btn:active { transform: scale(0.98); }
-    .drawer-nav-sub { font-size: 12px; color: var(--md-on-surface-variant); font-weight: 500; }
+    .drawer-nav-btn:hover { background: var(--md-container-high); border-radius: var(--r-pill); }
+    .drawer-nav-btn:active { transform: scale(0.97); }
+    .drawer-nav-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      background: var(--md-container-high);
+      color: var(--md-on-surface-variant);
+    }
 
     /* =========================================================================
-       MODALS — ENTIRE MODAL SCROLLS AS ONE CLEAN CONTAINER (NO CRUSHED LISTS)
+       MODALS — SINGLE-SCROLL M3E SHEETS (TONAL ELEVATION, NO HARD LINES)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -1025,41 +1200,41 @@
 
     .modal-backdrop.open { display: flex; }
 
-    /* Single unified scrollable sheet so top cards never pin/crush content */
     .modal-sheet {
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       max-height: 88vh;
       background: var(--md-container-low);
-      border: 1px solid var(--md-outline-variant);
-      border-radius: var(--r-xl);
+      border: none;
+      border-radius: var(--r-2xl);
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      animation: pop-spring 0.28s var(--spring);
+      animation: pop-spring 0.36s var(--spring-bouncy);
     }
 
     .modal-header {
-      padding: 18px 20px 14px;
+      padding: 22px 22px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 1px solid var(--md-outline-variant);
-      background: var(--md-container);
+      background: transparent;
     }
 
     .modal-title {
       margin: 0;
-      font-size: 17px;
-      font-weight: 700;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
       color: var(--md-on-surface);
+      line-height: 1.15;
     }
 
     .modal-body {
-      padding: 18px 20px 26px;
+      padding: 8px 20px 28px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
     /* 5-Layer Tracking Hierarchy */
@@ -1071,18 +1246,23 @@
 
     .layer-card {
       display: grid;
-      grid-template-columns: 36px 1fr;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: 20px;
+      grid-template-columns: 38px 1fr;
+      gap: 13px;
+      padding: 16px 18px;
+      border-radius: 24px;
       background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
+      border: none;
+    }
+
+    .layer-card:first-child {
+      border-radius: 28px 12px 28px 28px;
+      background: var(--md-container-high);
     }
 
     .layer-badge-num {
-      width: 34px;
-      height: 34px;
-      border-radius: var(--r-pill);
+      width: 36px;
+      height: 36px;
+      border-radius: 14px;
       background: var(--md-primary-container);
       color: var(--md-on-primary-container);
       font-family: var(--mono);
@@ -1099,8 +1279,9 @@
     }
 
     .layer-title {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
       color: var(--md-on-surface);
       display: flex;
       align-items: center;
@@ -1111,11 +1292,11 @@
     .pill-tag {
       display: inline-flex;
       align-items: center;
-      padding: 2px 10px;
+      padding: 3px 11px;
       border-radius: var(--r-pill);
       font-size: 11px;
-      font-weight: 700;
-      background: var(--md-container-high);
+      font-weight: 800;
+      background: var(--md-container-highest);
       color: var(--md-on-surface-variant);
     }
 
@@ -1124,42 +1305,53 @@
     .pill-tag.tertiary { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
 
     .layer-desc {
-      margin-top: 4px;
+      margin-top: 5px;
       font-size: 13px;
       color: var(--md-on-surface-variant);
     }
 
-    /* Comparison Table (Our Micro Mesh vs NORAD) */
+    /* Comparison Table (Our Micro Mesh vs NORAD — pure tonal zebra stepping, zero 1px lines) */
     .table-wrap {
       overflow-x: auto;
-      border-radius: 20px;
-      border: 1px solid var(--md-outline-variant);
+      border-radius: 26px;
+      border: none;
       background: var(--md-container);
     }
 
     .compare-table {
       width: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0 3px;
+      padding: 4px;
       font-size: 13px;
       min-width: 420px;
     }
 
     .compare-table th, .compare-table td {
-      padding: 10px 14px;
+      padding: 11px 14px;
       text-align: left;
-      border-bottom: 1px solid var(--md-outline-variant);
+      border: none;
       vertical-align: top;
     }
 
     .compare-table th {
-      background: var(--md-container-high);
+      background: var(--md-container-highest);
       color: var(--md-on-surface);
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
-    .compare-table td { color: var(--md-on-surface-variant); }
-    .compare-table tr:last-child td { border-bottom: none; }
-    .col-mesh { background: var(--md-container-low); color: var(--md-on-surface) !important; font-weight: 500; }
+    .compare-table th:first-child { border-radius: 18px 0 0 18px; }
+    .compare-table th:last-child  { border-radius: 0 18px 18px 0; }
+
+    .compare-table td {
+      background: var(--md-container-low);
+      color: var(--md-on-surface-variant);
+    }
+
+    .compare-table td:first-child { border-radius: 14px 0 0 14px; }
+    .compare-table td:last-child  { border-radius: 0 14px 14px 0; }
+    .col-mesh { background: var(--md-container-high) !important; color: var(--md-on-surface) !important; font-weight: 700; }
 
     /* Telemetry Feed: Timestamp & [TAG] STACKED ABOVE each full-width log message */
     .feed-stack {
@@ -1167,17 +1359,17 @@
       flex-direction: column;
       gap: 8px;
       padding: 12px;
-      border-radius: 20px;
+      border-radius: 26px;
       background: var(--md-surface-dim);
-      border: 1px solid var(--md-outline-variant);
+      border: none;
     }
 
     .feed-entry {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      padding: 8px 10px;
-      border-radius: 12px;
+      gap: 4px;
+      padding: 10px 14px;
+      border-radius: 16px;
       background: var(--md-container);
     }
 
@@ -1205,66 +1397,92 @@
     }
 
     /* =========================================================================
-       NORTH POLE LIVE: READINESS BARS, ROUTINE TABS & DAILY MENU
+       NORTH POLE LIVE: EXPRESSIVE CLOCK BANNER, THICK WAVY PROGRESS BARS & TABS
        ========================================================================= */
     .clock-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      padding: 16px 18px;
-      border-radius: var(--r-lg);
+      padding: 20px 22px;
+      border-radius: 32px 14px 32px 32px;
       background: var(--md-primary-container);
       color: var(--md-on-primary-container);
     }
 
+    .clock-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
     .clock-big {
       font-family: var(--mono);
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.15;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
     }
 
     .readiness-grid {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding: 14px 16px;
-      border-radius: var(--r-lg);
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: var(--r-xl);
       background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
+      border: none;
     }
 
     .prog-item {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .prog-header {
       display: flex;
       justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
+    /* Thick M3E Wavy Progress Bar Track & Animated Sine-Wave Fill */
     .prog-track {
-      height: 9px;
+      height: 14px;
       border-radius: var(--r-pill);
       background: var(--md-container-highest);
       overflow: hidden;
+      padding: 2px;
     }
 
     .prog-fill {
       height: 100%;
       border-radius: var(--r-pill);
-      background: var(--md-primary);
-      transition: width 0.5s var(--spring);
+      background-color: var(--md-primary);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q6 1 12 5 T24 5' fill='none' stroke='%23003820' stroke-opacity='0.34' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: 0 center;
+      animation: m3e-wave-slide 1.6s linear infinite;
+      transition: width 0.6s var(--spring-settle);
     }
 
-    .prog-fill.gold { background: var(--md-tertiary); }
-    .prog-fill.red { background: var(--md-secondary); }
+    .prog-fill.gold {
+      background-color: var(--md-tertiary);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q6 1 12 5 T24 5' fill='none' stroke='%23412d00' stroke-opacity='0.36' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+
+    .prog-fill.red {
+      background-color: var(--md-secondary);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q6 1 12 5 T24 5' fill='none' stroke='%23680008' stroke-opacity='0.34' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+
+    @keyframes m3e-wave-slide {
+      from { background-position: 0 center; }
+      to   { background-position: 24px center; }
+    }
 
     .sub-tabs {
       display: flex;
@@ -1273,23 +1491,28 @@
     }
 
     .sub-tab-btn {
-      height: 36px;
-      padding: 0 14px;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--md-outline-variant);
-      background: var(--md-container);
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 14px;
+      border: none;
+      background: var(--md-container-high);
       color: var(--md-on-surface-variant);
       font-family: var(--font);
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, transform 0.25s var(--spring);
+      transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-radius 0.36s var(--spring-bouncy),
+        transform 0.3s var(--spring);
     }
 
+    .sub-tab-btn:active { transform: scale(0.93); }
     .sub-tab-btn.active {
       background: var(--md-primary);
       color: var(--md-on-primary);
-      border-color: transparent;
+      border-radius: var(--r-pill);
     }
 
     .routine-list {
@@ -1300,24 +1523,24 @@
 
     .routine-row {
       display: grid;
-      grid-template-columns: 82px 1fr;
+      grid-template-columns: 88px 1fr;
       gap: 12px;
-      padding: 11px 14px;
-      border-radius: 16px;
+      padding: 13px 16px;
+      border-radius: 22px;
       background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
+      border: none;
     }
 
     .routine-row.now {
       background: var(--md-primary-container);
       color: var(--md-on-primary-container);
-      border-color: var(--md-primary);
+      border-radius: 26px 12px 26px 26px;
     }
 
     .routine-time {
       font-family: var(--mono);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--md-tertiary);
     }
 
@@ -1327,13 +1550,13 @@
        NORTH POLE SCREENING ROOM (3-TRACK CATALOG, STATUS TAGS & REFLECTION CARD)
        ========================================================================= */
     .np-screening-highlight {
-      padding: 14px 16px;
-      border-radius: var(--r-lg);
+      padding: 18px 20px;
+      border-radius: 28px 14px 28px 28px;
       background: var(--md-container-high);
-      border: 1px solid var(--md-outline-variant);
+      border: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .np-screening-row {
@@ -1345,49 +1568,50 @@
     }
 
     .santa-reflection-banner {
-      padding: 15px 17px;
-      border-radius: var(--r-lg);
+      padding: 18px 20px;
+      border-radius: 28px 12px 28px 28px;
       background: var(--md-tertiary-container);
       color: var(--md-on-tertiary-container);
-      border: 1px solid var(--md-tertiary);
+      border: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       line-height: 1.48;
     }
 
     .santa-reflection-eyebrow {
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.07em;
+      font-weight: 900;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .screening-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 11px;
+      gap: 12px;
     }
 
     .screening-card {
-      padding: 14px 16px;
-      border-radius: 20px;
+      padding: 16px 18px;
+      border-radius: 24px;
       background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
+      border: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.2s ease, transform 0.25s var(--spring);
+      gap: 9px;
+      transition: background 0.22s ease, border-radius 0.34s var(--spring-bouncy), transform 0.28s var(--spring);
     }
 
     .screening-card.is-live {
-      border-color: var(--md-primary);
+      border-radius: 28px 12px 28px 28px;
       background: var(--md-container-high);
     }
 
     .screening-card.is-reflection {
-      border-color: var(--md-tertiary);
+      border-radius: 28px 12px 28px 28px;
+      background: var(--md-container-high);
     }
 
     .screening-card-top {
@@ -1398,18 +1622,19 @@
     }
 
     .screening-title {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
       color: var(--md-on-surface);
-      line-height: 1.32;
+      line-height: 1.3;
     }
 
     .screening-year {
       flex-shrink: 0;
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
+      font-weight: 800;
+      padding: 3px 10px;
       border-radius: var(--r-pill);
       background: var(--md-container-highest);
       color: var(--md-on-surface-variant);
@@ -1426,7 +1651,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: var(--r-pill);
       font-size: 11px;
       font-weight: 800;
@@ -1470,17 +1695,18 @@
     .screening-note {
       font-size: 12.5px;
       color: var(--md-on-surface-variant);
-      line-height: 1.44;
+      line-height: 1.45;
     }
 
     .screening-meta-foot {
       font-family: var(--mono);
       font-size: 11px;
       color: var(--md-on-surface-variant);
-      opacity: 0.85;
       margin-top: auto;
-      padding-top: 4px;
-      border-top: 1px dashed var(--md-outline-variant);
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: var(--md-container-low);
+      border: none;
     }
 
     .cat-filter-row {
@@ -1490,41 +1716,43 @@
     }
 
     .cat-chip {
-      height: 30px;
-      padding: 0 11px;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--md-outline-variant);
-      background: var(--md-container-low);
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: none;
+      background: var(--md-container-high);
       color: var(--md-on-surface-variant);
-      font-family: var(--font);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-
-    .cat-chip.active {
-      background: var(--md-primary-container);
-      color: var(--md-on-primary-container);
-      border-color: var(--md-primary);
-    }
-
-    .inline-link-btn {
-      height: 32px;
-      padding: 0 12px;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--md-primary);
-      background: var(--md-primary-container);
-      color: var(--md-on-primary-container);
       font-family: var(--font);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.22s var(--spring);
+      transition: background 0.18s ease, color 0.18s ease, border-radius 0.34s var(--spring-bouncy), transform 0.25s var(--spring);
     }
 
-    .inline-link-btn:active { transform: scale(0.95); }
+    .cat-chip:active { transform: scale(0.93); }
+
+    .cat-chip.active {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      border-radius: var(--r-pill);
+    }
+
+    .inline-link-btn {
+      height: 36px;
+      padding: 0 15px;
+      border-radius: var(--r-pill);
+      border: none;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.3s var(--spring-bouncy), background 0.18s ease;
+    }
+
+    .inline-link-btn:active { transform: scale(0.93); }
 
     /* =========================================================================
        SEASON TIMELINE (NOV 1 - DEC 24) & SPECIAL EVENT VERIFICATION
@@ -1536,18 +1764,19 @@
     }
 
     .timeline-item {
-      padding: 13px 16px;
-      border-radius: 20px;
+      padding: 15px 18px;
+      border-radius: 24px;
       background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
+      border: none;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
     .timeline-item.in-progress {
-      border-color: var(--md-primary);
-      background: var(--md-container-high);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-radius: 28px 14px 28px 28px;
     }
 
     .timeline-head {
@@ -1560,23 +1789,26 @@
 
     .timeline-date {
       font-family: var(--mono);
-      font-size: 12.5px;
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
       color: var(--md-primary);
     }
 
+    .timeline-item.in-progress .timeline-date { color: var(--md-on-primary-container); }
+
     /* =========================================================================
-       SLEIGH SPECS BLUEPRINT CARD
+       SLEIGH SPECS BLUEPRINT CARD (ASYMMETRIC M3E FRAMING)
        ========================================================================= */
     .blueprint-card {
-      padding: 18px;
-      border-radius: var(--r-lg);
+      padding: 20px;
+      border-radius: 32px 14px 32px 32px;
       background-color: var(--blueprint-bg);
       background-image:
         linear-gradient(to right, var(--blueprint-grid) 1px, transparent 1px),
         linear-gradient(to bottom, var(--blueprint-grid) 1px, transparent 1px);
       background-size: 20px 20px;
-      border: 1px solid var(--md-primary);
+      border: none;
       color: var(--blueprint-ink);
     }
 
@@ -1586,7 +1818,7 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       gap: 8px;
@@ -1600,10 +1832,10 @@
     }
 
     .spec-cell {
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: rgba(15, 21, 17, 0.56);
-      border: 1px solid rgba(139, 212, 169, 0.32);
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(18, 19, 22, 0.58);
+      border: none;
     }
 
     .spec-k {
@@ -1615,8 +1847,9 @@
 
     .spec-v {
       font-family: var(--mono);
-      font-size: 14px;
-      font-weight: 800;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
       margin-top: 3px;
       color: #ffffff;
     }
@@ -1627,28 +1860,32 @@
       margin-top: 2px;
     }
 
-    /* Generic Lists, Forms & Grids inside Modals */
+    /* Generic Lists, Forms & Grids inside Modals (Pure Tonal Elevation) */
     .list-stack {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .list-row-card {
       display: grid;
-      grid-template-columns: 66px 1fr;
+      grid-template-columns: 68px 1fr;
       gap: 10px;
-      padding: 10px 12px;
-      border-radius: 16px;
+      padding: 12px 14px;
+      border-radius: 20px;
       background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
-      font-size: 12.5px;
+      border: none;
+      font-size: 13px;
+      transition: background 0.18s ease, transform 0.28s var(--spring);
     }
+
+    .list-row-card:hover { background: var(--md-container-high); }
+    .list-row-card:active { transform: scale(0.98); }
 
     .list-row-card.current {
       background: var(--md-primary-container);
       color: var(--md-on-primary-container);
-      border-color: var(--md-primary);
+      border-radius: 24px 12px 24px 24px;
     }
 
     .country-grid {
@@ -1658,96 +1895,105 @@
     }
 
     .country-btn {
-      padding: 9px 12px;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--md-outline-variant);
-      background: var(--md-container);
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: none;
+      background: var(--md-container-high);
       color: var(--md-on-surface);
       font-family: var(--font);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       text-align: center;
       cursor: pointer;
+      transition: background 0.18s ease, border-radius 0.34s var(--spring-bouncy), transform 0.28s var(--spring);
     }
 
+    .country-btn:active { transform: scale(0.94); }
     .country-btn.active {
-      background: var(--md-tertiary-container);
-      color: var(--md-on-tertiary-container);
-      border-color: var(--md-tertiary);
+      background: var(--md-tertiary);
+      color: var(--md-on-tertiary);
+      border-radius: var(--r-pill);
     }
 
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 12px; font-weight: 600; color: var(--md-on-surface-variant); }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--md-on-surface-variant); }
 
     .m3-input, .m3-select {
       width: 100%;
-      min-height: 44px;
-      padding: 10px 14px;
-      border-radius: 16px;
-      border: 1px solid var(--md-outline-variant);
-      background: var(--md-container);
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      border: none;
+      background: var(--md-container-high);
       color: var(--md-on-surface);
       font-family: var(--font);
       font-size: 14px;
+      font-weight: 600;
     }
 
     .m3-primary-btn {
-      min-height: 46px;
-      padding: 0 20px;
+      min-height: 50px;
+      padding: 0 24px;
       border: none;
       border-radius: var(--r-pill);
       background: var(--md-primary);
       color: var(--md-on-primary);
       font-family: var(--font);
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
       cursor: pointer;
-      transition: transform 0.25s var(--spring);
+      transition: transform 0.32s var(--spring-bouncy), border-radius 0.28s var(--spring);
     }
 
-    .m3-primary-btn:active { transform: scale(0.97); }
+    .m3-primary-btn:hover { transform: scale(1.02); }
+    .m3-primary-btn:active { transform: scale(0.95); border-radius: 18px; }
 
     .schedule-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 11px 14px;
-      border-radius: 16px;
+      padding: 13px 16px;
+      border-radius: 20px;
       background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
+      border: none;
     }
 
     .schedule-time {
       font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
       color: var(--md-tertiary);
       text-align: right;
       white-space: nowrap;
     }
 
-    .stop-popup h4 { margin: 0 0 4px; font-size: 14px; color: var(--md-on-surface); }
-    .stop-popup p { margin: 0 0 10px; font-size: 12px; color: var(--md-on-surface-variant); }
+    .stop-popup h4 { margin: 0 0 4px; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--md-on-surface); }
+    .stop-popup p { margin: 0 0 10px; font-size: 12.5px; color: var(--md-on-surface-variant); }
     .popup-btn {
       width: 100%;
-      padding: 8px 12px;
+      padding: 10px 14px;
       border: none;
       border-radius: var(--r-pill);
       background: var(--md-primary);
       color: var(--md-on-primary);
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
       cursor: pointer;
+      transition: transform 0.28s var(--spring);
     }
+    .popup-btn:active { transform: scale(0.95); }
 
     /* Responsive Adjustments */
     @media (max-width: 680px) {
       .dock-top-row { flex-direction: column; align-items: stretch; gap: 8px; }
-      .test-flight-toggle { width: 100%; height: 38px; }
-      .layers-anchor, .right-controls { bottom: calc(var(--safe-bottom) + 148px); }
+      .m3e-split-btn { width: 100%; }
+      .test-flight-toggle { flex: 1; height: 42px; }
+      .split-chevron-btn { height: 42px; }
+      .layers-anchor, .right-controls { bottom: calc(var(--safe-bottom) + 162px); }
       .header-pill { max-width: none; }
-      .top-weather-chip { height: 42px; padding: 0 12px; font-size: 12px; }
+      .top-weather-chip { height: 44px; padding: 0 14px; font-size: 12.5px; }
     }
   </style>
 </head>
@@ -1784,7 +2030,9 @@
       </div>
 
       <button id="weatherChip" class="top-weather-chip tabular" type="button" title="Live Open-Meteo Weather & WMO Jokes">
-        <span>&#9925;</span>
+        <span class="m3e-morph-loader" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 1.5 L15.1 4.2 L19.2 4.8 L19.8 8.9 L22.5 12 L19.8 15.1 L19.2 19.2 L15.1 19.8 L12 22.5 L8.9 19.8 L4.8 19.2 L4.2 15.1 L1.5 12 L4.2 8.9 L4.8 4.8 L8.9 4.2 Z"/></svg>
+        </span>
         <span id="wxChipLabel">Weather</span>
       </button>
     </div>
@@ -1850,22 +2098,28 @@
             <div class="dock-metric-k">Gifts Delivered</div>
             <div class="dock-metric-v gold tabular" id="dockGiftsVal">0</div>
           </div>
-          <div class="dock-metric-cell" id="dockLocCell" title="View Full 2026 Route & U.S. Counties">
-            <div class="dock-metric-k">Current Location</div>
+          <div class="dock-metric-cell" id="dockLocCell" title="View Full 2026 Westward Flight Route">
+            <div class="dock-metric-k" id="dockLocK">Current Location</div>
             <div class="dock-metric-v" id="dockLocVal">North Pole Command</div>
+            <div class="dock-metric-sub tabular" id="dockEtaSub">First stop: Kiritimati · Dec 24</div>
           </div>
         </div>
-        <button id="testFlightBtn" class="test-flight-toggle" type="button">Test Flight</button>
+        <div class="m3e-split-btn">
+          <button id="testFlightBtn" class="test-flight-toggle" type="button">Test Flight</button>
+          <button id="testFlightSplitBtn" class="split-chevron-btn" type="button" aria-label="Toggle flight controls" title="Flight speed & scrubber">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
       </div>
 
       <div id="scrubberBar" class="scrubber-bar">
         <button id="playPauseBtn" class="m3-icon-btn active" type="button" style="width:36px;height:36px;" title="Play / Pause">&#9208;</button>
         <input id="flightScrubber" class="scrubber-range" type="range" min="0" max="1000" value="0" aria-label="Test Flight Scrubber" />
         <span id="scrubberPct" class="scrubber-pct tabular">0.0%</span>
-        <div class="speed-group">
-          <button class="speed-btn" data-speed="1" type="button">1x</button>
-          <button class="speed-btn" data-speed="60" type="button">60x</button>
-          <button class="speed-btn active" data-speed="600" type="button">600x</button>
+        <div class="speed-group" role="group" aria-label="Simulation speed">
+          <button class="speed-btn" data-speed="1" type="button" title="1x Real-Time">1x</button>
+          <button class="speed-btn active" data-speed="10" type="button" title="10x Watchable NORAD Pace">10x</button>
+          <button class="speed-btn" data-speed="60" type="button" title="60x Fast-Forward">60x</button>
         </div>
       </div>
     </section>
@@ -1907,8 +2161,8 @@
       <div>
         <div class="section-eyebrow">2026 Liftoff Countdown</div>
         <div class="tonal-card tabular">
-          <div style="font-family:var(--mono);font-size:18px;font-weight:800;color:var(--md-primary);" id="drawerCountdown">--d --h --m --s</div>
-          <div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;" id="drawerNextStop">Next: Kiritimati, Kiribati</div>
+          <div style="font-family:var(--mono);font-size:24px;font-weight:900;letter-spacing:-0.03em;color:var(--md-primary);" id="drawerCountdown">--d --h --m --s</div>
+          <div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:4px;" id="drawerNextStop">Next: Kiritimati, Kiribati</div>
         </div>
       </div>
 
@@ -1931,10 +2185,10 @@
             <span>How Tracking Works</span><span class="drawer-nav-sub">5-Layer Mesh</span>
           </button>
           <button class="drawer-nav-btn" data-open="regionModal" type="button">
-            <span>My Region &amp; 2026 Schedule</span><span class="drawer-nav-sub" id="drawerRegionShort">Set local</span>
+            <span>2026 Schedule &amp; Time Zone</span><span class="drawer-nav-sub" id="drawerRegionShort">Local TZ</span>
           </button>
           <button class="drawer-nav-btn" data-open="routeModal" type="button">
-            <span>Westward Route &amp; U.S. Counties</span><span class="drawer-nav-sub">61 stops</span>
+            <span>2026 Westward Route</span><span class="drawer-nav-sub">61 stops</span>
           </button>
           <button class="drawer-nav-btn" data-open="treatsModal" type="button">
             <span>Cultural Treats</span><span class="drawer-nav-sub">31 regions</span>
@@ -1966,14 +2220,19 @@
       </div>
       <div class="modal-body">
         <div class="clock-banner">
-          <div>
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">North Pole Reference Clock (AKST &bull; UTC&minus;9)</div>
-            <div class="clock-big tabular" id="npLiveClock">--:--:-- AM</div>
-            <div style="font-size:12.5px;margin-top:2px;" id="npLiveDate">December 20, 2026</div>
+          <div class="clock-banner-left">
+            <div class="m3e-scallop-badge" aria-hidden="true">
+              <img id="npScallopSantaImg" alt="" />
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.88;">North Pole Clock (AKST &bull; UTC&minus;9)</div>
+              <div class="clock-big tabular" id="npLiveClock">--:--:-- AM</div>
+              <div style="font-size:12.5px;margin-top:2px;opacity:0.9;" id="npLiveDate">December 20, 2026</div>
+            </div>
           </div>
-          <div style="text-align:right;max-width:260px;">
-            <span class="pill-tag" style="background:var(--md-surface);color:var(--md-primary);" id="npCurrentStatusPill">Workshop Active</span>
-            <div style="font-size:12.5px;margin-top:6px;font-weight:600;" id="npLiveSummary">Checking workshop floor...</div>
+          <div style="text-align:right;max-width:250px;">
+            <span class="pill-tag" style="background:var(--md-surface);color:var(--md-primary);font-weight:800;" id="npCurrentStatusPill">Workshop Active</span>
+            <div style="font-size:12.5px;margin-top:7px;font-weight:700;" id="npLiveSummary">Checking workshop floor...</div>
           </div>
         </div>
 
@@ -2108,7 +2367,7 @@
                 </tr>
                 <tr>
                   <td><strong>U.S. Granularity</strong></td>
-                  <td class="col-mesh">State &amp; County / Metro Region</td>
+                  <td class="col-mesh">Regional &amp; Metro Corridor</td>
                   <td>Major Cities &amp; Regions</td>
                 </tr>
                 <tr>
@@ -2269,13 +2528,13 @@
       </div>
       <div class="modal-body">
         <div class="tonal-card primary">
-          <div style="font-size:11px;font-weight:700;text-transform:uppercase;" id="wxModalStop">North Pole Command</div>
-          <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:4px 0;">
-            <span style="font-family:var(--mono);font-size:28px;font-weight:800;" class="tabular" id="wxModalTemp">--&deg;F</span>
-            <span id="wxModalWind">Wind: -- mph</span>
-            <span id="wxModalCond" style="font-weight:700;">Loading...</span>
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;" id="wxModalStop">North Pole Command</div>
+          <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:6px 0;">
+            <span style="font-family:var(--mono);font-size:44px;font-weight:900;letter-spacing:-0.04em;line-height:1;" class="tabular" id="wxModalTemp">--&deg;F</span>
+            <span id="wxModalWind" style="font-weight:700;">Wind: -- mph</span>
+            <span id="wxModalCond" style="font-weight:800;">Loading...</span>
           </div>
-          <div style="font-size:14px;font-weight:700;margin-top:6px;" id="wxModalJoke">Checking sleigh instruments...</div>
+          <div style="font-size:15px;font-weight:800;letter-spacing:-0.015em;margin-top:8px;" id="wxModalJoke">Checking sleigh instruments...</div>
           <div style="font-size:11.5px;opacity:0.85;margin-top:6px;" id="wxModalMeta">
             Keyless Open-Meteo API &bull; Santa&rsquo;s public route coordinates only &bull; cached 7 min
           </div>
@@ -2321,12 +2580,12 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 7: MY REGION, DEC 24 BEDTIME & 2026 UTC SCHEDULE
+       MODAL 7: 2026 SCHEDULE & TIME ZONE (ZERO ADDRESS / ZERO LOCATION INPUTS)
        ========================================================================= -->
   <div id="regionModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">My Region &amp; 2026 Schedule</h2>
+        <h2 class="modal-title">2026 Schedule &amp; Time Zone</h2>
         <button class="m3-icon-btn" data-close="regionModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
@@ -2334,28 +2593,18 @@
           Calculating Dec 24 (9:00 PM&ndash;Midnight) arrival window...
         </div>
         <div class="tonal-card primary">
-          <strong>Zero Location Permissions:</strong> Browser GPS/Geolocation is never requested. Your selected region stays strictly in your browser&rsquo;s <code>localStorage</code>.
+          <strong>Zero Location &amp; Address Data:</strong> Browser GPS/Geolocation is never requested and no home address, city, or personal location is ever collected. Only your display time zone is stored locally in browser <code>localStorage</code>.
         </div>
 
         <div class="field">
-          <label for="regionPresetSelect">Quick-Pick Region or U.S. County</label>
-          <select id="regionPresetSelect" class="m3-select"></select>
-        </div>
-
-        <div class="field">
-          <label for="customRegionInput">Or Type Your City / County / Region</label>
-          <input id="customRegionInput" class="m3-input" type="text" placeholder="e.g., Hudson Valley / Ulster County, NY" />
-        </div>
-
-        <div class="field">
-          <label for="timezoneSelect">Time Zone (Auto-Detected by Default)</label>
+          <label for="timezoneSelect">Display Time Zone (Auto-Detected by Default)</label>
           <select id="timezoneSelect" class="m3-select"></select>
         </div>
 
-        <button id="saveRegionBtn" class="m3-primary-btn" type="button">Save Local Preferences</button>
+        <button id="saveRegionBtn" class="m3-primary-btn" type="button">Save Time Zone</button>
 
         <div>
-          <div class="section-eyebrow">Synchronized 2026 Global Schedule (Your Time Zone)</div>
+          <div class="section-eyebrow">Synchronized 2026 Global Schedule</div>
           <div id="scheduleList" class="list-stack"></div>
         </div>
       </div>
@@ -2368,36 +2617,36 @@
   <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">Zero-Tracking &bull; Local-Only &bull; GitHub-Hosted</h2>
+        <h2 class="modal-title">Zero-Tracking &bull; Local-Only</h2>
         <button class="m3-icon-btn" data-close="privacyModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="tonal-card primary">
-          <strong>100% Client-Side &amp; Keyless:</strong> No API keys, no backend servers, no databases, no tracking cookies, and <strong>zero</strong> calls to <code>navigator.geolocation</code>.
+          <strong>100% Client-Side &amp; Keyless:</strong> No API keys, no backend servers, no databases, no tracking cookies, no address inputs, and <strong>zero</strong> calls to <code>navigator.geolocation</code>.
         </div>
         <div class="tonal-card">
           <strong>Public Keyless Data Only:</strong><br/>
           &bull; Open-source keyless map tiles (OpenFreeMap, Esri Imagery, CARTO Dark, optional RainViewer radar).<br/>
           &bull; Keyless Open-Meteo weather using <strong>Santa&rsquo;s public route coordinates only</strong>.<br/>
           &bull; Optional keyless OpenSky ADS-B airspace lookup with automatic local deterministic fallback.<br/><br/>
-          <strong>Strictly Local Storage:</strong> Your light/dark theme, saved city/county, time zone, bedtime alert, and preferences remain strictly in browser <code>localStorage</code>.
+          <strong>Strictly Local Storage:</strong> Your light/dark theme, display time zone, and map preferences remain strictly in browser <code>localStorage</code>.
         </div>
       </div>
     </div>
   </div>
 
   <!-- =========================================================================
-       MODAL 9: 2026 WESTWARD ROUTE & U.S. COUNTIES
+       MODAL 9: 2026 WESTWARD FLIGHT ROUTE
        ========================================================================= -->
   <div id="routeModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">2026 Westward Route &amp; U.S. Counties</h2>
+        <h2 class="modal-title">2026 Westward Flight Route</h2>
         <button class="m3-icon-btn" data-close="routeModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="tonal-card">
-          <strong>Bedtime-Optimized Westward Path:</strong> Departs the North Pole at 09:00 UTC on Dec 24, 2026 and follows Earth&rsquo;s 9:00 PM&ndash;midnight night corridor westward. Inside the United States, stops are tracked by <strong>State &amp; County / Region</strong> rather than individual houses. Tap any stop to jump there in Test Flight Mode.
+          <strong>Bedtime-Optimized Westward Path:</strong> Departs the North Pole at 09:00 UTC on Dec 24, 2026 and follows Earth&rsquo;s 9:00 PM&ndash;midnight night corridor westward across major global hubs and broad regional zones. Tap any stop to preview in Test Flight Mode.
         </div>
         <div class="tonal-card tertiary">
           <strong>Cultural Routing Note:</strong> Regions where Christmas is not widely observed (including parts of Central Asia, North Africa, and areas of the Middle East outside historic holiday communities) are respectfully flown over at high altitude while orbital IR maintains lock.
@@ -2975,7 +3224,7 @@
     ];
 
     const DEC_23_24_SLEEP_SCHEDULE = [
-      { mins: 1020, time: "Dec 23 · 5:00 PM", title: "Finishes Final Plans", detail: "Wraps up global route checks and regional county batches." },
+      { mins: 1020, time: "Dec 23 · 5:00 PM", title: "Finishes Final Plans", detail: "Wraps up global route checks and regional delivery batches." },
       { mins: 1050, time: "Dec 23 · 5:30 PM", title: "Early Dinner", detail: "Hearty pre-flight dinner with Mrs. Claus." },
       { mins: 1080, time: "Dec 23 · 6:00 PM", title: "Head Elf Check-In", detail: "Final sign-off on loading bay staging and sleigh manifest." },
       { mins: 1110, time: "Dec 23 · 6:30 PM", title: "Reviews the List", detail: "Checks the Naughty & Nice List twice before sealing the satchel." },
@@ -3110,7 +3359,7 @@
       { id: "nov21",  start: "2026-11-21", end: "2026-11-25", label: "Nov 21–25",  title: "Quality Control & Nov 25 Review", desc: "Thorough toy inspections, durability checks, and Nov 25 progress meeting." },
       { id: "nov26",  start: "2026-11-26", end: "2026-11-30", label: "Nov 26–30",  title: "Increased Production & Thanksgiving Shift", desc: "High-output shift on Nov 26 (Macy's Parade appearance window) and Nov 30 milestone review." },
       { id: "dec1",   start: "2026-12-01", end: "2026-12-05", label: "Dec 1–5",    title: "Gift Wrapping & Naughty/Nice Review", desc: "Gift wrapping launches Dec 1; comprehensive Naughty & Nice List review on Dec 5." },
-      { id: "dec6",   start: "2026-12-06", end: "2026-12-10", label: "Dec 6–10",   title: "Wrapping, Labeling & Regional Sorting", desc: "Millions of packages tagged by continent, country, and U.S. county zones." },
+      { id: "dec6",   start: "2026-12-06", end: "2026-12-10", label: "Dec 6–10",   title: "Wrapping, Labeling & Regional Sorting", desc: "Millions of packages tagged by continent, country, and regional time zones." },
       { id: "dec11",  start: "2026-12-11", end: "2026-12-15", label: "Dec 11–15",  title: "Final Toy Push & Dec 15 Wrapping Deadline", desc: "Final manufacturing sprint culminating in the Dec 15 main gift-wrapping deadline." },
       { id: "dec16",  start: "2026-12-16", end: "2026-12-19", label: "Dec 16–19",  title: "Delivery Batches & Inventory Reconciliation", desc: "Regional sleigh sacks organized, final list review completed, and gift counts audited." },
       { id: "dec20",  start: "2026-12-20", end: "2026-12-20", label: "Dec 20",     title: "Final Production Review & Delivery Prep", desc: "Final production sign-off, gift inventory reconciliation, and regional loading bay prep." },
@@ -3210,107 +3459,124 @@
     };
 
     /* =========================================================================
-       GLOBAL ROUTE — BEDTIME-OPTIMIZED WESTWARD PATH (REGIONS & U.S. COUNTIES)
+       GLOBAL ROUTE — BEDTIME-OPTIMIZED WESTWARD PATH (BROAD REGIONS & TIME ZONES)
        ========================================================================= */
     const NORTH_POLE_SIGN_LNGLAT = [-12.0, 84.6];
     const SANTA_STAGING_LNGLAT   = [14.0, 82.8]; // Clean separation so markers never overlap
 
     const ROUTE_STOPS = [
-      { name: "North Pole Command", region: "Arctic Launchpad", country: "North Pole", lat: 82.8, lon: 14.0, progress: 0.000, gifts: 0, sensor: "SAT-IR" },
-      { name: "Kiritimati, Kiribati", region: "Line Islands (UTC+14)", country: "Kiribati", lat: 1.87, lon: -157.40, progress: 0.032, gifts: 148000, sensor: "SAT-IR" },
+      { name: "North Pole Command", region: "Arctic Launchpad", country: "North Pole", lat: 82.8, lon: 14.0, progress: 0.000, gifts: 0, sensor: "SAT-IR", major: true },
+      { name: "Kiritimati, Kiribati", region: "Line Islands (UTC+14)", country: "Kiribati", lat: 1.87, lon: -157.40, progress: 0.032, gifts: 148000, sensor: "SAT-IR", major: true },
       { name: "Apia, Samoa", region: "Upolu Island (UTC+13)", country: "Samoa", lat: -13.83, lon: -171.76, progress: 0.055, gifts: 392000, sensor: "WX-TEMPEST" },
-      { name: "Auckland, New Zealand", region: "North Island (UTC+13)", country: "New Zealand", lat: -36.85, lon: 174.76, progress: 0.082, gifts: 19400000, sensor: "ADS-B" },
+      { name: "Auckland, New Zealand", region: "North Island (UTC+13)", country: "New Zealand", lat: -36.85, lon: 174.76, progress: 0.082, gifts: 19400000, sensor: "ADS-B", major: true },
       { name: "Wellington, New Zealand", region: "Cook Strait", country: "New Zealand", lat: -41.29, lon: 174.78, progress: 0.095, gifts: 31200000, sensor: "IOT-MESH" },
-      { name: "Sydney, Australia", region: "New South Wales (UTC+11)", country: "Australia", lat: -33.87, lon: 151.21, progress: 0.132, gifts: 118500000, sensor: "ADS-B" },
+      { name: "Sydney, Australia", region: "New South Wales (UTC+11)", country: "Australia", lat: -33.87, lon: 151.21, progress: 0.132, gifts: 118500000, sensor: "ADS-B", major: true },
       { name: "Melbourne, Australia", region: "Victoria", country: "Australia", lat: -37.81, lon: 144.96, progress: 0.148, gifts: 164000000, sensor: "WX-TEMPEST" },
-      { name: "Tokyo / Haneda Corridor, Japan", region: "Kanto Region (UTC+9)", country: "Japan", lat: 35.68, lon: 139.76, progress: 0.195, gifts: 392000000, sensor: "ADS-B" },
+      { name: "Tokyo / Haneda Corridor, Japan", region: "Kanto Region (UTC+9)", country: "Japan", lat: 35.68, lon: 139.76, progress: 0.195, gifts: 392000000, sensor: "ADS-B", major: true },
       { name: "Seoul, South Korea", region: "Seoul Capital Area (UTC+9)", country: "South Korea", lat: 37.57, lon: 126.98, progress: 0.215, gifts: 515000000, sensor: "IOT-MESH" },
-      { name: "Manila, Philippines", region: "Metro Manila (UTC+8)", country: "Philippines", lat: 14.60, lon: 120.98, progress: 0.246, gifts: 785000000, sensor: "WX-TEMPEST" },
-      { name: "Perth, Australia", region: "Western Australia (UTC+8)", country: "Australia", lat: -31.95, lon: 115.86, progress: 0.268, gifts: 842000000, sensor: "SAT-IR" },
-      { name: "Singapore", region: "Marina Bay Corridor (UTC+8)", country: "Singapore", lat: 1.35, lon: 103.82, progress: 0.292, gifts: 960000000, sensor: "ADS-B" },
-      { name: "Kochi & Goa, India", region: "Malabar Coast (UTC+5:30)", country: "India", lat: 15.29, lon: 74.12, progress: 0.340, gifts: 1310000000, sensor: "SAT-IR" },
-      { name: "Bethlehem & Jerusalem", region: "Historic Corridor (UTC+2)", country: "Holy Land", lat: 31.71, lon: 35.20, progress: 0.398, gifts: 1690000000, sensor: "SAT-IR" },
+      { name: "Manila, Philippines", region: "Metro Manila (UTC+8)", country: "Philippines", lat: 14.60, lon: 120.98, progress: 0.246, gifts: 785000000, sensor: "WX-TEMPEST", major: true },
+      { name: "Perth, Australia", region: "Western Australia (UTC+8)", country: "Australia", lat: -31.95, lon: 115.86, progress: 0.268, gifts: 842000000, sensor: "SAT-IR", major: true },
+      { name: "Singapore", region: "Marina Bay Corridor (UTC+8)", country: "Singapore", lat: 1.35, lon: 103.82, progress: 0.292, gifts: 960000000, sensor: "ADS-B", major: true },
+      { name: "Kochi & Goa, India", region: "Malabar Coast (UTC+5:30)", country: "India", lat: 15.29, lon: 74.12, progress: 0.340, gifts: 1310000000, sensor: "SAT-IR", major: true },
+      { name: "Bethlehem & Jerusalem", region: "Historic Corridor (UTC+2)", country: "Holy Land", lat: 31.71, lon: 35.20, progress: 0.398, gifts: 1690000000, sensor: "SAT-IR", major: true },
       { name: "Athens, Greece", region: "Attica (UTC+2)", country: "Greece", lat: 37.98, lon: 23.73, progress: 0.418, gifts: 1840000000, sensor: "ADS-B" },
-      { name: "Rovaniemi & Helsinki, Finland", region: "Lapland & Uusimaa (UTC+2)", country: "Finland", lat: 60.17, lon: 24.94, progress: 0.440, gifts: 1990000000, sensor: "WX-TEMPEST" },
+      { name: "Rovaniemi & Helsinki, Finland", region: "Lapland & Uusimaa (UTC+2)", country: "Finland", lat: 60.17, lon: 24.94, progress: 0.440, gifts: 1990000000, sensor: "WX-TEMPEST", major: true },
       { name: "Stockholm, Sweden", region: "Svealand (UTC+1)", country: "Sweden", lat: 59.33, lon: 18.07, progress: 0.456, gifts: 2150000000, sensor: "IOT-MESH" },
       { name: "Copenhagen, Denmark", region: "Zealand (UTC+1)", country: "Denmark", lat: 55.68, lon: 12.57, progress: 0.468, gifts: 2290000000, sensor: "WX-TEMPEST" },
       { name: "Warsaw, Poland", region: "Masovia (UTC+1)", country: "Poland", lat: 52.23, lon: 21.01, progress: 0.482, gifts: 2490000000, sensor: "ADS-B" },
-      { name: "Berlin, Germany", region: "Brandenburg Corridor (UTC+1)", country: "Germany", lat: 52.52, lon: 13.40, progress: 0.496, gifts: 2740000000, sensor: "IOT-MESH" },
-      { name: "Rome, Italy", region: "Lazio (UTC+1)", country: "Italy", lat: 41.90, lon: 12.50, progress: 0.512, gifts: 2980000000, sensor: "ADS-B" },
+      { name: "Berlin, Germany", region: "Brandenburg Corridor (UTC+1)", country: "Germany", lat: 52.52, lon: 13.40, progress: 0.496, gifts: 2740000000, sensor: "IOT-MESH", major: true },
+      { name: "Rome, Italy", region: "Lazio (UTC+1)", country: "Italy", lat: 41.90, lon: 12.50, progress: 0.512, gifts: 2980000000, sensor: "ADS-B", major: true },
       { name: "Amsterdam, Netherlands", region: "North Holland (UTC+1)", country: "Netherlands", lat: 52.37, lon: 4.90, progress: 0.526, gifts: 3170000000, sensor: "IOT-MESH" },
       { name: "Brussels, Belgium", region: "Flanders & Wallonia (UTC+1)", country: "Belgium", lat: 50.85, lon: 4.35, progress: 0.535, gifts: 3260000000, sensor: "WX-TEMPEST" },
-      { name: "Paris, France", region: "Île-de-France (UTC+1)", country: "France", lat: 48.86, lon: 2.35, progress: 0.548, gifts: 3480000000, sensor: "ADS-B" },
+      { name: "Paris, France", region: "Île-de-France (UTC+1)", country: "France", lat: 48.86, lon: 2.35, progress: 0.548, gifts: 3480000000, sensor: "ADS-B", major: true },
       { name: "Madrid, Spain", region: "Iberian Peninsula (UTC+1)", country: "Spain", lat: 40.42, lon: -3.70, progress: 0.564, gifts: 3690000000, sensor: "WX-TEMPEST" },
-      { name: "London, United Kingdom", region: "Heathrow / Greater London (UTC)", country: "United Kingdom", lat: 51.51, lon: -0.13, progress: 0.584, gifts: 3980000000, sensor: "ADS-B" },
+      { name: "London, United Kingdom", region: "Heathrow / Greater London (UTC)", country: "United Kingdom", lat: 51.51, lon: -0.13, progress: 0.584, gifts: 3980000000, sensor: "ADS-B", major: true },
       { name: "Dublin, Ireland", region: "Leinster (UTC)", country: "Ireland", lat: 53.35, lon: -6.26, progress: 0.598, gifts: 4120000000, sensor: "IOT-MESH" },
-      { name: "Reykjavik, Iceland", region: "North Atlantic Corridor (UTC)", country: "Iceland", lat: 64.15, lon: -21.94, progress: 0.618, gifts: 4210000000, sensor: "SAT-IR" },
-      { name: "Rio de Janeiro, Brazil", region: "Southeast Brazil (UTC-3)", country: "Brazil", lat: -22.91, lon: -43.17, progress: 0.654, gifts: 4680000000, sensor: "SAT-IR" },
-      { name: "Buenos Aires, Argentina", region: "Río de la Plata (UTC-3)", country: "Argentina", lat: -34.60, lon: -58.38, progress: 0.672, gifts: 4920000000, sensor: "ADS-B" },
+      { name: "Reykjavik, Iceland", region: "North Atlantic Corridor (UTC)", country: "Iceland", lat: 64.15, lon: -21.94, progress: 0.618, gifts: 4210000000, sensor: "SAT-IR", major: true },
+      { name: "Rio de Janeiro, Brazil", region: "Southeast Brazil (UTC-3)", country: "Brazil", lat: -22.91, lon: -43.17, progress: 0.654, gifts: 4680000000, sensor: "SAT-IR", major: true },
+      { name: "Buenos Aires, Argentina", region: "Río de la Plata (UTC-3)", country: "Argentina", lat: -34.60, lon: -58.38, progress: 0.672, gifts: 4920000000, sensor: "ADS-B", major: true },
       { name: "Santiago, Chile", region: "Metropolitan Region (UTC-3)", country: "Chile", lat: -33.45, lon: -70.67, progress: 0.688, gifts: 5090000000, sensor: "WX-TEMPEST" },
-      { name: "St. John's, Newfoundland", region: "Atlantic Canada (UTC-3:30)", country: "Canada", lat: 47.56, lon: -52.71, progress: 0.712, gifts: 5210000000, sensor: "SAT-IR" },
+      { name: "St. John's, Newfoundland", region: "Atlantic Canada (UTC-3:30)", country: "Canada", lat: 47.56, lon: -52.71, progress: 0.712, gifts: 5210000000, sensor: "SAT-IR", major: true },
       { name: "Halifax, Nova Scotia", region: "Maritimes, Canada (UTC-4)", country: "Canada", lat: 44.65, lon: -63.57, progress: 0.724, gifts: 5310000000, sensor: "WX-TEMPEST" },
-      { name: "San Juan, Puerto Rico", region: "Caribbean Corridor (UTC-4)", country: "Puerto Rico", lat: 18.47, lon: -66.11, progress: 0.738, gifts: 5440000000, sensor: "ADS-B" },
+      { name: "San Juan, Puerto Rico", region: "Caribbean Corridor (UTC-4)", country: "Puerto Rico", lat: 18.47, lon: -66.11, progress: 0.738, gifts: 5440000000, sensor: "ADS-B", major: true },
       { name: "Toronto, Ontario", region: "Greater Toronto Area, Canada (EST)", country: "Canada", lat: 43.65, lon: -79.38, progress: 0.752, gifts: 5620000000, sensor: "ADS-B" },
-      { name: "Cumberland County, ME", region: "Greater Portland, Maine (EST)", country: "United States", lat: 43.66, lon: -70.26, progress: 0.764, gifts: 5710000000, sensor: "IOT-MESH" },
-      { name: "Suffolk County, MA", region: "Greater Boston, Massachusetts (EST)", country: "United States", lat: 42.36, lon: -71.06, progress: 0.772, gifts: 5830000000, sensor: "ADS-B" },
-      { name: "Hudson Valley / Ulster County, NY", region: "Mid-Hudson Region, New York (EST)", country: "United States", lat: 41.93, lon: -74.00, progress: 0.780, gifts: 5910000000, sensor: "IOT-MESH" },
-      { name: "Manhattan & Kings County, NY", region: "NYC Metro / JFK Corridor (EST)", country: "United States", lat: 40.71, lon: -74.01, progress: 0.788, gifts: 6080000000, sensor: "ADS-B" },
-      { name: "Philadelphia County, PA", region: "Delaware Valley, Pennsylvania (EST)", country: "United States", lat: 39.95, lon: -75.16, progress: 0.796, gifts: 6190000000, sensor: "IOT-MESH" },
-      { name: "District of Columbia & Fairfax County, VA", region: "National Capital Region (EST)", country: "United States", lat: 38.90, lon: -77.04, progress: 0.804, gifts: 6290000000, sensor: "ADS-B" },
-      { name: "Fulton County, GA", region: "Metro Atlanta, Georgia (EST)", country: "United States", lat: 33.75, lon: -84.39, progress: 0.813, gifts: 6410000000, sensor: "ADS-B" },
-      { name: "Miami-Dade County, FL", region: "South Florida (EST)", country: "United States", lat: 25.76, lon: -80.19, progress: 0.822, gifts: 6530000000, sensor: "WX-TEMPEST" },
-      { name: "Cuyahoga & Wayne Counties, OH / MI", region: "Great Lakes Corridor (EST)", country: "United States", lat: 42.33, lon: -83.05, progress: 0.832, gifts: 6650000000, sensor: "IOT-MESH" },
-      { name: "Cook County, IL", region: "Chicagoland / O'Hare Sector (CST)", country: "United States", lat: 41.88, lon: -87.63, progress: 0.844, gifts: 6810000000, sensor: "ADS-B" },
-      { name: "Hennepin County, MN", region: "Twin Cities Metro, Minnesota (CST)", country: "United States", lat: 44.98, lon: -93.27, progress: 0.854, gifts: 6900000000, sensor: "WX-TEMPEST" },
-      { name: "Davidson County, TN", region: "Middle Tennessee (CST)", country: "United States", lat: 36.16, lon: -86.78, progress: 0.863, gifts: 6990000000, sensor: "IOT-MESH" },
-      { name: "Orleans Parish, LA", region: "Greater New Orleans, Louisiana (CST)", country: "United States", lat: 29.95, lon: -90.07, progress: 0.872, gifts: 7070000000, sensor: "WX-TEMPEST" },
-      { name: "Dallas & Harris Counties, TX", region: "North & Gulf Coast Texas (CST)", country: "United States", lat: 32.78, lon: -96.80, progress: 0.884, gifts: 7240000000, sensor: "ADS-B" },
-      { name: "Denver County, CO", region: "Front Range, Colorado (MST)", country: "United States", lat: 39.74, lon: -104.99, progress: 0.896, gifts: 7350000000, sensor: "WX-TEMPEST" },
-      { name: "Salt Lake County, UT", region: "Wasatch Front, Utah (MST)", country: "United States", lat: 40.76, lon: -111.89, progress: 0.905, gifts: 7420000000, sensor: "IOT-MESH" },
-      { name: "Maricopa County, AZ", region: "Phoenix Valley, Arizona (MST)", country: "United States", lat: 33.45, lon: -112.07, progress: 0.914, gifts: 7510000000, sensor: "ADS-B" },
-      { name: "Clark County, NV", region: "Las Vegas Valley, Nevada (PST)", country: "United States", lat: 36.17, lon: -115.14, progress: 0.922, gifts: 7580000000, sensor: "IOT-MESH" },
-      { name: "King County, WA", region: "Puget Sound, Washington (PST)", country: "United States", lat: 47.61, lon: -122.33, progress: 0.932, gifts: 7670000000, sensor: "WX-TEMPEST" },
-      { name: "San Francisco & Santa Clara Counties, CA", region: "Bay Area, California (PST)", country: "United States", lat: 37.77, lon: -122.42, progress: 0.942, gifts: 7780000000, sensor: "IOT-MESH" },
-      { name: "Los Angeles County, CA", region: "Southern California Basin (PST)", country: "United States", lat: 34.05, lon: -118.24, progress: 0.952, gifts: 7930000000, sensor: "ADS-B" },
-      { name: "San Diego County, CA", region: "Coastal Southern California (PST)", country: "United States", lat: 32.72, lon: -117.16, progress: 0.960, gifts: 8010000000, sensor: "WX-TEMPEST" },
-      { name: "Anchorage Borough, AK", region: "Southcentral Alaska (AKST)", country: "United States", lat: 61.22, lon: -149.90, progress: 0.972, gifts: 8080000000, sensor: "SAT-IR" },
-      { name: "Honolulu County, HI", region: "Oʻahu, Hawaiʻi (HST)", country: "United States", lat: 21.31, lon: -157.86, progress: 0.984, gifts: 8140000000, sensor: "ADS-B" },
+      { name: "Portland, Maine", region: "Northern New England (EST)", country: "United States", lat: 43.66, lon: -70.26, progress: 0.764, gifts: 5710000000, sensor: "IOT-MESH" },
+      { name: "Boston, Massachusetts", region: "New England Coast (EST)", country: "United States", lat: 42.36, lon: -71.06, progress: 0.772, gifts: 5830000000, sensor: "ADS-B" },
+      { name: "Upstate New York", region: "Northeast Corridor (EST)", country: "United States", lat: 41.93, lon: -74.00, progress: 0.780, gifts: 5910000000, sensor: "IOT-MESH" },
+      { name: "New York City, NY", region: "NYC Metro / JFK Corridor (EST)", country: "United States", lat: 40.71, lon: -74.01, progress: 0.788, gifts: 6080000000, sensor: "ADS-B", major: true },
+      { name: "Philadelphia, PA", region: "Mid-Atlantic Corridor (EST)", country: "United States", lat: 39.95, lon: -75.16, progress: 0.796, gifts: 6190000000, sensor: "IOT-MESH" },
+      { name: "Washington, D.C.", region: "National Capital Region (EST)", country: "United States", lat: 38.90, lon: -77.04, progress: 0.804, gifts: 6290000000, sensor: "ADS-B" },
+      { name: "Atlanta, Georgia", region: "Southeast U.S. (EST)", country: "United States", lat: 33.75, lon: -84.39, progress: 0.813, gifts: 6410000000, sensor: "ADS-B" },
+      { name: "Miami, Florida", region: "South Florida (EST)", country: "United States", lat: 25.76, lon: -80.19, progress: 0.822, gifts: 6530000000, sensor: "WX-TEMPEST", major: true },
+      { name: "Detroit & Cleveland", region: "Great Lakes Corridor (EST)", country: "United States", lat: 42.33, lon: -83.05, progress: 0.832, gifts: 6650000000, sensor: "IOT-MESH" },
+      { name: "Chicago, Illinois", region: "Midwest / O'Hare Sector (CST)", country: "United States", lat: 41.88, lon: -87.63, progress: 0.844, gifts: 6810000000, sensor: "ADS-B", major: true },
+      { name: "Minneapolis, Minnesota", region: "Upper Midwest (CST)", country: "United States", lat: 44.98, lon: -93.27, progress: 0.854, gifts: 6900000000, sensor: "WX-TEMPEST" },
+      { name: "Nashville, Tennessee", region: "Mid-South (CST)", country: "United States", lat: 36.16, lon: -86.78, progress: 0.863, gifts: 6990000000, sensor: "IOT-MESH" },
+      { name: "New Orleans, Louisiana", region: "Gulf Coast (CST)", country: "United States", lat: 29.95, lon: -90.07, progress: 0.872, gifts: 7070000000, sensor: "WX-TEMPEST" },
+      { name: "Dallas & Houston, TX", region: "Texas Corridor (CST)", country: "United States", lat: 32.78, lon: -96.80, progress: 0.884, gifts: 7240000000, sensor: "ADS-B", major: true },
+      { name: "Denver, Colorado", region: "Front Range (MST)", country: "United States", lat: 39.74, lon: -104.99, progress: 0.896, gifts: 7350000000, sensor: "WX-TEMPEST", major: true },
+      { name: "Salt Lake City, Utah", region: "Mountain West (MST)", country: "United States", lat: 40.76, lon: -111.89, progress: 0.905, gifts: 7420000000, sensor: "IOT-MESH" },
+      { name: "Phoenix, Arizona", region: "Desert Southwest (MST)", country: "United States", lat: 33.45, lon: -112.07, progress: 0.914, gifts: 7510000000, sensor: "ADS-B" },
+      { name: "Las Vegas, Nevada", region: "Mojave Corridor (PST)", country: "United States", lat: 36.17, lon: -115.14, progress: 0.922, gifts: 7580000000, sensor: "IOT-MESH" },
+      { name: "Seattle, Washington", region: "Pacific Northwest (PST)", country: "United States", lat: 47.61, lon: -122.33, progress: 0.932, gifts: 7670000000, sensor: "WX-TEMPEST", major: true },
+      { name: "San Francisco, CA", region: "Northern California (PST)", country: "United States", lat: 37.77, lon: -122.42, progress: 0.942, gifts: 7780000000, sensor: "IOT-MESH" },
+      { name: "Los Angeles, CA", region: "Southern California (PST)", country: "United States", lat: 34.05, lon: -118.24, progress: 0.952, gifts: 7930000000, sensor: "ADS-B", major: true },
+      { name: "San Diego, CA", region: "Southern California Coast (PST)", country: "United States", lat: 32.72, lon: -117.16, progress: 0.960, gifts: 8010000000, sensor: "WX-TEMPEST" },
+      { name: "Anchorage, Alaska", region: "Southcentral Alaska (AKST)", country: "United States", lat: 61.22, lon: -149.90, progress: 0.972, gifts: 8080000000, sensor: "SAT-IR", major: true },
+      { name: "Honolulu, Hawaii", region: "Oʻahu, Hawaiʻi (HST)", country: "United States", lat: 21.31, lon: -157.86, progress: 0.984, gifts: 8140000000, sensor: "ADS-B", major: true },
       { name: "Pago Pago, American Samoa", region: "Tutuila Island (UTC-11)", country: "Samoa", lat: -14.28, lon: -170.70, progress: 0.992, gifts: 8165000000, sensor: "AI-GAP" },
-      { name: "North Pole Command", region: "Mission Complete — Safe Return", country: "North Pole", lat: 82.8, lon: 14.0, progress: 1.000, gifts: 8172400000, sensor: "SAT-IR" }
+      { name: "North Pole Command", region: "Mission Complete — Safe Return", country: "North Pole", lat: 82.8, lon: 14.0, progress: 1.000, gifts: 8172400000, sensor: "SAT-IR", major: true }
     ];
 
+    // Precompute realistic stopover/dwell windows (1–2 min simulated time per city)
+    const MISSION_DURATION_SEC = MISSION_DURATION_MS / 1000;
+    const STOP_DWELL_SCHEDULE = ROUTE_STOPS.map((stop, idx) => {
+      if (idx === 0 || idx === ROUTE_STOPS.length - 1) {
+        return { dwellSimSec: 0, dwellProgress: 0, departProgress: stop.progress };
+      }
+      const nextStop = ROUTE_STOPS[idx + 1];
+      const legProgress = Math.max(0.0005, nextStop.progress - stop.progress);
+      const targetDwellSec = stop.major ? 110 : 65; // ~1m50s major hubs, ~1m05s regional stops
+      const dwellProgress = Math.min(targetDwellSec / MISSION_DURATION_SEC, legProgress * 0.25);
+      return {
+        dwellSimSec: Math.round(dwellProgress * MISSION_DURATION_SEC),
+        dwellProgress,
+        departProgress: stop.progress + dwellProgress
+      };
+    });
+
     /* =========================================================================
-       WMO WEATHER CODE REFERENCE (0-99) + SANTA JOKES
+       WMO WEATHER CODE REFERENCE (0-99) + COMPLETE PILL LABELS & SANTA JOKES
        ========================================================================= */
     const WMO_CODES = {
-      0:  { label: "Clear sky", joke: "Crystal-clear stars! Santa is navigating by Orion and the smell of warm cookies." },
-      1:  { label: "Mainly clear", joke: "Smooth sailing overhead—Dasher set the sleigh to cruise control." },
-      2:  { label: "Partly cloudy", joke: "Scattered clouds give the sleigh natural stealth mode." },
-      3:  { label: "Overcast", joke: "Thick cloud deck—Tempest stations caught a reindeer downdraft below." },
-      45: { label: "Fog", joke: "Foggy night! Rudolph's 650nm red nose is running at maximum brightness!" },
-      48: { label: "Depositing rime fog", joke: "Freezing fog alert! Rudolph's high-beams are cutting right through the frost." },
-      51: { label: "Light drizzle", joke: "Light drizzle—Santa's red velvet coat has an extra coat of North Pole beeswax." },
-      53: { label: "Moderate drizzle", joke: "Steady mist! Elf windshield wipers on the sleigh dash are working overtime." },
-      55: { label: "Dense drizzle", joke: "Dense drizzle—reindeer goggles locked in for a clean chimney approach." },
-      56: { label: "Light freezing drizzle", joke: "Icy mist—sleigh runners are gliding fast across frosty shingles." },
-      57: { label: "Dense freezing drizzle", joke: "Glaze ice—Comet and Cupid switched to extra hoof-traction boots." },
-      61: { label: "Slight rain", joke: "A few raindrops won't slow Santa down—the toy sack is 100% weatherproof." },
-      63: { label: "Moderate rain", joke: "Rainy rooftops! Anti-slip candy-cane skids engaged." },
-      65: { label: "Heavy rain", joke: "Downpour below! Santa's red umbrella is deployed for chimney entry." },
-      66: { label: "Light freezing rain", joke: "Freezing rain—Rudolph's nose is warming up the nose-cone nicely." },
-      67: { label: "Heavy freezing rain", joke: "Heavy sleet—switching to precision chimney hover mode." },
-      71: { label: "Slight snow fall", joke: "Fresh snowflakes! Home-field advantage for the North Pole crew." },
-      73: { label: "Moderate snow fall", joke: "Picture-perfect Christmas snow! PurpleAir just flagged a stardust spike." },
-      75: { label: "Heavy snow fall", joke: "Heavy snow! Reindeer love this—Prancer is doing snow angels mid-air." },
-      77: { label: "Snow grains", joke: "Sparkling snow grains—flying straight through a giant snow globe." },
-      80: { label: "Slight rain showers", joke: "Passing showers—every gift ribbon stayed bone-dry." },
-      81: { label: "Moderate rain showers", joke: "Breezy rain showers! Sleigh aerodynamics steady at rooftop altitude." },
-      82: { label: "Violent rain showers", joke: "Heavy squall—Santa dipped cleanly between rain bands with zero delay." },
-      85: { label: "Slight snow showers", joke: "Festive snow flurries! Instant winter wonderland below." },
-      86: { label: "Heavy snow showers", joke: "Snow squall turbo boost—sleigh runners love fresh powder." },
-      95: { label: "Thunderstorm", joke: "Rumble of thunder! Air traffic control cleared an extra-wide airspace doughnut." },
-      96: { label: "Thunderstorm with slight hail", joke: "Hailstones bouncing off the sleigh hull like a holiday drumroll." },
-      99: { label: "Thunderstorm with heavy hail", joke: "Major storm cell—cruising high above the anvil cloud on orbital IR lock." }
+      0:  { label: "Clear sky", short: "Clear Sky", joke: "Crystal-clear stars! Santa is navigating by Orion and the smell of warm cookies." },
+      1:  { label: "Mainly clear", short: "Mainly Clear", joke: "Smooth sailing overhead—Dasher set the sleigh to cruise control." },
+      2:  { label: "Partly cloudy", short: "Partly Cloudy", joke: "Scattered clouds give the sleigh natural stealth mode." },
+      3:  { label: "Overcast", short: "Overcast", joke: "Thick cloud deck—Tempest stations caught a reindeer downdraft below." },
+      45: { label: "Fog", short: "Foggy", joke: "Foggy night! Rudolph's 650nm red nose is running at maximum brightness!" },
+      48: { label: "Depositing rime fog", short: "Freezing Fog", joke: "Freezing fog alert! Rudolph's high-beams are cutting right through the frost." },
+      51: { label: "Light drizzle", short: "Light Drizzle", joke: "Light drizzle—Santa's red velvet coat has an extra coat of North Pole beeswax." },
+      53: { label: "Moderate drizzle", short: "Moderate Drizzle", joke: "Steady mist! Elf windshield wipers on the sleigh dash are working overtime." },
+      55: { label: "Dense drizzle", short: "Dense Drizzle", joke: "Dense drizzle—reindeer goggles locked in for a clean chimney approach." },
+      56: { label: "Light freezing drizzle", short: "Freezing Drizzle", joke: "Icy mist—sleigh runners are gliding fast across frosty shingles." },
+      57: { label: "Dense freezing drizzle", short: "Freezing Drizzle", joke: "Glaze ice—Comet and Cupid switched to extra hoof-traction boots." },
+      61: { label: "Slight rain", short: "Light Rain", joke: "A few raindrops won't slow Santa down—the toy sack is 100% weatherproof." },
+      63: { label: "Moderate rain", short: "Moderate Rain", joke: "Rainy rooftops! Anti-slip candy-cane skids engaged." },
+      65: { label: "Heavy rain", short: "Heavy Rain", joke: "Downpour below! Santa's red umbrella is deployed for chimney entry." },
+      66: { label: "Light freezing rain", short: "Freezing Rain", joke: "Freezing rain—Rudolph's nose is warming up the nose-cone nicely." },
+      67: { label: "Heavy freezing rain", short: "Heavy Freezing Rain", joke: "Heavy sleet—switching to precision chimney hover mode." },
+      71: { label: "Slight snow fall", short: "Light Snow", joke: "Fresh snowflakes! Home-field advantage for the North Pole crew." },
+      73: { label: "Moderate snow fall", short: "Moderate Snow", joke: "Picture-perfect Christmas snow! PurpleAir just flagged a stardust spike." },
+      75: { label: "Heavy snow fall", short: "Heavy Snow", joke: "Heavy snow! Reindeer love this—Prancer is doing snow angels mid-air." },
+      77: { label: "Snow grains", short: "Snow Grains", joke: "Sparkling snow grains—flying straight through a giant snow globe." },
+      80: { label: "Slight rain showers", short: "Light Showers", joke: "Passing showers—every gift ribbon stayed bone-dry." },
+      81: { label: "Moderate rain showers", short: "Rain Showers", joke: "Breezy rain showers! Sleigh aerodynamics steady at rooftop altitude." },
+      82: { label: "Violent rain showers", short: "Heavy Showers", joke: "Heavy squall—Santa dipped cleanly between rain bands with zero delay." },
+      85: { label: "Slight snow showers", short: "Snow Showers", joke: "Festive snow flurries! Instant winter wonderland below." },
+      86: { label: "Heavy snow showers", short: "Heavy Snow Showers", joke: "Snow squall turbo boost—sleigh runners love fresh powder." },
+      95: { label: "Thunderstorm", short: "Thunderstorm", joke: "Rumble of thunder! Air traffic control cleared an extra-wide airspace doughnut." },
+      96: { label: "Thunderstorm with slight hail", short: "Storm & Hail", joke: "Hailstones bouncing off the sleigh hull like a holiday drumroll." },
+      99: { label: "Thunderstorm with heavy hail", short: "Severe Hailstorm", joke: "Major storm cell—cruising high above the anvil cloud on orbital IR lock." }
     };
 
     /* =========================================================================
@@ -3322,11 +3588,19 @@
     function loadLocalPrefs() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            theme: parsed.theme === "light" ? "light" : "dark",
+            timeZone: parsed.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || "America/New_York",
+            snowEnabled: parsed.snowEnabled !== false,
+            mapStyle: parsed.mapStyle || "street",
+            paradeStatus: parsed.paradeStatus || "Confirmed"
+          };
+        }
       } catch (_) {}
       return {
         theme: "dark",
-        regionLabel: "Hudson Valley / Ulster County, NY",
         timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "America/New_York",
         snowEnabled: true,
         mapStyle: "street",
@@ -3350,13 +3624,24 @@
       followSanta: false,
       testFlightMode: false,
       testFlightPlaying: true,
-      testFlightSpeed: 600,
+      testFlightSpeed: 10,
       testProgress: 0.0,
       lastFrameTs: performance.now(),
-      lastPanTs: 0,
+      camLngLat: null,
+      cameraFlying: false,
       currentStopIdx: 0,
       currentLngLat: [...SANTA_STAGING_LNGLAT],
       currentCountry: "North Pole",
+      activeWxKey: "",
+      flightState: {
+        phase: "preflight",
+        fromStop: ROUTE_STOPS[0],
+        toStop: ROUTE_STOPS[1],
+        etaSimSec: 0,
+        dwellRemSimSec: 0,
+        isApproaching: false,
+        gifts: 0
+      },
       musicPlaying: false,
       telemetryLogs: [],
       wxCache: {},
@@ -3372,6 +3657,8 @@
 
     document.getElementById("brandSantaImg").src = SANTA_HEAD_ICON_URL;
     document.getElementById("drawerSantaImg").src = SANTA_HEAD_ICON_URL;
+    const scallopImg = document.getElementById("npScallopSantaImg");
+    if (scallopImg) scallopImg.src = SANTA_HEAD_ICON_URL;
 
     /* =========================================================================
        LIGHT / DARK M3 EXPRESSIVE THEME MANAGER
@@ -3380,7 +3667,7 @@
       const mode = theme === "light" ? "light" : "dark";
       state.prefs.theme = mode;
       document.documentElement.setAttribute("data-theme", mode);
-      document.querySelector('meta[name="theme-color"]').setAttribute("content", mode === "dark" ? "#0F1511" : "#F6FBF5");
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", mode === "dark" ? "#121316" : "#F4F6F9");
       document.getElementById("themeDarkBtn").classList.toggle("active", mode === "dark");
       document.getElementById("themeLightBtn").classList.toggle("active", mode === "light");
       saveLocalPrefs();
@@ -3546,12 +3833,12 @@
           type: "circle",
           source: "adsb-src",
           paint: {
-            "circle-radius": 4.5,
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], 1.4, 2.2, 3.8, 3.8, 7, 5.2],
             "circle-color": "#f7be48",
-            "circle-stroke-color": "#0f1511",
-            "circle-stroke-width": 1.5,
-            "circle-opacity": state.showAdsb ? 0.92 : 0,
-            "circle-stroke-opacity": state.showAdsb ? 1 : 0
+            "circle-stroke-color": "#121316",
+            "circle-stroke-width": 1.2,
+            "circle-opacity": state.showAdsb ? 0.85 : 0,
+            "circle-stroke-opacity": state.showAdsb ? 0.92 : 0
           }
         });
       }
@@ -3574,11 +3861,37 @@
     });
 
     map.on("dragstart", () => {
+      state.cameraFlying = false;
       if (state.followSanta) {
         state.followSanta = false;
         updateFollowUI();
       }
     });
+
+    let clusterRafPending = false;
+    function scheduleGiftClustering() {
+      if (clusterRafPending) return;
+      clusterRafPending = true;
+      requestAnimationFrame(() => {
+        clusterRafPending = false;
+        updateGiftMarkerClustering();
+      });
+    }
+
+    map.on("zoom", scheduleGiftClustering);
+    map.on("moveend", () => {
+      state.cameraFlying = false;
+      const c = map.getCenter();
+      if (c) state.camLngLat = [c.lng, c.lat];
+      scheduleGiftClustering();
+    });
+
+    function flyCameraSmooth(centerLngLat, minZoom, duration = 800) {
+      state.cameraFlying = true;
+      state.camLngLat = [...centerLngLat];
+      map.flyTo({ center: centerLngLat, zoom: Math.max(map.getZoom(), minZoom), duration, essential: true });
+      setTimeout(() => { state.cameraFlying = false; }, duration + 80);
+    }
 
     setInterval(() => {
       const src = map.getSource("terminator-src");
@@ -3586,7 +3899,7 @@
     }, 60000);
 
     /* =========================================================================
-       MARKERS: CLEAN SEPARATED NORTH POLE SIGN + GREEN SQUARE SANTA PIN + GIFTS
+       MARKERS: CLEAN SEPARATED NORTH POLE SIGN + GREEN SANTA PIN + DECLUTTERED GIFTS
        ========================================================================= */
     const npEl = document.createElement("div");
     npEl.className = "north-pole-pin";
@@ -3622,8 +3935,81 @@
 
     let giftMarkers = [];
 
+    // Zoom-aware & screen-space collision decluttering so gift icons never stack heavily on the 3D globe
+    function updateGiftMarkerClustering() {
+      if (!giftMarkers.length) return;
+      const zoom = map.getZoom();
+      const majorOnly = zoom < 3.0;
+      const minDistPx = zoom < 2.6 ? 40 : (zoom < 4.2 ? 30 : 20);
+      const pinScale = zoom < 2.6 ? 0.72 : (zoom < 4.2 ? 0.86 : 1.0);
+      const minDistSq = minDistPx * minDistPx;
+
+      let santaPt = null;
+      try { santaPt = map.project(state.currentLngLat); } catch (_) {}
+
+      const camCenter = map.getCenter();
+      const RAD = Math.PI / 180;
+      const cLatR = camCenter ? camCenter.lat * RAD : 0;
+      const cLonR = camCenter ? camCenter.lng * RAD : 0;
+
+      // Prioritize major hub stops first, then most recently visited
+      const ordered = [...giftMarkers].sort((a, b) => {
+        if (Boolean(b.stop.major) !== Boolean(a.stop.major)) return b.stop.major ? 1 : -1;
+        return b.idx - a.idx;
+      });
+
+      const placed = [];
+      for (const item of ordered) {
+        if (majorOnly && !item.stop.major) {
+          item.el.style.display = "none";
+          continue;
+        }
+        // In 3D globe mode, ignore markers on the far side of the Earth so they never block front pins
+        if (state.isGlobe && camCenter) {
+          const sLatR = item.stop.lat * RAD;
+          const sLonR = item.stop.lon * RAD;
+          const cosAng = Math.sin(cLatR) * Math.sin(sLatR) + Math.cos(cLatR) * Math.cos(sLatR) * Math.cos(sLonR - cLonR);
+          if (cosAng < 0.05) {
+            item.el.style.display = "none";
+            continue;
+          }
+        }
+        let pt;
+        try { pt = map.project([item.stop.lon, item.stop.lat]); } catch (_) { continue; }
+        if (!pt || !Number.isFinite(pt.x) || !Number.isFinite(pt.y)) {
+          item.el.style.display = "none";
+          continue;
+        }
+        // Keep a clean clearance around Santa's live marker so pins never crowd beneath it
+        if (santaPt) {
+          const sdx = pt.x - santaPt.x;
+          const sdy = pt.y - santaPt.y;
+          if (sdx * sdx + sdy * sdy < 26 * 26) {
+            item.el.style.display = "none";
+            continue;
+          }
+        }
+        let collides = false;
+        for (const p of placed) {
+          const dx = pt.x - p.x;
+          const dy = pt.y - p.y;
+          if (dx * dx + dy * dy < minDistSq) {
+            collides = true;
+            break;
+          }
+        }
+        if (collides) {
+          item.el.style.display = "none";
+        } else {
+          placed.push(pt);
+          item.el.style.display = "flex";
+          item.el.style.setProperty("--pin-scale", String(pinScale));
+        }
+      }
+    }
+
     function rebuildGiftMarkers(visitedIdx) {
-      giftMarkers.forEach(m => m.remove());
+      giftMarkers.forEach(item => item.marker.remove());
       giftMarkers = [];
       for (let i = 1; i <= visitedIdx; i++) {
         const stop = ROUTE_STOPS[i];
@@ -3645,8 +4031,9 @@
               <button class="popup-btn" onclick="openTreatsModal('${safeCountry}')">What Santa Gets Here</button>
             </div>`))
           .addTo(map);
-        giftMarkers.push(mk);
+        giftMarkers.push({ marker: mk, el, stop, idx: i });
       }
+      updateGiftMarkerClustering();
     }
 
     /* =========================================================================
@@ -3759,18 +4146,19 @@
        ========================================================================= */
     const WX_CACHE_TTL_MS = 7 * 60 * 1000;
 
-    async function fetchSantaWeather(stop) {
-      if (!stop) return;
-      const cached = state.wxCache[stop.name];
+    async function fetchSantaWeatherForContext(wxContext) {
+      if (!wxContext) return;
+      const { cacheKey, lat, lon, displayName, displayRegion, isEnRoute } = wxContext;
+      const cached = state.wxCache[cacheKey];
       const now = Date.now();
       if (cached && now - cached.ts < WX_CACHE_TTL_MS) {
-        applyWeatherUI(stop, cached.data, true);
+        if (state.activeWxKey === cacheKey) applyWeatherUI(wxContext, cached.data, true);
         return;
       }
 
-      const lat = Math.max(-85, Math.min(85, stop.lat)).toFixed(3);
-      const lon = stop.lon.toFixed(3);
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph`;
+      const latStr = Math.max(-85, Math.min(85, lat)).toFixed(3);
+      const lonStr = lon.toFixed(3);
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${latStr}&longitude=${lonStr}&current=temperature_2m,wind_speed_10m,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph`;
 
       try {
         const res = await fetch(url);
@@ -3782,13 +4170,14 @@
           windMph: Math.round(cur.wind_speed_10m ?? 9),
           code: cur.weather_code ?? 0
         };
-        state.wxCache[stop.name] = { ts: now, data: wxData };
+        state.wxCache[cacheKey] = { ts: now, data: wxData };
         try { localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(state.wxCache)); } catch (_) {}
-        applyWeatherUI(stop, wxData, false);
+        if (state.activeWxKey === cacheKey) applyWeatherUI(wxContext, wxData, false);
       } catch (_) {
-        const absLat = Math.abs(stop.lat);
-        const estTemp = stop.lat < 0 ? Math.round(76 - absLat * 0.4) : Math.round(62 - absLat * 0.85);
-        applyWeatherUI(stop, { tempF: estTemp, windMph: 11, code: absLat > 50 ? 71 : 2 }, false, true);
+        const absLat = Math.abs(lat);
+        const estTemp = lat < 0 ? Math.round(76 - absLat * 0.4) : Math.round(62 - absLat * 0.85);
+        const fallback = { tempF: estTemp, windMph: 11, code: absLat > 50 ? 71 : 2 };
+        if (state.activeWxKey === cacheKey) applyWeatherUI(wxContext, fallback, false, true);
       }
     }
 
@@ -3800,14 +4189,18 @@
       return WMO_CODES[closest] || WMO_CODES[0];
     }
 
-    function applyWeatherUI(stop, data, fromCache, isOffline = false) {
+    function applyWeatherUI(wxContext, data, fromCache, isOffline = false) {
       const wmo = getWmoInfo(data.code);
-      document.getElementById("wxChipLabel").textContent = `${data.tempF}°F · ${wmo.label.split(" ")[0]}`;
-      document.getElementById("drawerWxShort").textContent = `${data.tempF}°F · ${data.windMph} mph`;
-      document.getElementById("wxModalStop").textContent = `${stop.name} (${stop.region})`;
+      const condShort = wmo.short || wmo.label;
+      const chipPrefix = wxContext.isEnRoute ? "In Flight · " : "";
+      document.getElementById("wxChipLabel").textContent = `${chipPrefix}${data.tempF}°F · ${condShort}`;
+      document.getElementById("drawerWxShort").textContent = `${data.tempF}°F · ${condShort}`;
+      document.getElementById("wxModalStop").textContent = wxContext.displayRegion
+        ? `${wxContext.displayName} (${wxContext.displayRegion})`
+        : wxContext.displayName;
       document.getElementById("wxModalTemp").textContent = `${data.tempF}°F`;
       document.getElementById("wxModalWind").textContent = `Wind: ${data.windMph} mph`;
-      document.getElementById("wxModalCond").textContent = `${wmo.label} (WMO ${data.code})`;
+      document.getElementById("wxModalCond").textContent = `${condShort} (WMO ${data.code})`;
       document.getElementById("wxModalJoke").textContent = `“${wmo.joke}”`;
       document.getElementById("wxModalMeta").textContent = isOffline
         ? "Offline atmospheric estimate — live Open-Meteo resumes automatically when online."
@@ -3915,33 +4308,89 @@
       return `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
     }
 
-    function updateCountdownAndBedtime() {
+    function formatEtaDuration(simSeconds) {
+      const total = Math.max(0, Math.ceil(simSeconds));
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+      if (m > 0) return `${m}m ${String(s).padStart(2, "0")}s`;
+      return `${s}s`;
+    }
+
+    const _uiCache = {};
+    function setTextIfChanged(id, val) {
+      if (_uiCache[id] === val) return;
+      _uiCache[id] = val;
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+
+    function renderLiveHeaderAndDock() {
       const nowMs = Date.now();
       const dot = document.getElementById("statusDot");
-      const subText = document.getElementById("headerSubText");
-
       const targetMs = (nowMs >= SCHEDULE_UTC.LIFTOFF && nowMs < SCHEDULE_UTC.TOUCHDOWN)
         ? SCHEDULE_UTC.TOUCHDOWN
         : SCHEDULE_UTC.LIFTOFF;
       const clockStr = formatCountdownParts(targetMs - nowMs);
-      document.getElementById("drawerCountdown").textContent = clockStr;
+      setTextIfChanged("drawerCountdown", clockStr);
 
-      if (state.testFlightMode) {
+      const fs = state.flightState;
+      setTextIfChanged("dockGiftsVal", fs.gifts.toLocaleString());
+
+      const isActiveFlight = state.testFlightMode || (fs.phase === "dwelling" || fs.phase === "enroute");
+      if (isActiveFlight && fs.phase === "dwelling") {
         dot.className = "status-dot live";
-        subText.textContent = `Test Flight (${state.testFlightSpeed}x) · ${document.getElementById("dockGiftsVal").textContent} gifts`;
-      } else if (nowMs < SCHEDULE_UTC.PREFLIGHT) {
-        dot.className = "status-dot";
-        subText.textContent = `2026 Liftoff in ${clockStr}`;
-      } else if (nowMs < SCHEDULE_UTC.LIFTOFF) {
-        dot.className = "status-dot";
-        subText.textContent = `Pre-Flight Live · Liftoff in ${clockStr}`;
-      } else if (nowMs < SCHEDULE_UTC.TOUCHDOWN) {
+        const departStr = formatEtaDuration(fs.dwellRemSimSec);
+        const nextEtaStr = formatEtaDuration(fs.etaSimSec);
+        setTextIfChanged("headerTitle", `Delivering in ${fs.fromStop.name}`);
+        setTextIfChanged("headerSubText", `Next stop: ${fs.toStop.name} · Departing in ${departStr}`);
+        setTextIfChanged("dockLocK", "Delivering Now");
+        setTextIfChanged("dockLocVal", fs.fromStop.name);
+        setTextIfChanged("dockEtaSub", `Next: ${fs.toStop.name} · ETA ${nextEtaStr}`);
+        setTextIfChanged("drawerNextStop", `Next stop: ${fs.toStop.name} · Arriving in ${nextEtaStr}`);
+      } else if (isActiveFlight && fs.phase === "enroute") {
         dot.className = "status-dot live";
-        subText.textContent = `Airborne · ${clockStr} remaining`;
+        const etaStr = formatEtaDuration(fs.etaSimSec);
+        if (fs.isApproaching) {
+          setTextIfChanged("headerTitle", `Approaching ${fs.toStop.name}`);
+          setTextIfChanged("headerSubText", `Next stop: ${fs.toStop.name} · Arriving in ${etaStr}`);
+          setTextIfChanged("dockLocK", "Arriving Soon");
+          setTextIfChanged("dockLocVal", fs.toStop.name);
+          setTextIfChanged("dockEtaSub", `Arriving in ${etaStr}`);
+        } else {
+          setTextIfChanged("headerTitle", `En route to ${fs.toStop.name}`);
+          setTextIfChanged("headerSubText", `Next stop: ${fs.toStop.name} · Arriving in ${etaStr}`);
+          setTextIfChanged("dockLocK", "En Route");
+          setTextIfChanged("dockLocVal", `To ${fs.toStop.name}`);
+          setTextIfChanged("dockEtaSub", `Arriving in ${etaStr}`);
+        }
+        setTextIfChanged("drawerNextStop", `Next stop: ${fs.toStop.name} · Arriving in ${etaStr}`);
+      } else if (fs.phase === "complete" || (!state.testFlightMode && nowMs >= SCHEDULE_UTC.TOUCHDOWN)) {
+        dot.className = "status-dot live";
+        setTextIfChanged("headerTitle", "North Pole Command");
+        setTextIfChanged("headerSubText", "2026 Mission Complete · Merry Christmas!");
+        setTextIfChanged("dockLocK", "Mission Complete");
+        setTextIfChanged("dockLocVal", "North Pole Command");
+        setTextIfChanged("dockEtaSub", "All 2026 deliveries complete");
+        setTextIfChanged("drawerNextStop", "Returned safely to North Pole");
       } else {
-        dot.className = "status-dot live";
-        subText.textContent = "2026 Mission Complete · Merry Christmas!";
+        dot.className = "status-dot";
+        setTextIfChanged("headerTitle", "Santa Tracker 2026");
+        setTextIfChanged(
+          "headerSubText",
+          nowMs < SCHEDULE_UTC.PREFLIGHT ? `2026 Liftoff in ${clockStr}` : `Pre-Flight Live · Liftoff in ${clockStr}`
+        );
+        setTextIfChanged("dockLocK", "Current Location");
+        setTextIfChanged("dockLocVal", "North Pole Command");
+        setTextIfChanged("dockEtaSub", "First stop: Kiritimati · Dec 24");
+        setTextIfChanged("drawerNextStop", `First stop: ${ROUTE_STOPS[1].name}`);
       }
+    }
+
+    function updateCountdownAndBedtime() {
+      const nowMs = Date.now();
+      renderLiveHeaderAndDock();
 
       // ANCHORED STRICTLY TO DEC 24, 2026 (9:00 PM - MIDNIGHT LOCAL TIME)
       const dec24BedtimeStart = getEpochForWallClockInZone(2026, 12, 24, 21, 0, state.prefs.timeZone);
@@ -3949,19 +4398,20 @@
       const drawerBt = document.getElementById("drawerBedtimeBox");
       const modalBt = document.getElementById("bedtimeModalAlert");
 
+      const tzLabel = state.prefs.timeZone.replace(/_/g, " ");
       let btHtml = "";
       if (nowMs < dec24BedtimeStart) {
         const rem = formatCountdownParts(dec24BedtimeStart - nowMs);
-        btHtml = `<strong>Dec 24 Bedtime Window (${state.prefs.regionLabel})</strong><br/>
+        btHtml = `<strong>Dec 24 Bedtime Window (${tzLabel})</strong><br/>
           <span style="font-family:var(--mono);font-size:15px;font-weight:800;">${rem}</span> until Dec 24, 9:00 PM local.<br/>
           <span style="font-size:12px;">Be asleep between 9:00 PM &amp; midnight on Dec 24 so rooftop micro-sensors clear the roof for landing!</span>`;
       } else if (nowMs < dec25MidnightEnd) {
         const rem = formatCountdownParts(dec25MidnightEnd - nowMs);
-        btHtml = `<strong>Bedtime Window Active Now (${state.prefs.regionLabel})</strong><br/>
+        btHtml = `<strong>Bedtime Window Active Now (${tzLabel})</strong><br/>
           <span style="font-family:var(--mono);font-size:15px;font-weight:800;">${rem}</span> left until midnight!<br/>
           <span style="font-size:12px;">Head straight to sleep now so rooftop sensors clear Santa for landing!</span>`;
       } else {
-        btHtml = `<strong>Dec 24 Arrival Window Complete (${state.prefs.regionLabel})</strong><br/>
+        btHtml = `<strong>Dec 24 Arrival Window Complete (${tzLabel})</strong><br/>
           <span style="font-size:12px;">Santa has already completed the Dec 24 (9:00 PM&ndash;midnight) local window. Merry Christmas!</span>`;
       }
       drawerBt.innerHTML = btHtml;
@@ -4270,9 +4720,10 @@
     }
 
     /* =========================================================================
-       FLIGHT INTERPOLATION & FLOATING BOTTOM DOCK SYNC
+       FLIGHT INTERPOLATION (GREAT-CIRCLE SLERP + CITY DWELL + LIVE ETA + DOCK SYNC)
        ========================================================================= */
     let lastRenderedVisitedCount = -1;
+    let lastRibbonProgress = -1;
 
     function interpolateLongitude(lon1, lon2, t) {
       let dLon = lon2 - lon1;
@@ -4284,13 +4735,107 @@
       return res;
     }
 
+    // Smooth great-circle spherical interpolation so Santa glides cleanly across the 3D globe
+    function interpolateGreatCircle(lat1, lon1, lat2, lon2, t) {
+      if (t <= 0) return [lon1, lat1];
+      if (t >= 1) return [lon2, lat2];
+      const RAD = Math.PI / 180;
+      const DEG = 180 / Math.PI;
+      const p1 = lat1 * RAD, l1 = lon1 * RAD;
+      const p2 = lat2 * RAD, l2 = lon2 * RAD;
+
+      const x1 = Math.cos(p1) * Math.cos(l1), y1 = Math.cos(p1) * Math.sin(l1), z1 = Math.sin(p1);
+      const x2 = Math.cos(p2) * Math.cos(l2), y2 = Math.cos(p2) * Math.sin(l2), z2 = Math.sin(p2);
+
+      const dot = Math.max(-1, Math.min(1, x1 * x2 + y1 * y2 + z1 * z2));
+      const omega = Math.acos(dot);
+      if (omega < 1e-4) {
+        return [interpolateLongitude(lon1, lon2, t), lat1 + (lat2 - lat1) * t];
+      }
+      const sinO = Math.sin(omega);
+      const a = Math.sin((1 - t) * omega) / sinO;
+      const b = Math.sin(t * omega) / sinO;
+      const x = a * x1 + b * x2;
+      const y = a * y1 + b * y2;
+      const z = a * z1 + b * z2;
+      const lat = Math.atan2(z, Math.sqrt(x * x + y * y)) * DEG;
+      const lon = Math.atan2(y, x) * DEG;
+      return [lon, lat];
+    }
+
+    function buildGreatCircleVisitedGeoJson(stopIdx, curLngLat, legT) {
+      const pts = [];
+      for (let i = 0; i < stopIdx; i++) {
+        const a = ROUTE_STOPS[i];
+        const b = ROUTE_STOPS[i + 1];
+        const steps = 6;
+        for (let k = 0; k < steps; k++) {
+          pts.push(interpolateGreatCircle(a.lat, a.lon, b.lat, b.lon, k / steps));
+        }
+      }
+      const s1 = ROUTE_STOPS[stopIdx];
+      const s2 = ROUTE_STOPS[Math.min(stopIdx + 1, ROUTE_STOPS.length - 1)];
+      if (legT > 0.001 && s1 !== s2) {
+        const subSteps = Math.max(1, Math.ceil(legT * 6));
+        for (let k = 0; k < subSteps; k++) {
+          pts.push(interpolateGreatCircle(s1.lat, s1.lon, s2.lat, s2.lon, (k / subSteps) * legT));
+        }
+      } else {
+        pts.push([s1.lon, s1.lat]);
+      }
+      pts.push(curLngLat);
+      return buildWrappedLineGeoJson(pts);
+    }
+
     function getLiveMissionProgress(nowMs) {
       if (nowMs < SCHEDULE_UTC.LIFTOFF) return 0;
       if (nowMs >= SCHEDULE_UTC.TOUCHDOWN) return 1;
       return (nowMs - SCHEDULE_UTC.LIFTOFF) / MISSION_DURATION_MS;
     }
 
-    function updateFlightPosition(progress) {
+    function syncWeatherForFlightPosition(phase, s1, s2, lat, lon, flightT, isApproaching) {
+      let wxContext;
+      if (phase === "preflight" || phase === "complete" || phase === "dwelling" || (phase === "enroute" && flightT < 0.10)) {
+        wxContext = {
+          cacheKey: `city:${s1.name}`,
+          lat: s1.lat,
+          lon: s1.lon,
+          displayName: s1.name,
+          displayRegion: s1.region,
+          isEnRoute: false
+        };
+      } else if (phase === "enroute" && isApproaching) {
+        wxContext = {
+          cacheKey: `city:${s2.name}`,
+          lat: s2.lat,
+          lon: s2.lon,
+          displayName: s2.name,
+          displayRegion: `${s2.region} · Arrival Approach`,
+          isEnRoute: false
+        };
+      } else {
+        // Actively en route between stops: poll live airspace coordinates on a clean 4° grid
+        const gridLat = Math.round(lat / 4) * 4;
+        const gridLon = Math.round(lon / 4) * 4;
+        const latHem = lat >= 0 ? "N" : "S";
+        const lonHem = lon >= 0 ? "E" : "W";
+        wxContext = {
+          cacheKey: `air:${gridLat},${gridLon}`,
+          lat,
+          lon,
+          displayName: `En Route to ${s2.name}`,
+          displayRegion: `Live Airspace · ${Math.abs(lat).toFixed(1)}°${latHem}, ${Math.abs(lon).toFixed(1)}°${lonHem}`,
+          isEnRoute: true
+        };
+      }
+
+      if (state.activeWxKey !== wxContext.cacheKey) {
+        state.activeWxKey = wxContext.cacheKey;
+        fetchSantaWeatherForContext(wxContext);
+      }
+    }
+
+    function updateFlightPosition(progress, dtSec = 0.016) {
       const clamped = Math.max(0, Math.min(1, progress));
       let idx = 0;
       for (let i = 0; i < ROUTE_STOPS.length - 1; i++) {
@@ -4303,66 +4848,123 @@
 
       const s1 = ROUTE_STOPS[idx];
       const s2 = ROUTE_STOPS[Math.min(idx + 1, ROUTE_STOPS.length - 1)];
-      const localT = clamped >= 1 ? 1 : Math.max(0, Math.min(1, (clamped - s1.progress) / Math.max(0.0001, s2.progress - s1.progress)));
+      const sched = STOP_DWELL_SCHEDULE[idx];
+      const prevStop = ROUTE_STOPS[Math.max(0, idx - 1)];
 
-      const lat = s1.lat + (s2.lat - s1.lat) * localT;
-      const lon = interpolateLongitude(s1.lon, s2.lon, localT);
-      const gifts = Math.round(s1.gifts + (s2.gifts - s1.gifts) * localT);
+      let phase = "preflight";
+      let lat = s1.lat;
+      let lon = s1.lon;
+      let flightT = 0;
+      let easedT = 0;
+      let etaSimSec = 0;
+      let dwellRemSimSec = 0;
+      let isApproaching = false;
+      let gifts = s1.gifts;
+
+      if (clamped <= 0) {
+        phase = "preflight";
+        lon = SANTA_STAGING_LNGLAT[0];
+        lat = SANTA_STAGING_LNGLAT[1];
+        gifts = 0;
+      } else if (clamped >= 1) {
+        phase = "complete";
+        lon = SANTA_STAGING_LNGLAT[0];
+        lat = SANTA_STAGING_LNGLAT[1];
+        gifts = ROUTE_STOPS[ROUTE_STOPS.length - 1].gifts;
+      } else if (idx > 0 && clamped < sched.departProgress) {
+        // Realistic stopover / dwell over city while delivering gifts
+        phase = "dwelling";
+        lon = s1.lon;
+        lat = s1.lat;
+        const dwellFrac = (clamped - s1.progress) / Math.max(1e-6, sched.dwellProgress);
+        dwellRemSimSec = Math.max(0, (sched.departProgress - clamped) * MISSION_DURATION_SEC);
+        etaSimSec = Math.max(0, (s2.progress - clamped) * MISSION_DURATION_SEC);
+        const s1ArriveGifts = prevStop.gifts + (s1.gifts - prevStop.gifts) * 0.90;
+        gifts = Math.round(s1ArriveGifts + (s1.gifts - s1ArriveGifts) * dwellFrac);
+      } else {
+        // Actively flying along great-circle arc toward s2
+        phase = "enroute";
+        const legSpan = Math.max(1e-6, s2.progress - sched.departProgress);
+        flightT = Math.max(0, Math.min(1, (clamped - sched.departProgress) / legSpan));
+        // Gentle acceleration out of departure city and smooth deceleration into arrival
+        easedT = 0.72 * flightT + 0.28 * (flightT * flightT * (3 - 2 * flightT));
+        const pos = interpolateGreatCircle(s1.lat, s1.lon, s2.lat, s2.lon, easedT);
+        lon = pos[0];
+        lat = pos[1];
+        etaSimSec = Math.max(0, (s2.progress - clamped) * MISSION_DURATION_SEC);
+        isApproaching = flightT >= 0.85 || etaSimSec <= 120;
+        const s2ArriveGifts = s1.gifts + (s2.gifts - s1.gifts) * 0.90;
+        gifts = Math.round(s1.gifts + (s2ArriveGifts - s1.gifts) * flightT);
+      }
 
       state.currentLngLat = [lon, lat];
       santaMarker.setLngLat([lon, lat]);
 
-      // Only draw clean solid flight ribbon once Santa leaves the North Pole
-      if (clamped > 0.001) {
-        const visitedPts = ROUTE_STOPS.slice(0, idx + 1).map(s => [s.lon, s.lat]);
-        visitedPts.push([lon, lat]);
-        state.visitedGeoJson = buildWrappedLineGeoJson(visitedPts);
-      } else {
+      // Update curved visited flight ribbon cleanly (throttled to meaningful deltas)
+      if (clamped > 0.0005) {
+        if (Math.abs(clamped - lastRibbonProgress) > 0.00025 || idx !== lastRenderedVisitedCount) {
+          lastRibbonProgress = clamped;
+          state.visitedGeoJson = buildGreatCircleVisitedGeoJson(idx, [lon, lat], easedT);
+          const visitedSrc = map.getSource("visited-route-src");
+          if (visitedSrc) visitedSrc.setData(state.visitedGeoJson);
+        }
+      } else if (lastRibbonProgress !== 0) {
+        lastRibbonProgress = 0;
         state.visitedGeoJson = { type: "FeatureCollection", features: [] };
+        const visitedSrc = map.getSource("visited-route-src");
+        if (visitedSrc) visitedSrc.setData(state.visitedGeoJson);
       }
-      const visitedSrc = map.getSource("visited-route-src");
-      if (visitedSrc) visitedSrc.setData(state.visitedGeoJson);
+
+      // Sync active country & weather context with Santa's actual live position
+      const activeCountryStop = (phase === "enroute" && isApproaching) ? s2 : s1;
+      state.currentCountry = activeCountryStop.country;
+      syncWeatherForFlightPosition(phase, s1, s2, lat, lon, flightT, isApproaching);
 
       if (idx !== lastRenderedVisitedCount) {
         lastRenderedVisitedCount = idx;
         state.currentStopIdx = idx;
-        state.currentCountry = s1.country;
         rebuildGiftMarkers(idx);
-        fetchSantaWeather(s1);
         pollOpenSkyTelemetry(lat, lon, true);
         generateContextualSensorLog(s1);
       }
 
-      document.getElementById("dockGiftsVal").textContent = gifts.toLocaleString();
-      document.getElementById("dockLocVal").textContent = s1.name;
-      document.getElementById("drawerNextStop").textContent = clamped >= 1 ? "Returned safely to North Pole" : `Next: ${s2.name}`;
+      state.flightState = {
+        phase,
+        fromStop: s1,
+        toStop: s2,
+        etaSimSec,
+        dwellRemSimSec,
+        isApproaching,
+        gifts
+      };
+      renderLiveHeaderAndDock();
 
-      if (state.testFlightMode || (clamped > 0 && clamped < 1)) {
-        document.getElementById("headerTitle").textContent = s1.name;
-      } else {
-        document.getElementById("headerTitle").textContent = "Santa Tracker 2026";
-      }
-
-      if (state.followSanta) {
-        const nowPerf = performance.now();
-        if (nowPerf - state.lastPanTs > 90) {
-          state.lastPanTs = nowPerf;
-          map.jumpTo({ center: [lon, lat] });
+      // Silky 60fps damped camera follow (no 90ms jump stutter)
+      if (state.followSanta && !state.cameraFlying) {
+        if (!state.camLngLat) {
+          const c = map.getCenter();
+          state.camLngLat = c ? [c.lng, c.lat] : [lon, lat];
         }
+        const alpha = 1 - Math.exp(-8 * Math.max(0.008, dtSec));
+        const nextCamLon = interpolateLongitude(state.camLngLat[0], lon, alpha);
+        const nextCamLat = state.camLngLat[1] + (lat - state.camLngLat[1]) * alpha;
+        state.camLngLat = [nextCamLon, nextCamLat];
+        map.setCenter(state.camLngLat);
+        scheduleGiftClustering();
       }
     }
 
     function tickLoop(nowPerf) {
-      const dtSec = Math.min(0.25, (nowPerf - state.lastFrameTs) / 1000);
+      const dtSec = Math.min(0.25, Math.max(0.001, (nowPerf - state.lastFrameTs) / 1000));
       state.lastFrameTs = nowPerf;
 
       if (state.testFlightMode) {
         if (state.testFlightPlaying) {
-          state.testProgress += (dtSec * state.testFlightSpeed) / (25 * 3600);
+          state.testProgress += (dtSec * state.testFlightSpeed) / MISSION_DURATION_SEC;
           if (state.testProgress > 1) state.testProgress = 0;
           syncScrubberUI();
         }
-        updateFlightPosition(state.testProgress);
+        updateFlightPosition(state.testProgress, dtSec);
       } else {
         const liveP = getLiveMissionProgress(Date.now());
         if (liveP > 0 && liveP < 1 && !state._autoFollowedLive) {
@@ -4370,7 +4972,7 @@
           state.followSanta = true;
           updateFollowUI();
         }
-        updateFlightPosition(liveP);
+        updateFlightPosition(liveP, dtSec);
       }
       requestAnimationFrame(tickLoop);
     }
@@ -4472,6 +5074,7 @@
     window.openModal = function(id) {
       closeDrawer();
       document.getElementById("layersPopover").classList.remove("open");
+      document.getElementById("layersBtn").classList.remove("active");
       document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
       if (id === "northPoleModal") renderNorthPoleLive();
       if (id === "screeningRoomModal") renderScreeningRoom();
@@ -4513,19 +5116,6 @@
     };
 
     function populateRegionAndSchedule() {
-      const presets = [
-        "Hudson Valley / Ulster County, NY", "Manhattan & Kings County, NY", "Cook County, IL",
-        "Los Angeles County, CA", "San Francisco & Santa Clara Counties, CA", "Suffolk County, MA",
-        "Dallas & Harris Counties, TX", "Miami-Dade County, FL", "King County, WA",
-        "Denver County, CO", "Maricopa County, AZ", "Honolulu County, HI",
-        "London, United Kingdom", "Dublin, Ireland", "Toronto, Ontario, Canada",
-        "Sydney, Australia", "Tokyo, Japan", "Stockholm, Sweden", "Amsterdam, Netherlands"
-      ];
-      document.getElementById("regionPresetSelect").innerHTML =
-        `<option value="">-- Select a Region / U.S. County --</option>` +
-        presets.map(p => `<option value="${p}" ${p === state.prefs.regionLabel ? "selected" : ""}>${p}</option>`).join("");
-      document.getElementById("customRegionInput").value = state.prefs.regionLabel;
-
       const deviceTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "America/New_York";
       const zones = Array.from(new Set([
         deviceTz, "America/New_York", "America/Chicago", "America/Denver",
@@ -4534,7 +5124,7 @@
         "Australia/Sydney", "Pacific/Auckland", "UTC"
       ]));
       document.getElementById("timezoneSelect").innerHTML = zones
-        .map(z => `<option value="${z}" ${z === state.prefs.timeZone ? "selected" : ""}>${z}${z === deviceTz ? " (Device)" : ""}</option>`)
+        .map(z => `<option value="${z}" ${z === state.prefs.timeZone ? "selected" : ""}>${z.replace(/_/g, " ")}${z === deviceTz ? " (Device)" : ""}</option>`)
         .join("");
 
       const tz = state.prefs.timeZone;
@@ -4553,8 +5143,8 @@
           <div class="schedule-time tabular">${formatInZone(it.ms, tz)}</div>
         </div>`).join("");
 
-      const shortR = state.prefs.regionLabel.split(",")[0].split("/")[0].trim();
-      document.getElementById("drawerRegionShort").textContent = shortR.length > 15 ? shortR.slice(0, 14) + "…" : shortR;
+      const shortTz = (tz.split("/").pop() || tz).replace(/_/g, " ");
+      document.getElementById("drawerRegionShort").textContent = shortTz.length > 14 ? shortTz.slice(0, 13) + "…" : shortTz;
     }
 
     function populateRouteModal() {
@@ -4579,8 +5169,8 @@
       syncScrubberUI();
       state.followSanta = true;
       updateFollowUI();
-      map.flyTo({ center: [stop.lon, stop.lat], zoom: Math.max(map.getZoom(), 4.2), duration: 850 });
       updateFlightPosition(state.testProgress);
+      flyCameraSmooth([stop.lon, stop.lat], 4.2, 850);
     };
 
     function updateFollowUI() {
@@ -4589,7 +5179,11 @@
 
     function enableTestFlightMode(enable) {
       state.testFlightMode = enable;
-      document.getElementById("testFlightBtn").classList.toggle("active", enable);
+      const mainBtn = document.getElementById("testFlightBtn");
+      const splitBtn = document.getElementById("testFlightSplitBtn");
+      mainBtn.classList.toggle("active", enable);
+      mainBtn.textContent = enable ? "Stop Flight" : "Test Flight";
+      if (splitBtn) splitBtn.classList.toggle("active", enable);
       document.getElementById("scrubberBar").classList.toggle("visible", enable);
       if (enable) {
         if (state.testProgress === 0) state.testProgress = 0.032;
@@ -4598,7 +5192,11 @@
         syncScrubberUI();
         state.followSanta = true;
         updateFollowUI();
-        map.flyTo({ center: state.currentLngLat, zoom: Math.max(map.getZoom(), 3.2), duration: 850 });
+        updateFlightPosition(state.testProgress);
+        flyCameraSmooth(state.currentLngLat, 3.6, 850);
+      } else {
+        state.activeWxKey = "";
+        updateFlightPosition(getLiveMissionProgress(Date.now()));
       }
       updateCountdownAndBedtime();
     }
@@ -4660,7 +5258,8 @@
     });
 
     document.getElementById("layersBtn").addEventListener("click", () => {
-      document.getElementById("layersPopover").classList.toggle("open");
+      const isOpen = document.getElementById("layersPopover").classList.toggle("open");
+      document.getElementById("layersBtn").classList.toggle("active", isOpen);
     });
 
     document.querySelectorAll(".style-opt").forEach(btn => {
@@ -4721,7 +5320,7 @@
       state.followSanta = !state.followSanta;
       updateFollowUI();
       if (state.followSanta) {
-        map.flyTo({ center: state.currentLngLat, zoom: Math.max(map.getZoom(), 3.2), duration: 750 });
+        flyCameraSmooth(state.currentLngLat, 3.6, 750);
       }
     });
 
@@ -4729,6 +5328,17 @@
     document.getElementById("zoomOutBtn").addEventListener("click", () => map.zoomOut({ duration: 250 }));
 
     document.getElementById("testFlightBtn").addEventListener("click", () => enableTestFlightMode(!state.testFlightMode));
+    const tfSplitBtn = document.getElementById("testFlightSplitBtn");
+    if (tfSplitBtn) {
+      tfSplitBtn.addEventListener("click", () => {
+        if (!state.testFlightMode) {
+          enableTestFlightMode(true);
+        } else {
+          const isVisible = document.getElementById("scrubberBar").classList.toggle("visible");
+          tfSplitBtn.classList.toggle("active", isVisible);
+        }
+      });
+    }
     document.getElementById("playPauseBtn").addEventListener("click", () => {
       state.testFlightPlaying = !state.testFlightPlaying;
       document.getElementById("playPauseBtn").innerHTML = state.testFlightPlaying ? "&#9208;" : "&#9654;";
@@ -4749,14 +5359,8 @@
       });
     });
 
-    document.getElementById("regionPresetSelect").addEventListener("change", e => {
-      if (e.target.value) document.getElementById("customRegionInput").value = e.target.value;
-    });
-
     document.getElementById("saveRegionBtn").addEventListener("click", () => {
-      const typed = document.getElementById("customRegionInput").value.trim();
       const tz = document.getElementById("timezoneSelect").value;
-      if (typed) state.prefs.regionLabel = typed;
       if (tz) state.prefs.timeZone = tz;
       saveLocalPrefs();
       populateRegionAndSchedule();
