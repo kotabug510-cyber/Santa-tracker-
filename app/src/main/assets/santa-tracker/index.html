@@ -1986,6 +1986,58 @@
       padding-top: 2px;
     }
 
+    .np-meal-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .np-meal-section-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-on-surface-variant);
+      padding-left: 2px;
+    }
+
+    .np-meal-tile.is-past {
+      opacity: 0.92;
+      background: var(--md-container);
+    }
+
+    .np-meal-tile.is-upcoming {
+      background: var(--md-container-low);
+    }
+
+    .np-breakroom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .np-breakroom-card {
+      padding: 14px 16px;
+      border-radius: 22px;
+      background: var(--md-container);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      line-height: 1.42;
+    }
+
+    .np-breakroom-card.is-now {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-radius: 24px 10px 24px 24px;
+    }
+
+    .np-breakroom-card.is-resting {
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+      border-radius: 24px 10px 24px 24px;
+    }
+
     .santa-reflection-banner {
       padding: 18px 20px;
       border-radius: 28px 12px 28px 28px;
@@ -2481,11 +2533,11 @@
         <div id="statusClickArea" class="header-status-click" title="Open menu & 2026 schedule">
           <div class="header-line-1">
             <img id="brandSantaImg" alt="Santa" />
-            <span id="headerTitle">Santa Tracker 2026</span>
+            <span id="headerTitle">At the North Pole</span>
           </div>
           <div class="header-line-2 tabular">
             <span class="status-dot" id="statusDot"></span>
-            <span id="headerSubText">Loading 2026 UTC countdown...</span>
+            <span id="headerSubText">Getting ready for Christmas Eve...</span>
           </div>
         </div>
 
@@ -2586,9 +2638,9 @@
             <div class="dock-metric-v gold tabular" id="dockGiftsVal">0</div>
           </div>
           <div class="dock-metric-cell" id="dockLocCell" title="View Full 2026 Westward Flight Route & Town Forecasts">
-            <div class="dock-metric-k" id="dockLocK">Current Location</div>
-            <div class="dock-metric-v" id="dockLocVal">North Pole Command</div>
-            <div class="dock-metric-sub tabular" id="dockEtaSub">NOEL-01 Staging · First stop: Kiritimati</div>
+            <div class="dock-metric-k" id="dockLocK">Santa&rsquo;s Status</div>
+            <div class="dock-metric-v" id="dockLocVal">At the North Pole</div>
+            <div class="dock-metric-sub tabular" id="dockEtaSub">Getting ready &middot; First stop: Kiritimati</div>
           </div>
         </div>
       </div>
@@ -2653,7 +2705,7 @@
         <div class="section-eyebrow">Command Center</div>
         <div class="drawer-nav-list">
           <button class="drawer-nav-btn" data-open="northPoleModal" type="button">
-            <span>North Pole Live</span><span class="drawer-nav-sub" id="drawerAkstClock">AKST</span>
+            <span>North Pole Live</span><span class="drawer-nav-sub" id="drawerAkstClock">North Pole</span>
           </button>
           <button class="drawer-nav-btn" data-open="screeningRoomModal" type="button">
             <span>North Pole Screening Room</span><span class="drawer-nav-sub" id="drawerScreeningCount">137 titles</span>
@@ -2711,7 +2763,7 @@
               <img id="npScallopSantaImg" alt="" />
             </div>
             <div>
-              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.88;">North Pole Clock (AKST &bull; UTC&minus;9)</div>
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.88;">North Pole Time</div>
               <div class="clock-big tabular" id="npLiveClock">--:--:-- AM</div>
               <div style="font-size:12.5px;margin-top:2px;opacity:0.9;" id="npLiveDate">December 20, 2026</div>
             </div>
@@ -3231,97 +3283,67 @@
        DAILY FOOD SHUFFLER DATABASE (ALL 9 CATEGORIES)
        ========================================================================= */
     const FOOD_DATABASE = {
-      "Breakfast & Brunch": [
-        "Cookies & Cream Pop-Tarts (Santa's Favorite)", "Brown Sugar Cinnamon Pop-Tarts (Santa's Favorite)",
-        "Crunchy Holiday Cereal & Cold Milk", "Honey-Oat Cereal with Sliced Bananas",
-        "Buttermilk Pancakes with Maple Syrup", "Belgian Waffles with Warm Berries",
-        "Scrambled Eggs & Buttered Toast", "Warm Cinnamon Rolls with Vanilla Glaze",
-        "Cinnamon Apple Oatmeal with Pecans", "Flaky Breakfast Pastries & Croissants",
-        "Cinnamon Brioche French Toast"
+      "Santa's Breakfast Favorites": [
+        "Frosted Flakes with Cold Milk",
+        "Cookies & Cream Pop-Tarts",
+        "Brown Sugar Cinnamon Pop-Tarts",
+        "Frosted Strawberry Pop-Tarts",
+        "Frosted Flakes & a Warm Pop-Tart"
       ],
-      "Creamy Potato & Winter Soups": [
-        "Loaded Baked Potato Soup with Cheddar & Chives",
-        "Creamy Ham & Potato Chowder with Oyster Crackers",
-        "Velvety Garlic Potato & Leek Soup",
-        "Hearty Winter Vegetable Soup with Crusty Bread",
-        "Simmered Root Vegetable & Barley Winter Soup"
+      "Santa's Snack Favorites": [
+        "Oreos & Cold Milk",
+        "Double Stuf Oreos",
+        "Red & Green Holiday M&M's",
+        "Peanut M&M's",
+        "Cookies & Cream Pop-Tarts",
+        "Brown Sugar Cinnamon Pop-Tarts"
       ],
-      "Handhelds, Burgers & Sandwiches": [
-        "Three-Cheese Grilled Cheese & Loaded Potato Soup", "Toasted Cheddar Grilled Cheese",
-        "Classic Cheeseburger & Pickles", "North Pole Smash Burger & Fries",
-        "All-Beef Grilled Hot Dogs & Mustard", "Pepperoni & Cheese Pizza Slices",
-        "Classic Turkey & Swiss Deli Sandwich", "Ham & Cheese Classic Deli Sandwich",
-        "Crispy Chicken Club Sandwich"
+      "Santa's Lunch & Dinner Plates": [
+        "Toasted Grilled Cheese & Oreos",
+        "Warm North Pole Soup & Holiday M&M's",
+        "Classic Cheeseburger & Double Stuf Oreos",
+        "Spaghetti & Meatballs with Holiday M&M's",
+        "Herb-Roasted Chicken & Oreos",
+        "Holiday Ham & Mashed Potatoes with M&M's",
+        "Baked Mac & Cheese with Warm Pop-Tarts"
       ],
-      "Comfort Food & Classic Dinners": [
-        "Spaghetti & Homemade Meatballs", "Herb-Roasted Chicken & Mashed Potatoes",
-        "Slow-Braised Beef Pot Roast & Carrots", "Cheesy Baked Ziti with Garlic Bread",
-        "Seasoned Beef & Cheese Tacos", "Glazed Classic Meatloaf & Green Beans",
-        "Honey-Glazed Holiday Ham & Sweet Potatoes", "Hearty Chicken Pot Pie",
-        "Baked Macaroni & Cheese", "Shepherd's Pie with Golden Crust"
-      ],
-      "Snacks & Santa's Favorite Treats": [
-        "Oreos (Santa's #1 Favorite Cookie!)", "Double Stuf Oreos & Cold Milk",
-        "Warm Mince Pie (Santa's Favorite Pie!)", "Cookies & Cream Pop-Tarts",
-        "Brown Sugar Cinnamon Pop-Tarts", "Kettle-Cooked Potato Chips & Dip",
-        "Buttered Movie-Night Popcorn", "Warm Soft Pretzels with Cheese Dip",
-        "Fudgy Chocolate Brownies", "Festive Sugar Cookies", "Apple Slices & Caramel Dip"
-      ],
-      "Santa's Drinks & Special Favorites": [
-        "Warm Hot Chocolate with Marshmallows (Daytime Rotation)",
-        "Crisp Ice-Cold Glacial Water (Daytime Rotation)",
-        "Freshly Brewed Iced Tea with Lemon (Daytime Rotation)",
-        "Ice-Cold Coca-Cola (Reserved Specifically for Dinner!)",
-        "Costa Coffee Latte / Flat White (Santa's Special Favorite)",
-        "Minty Shamrock Shake (Santa's Special Favorite Treat)"
+      "Santa's Favorite Drinks": [
+        "Ice-Cold Coca-Cola (Santa's Favorite!)",
+        "Cold Milk (For Frosted Flakes & Oreos)",
+        "Warm Hot Chocolate with Marshmallows",
+        "Crisp Ice-Cold North Pole Water"
       ]
     };
 
     const SANTA_MENU_POOLS = {
       breakfast: [
+        "Frosted Flakes with Cold Milk",
         "Cookies & Cream Pop-Tarts",
         "Brown Sugar Cinnamon Pop-Tarts",
-        "Buttermilk Pancakes with Maple Syrup",
-        "Belgian Waffles with Warm Berries",
-        "Scrambled Eggs & Buttered Toast",
-        "Warm Cinnamon Rolls with Vanilla Glaze",
-        "Cinnamon Apple Oatmeal with Pecans",
-        "Crunchy Holiday Cereal & Cold Milk",
-        "Flaky Breakfast Pastries & Croissants"
+        "Frosted Strawberry Pop-Tarts",
+        "Frosted Flakes & a Warm Pop-Tart"
+      ],
+      snack: [
+        "Oreos & Cold Milk",
+        "Double Stuf Oreos",
+        "Red & Green Holiday M&M's",
+        "Peanut M&M's & Oreos",
+        "Cookies & Cream Pop-Tarts",
+        "Brown Sugar Cinnamon Pop-Tarts"
       ],
       lunch: [
-        "Loaded Baked Potato Soup with Cheddar & Chives",
-        "Creamy Ham & Potato Chowder with Crusty Bread",
-        "Hearty Winter Vegetable Soup & Warm Roll",
-        "Three-Cheese Grilled Cheese & Loaded Potato Soup",
-        "Creamy Ham & Potato Chowder with Deli Sandwich",
-        "Hearty Winter Vegetable Soup & Toasted Grilled Cheese",
-        "Classic Cheeseburger & Pickles",
-        "Pepperoni & Cheese Pizza Slices",
-        "Classic Turkey & Swiss Deli Sandwich"
+        "Toasted Grilled Cheese & Oreos",
+        "Warm North Pole Soup & Holiday M&M's",
+        "Classic Cheeseburger & Double Stuf Oreos",
+        "Pepperoni Pizza Slices & Holiday M&M's",
+        "Turkey Sandwich & Frosted Flakes Crunch Treat"
       ],
       dinner: [
-        "Spaghetti & Homemade Meatballs",
-        "Herb-Roasted Chicken & Mashed Potatoes",
-        "Slow-Braised Beef Pot Roast & Carrots",
-        "Cheesy Baked Ziti with Garlic Bread",
-        "Seasoned Beef & Cheese Tacos",
-        "Glazed Classic Meatloaf & Green Beans",
-        "Honey-Glazed Holiday Ham & Sweet Potatoes",
-        "Creamy Ham & Potato Chowder with Warm Biscuits",
-        "Hearty Winter Vegetable Soup & Herb Roast"
-      ],
-      snacks: [
-        "Oreos (Santa's Favorite Cookie)",
-        "Warm Mince Pie Slice (Santa's Favorite Pie)",
-        "Cookies & Cream Pop-Tarts",
-        "Brown Sugar Cinnamon Pop-Tarts",
-        "Double Stuf Oreos",
-        "Buttered Movie-Night Popcorn",
-        "Kettle-Cooked Potato Chips & Dip",
-        "Warm Soft Pretzels with Cheese Dip",
-        "Fudgy Chocolate Brownies",
-        "Mini Warm Mince Pies"
+        "Spaghetti & Meatballs with Oreos",
+        "Herb-Roasted Chicken & Holiday M&M's",
+        "Holiday Ham & Mashed Potatoes with Double Stuf Oreos",
+        "Cozy Beef Pot Roast & Red & Green M&M's",
+        "Baked Mac & Cheese with Warm Pop-Tarts"
       ]
     };
 
@@ -3395,9 +3417,9 @@
         body: "Between morning toy runs and evening storytime, off-shift elves team up with Mrs. Claus in the warm steam laundry room—folding red velvet coats, sorting woolly mittens, pressing flannel pajamas, and fluffing reindeer saddle blankets while warm soup simmers in the kitchen."
       },
       {
-        badge: "Santa's Kitchen · Special Favorites",
-        title: "Santa's All-Time Favorite Drinks & Treats",
-        body: "During the day Santa rotates between Hot Chocolate, Ice-Cold Water, and Iced Tea—saving ice-cold Coca-Cola strictly for dinner! On special days he loves a fresh Costa Coffee or a minty Shamrock Shake, paired with Oreos, Cookies & Cream or Cinnamon Pop-Tarts, warm Mince Pie, or a steaming bowl of loaded potato soup, ham & potato chowder, or hearty winter vegetable soup."
+        badge: "Santa's Kitchen · Favorites",
+        title: "Santa's All-Time Favorite Foods & Treats",
+        body: "Santa loves starting his morning with Frosted Flakes or warm Pop-Tarts, grabbing Oreos or M&M's for his 10:00 AM snack break, and enjoying an ice-cold Coca-Cola with dinner!"
       }
     ];
 
@@ -3468,42 +3490,114 @@
 
     function pickSantaDrink(slotType, foodText, rng, isDec23 = false) {
       const r = rng();
-      // Reserve soda (Coca-Cola) SPECIFICALLY for dinner!
       if (slotType === "dinner") {
-        return r < 0.72 ? "Ice-Cold Coca-Cola" : "Coca-Cola over Crushed North Pole Ice";
-      }
-      if (slotType === "breakfast") {
-        if (r < 0.34) return "Warm Hot Chocolate";
-        if (r < 0.62) return "Costa Coffee (Santa's Morning Favorite)";
-        if (r < 0.82) return "Crisp Ice-Cold Water";
-        return "Freshly Brewed Iced Tea";
+        return r < 0.75 ? "Ice-Cold Coca-Cola" : "Coca-Cola over Crushed North Pole Ice";
       }
       if (slotType === "lunch") {
-        if (r < 0.36) return "Freshly Brewed Iced Tea";
-        if (r < 0.70) return "Crisp Ice-Cold Water";
+        return r < 0.65 ? "Ice-Cold Coca-Cola" : "Crisp Ice-Cold Water";
+      }
+      if (slotType === "breakfast") {
+        if (foodText.includes("Frosted Flakes") || r < 0.50) return "Cold Milk";
+        return r < 0.80 ? "Warm Hot Chocolate" : "Crisp Ice-Cold Water";
+      }
+      if (slotType === "eveningSnack" && isDec23) {
         return "Warm Hot Chocolate";
       }
-      if (slotType === "eveningSnack") {
-        if (isDec23) return "Warm Hot Chocolate (Before 8:00 PM Bedtime)";
-        if (r < 0.48) return "Warm Hot Chocolate with Marshmallows";
-        if (r < 0.74) return "Crisp Ice-Cold Water";
-        return "Minty Shamrock Shake (Special Favorite Treat)";
-      }
-      // Morning & Afternoon snacks: rotate hot chocolate, water, iced tea + occasional Costa Coffee / Shamrock Shake
-      if (r < 0.28) return "Warm Hot Chocolate";
-      if (r < 0.54) return "Crisp Ice-Cold Water";
-      if (r < 0.76) return "Freshly Brewed Iced Tea";
-      return slotType === "morningSnack"
-        ? "Costa Coffee (Santa's Special Favorite)"
-        : "Minty Shamrock Shake (Santa's Special Favorite)";
+      if (foodText.includes("Oreos") || r < 0.45) return "Cold Milk";
+      return r < 0.78 ? "Warm Hot Chocolate" : "Crisp Ice-Cold Water";
     }
 
     function createDailyNorthPoleRng(dateKey) {
       return createSeededRng(`northpole-daily-2026-${dateKey}`);
     }
 
+    function getCurrentNonMealActivity(akst, todayScreening, activeMainSlot) {
+      const m = akst.minsOfDay;
+      const isDec23 = akst.month === 12 && akst.day === 23;
+      const isDec24 = akst.month === 12 && akst.day === 24;
+      const breakfastMins = isDec24 ? 330 : 420;
+      const lightsOutMins = isDec23 ? 1200 : 1350;
+
+      if (m < breakfastMins || m >= lightsOutMins) {
+        return {
+          title: "Sleeping & Resting",
+          windowLabel: isDec23 ? "8:00 PM–5:00 AM" : "10:30 PM–7:00 AM",
+          detail: isDec23
+            ? "Santa is getting a full night of rest before Christmas Eve!"
+            : "Santa & Mrs. Claus are asleep for the night. The kitchen reopens for breakfast at 7:00 AM!"
+        };
+      }
+      if (m >= 1260 && m < lightsOutMins) {
+        return {
+          title: "Cozy Evening Wind-Down",
+          windowLabel: "9:00–10:30 PM",
+          detail: todayScreening && todayScreening.bedtimeMovieItem
+            ? `Santa & Mrs. Claus are snuggled up watching ${todayScreening.bedtimeMovieItem.title} before bedtime.`
+            : "Santa & Mrs. Claus are relaxing by the fireplace before lights out at 10:30 PM."
+        };
+      }
+      if (m >= 1155 && m < 1260) {
+        if (todayScreening && todayScreening.eveningType === "reflection" && todayScreening.eveningItem) {
+          return {
+            title: `Special Reflection: ${todayScreening.eveningItem.title}`,
+            windowLabel: "7:15–9:00 PM",
+            detail: "Quiet evening reflection in the North Pole Library."
+          };
+        }
+        return {
+          title: todayScreening && todayScreening.eveningItem
+            ? `Movie Night: ${todayScreening.eveningItem.title}`
+            : "Nightly Library Movie",
+          windowLabel: "7:15–9:00 PM",
+          detail: "Everyone still awake is enjoying tonight's Christmas movie in the Library!"
+        };
+      }
+      if (m >= 1140 && m < 1155) {
+        return {
+          title: "Junior Elves Bedtime",
+          windowLabel: "7:00–7:15 PM",
+          detail: "The little elves are tucked into bed before tonight's 7:15 PM Library movie."
+        };
+      }
+      if (m >= 1080 && m < 1140) {
+        return {
+          title: "Evening Storytime",
+          windowLabel: "6:00–7:00 PM",
+          detail: "The toy workshop is closed for the evening while Santa reads Christmas stories by the fire."
+        };
+      }
+      if (m >= 780 && m < 1020) {
+        return {
+          title: "Workshop Shift (Afternoon)",
+          windowLabel: "1:00–5:00 PM",
+          detail: activeMainSlot
+            ? `Toy benches are buzzing and elves are testing consoles & wrapping gifts! (${activeMainSlot.item.title} is on in the Breakroom.)`
+            : "Santa and the elves are busy finishing toys, testing games, and checking on the reindeer."
+        };
+      }
+      if (m >= 630 && m < 720) {
+        return {
+          title: "Workshop Shift",
+          windowLabel: "10:30 AM–12:00 PM",
+          detail: "Santa is reading children's wish lists and checking in at the toy benches before lunchtime."
+        };
+      }
+      if (m >= 480 && m < 600) {
+        return {
+          title: "Workshop Shift",
+          windowLabel: "8:00–10:00 AM",
+          detail: "The morning toy shift is in full swing! Elves are building toys and checking wish lists."
+        };
+      }
+      return {
+        title: "Morning Workshop Prep",
+        windowLabel: "6:30–8:00 AM",
+        detail: "Santa and the elves are getting ready for a busy day at the North Pole!"
+      };
+    }
+
     function buildDailySantaKitchen(akst) {
-      // Single deterministic local date-seeded randomizer (driven strictly by local Date/Intl clock)
+      // Deterministic local date-seeded randomizer (driven strictly by local device clock)
       const rng = createDailyNorthPoleRng(akst.dateKey);
       const isDec23 = akst.month === 12 && akst.day === 23;
       const isDec24 = akst.month === 12 && akst.day === 24;
@@ -3511,10 +3605,8 @@
       const breakfastDish = pickSeeded(SANTA_MENU_POOLS.breakfast, rng);
       const lunchDish = pickSeeded(SANTA_MENU_POOLS.lunch, rng);
       const dinnerDish = pickSeeded(SANTA_MENU_POOLS.dinner, rng);
-      const [morningSnackDish, afternoonSnackDish, eveningSnackDishRaw] = pickDistinctSeeded(SANTA_MENU_POOLS.snacks, 3, rng);
-      const eveningSnackDish = isDec23
-        ? "Oreos & Warm Cocoa (Before 8:00 PM Bedtime)"
-        : eveningSnackDishRaw;
+      const [morningSnackDish, afternoonSnackDish, eveningSnackDishRaw] = pickDistinctSeeded(SANTA_MENU_POOLS.snack, 3, rng);
+      const eveningSnackDish = isDec23 ? "Oreos & Cold Milk" : eveningSnackDishRaw;
 
       const breakfastDrink = pickSantaDrink("breakfast", breakfastDish, rng, isDec23);
       const morningSnackDrink = pickSantaDrink("morningSnack", morningSnackDish, rng, isDec23);
@@ -3523,33 +3615,44 @@
       const dinnerDrink = pickSantaDrink("dinner", dinnerDish, rng, isDec23);
       const eveningSnackDrink = pickSantaDrink("eveningSnack", eveningSnackDish, rng, isDec23);
 
-      const breakfastMins = isDec24 ? 330 : 420; // 7:00 AM AKST regular wake-up & breakfast (5:30 AM Dec 24)
+      // Strict dedicated eating windows (local North Pole / AKST clock):
+      // Breakfast: 7:00–8:00 AM (5:30–6:30 AM on Dec 24)
+      // Snack: 10:00 AM (10:00–10:30 AM)
+      // Lunch: 12:00–1:00 PM
+      // Dinner: 5:00–6:00 PM
+      const breakfastMins = isDec24 ? 330 : 420;
+      const breakfastEndMins = isDec24 ? 390 : 480;
       const breakfastTime = isDec24 ? "5:30 AM" : "7:00 AM";
-      const dinnerMins = 1020; // 5:00 PM – 6:00 PM AKST dinner
-      const dinnerTime = "5:00 PM";
-      const lightsOutMins = isDec23 ? 1200 : 1350; // 10:30 PM AKST regular lights out (8:00 PM Dec 23)
+      const breakfastWindow = isDec24 ? "5:30–6:30 AM" : "7:00–8:00 AM";
+      const lightsOutMins = isDec23 ? 1200 : 1350;
       const m = akst.minsOfDay;
 
-      const rawRows = [
+      const rawMeals = [
         {
           id: "breakfast",
+          label: "Breakfast",
           group: "breakfast",
           mins: breakfastMins,
-          endMins: 600,
+          endMins: breakfastEndMins,
           time: breakfastTime,
-          windowLabel: `${breakfastTime}–8:00 AM AKST`,
-          title: "Wake Up & Breakfast",
+          windowLabel: breakfastWindow,
+          comingUpText: `Coming up at ${breakfastTime}`,
+          teaser: "Frosted Flakes or warm Pop-Tarts to start the day!",
+          title: "Breakfast",
           dish: breakfastDish,
           drink: breakfastDrink,
           detail: `${breakfastDish} • Drink: ${breakfastDrink}`
         },
         {
-          id: "morningSnack",
+          id: "snack",
+          label: "Snack",
           group: "snacks",
           mins: 600,
-          endMins: 720,
+          endMins: 630,
           time: "10:00 AM",
-          windowLabel: "10:00 AM–12:00 PM AKST",
+          windowLabel: "10:00 AM",
+          comingUpText: "Coming up at 10:00 AM",
+          teaser: "Oreos, M&M's, or Pop-Tarts for a quick break!",
           title: "Morning Snack",
           dish: morningSnackDish,
           drink: morningSnackDrink,
@@ -3557,95 +3660,86 @@
         },
         {
           id: "lunch",
+          label: "Lunch",
           group: "lunch",
           mins: 720,
           endMins: 780,
           time: "12:00 PM",
-          windowLabel: "12:00 PM–1:00 PM AKST",
-          title: "Lunch Break",
+          windowLabel: "12:00–1:00 PM",
+          comingUpText: "Coming up at 12:00 PM",
+          teaser: "Midday lunch break at the North Pole!",
+          title: "Lunch",
           dish: lunchDish,
           drink: lunchDrink,
           detail: `${lunchDish} • Drink: ${lunchDrink}`
         },
         {
-          id: "afternoonSnack",
-          group: "snacks",
-          mins: 780,
-          endMins: dinnerMins,
-          time: "3:00 PM",
-          windowLabel: "1:00 PM–5:00 PM AKST",
-          title: "Afternoon Snack",
-          dish: afternoonSnackDish,
-          drink: afternoonSnackDrink,
-          detail: `${afternoonSnackDish} • Drink: ${afternoonSnackDrink}`
-        },
-        {
           id: "dinner",
+          label: "Dinner",
           group: "dinner",
-          mins: dinnerMins,
+          mins: 1020,
           endMins: 1080,
-          time: dinnerTime,
-          windowLabel: "5:00 PM–6:00 PM AKST",
-          title: "Dinner (Coca-Cola Hour)",
+          time: "5:00 PM",
+          windowLabel: "5:00–6:00 PM",
+          comingUpText: "Coming up at 5:00 PM",
+          teaser: "Dinner time with an ice-cold Coca-Cola!",
+          title: "Dinner",
           dish: dinnerDish,
           drink: dinnerDrink,
           detail: `${dinnerDish} • Drink: ${dinnerDrink}`
-        },
-        {
-          id: "eveningSnack",
-          group: "snacks",
-          mins: 1080,
-          endMins: lightsOutMins,
-          time: "7:15 PM",
-          windowLabel: isDec23 ? "6:00 PM–8:00 PM AKST" : "7:15 PM–10:30 PM AKST",
-          title: isDec23 ? "Quick Bedtime Snack" : "Evening & Storytime Snack",
-          dish: eveningSnackDish,
-          drink: eveningSnackDrink,
-          detail: `${eveningSnackDish} • Drink: ${eveningSnackDrink}`
         }
       ];
 
-      // Temporal Gating strictly driven by local device clock (hide future meals until scheduled time)
-      const rows = rawRows.map(r => ({
-        ...r,
-        isUnlocked: m >= r.mins
-      }));
-
-      const isLightsOut = (m < breakfastMins) || (m >= lightsOutMins);
-      let currentSlot = rows[0];
-      let nextSlot = rows[1];
-      if (isLightsOut) {
-        currentSlot = {
-          id: "lightsOut",
-          group: "sleep",
-          title: "Lights Out · Kitchen Closed",
-          time: breakfastTime,
-          windowLabel: isDec23 ? "Resting until 5:00 AM AKST" : "Asleep 10:30 PM–7:00 AM AKST",
-          dish: `Santa & Mrs. Claus are resting • Today's breakfast menu unlocks at ${breakfastTime} AKST`,
-          drink: "Kitchen quiet overnight",
-          isLightsOut: true,
-          isUnlocked: true
+      const rows = rawMeals.map(r => {
+        const isEatingNow = m >= r.mins && m < r.endMins;
+        const isPast = m >= r.endMins;
+        const isUpcoming = m < r.mins;
+        return {
+          ...r,
+          isEatingNow,
+          isPast,
+          isUpcoming,
+          isUnlocked: m >= r.mins
         };
-        nextSlot = rows[0];
-      } else {
-        const idx = rows.findIndex(r => m >= r.mins && m < r.endMins);
-        const activeIdx = idx === -1 ? rows.length - 1 : idx;
-        currentSlot = rows[activeIdx];
-        nextSlot = rows[activeIdx + 1] || rows[0];
-      }
+      });
+
+      const activeMeal = rows.find(r => r.isEatingNow) || null;
+      const pastMeals = rows.filter(r => r.isPast);
+      const upcomingMeals = rows.filter(r => r.isUpcoming);
+      const isLightsOut = (m < breakfastMins) || (m >= lightsOutMins);
+
+      const afternoonSnack = {
+        id: "afternoonSnack",
+        title: "Afternoon Treat",
+        time: "3:00 PM",
+        dish: afternoonSnackDish,
+        drink: afternoonSnackDrink,
+        isUnlocked: m >= 900
+      };
+      const eveningSnack = {
+        id: "eveningSnack",
+        title: "Movie Night Treat",
+        time: "7:15 PM",
+        dish: eveningSnackDish,
+        drink: eveningSnackDrink,
+        isUnlocked: m >= 1155
+      };
 
       return {
         dateKey: akst.dateKey,
-        favoriteDrink: "Hot Cocoa · Water · Iced Tea (Coca-Cola at Dinner)",
-        specialFavorites: "Costa Coffee · Shamrock Shakes · Oreos · Mince Pie",
+        favoritesBadge: "Coca-Cola · Oreos · M&M's · Frosted Flakes · Pop-Tarts",
         breakfast: rows[0],
         morningSnack: rows[1],
+        snack: rows[1],
         lunch: rows[2],
-        afternoonSnack: rows[3],
-        dinner: rows[4],
-        eveningSnack: rows[5],
-        currentSlot,
-        nextSlot,
+        dinner: rows[3],
+        afternoonSnack,
+        eveningSnack,
+        activeMeal,
+        pastMeals,
+        upcomingMeals,
+        currentSlot: activeMeal,
+        nextSlot: upcomingMeals[0] || rows[0],
         isLightsOut,
         beforeBreakfast: m < breakfastMins,
         rows
@@ -4749,22 +4843,23 @@
 
       const story = buildDailyStorytimePick(akst);
       const m = akst.minsOfDay;
-      const mealOrLocked = (slot, fallbackLabel) => slot.isUnlocked
+      const mealOrComingUp = (slot) => slot.isUnlocked
         ? `${slot.dish} (${slot.drink})`
-        : `Temporally gated — unlocks at ${slot.time} AKST (${fallbackLabel})`;
+        : `Coming up at ${slot.time}`;
 
       return [
-        { mins: 420,  endMins: 480,  time: "7:00 AM",        title: "Wake Up & Breakfast", detail: `Elves wake up and get ready while Santa enjoys ${mealOrLocked(kitchen.breakfast, "breakfast menu")}.` },
-        { mins: 480,  endMins: 600,  time: "8:00 AM",        title: "Workshop Shift Begins & Tech Elves Electronics Lab", detail: "Toy benches & Tech Elves electronics soldering lines power up; Main Breakroom, Pre-Teen Lounge, and Junior Elves Screening Room open." },
-        { mins: 600,  endMins: 720,  time: "10:00 AM",       title: "Morning Snack & Laundry Downtime", detail: `Mid-morning snack: ${mealOrLocked(kitchen.morningSnack, "morning snack")}. Off-shift elves help Mrs. Claus fold mittens & velvet coats in the laundry room.` },
-        { mins: 720,  endMins: 780,  time: "12:00–1:00 PM",  title: "Lunch Break", detail: `Workshop pauses for lunch! Santa's daily lunch: ${mealOrLocked(kitchen.lunch, "lunch menu")}.` },
-        { mins: 780,  endMins: 1020, time: "1:00–5:00 PM",   title: "Afternoon Toy Push, Console Testing & Snack", detail: `Tech Elves flash official Nintendo, Sony & Microsoft OS firmware and test controllers; 3:00 PM snack: ${mealOrLocked(kitchen.afternoonSnack, "afternoon snack")}.` },
-        { mins: 1020, endMins: 1080, time: "5:00–6:00 PM",   title: "Dinner (Coca-Cola Reserved for Dinner!)", detail: `Afternoon push wraps up and everyone heads to dinner! Santa's dinner: ${mealOrLocked(kitchen.dinner, "dinner menu")}.` },
-        { mins: 1080, endMins: 1140, time: "6:00 PM",        title: "Shift Ends, Storytime & Main Breakroom Closes", detail: `Workshop closes (Main Breakroom Closed — Opens 8:00 AM). Santa reads "${story.featured.title}" & shares the Nativity story with the animals and young elves, reminding everyone that Jesus is the reason for the season.` },
-        { mins: 1140, endMins: 1155, time: "7:00 PM",        title: "Junior Elves Bedtime", detail: "The little ones finish their last story ('Merry Grinchmas, Baby!') and go to bed — Junior Elves Room switches to Off to Bed / Goodnight until 8:00 AM." },
-        { mins: 1155, endMins: 1260, time: "7:15–9:00 PM",   title: libraryTitle, detail: m >= 1155 ? libraryDetail : "Unlocks at 7:15 PM AKST — check back for tonight's North Pole Library screening!" },
-        { mins: 1260, endMins: 1350, time: "9:00–10:30 PM",  title: `9:00 PM Library Cutoff & ${windDownTitle}`, detail: m >= 1260 ? `Screening Room closed for the night (opens tomorrow at 7:15 PM AKST). ${windDownDetail}` : "Unlocks at 9:00 PM AKST — check back during Santa & Mrs. Claus's evening wind-down!" },
-        { mins: 1350, endMins: 1440, time: "10:30 PM–7 AM",  title: "Lights Out for Santa & Mrs. Claus", detail: "Santa & Mrs. Claus are asleep and resting for the night until 7:00 AM AKST." }
+        { mins: 420,  endMins: 480,  time: "7:00–8:00 AM",   title: "Wake Up & Breakfast", detail: `Elves wake up and get ready while Santa enjoys ${mealOrComingUp(kitchen.breakfast)}.` },
+        { mins: 480,  endMins: 600,  time: "8:00–10:00 AM",  title: "Workshop Shift Begins", detail: "Toy benches & Tech Elves electronics labs power up; the Breakrooms open for the morning." },
+        { mins: 600,  endMins: 630,  time: "10:00 AM",       title: "Morning Snack Break", detail: `Quick snack time: ${mealOrComingUp(kitchen.snack)}.` },
+        { mins: 630,  endMins: 720,  time: "10:30 AM–12 PM", title: "Workshop Shift & Letter Reading", detail: "Santa checks wish lists and visits the toy benches while off-shift elves help Mrs. Claus fold warm mittens." },
+        { mins: 720,  endMins: 780,  time: "12:00–1:00 PM",  title: "Lunch Break", detail: `Workshop pauses for lunch! Santa's lunch: ${mealOrComingUp(kitchen.lunch)}.` },
+        { mins: 780,  endMins: 1020, time: "1:00–5:00 PM",   title: "Afternoon Toy Push & Console Testing", detail: "Elves finish toys, test gaming controllers, and visit the reindeer before dinner." },
+        { mins: 1020, endMins: 1080, time: "5:00–6:00 PM",   title: "Dinner Time", detail: `Everyone heads to dinner! Santa's dinner: ${mealOrComingUp(kitchen.dinner)}.` },
+        { mins: 1080, endMins: 1140, time: "6:00–7:00 PM",   title: "Shift Ends & Evening Storytime", detail: `Workshop closes for the day. Santa reads "${story.featured.title}" and shares the Nativity story with the animals and young elves, reminding everyone that Jesus is the reason for the season.` },
+        { mins: 1140, endMins: 1155, time: "7:00 PM",        title: "Junior Elves Bedtime", detail: "The little elves finish their bedtime story and head off to sleep until 8:00 AM." },
+        { mins: 1155, endMins: 1260, time: "7:15–9:00 PM",   title: libraryTitle, detail: m >= 1155 ? libraryDetail : "Coming up at 7:15 PM — check back for tonight's North Pole Library movie!" },
+        { mins: 1260, endMins: 1350, time: "9:00–10:30 PM",  title: windDownTitle, detail: m >= 1260 ? `The Library is closed for the night. ${windDownDetail}` : "Coming up at 9:00 PM — Santa & Mrs. Claus wind down before bedtime." },
+        { mins: 1350, endMins: 1440, time: "10:30 PM–7 AM",  title: "Lights Out & Sleeping", detail: "Santa & Mrs. Claus are asleep and resting for the night until 7:00 AM." }
       ];
     }
 
@@ -4774,27 +4869,27 @@
       let eveningTitle = "Quiet Wind-Down (9:00 PM)";
       let eveningDetail = today.quietNote || "Knitting winter scarves by the fireplace before 10:30 PM lights out.";
       if (today.bedtimeMovieItem) {
-        eveningTitle = `Snuggled-in-Bed Movie (9:00–10:30 PM)`;
-        eveningDetail = `Snuggled up in bed with Santa watching ${formatItemTitleWithTag(today.bedtimeMovieItem)} before 10:30 PM lights out.`;
+        eveningTitle = `Cozy Bedtime Movie (9:00–10:30 PM)`;
+        eveningDetail = `Snuggled up with Santa watching ${formatItemTitleWithTag(today.bedtimeMovieItem)} before 10:30 PM lights out.`;
       } else if (today.eveningType === "reflection" && today.eveningItem) {
         eveningTitle = `Special Reflection (7:15–9:00 PM)`;
         eveningDetail = `Quiet Special Reflection with Santa: ${formatItemTitleWithTag(today.eveningItem)} — remembering that Jesus is the reason for the season.`;
       } else if (today.eveningType === "bedtime_skip") {
         eveningTitle = "Early Bedtime Prep";
-        eveningDetail = "Helping Santa wind down early for his 8:00 PM Christmas Eve-Eve bedtime (Movie Night skipped tonight).";
+        eveningDetail = "Helping Santa get to bed early at 8:00 PM before Christmas Eve.";
       }
       return [
-        { mins: 420,  time: "7:00 AM",  title: "Wake Up & Breakfast with Santa", detail: kitchen.breakfast.isUnlocked ? `Sharing ${kitchen.breakfast.dish} (${kitchen.breakfast.drink}) and reviewing kitchen inventory together.` : "Breakfast menu unlocks at 7:00 AM AKST." },
-        { mins: 480,  time: "8:00 AM",  title: "Workshop Opening & Kitchen Check", detail: "Inspecting ovens, soup kettles, and hot cocoa urns as the shift begins." },
-        { mins: 540,  time: "9:00 AM",  title: "Baking Mince Pies & Holiday Treats", detail: "Baking fresh Mince Pies and stocking the Oreo jar for the elf breakrooms." },
-        { mins: 630,  time: "10:30 AM", title: "Laundry & Linen Downtime with Elves", detail: "Off-shift elves help Mrs. Claus wash, press, and fold Santa's red velvet suits, cozy pajamas, and snowy mittens." },
-        { mins: 720,  time: "12:00 PM", title: "Lunch Break (12:00–1:00 PM)", detail: kitchen.lunch.isUnlocked ? `Midday ${kitchen.lunch.dish} with ${kitchen.lunch.drink} while the workshop pauses for lunch.` : "Lunch menu unlocks at 12:00 PM AKST." },
-        { mins: 780,  time: "1:00 PM",  title: "Workshop Kitchen Check", detail: "Delivering warm cocoa, iced tea, and snacks to the toy-making and Tech Elves benches." },
-        { mins: 900,  time: "3:00 PM",  title: "Afternoon Refreshments & Folding Crew", detail: kitchen.afternoonSnack.isUnlocked ? `Setting out ${kitchen.afternoonSnack.dish} and wrapping up afternoon laundry baskets with helper elves.` : "Afternoon snack unlocks at 3:00 PM AKST." },
-        { mins: 1020, time: "5:00 PM",  title: "Dinner with Santa (5:00–6:00 PM)", detail: kitchen.dinner.isUnlocked ? `Cozy ${kitchen.dinner.dish} with ${kitchen.dinner.drink} as the afternoon workshop push wraps up.` : "Dinner menu unlocks at 5:00 PM AKST." },
-        { mins: 1155, time: "7:15 PM",  title: today.eveningType === "reflection" && today.eveningItem ? `Library Reflection: ${today.eveningItem.title}` : (today.eveningItem ? `Nightly Library Movie: ${today.eveningItem.title}` : "Evening Hearth Time"), detail: "Checking in on the 7:15 PM–9:00 PM Screening Room before the 9:00 PM cutoff." },
+        { mins: 420,  time: "7:00 AM",  title: "Wake Up & Breakfast with Santa", detail: kitchen.breakfast.isUnlocked ? `Sharing ${kitchen.breakfast.dish} (${kitchen.breakfast.drink}) together.` : "Coming up at 7:00 AM." },
+        { mins: 480,  time: "8:00 AM",  title: "Workshop Opening & Kitchen Check", detail: "Checking the ovens, cocoa mugs, and cookie jars as the workshop opens." },
+        { mins: 540,  time: "9:00 AM",  title: "Stocking Santa's Favorite Treats", detail: "Refilling the Oreo jar, M&M's bowls, and Pop-Tarts pantry for the day." },
+        { mins: 630,  time: "10:30 AM", title: "Laundry & Cozy Mittens with Elves", detail: "Off-shift elves help Mrs. Claus wash and fold Santa's red velvet suits, pajamas, and warm mittens." },
+        { mins: 720,  time: "12:00 PM", title: "Lunch Break (12:00–1:00 PM)", detail: kitchen.lunch.isUnlocked ? `Enjoying ${kitchen.lunch.dish} with ${kitchen.lunch.drink} while the workshop takes a break.` : "Coming up at 12:00 PM." },
+        { mins: 780,  time: "1:00 PM",  title: "Workshop Kitchen Check", detail: "Bringing warm cocoa and water to the toy-making benches." },
+        { mins: 900,  time: "3:00 PM",  title: "Afternoon Treats & Folding Crew", detail: "Wrapping up afternoon laundry baskets and getting dinner ready." },
+        { mins: 1020, time: "5:00 PM",  title: "Dinner with Santa (5:00–6:00 PM)", detail: kitchen.dinner.isUnlocked ? `Cozy ${kitchen.dinner.dish} with ${kitchen.dinner.drink} after the afternoon toy shift.` : "Coming up at 5:00 PM." },
+        { mins: 1155, time: "7:15 PM",  title: today.eveningType === "reflection" && today.eveningItem ? `Library Reflection: ${today.eveningItem.title}` : (today.eveningItem ? `Nightly Library Movie: ${today.eveningItem.title}` : "Evening Hearth Time"), detail: "Checking in on the 7:15–9:00 PM Library screening." },
         { mins: 1260, time: "9:00 PM",  title: eveningTitle, detail: eveningDetail },
-        { mins: 1350, time: "10:30 PM", title: "Lights Out", detail: "Asleep & resting with Santa until 7:00 AM AKST." }
+        { mins: 1350, time: "10:30 PM", title: "Lights Out", detail: "Asleep and resting with Santa until 7:00 AM." }
       ];
     }
 
@@ -6545,7 +6640,7 @@
             Scheduled Arrival: ${formatInZone(stopMs, state.prefs.timeZone)}<br/>
             Planned Gifts: ${stop.gifts.toLocaleString()}</p>
             <div style="padding:8px 10px;border-radius:12px;background:rgba(247,190,72,0.14);font-size:11.5px;margin-bottom:10px;color:var(--md-on-surface);">
-              <strong>Forecast Temporally Gated:</strong> Arrival is ${roundedDays} days away — too far out to forecast accurately. Weather &amp; flight-impact notes unlock within ${FORECAST_WINDOW_DAYS} days of Dec 24 (or during Test Flight).
+              <strong>Weather Coming Soon:</strong> Santa&rsquo;s visit is ${roundedDays} days away! Live weather appears within ${FORECAST_WINDOW_DAYS} days of Christmas Eve (or during Test Flight).
             </div>
             <button class="popup-btn" onclick="openTreatsModal('${safeCountry}')">What Santa Gets Here</button>
           </div>`);
@@ -7498,21 +7593,21 @@
         setTextIfChanged("drawerNextStop", `Next stop: ${fs.toStop.name} · Arriving in ${etaStr}`);
       } else if (fs.phase === "complete" || (!state.testFlightMode && nowMs >= SCHEDULE_UTC.TOUCHDOWN)) {
         dot.className = "status-dot live";
-        setTextIfChanged("headerTitle", "North Pole Command");
+        setTextIfChanged("headerTitle", "At the North Pole");
         setTextIfChanged("headerSubText", "2026 Mission Complete · Merry Christmas!");
-        setTextIfChanged("dockLocK", "Mission Complete");
-        setTextIfChanged("dockLocVal", "North Pole Command");
+        setTextIfChanged("dockLocK", "Santa's Status");
+        setTextIfChanged("dockLocVal", "At the North Pole");
         setTextIfChanged("dockEtaSub", "All 2026 deliveries complete");
-        setTextIfChanged("drawerNextStop", "Returned safely to North Pole");
+        setTextIfChanged("drawerNextStop", "Returned safely to the North Pole");
       } else {
         dot.className = "status-dot";
-        setTextIfChanged("headerTitle", "Santa Tracker 2026");
+        setTextIfChanged("headerTitle", "At the North Pole");
         setTextIfChanged(
           "headerSubText",
-          nowMs < SCHEDULE_UTC.PREFLIGHT ? `2026 Liftoff in ${liftoffClockStr}` : `Pre-Flight Live · Liftoff in ${liftoffClockStr}`
+          nowMs < SCHEDULE_UTC.PREFLIGHT ? `Liftoff in ${liftoffClockStr}` : `Getting Ready · Liftoff in ${liftoffClockStr}`
         );
-        setTextIfChanged("dockLocK", "Current Location");
-        setTextIfChanged("dockLocVal", "North Pole Command");
+        setTextIfChanged("dockLocK", "Santa's Status");
+        setTextIfChanged("dockLocVal", "At the North Pole");
         setTextIfChanged("dockEtaSub", "First stop: Kiritimati · Dec 24");
         setTextIfChanged("drawerNextStop", `First stop: ${ROUTE_STOPS[1].name}`);
       }
@@ -7576,7 +7671,7 @@
 
     function renderNorthPoleLive() {
       const akst = getNorthPoleAkstParts(new Date());
-      document.getElementById("npLiveClock").textContent = `${akst.timeStr} AKST`;
+      document.getElementById("npLiveClock").textContent = akst.timeStr;
       document.getElementById("npLiveDate").textContent = akst.datePretty;
       document.getElementById("drawerAkstClock").textContent = akst.timeStr;
 
@@ -7597,255 +7692,202 @@
       } = computeScreeningStatusMap(akst);
       const m = akst.minsOfDay;
       const isDec23 = akst.month === 12 && akst.day === 23;
+      const currentActivity = getCurrentNonMealActivity(akst, todayScreening, activeMainSlot);
 
-      // Accurate top banner status pill & live summary matching the complete AKST morning-to-night schedule
+      // Top banner status pill & kid-friendly live summary
       const statusPillEl = document.getElementById("npCurrentStatusPill");
       const liveSummaryEl = document.getElementById("npLiveSummary");
-      if (roomStates.santaWindDown.isLightsOut) {
-        statusPillEl.textContent = "Lights Out · Sleeping";
+      if (kitchen.activeMeal) {
+        statusPillEl.textContent = `Eating Now · ${kitchen.activeMeal.label}`;
+        liveSummaryEl.textContent = `${kitchen.activeMeal.dish} with ${kitchen.activeMeal.drink}`;
+      } else if (roomStates.santaWindDown.isLightsOut) {
+        statusPillEl.textContent = "Sleeping & Resting";
         liveSummaryEl.textContent = isDec23
-          ? "Santa & Mrs. Claus are resting (8:00 PM–5:00 AM AKST) ahead of Christmas Eve liftoff."
-          : "Santa & Mrs. Claus are asleep for the night (10:30 PM–7:00 AM AKST).";
+          ? "Santa is resting early (8:00 PM–5:00 AM) before Christmas Eve!"
+          : "Santa & Mrs. Claus are asleep for the night until 7:00 AM.";
       } else if (roomStates.santaWindDown.isWindDownWindow) {
-        statusPillEl.textContent = "Santa & Mrs. Claus Wind-Down";
+        statusPillEl.textContent = "Cozy Evening Wind-Down";
         liveSummaryEl.textContent = todayScreening.bedtimeMovieItem
-          ? `Snuggled up in bed watching ${formatItemTitleWithTag(todayScreening.bedtimeMovieItem)} • Lights out at 10:30 PM`
-          : "Cozy quiet wind-down before 10:30 PM AKST lights out • Library closed until tomorrow 7:15 PM";
+          ? `Snuggled up watching ${todayScreening.bedtimeMovieItem.title} before bedtime.`
+          : "Relaxing by the fireplace before lights out at 10:30 PM.";
       } else if (roomStates.library.isOpen) {
-        statusPillEl.textContent = todayScreening.eveningType === "reflection" ? "Special Reflection Live" : "Nightly Library Movie";
+        statusPillEl.textContent = todayScreening.eveningType === "reflection" ? "Special Reflection" : "Movie Night";
         liveSummaryEl.textContent = todayScreening.eveningItem
-          ? `Now in Library (7:15–9:00 PM): ${formatItemTitleWithTag(todayScreening.eveningItem)} • Junior Elves asleep`
-          : "Screening Room open until 9:00 PM AKST cutoff.";
+          ? `Playing in the Library: ${todayScreening.eveningItem.title}`
+          : "Tonight's Christmas movie is playing in the Library!";
       } else if (m >= 1140 && m < 1155) {
         statusPillEl.textContent = "Junior Elves Bedtime";
-        liveSummaryEl.textContent = "Little ones off to bed at 7:00 PM • Nightly Library Movie starts at 7:15 PM AKST.";
+        liveSummaryEl.textContent = "Little elves are off to bed! Movie Night starts at 7:15 PM.";
       } else if (m >= 1080 && m < 1140) {
-        statusPillEl.textContent = "Workshop Closed · Evening";
-        liveSummaryEl.textContent = "Shift ended & Main Breakroom closed (opens 8:00 AM) • Junior Elves open until 7:00 PM.";
-      } else if (m >= 1020 && m < 1080) {
-        statusPillEl.textContent = "Dinner Hour (5–6 PM)";
-        liveSummaryEl.textContent = `Dinner: ${kitchen.dinner.dish} (${kitchen.dinner.drink}) • Shift ends at 6:00 PM AKST.`;
-      } else if (m >= 720 && m < 780) {
-        statusPillEl.textContent = "Lunch Break (12–1 PM)";
-        liveSummaryEl.textContent = `Workshop paused for lunch: ${kitchen.lunch.dish} (${kitchen.lunch.drink}).`;
-      } else if (m >= 480 && m < 1020) {
-        statusPillEl.textContent = "Workshop Shift Active";
-        liveSummaryEl.textContent = activeMainSlot
-          ? `Breakroom On Air: ${activeMainSlot.item.title} • Next Meal: ${m < 720 ? "Lunch (12 PM)" : "Dinner (5 PM)"}`
-          : "Elves hard at work at the benches (8:00 AM–6:00 PM AKST).";
+        statusPillEl.textContent = "Evening Storytime";
+        liveSummaryEl.textContent = "The workshop is closed for the day while Santa reads stories by the fire.";
       } else {
-        statusPillEl.textContent = "Wake Up & Breakfast";
-        liveSummaryEl.textContent = `Breakfast (7:00 AM): ${kitchen.breakfast.dish} • Workshop & Breakrooms open at 8:00 AM AKST.`;
+        statusPillEl.textContent = currentActivity.title;
+        liveSummaryEl.textContent = kitchen.upcomingMeals.length > 0
+          ? `${currentActivity.detail} Next meal: ${kitchen.upcomingMeals[0].label} at ${kitchen.upcomingMeals[0].time}.`
+          : currentActivity.detail;
       }
 
-      // Santa's Kitchen / Menu Today Card (Deterministic Local Date-Seeded Randomizer)
+      // Santa's Kitchen / Menu Today Card (Strict Dedicated Eating Times, Zero Duplicates)
       const kitchenEl = document.getElementById("npKitchenCard");
       if (kitchenEl) {
-        const cur = kitchen.currentSlot;
-        const activeGroup = kitchen.isLightsOut ? "" : cur.group;
-        let eveningSummaryLine = `Library Cutoff: 9:00 PM AKST`;
-        if (roomStates.santaWindDown.isLightsOut) {
-          eveningSummaryLine += " &bull; Lights Out: Santa &amp; Mrs. Claus asleep until 7:00 AM AKST";
-        } else if (todayScreening.bedtimeMovieItem) {
-          eveningSummaryLine += ` &bull; 9:00–10:30 PM Wind-Down: Snuggled in bed for ${formatItemTitleWithTag(todayScreening.bedtimeMovieItem)}`;
-        } else if (todayScreening.eveningType === "reflection" && todayScreening.eveningItem) {
-          eveningSummaryLine += ` &bull; 7:15–9:00 PM Reflection: ${formatItemTitleWithTag(todayScreening.eveningItem)}`;
-        } else if (todayScreening.eveningType === "bedtime_skip") {
-          eveningSummaryLine += " &bull; Dec 23 Early Bedtime (8:00 PM AKST)";
-        } else {
-          eveningSummaryLine += " &bull; 9:00–10:30 PM Quiet Wind-Down (No bedtime movie tonight)";
-        }
-
-        const renderKitchenTile = (label, timeLabel, slot, groupKey) => {
-          const isNow = activeGroup === groupKey;
-          if (!slot.isUnlocked) {
-            return `
-              <div class="np-meal-tile gated-meal-tile">
-                <div class="np-meal-tile-top">
-                  <span class="np-meal-label">${label}</span>
-                  <span class="np-meal-time">Unlocks ${slot.time}</span>
-                </div>
-                <div class="np-meal-dish">Scheduled for ${timeLabel} AKST</div>
-                <div class="np-meal-drink">Temporally gated — check back when it&rsquo;s meal time!</div>
-              </div>`;
-          }
-          return `
-            <div class="np-meal-tile ${isNow ? "is-active" : ""}">
-              <div class="np-meal-tile-top">
-                <span class="np-meal-label">${label}</span>
-                <span class="np-meal-time">${timeLabel}${isNow ? " · NOW" : ""}</span>
-              </div>
-              <div class="np-meal-dish">${slot.dish}</div>
-              <div class="np-meal-drink">Drink: ${slot.drink}</div>
-            </div>`;
-        };
-
-        const unlockedSnacks = [kitchen.morningSnack, kitchen.afternoonSnack, kitchen.eveningSnack].filter(s => s.isUnlocked);
-        const snacksTileHtml = unlockedSnacks.length === 0
+        const heroBannerHtml = kitchen.activeMeal
           ? `
-            <div class="np-meal-tile gated-meal-tile">
-              <div class="np-meal-tile-top">
-                <span class="np-meal-label">Snacks &amp; Treats</span>
-                <span class="np-meal-time">Unlocks 10:00 AM</span>
+            <div class="np-kitchen-now">
+              <div class="now-playing-eyebrow">
+                <span class="live-pulse-dot" aria-hidden="true"></span>
+                Eating Now &bull; ${kitchen.activeMeal.label} (${kitchen.activeMeal.windowLabel})
               </div>
-              <div class="np-meal-dish">First snack unlocks at 10:00 AM AKST</div>
-              <div class="np-meal-drink">Favorites: Oreos, Mince Pie, Costa Coffee &amp; Shamrock Shakes</div>
+              <div style="font-size:15.5px;font-weight:900;letter-spacing:-0.015em;">${kitchen.activeMeal.dish}</div>
+              <div style="font-size:12.5px;opacity:0.92;"><strong>Drink:</strong> ${kitchen.activeMeal.drink}</div>
             </div>`
           : `
-            <div class="np-meal-tile ${activeGroup === "snacks" ? "is-active" : ""}">
-              <div class="np-meal-tile-top">
-                <span class="np-meal-label">Snacks &amp; Treats</span>
-                <span class="np-meal-time">${activeGroup === "snacks" ? "NOW" : `${unlockedSnacks.length}/3 unlocked`}</span>
+            <div class="np-kitchen-now">
+              <div class="now-playing-eyebrow">
+                <span class="live-pulse-dot" aria-hidden="true"></span>
+                Happening Now &bull; ${currentActivity.windowLabel}
               </div>
-              <div class="np-meal-dish">${unlockedSnacks.map(s => s.dish).join(" &bull; ")}</div>
-              <div class="np-meal-drink">${unlockedSnacks[unlockedSnacks.length - 1].title}: ${unlockedSnacks[unlockedSnacks.length - 1].drink}</div>
+              <div style="font-size:15.5px;font-weight:900;letter-spacing:-0.015em;">${currentActivity.title}</div>
+              <div style="font-size:12.5px;opacity:0.92;">${currentActivity.detail}</div>
             </div>`;
+
+        const pastSectionHtml = kitchen.pastMeals.length > 0
+          ? `
+            <div class="np-meal-section">
+              <div class="np-meal-section-title">Had Earlier Today</div>
+              <div class="np-kitchen-grid">
+                ${kitchen.pastMeals.map(meal => `
+                  <div class="np-meal-tile is-past">
+                    <div class="np-meal-tile-top">
+                      <span class="np-meal-label">${meal.label}</span>
+                      <span class="np-meal-time">${meal.windowLabel}</span>
+                    </div>
+                    <div class="np-meal-dish">${meal.dish}</div>
+                    <div class="np-meal-drink">Drink: ${meal.drink}</div>
+                  </div>`).join("")}
+              </div>
+            </div>`
+          : "";
+
+        const upcomingSectionHtml = kitchen.upcomingMeals.length > 0
+          ? `
+            <div class="np-meal-section">
+              <div class="np-meal-section-title">Up Next</div>
+              <div class="np-kitchen-grid">
+                ${kitchen.upcomingMeals.map(meal => `
+                  <div class="np-meal-tile is-upcoming">
+                    <div class="np-meal-tile-top">
+                      <span class="np-meal-label">${meal.label}</span>
+                      <span class="np-meal-time">${meal.windowLabel}</span>
+                    </div>
+                    <div class="np-meal-dish">${meal.comingUpText}</div>
+                    <div class="np-meal-drink">${meal.teaser}</div>
+                  </div>`).join("")}
+              </div>
+            </div>`
+          : "";
 
         kitchenEl.innerHTML = `
           <div class="np-kitchen-head">
             <div>
               <div class="section-eyebrow" style="margin-bottom:2px;">Santa&rsquo;s Kitchen &bull; Menu Today</div>
-              <div style="font-size:12px;color:var(--md-on-surface-variant);">Date-seeded local menu for ${akst.datePretty} &bull; Future meals unlock on schedule</div>
+              <div style="font-size:12px;color:var(--md-on-surface-variant);">Today&rsquo;s menu for ${akst.datePretty}</div>
             </div>
             <div class="np-kitchen-badges">
-              <span class="pill-tag primary">${kitchen.favoriteDrink}</span>
-              <span class="pill-tag tertiary">${kitchen.specialFavorites}</span>
+              <span class="pill-tag primary">${kitchen.favoritesBadge}</span>
             </div>
           </div>
-
-          <div class="np-kitchen-now">
-            <div class="now-playing-eyebrow">
-              <span class="live-pulse-dot" aria-hidden="true"></span>
-              ${kitchen.isLightsOut ? `Lights Out (${cur.windowLabel})` : `On Santa&rsquo;s Plate Now &bull; ${cur.title} (${cur.windowLabel})`}
-            </div>
-            <div style="font-size:15px;font-weight:900;letter-spacing:-0.015em;">${cur.dish}</div>
-            <div style="font-size:12.5px;opacity:0.92;"><strong>Drink:</strong> ${cur.drink}</div>
-          </div>
-
-          <div class="np-kitchen-grid">
-            ${renderKitchenTile("Breakfast", kitchen.breakfast.time, kitchen.breakfast, "breakfast")}
-            ${renderKitchenTile("Lunch Break", "12:00–1:00 PM", kitchen.lunch, "lunch")}
-            ${renderKitchenTile("Dinner (Coca-Cola)", "5:00–6:00 PM", kitchen.dinner, "dinner")}
-            ${snacksTileHtml}
-          </div>
-
-          <div class="np-kitchen-footer">${eveningSummaryLine}</div>`;
+          ${heroBannerHtml}
+          ${pastSectionHtml}
+          ${upcomingSectionHtml}`;
       }
 
-      // Today in the Screening Room Spotlight inside North Pole Live (with Open / Closed / Bedtime / Lights Out states)
+      // Simplified Breakrooms Section: Clean Single "Happening Now" Card + Simple "Up Next" Card
       const spotEl = document.getElementById("npScreeningSpotlight");
       if (spotEl) {
-        const roomCards = [];
+        let nowTitle = "Breakrooms Resting";
+        let nowSub = "All breakrooms open at 8:00 AM!";
+        let nowClass = "is-resting";
 
-        // 1. Santa & Mrs. Claus Wind-Down (9:00 PM – 10:30 PM) OR Lights Out (10:30 PM – 7:00 AM)
         if (roomStates.santaWindDown.isLightsOut) {
-          roomCards.push(`
-            <div class="now-playing-strip is-sleeping">
-              <div class="now-playing-eyebrow">Lights Out &bull; Santa &amp; Mrs. Claus Asleep (10:30 PM–7:00 AM AKST)</div>
-              <div style="font-weight:800;font-size:14px;">Resting peacefully for the night until 7:00 AM AKST</div>
-              <div style="font-size:12px;opacity:0.9;">All breakrooms and the Screening Room Library are quiet overnight.</div>
-            </div>`);
+          nowTitle = "Lights Out · Sleeping";
+          nowSub = isDec23
+            ? "Santa & Mrs. Claus are resting early for Christmas Eve."
+            : "Everyone at the North Pole is asleep until 7:00 AM.";
+          nowClass = "is-resting";
         } else if (roomStates.santaWindDown.isWindDownWindow) {
-          if (todayScreening.bedtimeMovieItem) {
-            roomCards.push(`
-              <div class="now-playing-strip">
-                <div class="now-playing-eyebrow"><span class="live-pulse-dot" aria-hidden="true"></span> Santa &amp; Mrs. Claus Wind-Down &bull; 9:00 PM–10:30 PM AKST</div>
-                <div style="font-weight:800;font-size:14.5px;">Snuggled up in bed watching ${formatItemTitleWithTag(todayScreening.bedtimeMovieItem)}</div>
-                <div style="font-size:12px;opacity:0.92;">Cozy family-friendly Christmas movie together before 10:30 PM AKST lights out &bull; Snack: ${kitchen.eveningSnack.dish} (${kitchen.eveningSnack.drink})</div>
-              </div>`);
-          } else {
-            roomCards.push(`
-              <div class="now-playing-strip is-idle">
-                <div class="now-playing-eyebrow">Santa &amp; Mrs. Claus Wind-Down &bull; 9:00 PM–10:30 PM AKST</div>
-                <div style="font-weight:800;font-size:14px;">Quiet Fireside Wind-Down (No Bedtime Movie Tonight)</div>
-                <div style="font-size:12px;opacity:0.9;">${todayScreening.quietNote} Lights out at 10:30 PM AKST.</div>
-              </div>`);
+          nowTitle = todayScreening.bedtimeMovieItem
+            ? todayScreening.bedtimeMovieItem.title
+            : "Quiet Fireside Wind-Down";
+          nowSub = todayScreening.bedtimeMovieItem
+            ? "Santa & Mrs. Claus cozy bedtime movie (9:00–10:30 PM)"
+            : "Cozy fireplace time before 10:30 PM bedtime.";
+          nowClass = "is-now";
+        } else if (roomStates.library.isOpen && todayScreening.eveningItem) {
+          nowTitle = formatItemTitleWithTag(todayScreening.eveningItem);
+          nowSub = todayScreening.eveningType === "reflection"
+            ? "Special Reflection in the Library (7:15–9:00 PM)"
+            : "Tonight's Library Christmas Movie (7:15–9:00 PM)";
+          nowClass = "is-now";
+        } else if (activeMainSlot || activeJuniorSlot || activePreteenSlot) {
+          const primaryNow = activeMainSlot || activePreteenSlot || activeJuniorSlot;
+          nowTitle = formatItemTitleWithTag(primaryNow.item);
+          const roomNotes = [];
+          if (activeMainSlot) roomNotes.push(`Main Breakroom (${activeMainSlot.timeLabel}–${activeMainSlot.endLabel})`);
+          if (activeJuniorSlot) roomNotes.push(`Little Elves: ${activeJuniorSlot.item.title}`);
+          nowSub = roomNotes.join(" • ");
+          nowClass = "is-now";
+        } else if (m >= 1080 && m < 1155) {
+          nowTitle = m < 1140 ? "Evening Storytime" : "Junior Elves Bedtime";
+          nowSub = m < 1140
+            ? "Main Breakroom closed for the evening while Santa reads stories."
+            : "Little elves are tucked into bed before Movie Night!";
+          nowClass = "is-resting";
+        }
+
+        let nextTitle = "Morning Shows Open at 8:00 AM";
+        let nextSub = nextMainSlot ? `Coming up at 8:00 AM: ${nextMainSlot.item.title}` : "Breakrooms reopen in the morning!";
+        if (roomStates.main.isOpen && nextMainSlot && !nextMainSlot.isTomorrow) {
+          nextTitle = formatItemTitleWithTag(nextMainSlot.item);
+          nextSub = `Coming up at ${nextMainSlot.timeLabel} in the Main Breakroom`;
+          if (todayScreening.eveningItem && todayScreening.eveningType === "movie") {
+            nextSub += ` • Tonight at 7:15 PM: ${todayScreening.eveningItem.title}`;
           }
+        } else if (m < 1155 && todayScreening.eveningItem) {
+          nextTitle = formatItemTitleWithTag(todayScreening.eveningItem);
+          nextSub = todayScreening.eveningType === "reflection"
+            ? "Coming up at 7:15 PM in the Library (Special Reflection)"
+            : "Coming up at 7:15 PM in the Library";
+        } else if (roomStates.library.isOpen && todayScreening.bedtimeMovieItem) {
+          nextTitle = formatItemTitleWithTag(todayScreening.bedtimeMovieItem);
+          nextSub = "Coming up at 9:00 PM for Santa & Mrs. Claus";
+        } else if (roomStates.santaWindDown.isWindDownWindow) {
+          nextTitle = "Lights Out at 10:30 PM";
+          nextSub = "Breakrooms reopen tomorrow at 8:00 AM";
         }
-
-        // 2. Active On-Air Feeds (Library Movie / Reflection / Main Breakroom / Pre-Teen / Junior Elves)
-        nowPlayingList.filter(a => a.feed !== "bedtime_movie").forEach(active => {
-          roomCards.push(`
-            <div class="now-playing-strip">
-              <div class="now-playing-eyebrow"><span class="live-pulse-dot" aria-hidden="true"></span> On Air Now &bull; ${active.label}</div>
-              <div style="font-weight:800;font-size:14px;">${formatItemTitleWithTag(active.item)}</div>
-              <div style="font-size:12px;opacity:0.9;">${active.windowText} &bull; ${active.item.category}${active.item.audienceTag ? ` &bull; ${active.item.audienceTag}` : ""}</div>
-            </div>`);
-        });
-
-        // 3. Closed / Bedtime states for rooms that are currently off-hours
-        if (!roomStates.main.isOpen) {
-          roomCards.push(`
-            <div class="now-playing-strip is-idle">
-              <div class="now-playing-eyebrow">Main Elf Breakroom &bull; Workshop Shift (8:00 AM–6:00 PM AKST)</div>
-              <div style="font-weight:800;font-size:14px;">Closed &mdash; Opens at 8:00 AM AKST</div>
-              <div style="font-size:12px;opacity:0.9;">${roomStates.main.closedNote}${nextMainSlot ? ` Up next at 8:00 AM: ${nextMainSlot.item.title}.` : ""}</div>
-            </div>`);
-        }
-
-        if (!roomStates.junior.isOpen) {
-          roomCards.push(`
-            <div class="now-playing-strip is-sleeping">
-              <div class="now-playing-eyebrow">Junior Elves Screening Room &bull; 7:00 PM Bedtime</div>
-              <div style="font-weight:800;font-size:14px;">Off to Bed / Goodnight &bull; Opens at 8:00 AM AKST</div>
-              <div style="font-size:12px;opacity:0.9;">${roomStates.junior.closedNote}</div>
-            </div>`);
-        }
-
-        if (roomStates.library.isClosedForNight) {
-          roomCards.push(`
-            <div class="now-playing-strip is-idle">
-              <div class="now-playing-eyebrow">Library / Screening Room &bull; 9:00 PM AKST Cutoff</div>
-              <div style="font-weight:800;font-size:14px;">Screening Room closed for the night &bull; Opens tomorrow at 7:15 PM AKST</div>
-              <div style="font-size:12px;opacity:0.9;">Tonight&rsquo;s 7:15 PM&ndash;9:00 PM library feature has wrapped up for the evening.</div>
-            </div>`);
-        }
-
-        let eveningHtml = "";
-        if (todayScreening.eveningType === "reflection" && todayScreening.eveningItem) {
-          eveningHtml = `
-            <div class="santa-reflection-banner">
-              <div class="santa-reflection-eyebrow">Tonight&rsquo;s Special Reflection (7:15 PM&ndash;9:00 PM AKST) &bull; The Chosen &bull; No Competing Movie</div>
-              <div style="font-weight:700;font-size:13.5px;">${formatItemTitleWithTag(todayScreening.eveningItem)}</div>
-              <div style="font-size:12.5px;">${todayScreening.eveningItem.santaMessage}</div>
-            </div>`;
-        } else if (todayScreening.eveningType === "movie" && todayScreening.eveningItem) {
-          eveningHtml = `
-            <div style="font-size:12.5px;color:var(--md-on-surface);line-height:1.5;">
-              <strong>Nightly Library Movie (7:15 PM&ndash;9:00 PM AKST):</strong> ${formatItemTitleWithTag(todayScreening.eveningItem)}<br/>
-              <strong>Santa &amp; Mrs. Claus Wind-Down (9:00 PM&ndash;10:30 PM AKST):</strong> ${todayScreening.bedtimeMovieItem
-                ? `Snuggled up in bed watching ${formatItemTitleWithTag(todayScreening.bedtimeMovieItem)} before 10:30 PM lights out.`
-                : `Quiet fireside evening (no bedtime movie tonight) before 10:30 PM lights out.`}
-            </div>`;
-        } else if (todayScreening.eveningType === "bedtime_skip") {
-          eveningHtml = `
-            <div style="font-size:12.5px;color:var(--md-on-surface);">
-              <strong>Dec 23 Early Bedtime (8:00 PM AKST):</strong> Nightly movie skipped so Santa gets 9 hours of rest before Christmas Eve liftoff.
-            </div>`;
-        } else {
-          eveningHtml = `
-            <div style="font-size:12.5px;color:var(--md-on-surface);">
-              <strong>Christmas Eve:</strong> Sleigh is airborne! Breakroom rooms follow the North Pole holiday shift schedule.
-            </div>`;
-        }
-
-        const upNextLines = [
-          roomStates.main.isOpen && nextMainSlot ? `<strong>Up Next &bull; Main Breakroom (${nextMainSlot.timeLabel} AKST):</strong> ${nextMainSlot.item.title} (${nextMainSlot.item.tag})` : "",
-          roomStates.preteen.isOpen && nextPreteenSlot ? `<strong>Up Next &bull; Older Kids / Pre-Teen (${nextPreteenSlot.timeLabel} AKST):</strong> ${nextPreteenSlot.item.title} (${nextPreteenSlot.item.tag})` : "",
-          roomStates.junior.isOpen && nextJuniorSlot ? `<strong>Up Next &bull; Junior Elves (${nextJuniorSlot.timeLabel} AKST):</strong> ${nextJuniorSlot.item.title} (${nextJuniorSlot.item.tag})` : ""
-        ].filter(Boolean).join("<br/>");
 
         spotEl.innerHTML = `
           <div class="np-screening-row">
             <div>
-              <div class="section-eyebrow" style="margin-bottom:2px;">North Pole Breakrooms &amp; Screening Room Status</div>
-              <div style="font-size:12px;color:var(--md-on-surface-variant);">Main Breakroom 8 AM&ndash;6 PM &bull; Junior Elves 8 AM&ndash;7 PM &bull; Library Movie 7:15&ndash;9:00 PM &bull; Lights Out 10:30 PM</div>
+              <div class="section-eyebrow" style="margin-bottom:2px;">North Pole Breakrooms</div>
+              <div style="font-size:12px;color:var(--md-on-surface-variant);">Family-friendly Christmas shows &amp; movies playing all day</div>
             </div>
             <button type="button" class="inline-link-btn" onclick="openModal('screeningRoomModal')">Open Full Library &rarr;</button>
           </div>
-          ${roomCards.join("")}
-          ${eveningHtml}
-          ${upNextLines ? `<div style="font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.55;">${upNextLines}</div>` : ""}`;
+          <div class="np-breakroom-grid">
+            <div class="np-breakroom-card ${nowClass}">
+              <div class="now-playing-eyebrow">
+                ${nowClass === "is-now" ? '<span class="live-pulse-dot" aria-hidden="true"></span> ' : ""}Happening Now
+              </div>
+              <div style="font-weight:900;font-size:14.5px;">${nowTitle}</div>
+              <div style="font-size:12px;opacity:0.9;">${nowSub}</div>
+            </div>
+            <div class="np-breakroom-card">
+              <div class="now-playing-eyebrow" style="color:var(--md-primary);">Up Next</div>
+              <div style="font-weight:900;font-size:14.5px;">${nextTitle}</div>
+              <div style="font-size:12px;color:var(--md-on-surface-variant);">${nextSub}</div>
+            </div>
+          </div>`;
       }
 
       // Readiness progress bars
@@ -7901,16 +7943,29 @@
         return;
       }
 
+      if (tab === "meals") {
+        container.innerHTML = meals.map(meal => {
+          const statusLabel = meal.isEatingNow
+            ? "Eating Now"
+            : (meal.isPast ? "Had Earlier Today" : meal.comingUpText);
+          const bodyLine = meal.isUnlocked
+            ? `${meal.dish} • Drink: ${meal.drink}`
+            : meal.teaser;
+          return `
+            <div class="routine-row ${meal.isEatingNow ? "now" : ""}">
+              <div class="routine-time tabular">${meal.windowLabel}</div>
+              <div>
+                <div style="font-weight:700;font-size:13.5px;">${meal.label} &bull; ${statusLabel}</div>
+                <div style="font-size:12.5px;opacity:0.88;margin-top:2px;">${bodyLine}</div>
+              </div>
+            </div>`;
+        }).join("");
+        return;
+      }
+
       let rows = [];
       let highlightNow = true;
       if (tab === "daily") rows = fullSchedule;
-      else if (tab === "meals") {
-        rows = meals.map(meal => meal.isUnlocked ? meal : {
-          ...meal,
-          title: `${meal.title} (Unlocks ${meal.time} AKST)`,
-          detail: "Temporally gated to the local North Pole Clock — check back when it's meal time!"
-        });
-      }
       else if (tab === "mrsclaus") rows = buildDailyMrsClausRoutine(akst);
       else if (tab === "reindeer") rows = REINDEER_ROUTINE;
       else if (tab === "activities") rows = activities;
@@ -7961,109 +8016,72 @@
     function renderScreeningRoom() {
       syncScreeningCountBadges();
       const akst = getNorthPoleAkstParts(new Date());
-      const { today, statusMap, nowPlayingList, roomStates, nextMainSlot, nextPreteenSlot, nextJuniorSlot } = computeScreeningStatusMap(akst);
+      const { today, statusMap, nowPlayingList, roomStates, activeMainSlot, nextMainSlot, activePreteenSlot, nextPreteenSlot, activeJuniorSlot, nextJuniorSlot } = computeScreeningStatusMap(akst);
       const bannerEl = document.getElementById("screeningTonightBanner");
 
-      // 1. Live strips + explicit Closed / Bedtime / Cutoff / Wind-Down / Lights-Out states
-      const strips = [];
+      let nowTitle = "Breakrooms Resting";
+      let nowSub = "Breakrooms open at 8:00 AM on North Pole Time!";
+      let nowClass = "is-resting";
 
       if (roomStates.santaWindDown.isLightsOut) {
-        strips.push(`
-          <div class="now-playing-strip is-sleeping">
-            <div class="now-playing-strip-head">
-              <div class="now-playing-eyebrow">Lights Out &bull; ${akst.timeStr} AKST</div>
-              <span class="pill-tag secondary">10:30 PM&ndash;7:00 AM AKST</span>
-            </div>
-            <div style="font-size:15px;font-weight:900;">Santa &amp; Mrs. Claus are asleep for the night</div>
-            <div style="font-size:12.5px;opacity:0.9;">All North Pole screening rooms are closed overnight. Breakrooms reopen at 8:00 AM AKST and the Library reopens at 7:15 PM AKST.</div>
-          </div>`);
+        nowTitle = "Lights Out · Sleeping";
+        nowSub = "Santa & Mrs. Claus are asleep for the night. Breakrooms reopen at 8:00 AM!";
+      } else if (roomStates.santaWindDown.isWindDownWindow) {
+        nowTitle = today.bedtimeMovieItem ? formatItemTitleWithTag(today.bedtimeMovieItem) : "Quiet Fireside Wind-Down";
+        nowSub = today.bedtimeMovieItem
+          ? "Santa & Mrs. Claus cozy bedtime movie (9:00–10:30 PM)"
+          : "Relaxing by the fire before 10:30 PM lights out.";
+        nowClass = "is-now";
+      } else if (roomStates.library.isOpen && today.eveningItem) {
+        nowTitle = formatItemTitleWithTag(today.eveningItem);
+        nowSub = today.eveningType === "reflection"
+          ? "Special Reflection in the Library (7:15–9:00 PM)"
+          : "Tonight's Library Christmas Movie (7:15–9:00 PM)";
+        nowClass = "is-now";
+      } else if (activeMainSlot || activeJuniorSlot || activePreteenSlot) {
+        const primaryNow = activeMainSlot || activePreteenSlot || activeJuniorSlot;
+        nowTitle = formatItemTitleWithTag(primaryNow.item);
+        const notes = [];
+        if (activeMainSlot) notes.push(`Main Breakroom (${activeMainSlot.timeLabel}–${activeMainSlot.endLabel})`);
+        if (activePreteenSlot) notes.push(`Older Kids: ${activePreteenSlot.item.title}`);
+        if (activeJuniorSlot) notes.push(`Little Elves: ${activeJuniorSlot.item.title}`);
+        nowSub = notes.join(" • ");
+        nowClass = "is-now";
       }
 
-      nowPlayingList.forEach(np => {
-        strips.push(`
-          <div class="now-playing-strip">
-            <div class="now-playing-strip-head">
-              <div class="now-playing-eyebrow"><span class="live-pulse-dot" aria-hidden="true"></span> Playing Now at the North Pole &bull; ${akst.timeStr} AKST</div>
-              <span class="pill-tag ${np.feed === "junior" || np.track === 3 ? "tertiary" : (np.feed === "preteen" ? "secondary" : "primary")}">${np.label}</span>
-            </div>
-            <div style="font-size:16px;font-weight:900;letter-spacing:-0.015em;">${formatItemTitleWithTag(np.item)}</div>
-            <div style="font-size:12.5px;opacity:0.92;">Air time: ${np.windowText} &bull; ${np.item.category}${np.item.audienceTag ? ` &bull; ${np.item.audienceTag}` : ""}</div>
-          </div>`);
-      });
-
-      if (!roomStates.main.isOpen) {
-        strips.push(`
-          <div class="now-playing-strip is-idle">
-            <div class="now-playing-strip-head">
-              <div class="now-playing-eyebrow">Main Elf Breakroom &bull; 8:00 AM&ndash;6:00 PM AKST</div>
-              <span class="pill-tag secondary">Closed</span>
-            </div>
-            <div style="font-size:15px;font-weight:800;">Closed &mdash; Opens at 8:00 AM AKST</div>
-            <div style="font-size:12.5px;opacity:0.9;">${roomStates.main.closedNote}${nextMainSlot ? ` Next episode at 8:00 AM: ${nextMainSlot.item.title} (${nextMainSlot.item.tag}).` : ""}</div>
-          </div>`);
+      let nextTitle = "Morning Shows Open at 8:00 AM";
+      let nextSub = nextMainSlot ? `Coming up at 8:00 AM: ${nextMainSlot.item.title}` : "Breakrooms reopen tomorrow morning!";
+      if (roomStates.main.isOpen && nextMainSlot && !nextMainSlot.isTomorrow) {
+        nextTitle = formatItemTitleWithTag(nextMainSlot.item);
+        nextSub = `Coming up at ${nextMainSlot.timeLabel}`;
+        if (today.eveningItem && today.eveningType === "movie") {
+          nextSub += ` • Tonight's Movie at 7:15 PM: ${today.eveningItem.title}`;
+        }
+      } else if (akst.minsOfDay < 1155 && today.eveningItem) {
+        nextTitle = formatItemTitleWithTag(today.eveningItem);
+        nextSub = today.eveningType === "reflection"
+          ? "Coming up at 7:15 PM in the Library (Special Reflection)"
+          : "Coming up at 7:15 PM in the Library";
+      } else if (roomStates.library.isOpen && today.bedtimeMovieItem) {
+        nextTitle = formatItemTitleWithTag(today.bedtimeMovieItem);
+        nextSub = "Coming up at 9:00 PM for Santa & Mrs. Claus";
       }
 
-      if (!roomStates.junior.isOpen) {
-        strips.push(`
-          <div class="now-playing-strip is-sleeping">
-            <div class="now-playing-strip-head">
-              <div class="now-playing-eyebrow">Junior Elves Screening Room &bull; 8:00 AM&ndash;7:00 PM AKST</div>
-              <span class="pill-tag tertiary">7:00 PM Bedtime</span>
+      bannerEl.innerHTML = `
+        <div class="np-breakroom-grid">
+          <div class="np-breakroom-card ${nowClass}">
+            <div class="now-playing-eyebrow">
+              ${nowClass === "is-now" ? '<span class="live-pulse-dot" aria-hidden="true"></span> ' : ""}Happening Now &bull; ${akst.timeStr}
             </div>
-            <div style="font-size:15px;font-weight:800;">Off to Bed / Goodnight &bull; Opens at 8:00 AM AKST</div>
-            <div style="font-size:12.5px;opacity:0.9;">${roomStates.junior.closedNote}</div>
-          </div>`);
-      }
-
-      if (roomStates.library.isClosedForNight) {
-        strips.push(`
-          <div class="now-playing-strip is-idle">
-            <div class="now-playing-strip-head">
-              <div class="now-playing-eyebrow">Library / Screening Room &bull; 9:00 PM AKST Cutoff</div>
-              <span class="pill-tag secondary">Closed for the Night</span>
-            </div>
-            <div style="font-size:15px;font-weight:800;">Screening Room closed for the night &bull; Opens tomorrow at 7:15 PM AKST</div>
-            <div style="font-size:12.5px;opacity:0.9;">The nightly 7:15 PM&ndash;9:00 PM family Christmas movie ends promptly at 9:00 PM AKST.</div>
-          </div>`);
-      }
-
-      const upNextHtml = [
-        roomStates.main.isOpen && nextMainSlot ? `<strong>Up Next &bull; Main Breakroom (${nextMainSlot.timeLabel} AKST):</strong> ${nextMainSlot.item.title} (${nextMainSlot.item.tag})` : "",
-        roomStates.preteen.isOpen && nextPreteenSlot ? `<strong>Up Next &bull; Older Kids / Pre-Teen (${nextPreteenSlot.timeLabel} AKST):</strong> ${nextPreteenSlot.item.title} (${nextPreteenSlot.item.tag})` : "",
-        roomStates.junior.isOpen && nextJuniorSlot ? `<strong>Up Next &bull; Junior Elves (${nextJuniorSlot.timeLabel} AKST):</strong> ${nextJuniorSlot.item.title} (${nextJuniorSlot.item.tag})` : ""
-      ].filter(Boolean).join("<br/>");
-
-      let todayScheduleHtml = "";
-      if (today.eveningType === "reflection" && today.eveningItem) {
-        todayScheduleHtml = `
-          <div class="santa-reflection-banner">
-            <div class="santa-reflection-eyebrow">Tonight&rsquo;s Special Reflection &bull; 7:15 PM&ndash;9:00 PM AKST &bull; ${akst.datePretty} &bull; No Competing Movie</div>
-            <div style="font-size:15px;font-weight:800;">${formatItemTitleWithTag(today.eveningItem)}</div>
-            <div style="font-size:13px;">${today.eveningItem.santaMessage}</div>
-            ${upNextHtml ? `<div style="font-size:12px;opacity:0.9;margin-top:4px;line-height:1.5;">${upNextHtml}</div>` : ""}
-          </div>`;
-      } else if (today.eveningType === "movie" && today.eveningItem) {
-        todayScheduleHtml = `
-          <div class="tonal-card primary">
-            <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;">Tonight&rsquo;s Schedule &bull; ${akst.datePretty} &bull; 9:00 PM AKST Library Cutoff</div>
-            <div style="font-size:14.5px;font-weight:800;margin-top:4px;">Nightly Library Movie (7:15&ndash;9:00 PM): ${formatItemTitleWithTag(today.eveningItem)}</div>
-            <div style="font-size:12.5px;margin-top:4px;opacity:0.94;">
-              <strong>Santa &amp; Mrs. Claus Wind-Down (9:00&ndash;10:30 PM):</strong> ${today.bedtimeMovieItem
-                ? formatSantaMovieSentence(today.bedtimeMovieItem)
-                : `Quiet evening before 10:30 PM lights out &mdash; ${today.quietNote}`}
-            </div>
-            ${upNextHtml ? `<div style="font-size:12.5px;margin-top:6px;opacity:0.92;line-height:1.5;">${upNextHtml}</div>` : ""}
-          </div>`;
-      } else {
-        todayScheduleHtml = `
-          <div class="tonal-card primary">
-            <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;">${akst.datePretty} (AKST)</div>
-            <div style="font-size:14px;font-weight:800;margin-top:4px;">${today.eveningType === "bedtime_skip" ? "Dec 23 Early Bedtime: Nightly movie skipped so Santa gets 9 hours of rest at 8:00 PM AKST." : "Christmas Eve Flight Night: Sleigh is airborne!"}</div>
-            ${upNextHtml ? `<div style="font-size:12.5px;margin-top:5px;opacity:0.92;line-height:1.5;">${upNextHtml}</div>` : ""}
-          </div>`;
-      }
-
-      bannerEl.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">${strips.join("")}${todayScheduleHtml}</div>`;
+            <div style="font-size:15.5px;font-weight:900;">${nowTitle}</div>
+            <div style="font-size:12.5px;opacity:0.92;">${nowSub}</div>
+          </div>
+          <div class="np-breakroom-card">
+            <div class="now-playing-eyebrow" style="color:var(--md-primary);">Up Next</div>
+            <div style="font-size:15.5px;font-weight:900;">${nextTitle}</div>
+            <div style="font-size:12.5px;color:var(--md-on-surface-variant);">${nextSub}</div>
+          </div>
+        </div>`;
 
       const tabKey = state.activeScreeningTab || "all";
       const filterWrap = document.getElementById("screeningCatFilterWrap");
@@ -8131,7 +8149,7 @@
         } else if (state.activeScreeningCat !== "All") {
           items = items.filter(x => x.category === state.activeScreeningCat);
         }
-        introEl.textContent = `Complete ${totalCount}-title 100% family-friendly, strictly Christmas North Pole library aligned to the daily AKST schedule — Main Elf Breakroom 8 AM–6 PM (${mainAll.length}), Older Kids / Pre-Teen 8 AM–7:15 PM (${preteenAll.length}), Junior Elves 8 AM–7 PM (${juniorAll.length}), Nightly Library Movies 7:15–9:00 PM & Santa & Mrs. Claus Wind-Down 9:00–10:30 PM (${t1All.length}), plus The Chosen (${t3Count}).`;
+        introEl.textContent = `Complete ${totalCount}-title family-friendly Christmas library on North Pole Time — Main Breakroom 8 AM–6 PM (${mainAll.length}), Older Kids / Pre-Teen 8 AM–7:15 PM (${preteenAll.length}), Junior Elves 8 AM–7 PM (${juniorAll.length}), Nightly Library Movies 7:15–9:00 PM & Cozy Bedtime Movies 9:00–10:30 PM (${t1All.length}), plus The Chosen (${t3Count}).`;
       } else if (tabKey === "track1") {
         items = [...t1All];
         filterWrap.style.display = "block";
@@ -8161,7 +8179,7 @@
         if (state.activeScreeningCat !== "All") {
           items = items.filter(x => x.category === state.activeScreeningCat);
         }
-        introEl.textContent = `${t1All.length} separate Christmas Movies & TV Specials — airing during the 7:15 PM–9:00 PM AKST Nightly Library Movie (cutoff 9:00 PM) and on randomized 9:00 PM–10:30 PM Santa & Mrs. Claus snuggled-in-bed wind-down nights (never overlapping The Chosen).`;
+        introEl.textContent = `${t1All.length} Christmas Movies & TV Specials — playing during the 7:15–9:00 PM Nightly Library Movie and on cozy 9:00–10:30 PM Santa & Mrs. Claus bedtime movie nights.`;
       } else if (tabKey === "track2") {
         items = [...mainAll];
         filterWrap.style.display = "block";
@@ -8192,7 +8210,7 @@
         if (state.activeScreeningCat !== "All") {
           items = items.filter(x => x.category === state.activeScreeningCat);
         }
-        introEl.textContent = `${mainAll.length} Main Elf Breakroom strictly Christmas episodes & shorts airing during workshop hours (8:00 AM–6:00 PM AKST) and closing at 6:00 PM when the shift ends — featuring Super Mario, Sonic, Scooby-Doo, The Flintstones, The Jetsons, Looney Tunes, Pound Puppies, VeggieTales (45m features + 15m shorts), Nickelodeon, Cartoon Network, and Power Rangers.`;
+        introEl.textContent = `${mainAll.length} Main Elf Breakroom Christmas episodes & shorts playing during workshop hours (8:00 AM–6:00 PM) — featuring Super Mario, Sonic, Scooby-Doo, The Flintstones, The Jetsons, Looney Tunes, Pound Puppies, VeggieTales, Nickelodeon, Cartoon Network, and Power Rangers.`;
       } else if (tabKey === "preteen") {
         items = [...preteenAll];
         filterWrap.style.display = "block";
@@ -8217,7 +8235,7 @@
         if (state.activeScreeningCat !== "All") {
           items = items.filter(x => x.category === state.activeScreeningCat);
         }
-        introEl.textContent = `${preteenAll.length} Older Kids / Pre-Teen Elves Christmas episodes airing 8:00 AM–7:15 PM AKST right up to the Nightly Library Movie — spotlighting both Tuttle Twins Christmas episodes alongside All Grown Up!, iCarly, Victorious, Big Time Rush, Hey Arnold!, Doug, As Told by Ginger, Danny Phantom, My Life as a Teenage Robot, Ben 10, Jimmy Neutron, and Gumball.`;
+        introEl.textContent = `${preteenAll.length} Older Kids / Pre-Teen Elves Christmas episodes playing 8:00 AM–7:15 PM right up to the Nightly Library Movie — featuring Tuttle Twins, All Grown Up!, iCarly, Victorious, Big Time Rush, Hey Arnold!, Doug, As Told by Ginger, Danny Phantom, My Life as a Teenage Robot, Ben 10, Jimmy Neutron, and Gumball.`;
       } else if (tabKey === "junior") {
         items = [...juniorAll];
         filterWrap.style.display = "block";
@@ -8243,11 +8261,11 @@
         if (state.activeScreeningCat !== "All") {
           items = items.filter(x => x.category === state.activeScreeningCat);
         }
-        introEl.textContent = `${juniorAll.length} strictly Christmas Junior Elves / Younger Kids titles airing 8:00 AM–7:00 PM AKST before switching to Off to Bed / Goodnight at 7:00 PM bedtime — featuring Blue's Clues, Blue's Clues & You!, Sesame Street, Franklin (50m movie screenings), Oswald, Max & Ruby, Little Bear, Backyardigans, Team Umizoomi, Martha Speaks, Hi-5, Octonauts, Harry and His Bucket Full of Dinosaurs, Koala Brothers, Doodlebops, Wonder Pets!, Wubbzy Christmas, Arthur, Dora, and Rugrats.`;
+        introEl.textContent = `${juniorAll.length} Junior Elves / Younger Kids Christmas titles playing 8:00 AM–7:00 PM before bedtime at 7:00 PM — featuring Blue's Clues, Blue's Clues & You!, Sesame Street, Franklin, Oswald, Max & Ruby, Little Bear, Backyardigans, Team Umizoomi, Martha Speaks, Hi-5, Octonauts, Harry and His Bucket Full of Dinosaurs, Koala Brothers, Doodlebops, Wonder Pets!, Wubbzy Christmas, Arthur, Dora, and Rugrats.`;
       } else {
         items = items.filter(x => x.track === 3);
         filterWrap.style.display = "none";
-        introEl.textContent = `${t3Count} Special Reflections from The Chosen — scheduled less often than regular movies and TV shows (7:15 PM–9:00 PM AKST on reflection Sundays), NEVER playing at the same time as any movie, and always paired with Santa's reminder that Jesus is the reason for the season.`;
+        introEl.textContent = `${t3Count} Special Reflections from The Chosen — shown on special reflection evenings (7:15–9:00 PM) with Santa's reminder that Jesus is the reason for the season.`;
       }
 
       const rankOf = st => {
@@ -9200,7 +9218,7 @@
       try {
         updateCountdownAndBedtime();
         const akst = getNorthPoleAkstParts(new Date());
-        document.getElementById("npLiveClock").textContent = `${akst.timeStr} AKST`;
+        document.getElementById("npLiveClock").textContent = akst.timeStr;
         document.getElementById("drawerAkstClock").textContent = akst.timeStr;
         const minuteKey = `${akst.dateKey}:${akst.minsOfDay}`;
         if (minuteKey !== lastRenderedMinuteKey) {
