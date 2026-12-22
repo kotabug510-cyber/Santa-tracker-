@@ -767,6 +767,80 @@
     .top-weather-chip:hover { background: var(--md-container-highest); transform: translateY(-1px); }
     .top-weather-chip:active { transform: scale(0.93); border-radius: 16px; }
 
+    .top-chip-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .m3-audio-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-container-high);
+      color: var(--md-on-surface);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      min-width: 0;
+      max-width: 360px;
+      white-space: nowrap;
+      transition:
+        transform 0.34s var(--spring-bouncy),
+        background 0.2s var(--ease-out),
+        color 0.2s var(--ease-out),
+        border-radius 0.34s var(--spring-bouncy),
+        border-color 0.2s ease;
+    }
+
+    .m3-audio-chip:hover {
+      background: var(--md-container-highest);
+      transform: translateY(-1px);
+    }
+
+    .m3-audio-chip:active {
+      transform: scale(0.95);
+      border-radius: 16px;
+    }
+
+    .m3-audio-chip.active {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-color: transparent;
+      border-radius: 18px;
+    }
+
+    .m3-audio-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .m3-audio-icon svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .m3-audio-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
     /* M3E Shape-Morphing Polygon Loader (Inline SVG + CSS spring morph) */
     .m3e-morph-loader {
       width: 18px;
@@ -2571,7 +2645,9 @@
       .split-chevron-btn { height: 42px; }
       .layers-anchor, .right-controls { bottom: calc(var(--safe-bottom) + 162px); }
       .header-pill { max-width: none; }
-      .top-weather-chip { height: 44px; padding: 0 14px; font-size: 12.5px; }
+      .top-chip-cluster { width: 100%; justify-content: space-between; }
+      .m3-audio-chip { flex: 1 1 auto; max-width: none; min-height: 48px; padding: 0 14px; font-size: 12.5px; }
+      .top-weather-chip { height: 48px; padding: 0 14px; font-size: 12.5px; }
     }
   </style>
 </head>
@@ -2602,21 +2678,26 @@
           </div>
         </div>
 
-        <button id="musicBtn" class="m3-icon-btn" type="button" aria-label="Toggle Holiday Music" title="Play / Mute Sleigh Bells">
-          <span id="musicIcon">&#128263;</span>
-        </button>
-
         <button id="settingsQuickBtn" class="m3-icon-btn" type="button" aria-label="Open Settings & Test Flight" title="Settings & Test Flight">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
 
-      <button id="weatherChip" class="top-weather-chip tabular" type="button" title="Live Open-Meteo Weather & WMO Jokes">
-        <span class="m3e-morph-loader" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 1.5 L15.1 4.2 L19.2 4.8 L19.8 8.9 L22.5 12 L19.8 15.1 L19.2 19.2 L15.1 19.8 L12 22.5 L8.9 19.8 L4.8 19.2 L4.2 15.1 L1.5 12 L4.2 8.9 L4.8 4.8 L8.9 4.2 Z"/></svg>
-        </span>
-        <span id="wxChipLabel">Weather</span>
-      </button>
+      <div class="top-chip-cluster">
+        <button id="musicBtn" class="m3-audio-chip" type="button" aria-label="Toggle Background Soundtrack: Audio Off" aria-pressed="false" title="Audio Off — Click to play soundtrack">
+          <span id="musicIcon" class="m3-audio-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </span>
+          <span id="musicTrackLabel" class="m3-audio-label" aria-live="polite">Audio Off</span>
+        </button>
+
+        <button id="weatherChip" class="top-weather-chip tabular" type="button" title="Live Open-Meteo Weather & WMO Jokes">
+          <span class="m3e-morph-loader" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 1.5 L15.1 4.2 L19.2 4.8 L19.8 8.9 L22.5 12 L19.8 15.1 L19.2 19.2 L15.1 19.8 L12 22.5 L8.9 19.8 L4.8 19.2 L4.2 15.1 L1.5 12 L4.2 8.9 L4.8 4.8 L8.9 4.2 Z"/></svg>
+          </span>
+          <span id="wxChipLabel">Weather</span>
+        </button>
+      </div>
     </div>
 
     <!-- M3 Expressive Connected Button Group (pills morphing corner radius on active) -->
@@ -3328,7 +3409,34 @@
     canvasSantaIconImg.src = SANTA_HEAD_ICON_URL;
     const NORTH_POLE_ICON_URL = "./assets/north-pole.png";
     const GIFT_MARKER_ICON_URL = "./assets/gift.png";
-    const SLEIGH_BELL_AUDIO_URL = "./assets/sleigh-bells.mp3";
+    const TRACK_AUDIO_BASE_PATH = "./assets/";
+    const TRACK_PLAYLIST = [
+      {
+        title: "Christmas Medley",
+        soundfont: "Sonic the Hedgehog (STH)",
+        file: "xmasmedley_mid_Q9_STH.sf2.ogg"
+      },
+      {
+        title: "Winter Wonderland",
+        soundfont: "Sonic the Hedgehog (STH)",
+        file: "Winter-Wonderland-1_mid_Q9_STH.sf2.ogg"
+      },
+      {
+        title: "Santa Claus Is Coming to Town",
+        soundfont: "Mario Kart DS (MKDS)",
+        file: "Santa-Claus-Is-Coming-To-Town-1_mid_Q9_MKDS.sf2.ogg"
+      },
+      {
+        title: "Rudolph the Red-Nosed Reindeer",
+        soundfont: "Extended Super Mario 64",
+        file: "Christmas_Carols_-_Rudolph_The_Red_Nosed_Reindeer_mid_Q9_Extended_Super_Mario_64_Soundfont.sf2.ogg"
+      },
+      {
+        title: "White Christmas",
+        soundfont: "The Legend of Zelda: Spirit Tracks DS",
+        file: "Christmas_Carols_-_White_Christmas_mid_Q9_The_Legend_of_Zelda_Spirit_Tracks_DS_Soundfont.sf2.ogg"
+      }
+    ];
 
     /* =========================================================================
        SYNCHRONIZED 2026 GLOBAL UTC SCHEDULE
@@ -9170,55 +9278,143 @@
     }
 
     /* =========================================================================
-       HOLIDAY AUDIO LOOP (MUTED BY DEFAULT + WEB AUDIO FALLBACK)
+       BACKGROUND SOUNDTRACK PLAYER (5-TRACK PLAYLIST TIED TO SPEAKER BUTTON)
        ========================================================================= */
-    const bgAudio = new Audio(SLEIGH_BELL_AUDIO_URL);
-    bgAudio.loop = true;
-    bgAudio.volume = 0.65;
-    let fallbackChimeInterval = null;
+    const SPEAKER_ON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+    const SPEAKER_OFF_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
 
-    function playWebAudioChime() {
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        const ctx = new Ctx();
-        [659.25, 659.25, 659.25, 523.25, 659.25, 783.99].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.22);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.22 + 0.2);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.22);
-          osc.stop(ctx.currentTime + i * 0.22 + 0.22);
-        });
-      } catch (_) {}
+    const bgAudio = new Audio();
+    bgAudio.preload = "none";
+    bgAudio.volume = 0.5;
+
+    let currentTrackIndex = 0;
+    let currentTrackLoadedIndex = -1;
+    let triedDirectPathFallback = false;
+    let consecutiveTrackErrors = 0;
+
+    function formatTrackDisplay(track) {
+      return `${track.title} \u2014 ${track.soundfont}`;
     }
 
-    function toggleMusic() {
+    function updateSpeakerButtonUI() {
       const btn = document.getElementById("musicBtn");
       const icon = document.getElementById("musicIcon");
-      if (!state.musicPlaying) {
-        state.musicPlaying = true;
+      const label = document.getElementById("musicTrackLabel");
+      if (!btn || !icon || !label) return;
+
+      if (state.musicPlaying && TRACK_PLAYLIST.length > 0) {
+        const track = TRACK_PLAYLIST[currentTrackIndex];
+        const nowPlayingText = formatTrackDisplay(track);
         btn.classList.add("active");
-        icon.innerHTML = "&#127925;";
-        bgAudio.play().catch(() => {
-          playWebAudioChime();
-          fallbackChimeInterval = setInterval(playWebAudioChime, 4500);
-        });
+        btn.setAttribute("aria-pressed", "true");
+        btn.setAttribute("aria-label", `Pause Soundtrack: ${nowPlayingText}`);
+        btn.title = `Now Playing: ${nowPlayingText} (Click to mute)`;
+        icon.innerHTML = SPEAKER_ON_SVG;
+        label.textContent = nowPlayingText;
       } else {
-        state.musicPlaying = false;
         btn.classList.remove("active");
-        icon.innerHTML = "&#128263;";
-        bgAudio.pause();
-        if (fallbackChimeInterval) {
-          clearInterval(fallbackChimeInterval);
-          fallbackChimeInterval = null;
-        }
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-label", "Toggle Background Soundtrack: Audio Off");
+        btn.title = "Audio Off \u2014 Click to play soundtrack";
+        icon.innerHTML = SPEAKER_OFF_SVG;
+        label.textContent = "Audio Off";
       }
     }
+
+    function loadTrackSource(index, useDirectRootPath = false) {
+      const track = TRACK_PLAYLIST[index];
+      if (!track) return;
+      const prefix = useDirectRootPath ? "./" : TRACK_AUDIO_BASE_PATH;
+      bgAudio.src = `${prefix}${track.file}`;
+      bgAudio.volume = 0.5;
+      currentTrackLoadedIndex = index;
+    }
+
+    function playCurrentTrack(forceReload = false) {
+      if (!TRACK_PLAYLIST.length) {
+        console.warn("[NorthMesh Audio] Playlist is empty.");
+        state.musicPlaying = false;
+        updateSpeakerButtonUI();
+        return;
+      }
+
+      const track = TRACK_PLAYLIST[currentTrackIndex];
+      if (forceReload || currentTrackLoadedIndex !== currentTrackIndex || !bgAudio.src) {
+        triedDirectPathFallback = false;
+        loadTrackSource(currentTrackIndex, false);
+      }
+
+      bgAudio.volume = 0.5;
+      updateSpeakerButtonUI();
+
+      const playPromise = bgAudio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch((err) => {
+          console.warn(`[NorthMesh Audio] Playback blocked or failed for "${track.file}":`, err);
+          if (err && err.name === "NotAllowedError") {
+            state.musicPlaying = false;
+            updateSpeakerButtonUI();
+          }
+        });
+      }
+    }
+
+    bgAudio.addEventListener("playing", () => {
+      consecutiveTrackErrors = 0;
+      updateSpeakerButtonUI();
+    });
+
+    bgAudio.addEventListener("ended", () => {
+      if (!state.musicPlaying || !TRACK_PLAYLIST.length) return;
+      consecutiveTrackErrors = 0;
+      currentTrackIndex = (currentTrackIndex + 1) % TRACK_PLAYLIST.length;
+      playCurrentTrack(true);
+    });
+
+    bgAudio.addEventListener("error", () => {
+      if (!state.musicPlaying || !TRACK_PLAYLIST.length) return;
+      const track = TRACK_PLAYLIST[currentTrackIndex];
+
+      // Graceful fallback: if ./assets/<file> wasn't found, try ./<file> once for standalone HTML usage
+      if (!triedDirectPathFallback && TRACK_AUDIO_BASE_PATH) {
+        triedDirectPathFallback = true;
+        console.warn(`[NorthMesh Audio] "${TRACK_AUDIO_BASE_PATH}${track.file}" unavailable; retrying "./${track.file}".`);
+        loadTrackSource(currentTrackIndex, true);
+        bgAudio.play().catch((err) => {
+          console.warn(`[NorthMesh Audio] Fallback playback failed for "${track.file}":`, err);
+        });
+        return;
+      }
+
+      console.warn(`[NorthMesh Audio] Missing or unreadable audio file: "${track.file}".`);
+      consecutiveTrackErrors += 1;
+
+      if (consecutiveTrackErrors < TRACK_PLAYLIST.length) {
+        currentTrackIndex = (currentTrackIndex + 1) % TRACK_PLAYLIST.length;
+        playCurrentTrack(true);
+      } else {
+        console.warn("[NorthMesh Audio] No playable soundtrack files found. Reverting to Audio Off.");
+        consecutiveTrackErrors = 0;
+        currentTrackLoadedIndex = -1;
+        state.musicPlaying = false;
+        bgAudio.pause();
+        updateSpeakerButtonUI();
+      }
+    });
+
+    function toggleMusic() {
+      if (!state.musicPlaying) {
+        state.musicPlaying = true;
+        consecutiveTrackErrors = 0;
+        playCurrentTrack(false);
+      } else {
+        state.musicPlaying = false;
+        bgAudio.pause();
+        updateSpeakerButtonUI();
+      }
+    }
+
+    updateSpeakerButtonUI();
 
     /* =========================================================================
        SNOWFALL, DRAWER, CONNECTED BUTTON GROUP & MODALS
