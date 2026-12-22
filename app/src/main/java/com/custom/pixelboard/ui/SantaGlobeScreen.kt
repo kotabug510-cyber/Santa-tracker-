@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.webkit.ConsoleMessage
 import android.webkit.GeolocationPermissions
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -49,6 +50,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -76,7 +79,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 private const val LOCAL_GLOBE_URL =
-    "https://appassets.androidplatform.net/assets/santa-tracker/index.html?v=3"
+    "https://appassets.androidplatform.net/assets/santa-tracker/index.html?v=4"
 
 private val M3EDarkSurface = Color(0xFF121316)
 private val M3EDarkContainer = Color(0xFF1C1F24)
@@ -94,7 +97,11 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
 
     var isPageLoaded by remember { mutableStateOf(false) }
     var hasMainFrameError by remember { mutableStateOf(false) }
+    var webViewGeneration by remember { mutableIntStateOf(0) }
+    var useSafeMapMode by remember { mutableStateOf(false) }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
+
+    val activeGlobeUrl = if (useSafeMapMode) "$LOCAL_GLOBE_URL&safe_gl=1" else LOCAL_GLOBE_URL
 
     val assetLoader = remember(context) {
         WebViewAssetLoader.Builder()
@@ -152,13 +159,13 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
     }
 
     // Safety timeout so the loading splash can NEVER remain stuck blocking touches
-    LaunchedEffect(Unit) {
+    LaunchedEffect(webViewGeneration) {
         delay(2200)
         isPageLoaded = true
     }
 
     // Inject system bar safe-area insets into CSS custom properties so controls never clip
-    LaunchedEffect(isPageLoaded, statusBarTopDp, navBarBottomDp) {
+    LaunchedEffect(isPageLoaded, statusBarTopDp, navBarBottomDp, webViewGeneration) {
         if (isPageLoaded) {
             webViewRef?.evaluateJavascript(
                 """
@@ -172,7 +179,10 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
 
     DisposableEffect(Unit) {
         onDispose {
-            webViewRef?.destroy()
+            runCatching {
+                (webViewRef?.parent as? ViewGroup)?.removeView(webViewRef)
+                webViewRef?.destroy()
+            }
             webViewRef = null
         }
     }
@@ -182,104 +192,130 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
             .fillMaxSize()
             .background(M3EDarkSurface)
     ) {
-        AndroidView(
-            modifier = Modifier
-                .fillMaxSize()
-                .testTag("santa_globe_webview"),
-            factory = { ctx ->
-                WebView(ctx).apply {
-                    layoutParams = ViewGroup.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.MATCH_PARENT
-                    )
-                    setBackgroundColor(AndroidColor.parseColor("#121316"))
-                    isVerticalScrollBarEnabled = true
-                    isHorizontalScrollBarEnabled = false
-                    overScrollMode = WebView.OVER_SCROLL_IF_CONTENT_SCROLLS
+        key(webViewGeneration) {
+            AndroidView(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .testTag("santa_globe_webview"),
+                factory = { ctx ->
+                    WebView(ctx).apply {
+                        layoutParams = ViewGroup.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.MATCH_PARENT
+                        )
+                        setBackgroundColor(AndroidColor.parseColor("#121316"))
+                        isVerticalScrollBarEnabled = true
+                        isHorizontalScrollBarEnabled = false
+                        overScrollMode = WebView.OVER_SCROLL_IF_CONTENT_SCROLLS
 
-                    setLayerType(View.LAYER_TYPE_HARDWARE, null)
-                    settings.apply {
-                        javaScriptEnabled = true
-                        domStorageEnabled = true
-                        databaseEnabled = true
-                        mediaPlaybackRequiresUserGesture = false
-                        cacheMode = WebSettings.LOAD_DEFAULT
-                        mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
-                        useWideViewPort = true
-                        loadWithOverviewMode = true
-                        setSupportZoom(false)
-                        builtInZoomControls = false
-                        displayZoomControls = false
-                        // Strictly disable browser geolocation (zero location services)
-                        setGeolocationEnabled(false)
-                    }
-
-                    webChromeClient = object : WebChromeClient() {
-                        override fun onGeolocationPermissionsShowPrompt(
-                            origin: String?,
-                            callback: GeolocationPermissions.Callback?
-                        ) {
-                            callback?.invoke(origin, false, false)
+                        // Keep default compositor layer (window is already hardware-accelerated)
+                        // to avoid allocating an extra offscreen FBO that increases renderer memory pressure.
+                        setLayerType(View.LAYER_TYPE_NONE, null)
+                        settings.apply {
+                            javaScriptEnabled = true
+                            domStorageEnabled = true
+                            databaseEnabled = true
+                            mediaPlaybackRequiresUserGesture = false
+                            cacheMode = WebSettings.LOAD_DEFAULT
+                            mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+                            useWideViewPort = true
+                            loadWithOverviewMode = true
+                            setSupportZoom(false)
+                            builtInZoomControls = false
+                            displayZoomControls = false
+                            // Strictly disable browser geolocation (zero location services)
+                            setGeolocationEnabled(false)
                         }
 
-                        override fun onConsoleMessage(consoleMessage: ConsoleMessage?): Boolean {
-                            if (consoleMessage != null) {
-                                Log.d(
-                                    "SantaGlobeWebView",
-                                    "${consoleMessage.messageLevel()}: ${consoleMessage.message()} (line ${consoleMessage.lineNumber()})"
+                        webChromeClient = object : WebChromeClient() {
+                            override fun onGeolocationPermissionsShowPrompt(
+                                origin: String?,
+                                callback: GeolocationPermissions.Callback?
+                            ) {
+                                callback?.invoke(origin, false, false)
+                            }
+
+                            override fun onConsoleMessage(consoleMessage: ConsoleMessage?): Boolean {
+                                if (consoleMessage != null) {
+                                    Log.d(
+                                        "SantaGlobeWebView",
+                                        "${consoleMessage.messageLevel()}: ${consoleMessage.message()} (line ${consoleMessage.lineNumber()})"
+                                    )
+                                }
+                                return super.onConsoleMessage(consoleMessage)
+                            }
+                        }
+
+                        webViewClient = object : WebViewClient() {
+                            override fun shouldInterceptRequest(
+                                view: WebView?,
+                                request: WebResourceRequest
+                            ): WebResourceResponse? {
+                                val cleanUri = if (request.url.host == "appassets.androidplatform.net") {
+                                    request.url.buildUpon().clearQuery().fragment(null).build()
+                                } else {
+                                    request.url
+                                }
+                                return assetLoader.shouldInterceptRequest(cleanUri)?.apply {
+                                    val headers = responseHeaders?.toMutableMap() ?: mutableMapOf()
+                                    headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+                                    responseHeaders = headers
+                                }
+                            }
+
+                            override fun onPageFinished(view: WebView?, url: String?) {
+                                super.onPageFinished(view, url)
+                                isPageLoaded = true
+                                view?.evaluateJavascript(
+                                    """
+                                    document.documentElement.style.setProperty('--safe-top', '${statusBarTopDp}px');
+                                    document.documentElement.style.setProperty('--safe-bottom', '${navBarBottomDp}px');
+                                    """.trimIndent(),
+                                    null
                                 )
                             }
-                            return super.onConsoleMessage(consoleMessage)
+
+                            override fun onReceivedError(
+                                view: WebView?,
+                                request: WebResourceRequest?,
+                                error: WebResourceError?
+                            ) {
+                                super.onReceivedError(view, request, error)
+                                if (request?.isForMainFrame == true) {
+                                    hasMainFrameError = true
+                                }
+                            }
+
+                            override fun onRenderProcessGone(
+                                view: WebView?,
+                                detail: RenderProcessGoneDetail?
+                            ): Boolean {
+                                Log.w(
+                                    "SantaGlobeWebView",
+                                    "WebView renderer process gone (didCrash=${detail?.didCrash()}); recovering in safe map mode"
+                                )
+                                runCatching {
+                                    (view?.parent as? ViewGroup)?.removeView(view)
+                                    view?.destroy()
+                                }
+                                if (webViewRef == view) {
+                                    webViewRef = null
+                                }
+                                useSafeMapMode = true
+                                hasMainFrameError = false
+                                isPageLoaded = false
+                                webViewGeneration += 1
+                                return true
+                            }
                         }
+
+                        runCatching { clearCache(true) }
+                        loadUrl(activeGlobeUrl)
+                        webViewRef = this
                     }
-
-                    webViewClient = object : WebViewClient() {
-                        override fun shouldInterceptRequest(
-                            view: WebView?,
-                            request: WebResourceRequest
-                        ): WebResourceResponse? {
-                            val cleanUri = if (request.url.host == "appassets.androidplatform.net") {
-                                request.url.buildUpon().clearQuery().fragment(null).build()
-                            } else {
-                                request.url
-                            }
-                            return assetLoader.shouldInterceptRequest(cleanUri)?.apply {
-                                val headers = responseHeaders?.toMutableMap() ?: mutableMapOf()
-                                headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
-                                responseHeaders = headers
-                            }
-                        }
-
-                        override fun onPageFinished(view: WebView?, url: String?) {
-                            super.onPageFinished(view, url)
-                            isPageLoaded = true
-                            view?.evaluateJavascript(
-                                """
-                                document.documentElement.style.setProperty('--safe-top', '${statusBarTopDp}px');
-                                document.documentElement.style.setProperty('--safe-bottom', '${navBarBottomDp}px');
-                                """.trimIndent(),
-                                null
-                            )
-                        }
-
-                        override fun onReceivedError(
-                            view: WebView?,
-                            request: WebResourceRequest?,
-                            error: WebResourceError?
-                        ) {
-                            super.onReceivedError(view, request, error)
-                            if (request?.isForMainFrame == true) {
-                                hasMainFrameError = true
-                            }
-                        }
-                    }
-
-                    runCatching { clearCache(true) }
-                    loadUrl(LOCAL_GLOBE_URL)
-                    webViewRef = this
                 }
-            }
-        )
+            )
+        }
 
         AnimatedVisibility(
             visible = !isPageLoaded && !hasMainFrameError,
@@ -372,7 +408,7 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                     onClick = {
                         hasMainFrameError = false
                         isPageLoaded = false
-                        webViewRef?.loadUrl(LOCAL_GLOBE_URL)
+                        webViewRef?.loadUrl(activeGlobeUrl)
                     },
                     shape = RoundedCornerShape(999.dp),
                     colors = ButtonDefaults.buttonColors(
