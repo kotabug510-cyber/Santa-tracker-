@@ -1,7 +1,9 @@
 package com.custom.pixelboard.ui
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.pm.PackageManager
 import android.graphics.Color as AndroidColor
 import android.util.Log
 import android.view.View
@@ -17,6 +19,9 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import kotlinx.coroutines.delay
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
@@ -79,7 +84,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 private const val LOCAL_GLOBE_URL =
-    "https://appassets.androidplatform.net/assets/santa-tracker/index.html?v=7"
+    "https://appassets.androidplatform.net/assets/santa-tracker/index.html?v=8"
 
 private val M3EDarkSurface = Color(0xFF121316)
 private val M3EDarkContainer = Color(0xFF1C1F24)
@@ -100,6 +105,16 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
     var webViewGeneration by remember { mutableIntStateOf(0) }
     var useSafeMapMode by remember { mutableStateOf(false) }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
+    var pendingGeoOrigin by remember { mutableStateOf<String?>(null) }
+    var pendingGeoCallback by remember { mutableStateOf<GeolocationPermissions.Callback?>(null) }
+
+    val coarseLocationLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        pendingGeoCallback?.invoke(pendingGeoOrigin, granted, false)
+        pendingGeoOrigin = null
+        pendingGeoCallback = null
+    }
 
     val activeGlobeUrl = if (useSafeMapMode) "$LOCAL_GLOBE_URL&safe_gl=1" else LOCAL_GLOBE_URL
 
@@ -223,8 +238,8 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                             setSupportZoom(false)
                             builtInZoomControls = false
                             displayZoomControls = false
-                            // Strictly disable browser geolocation (zero location services)
-                            setGeolocationEnabled(false)
+                            // Optional coarse-only approximate geolocation (client immediately rounds to 1 decimal place)
+                            setGeolocationEnabled(true)
                         }
 
                         webChromeClient = object : WebChromeClient() {
@@ -232,7 +247,17 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                                 origin: String?,
                                 callback: GeolocationPermissions.Callback?
                             ) {
-                                callback?.invoke(origin, false, false)
+                                val hasCoarse = ContextCompat.checkSelfPermission(
+                                    ctx,
+                                    Manifest.permission.ACCESS_COARSE_LOCATION
+                                ) == PackageManager.PERMISSION_GRANTED
+                                if (hasCoarse) {
+                                    callback?.invoke(origin, true, false)
+                                } else {
+                                    pendingGeoOrigin = origin
+                                    pendingGeoCallback = callback
+                                    coarseLocationLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+                                }
                             }
 
                             override fun onConsoleMessage(consoleMessage: ConsoleMessage?): Boolean {

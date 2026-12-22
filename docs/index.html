@@ -2649,6 +2649,251 @@
       .m3-audio-chip { flex: 1 1 auto; max-width: none; min-height: 48px; padding: 0 14px; font-size: 12.5px; }
       .top-weather-chip { height: 48px; padding: 0 14px; font-size: 12.5px; }
     }
+
+    /* =========================================================================
+       COUNTY-LEVEL PRIVACY LOCATION, MULTI-COUNTRY ALERTS & JOURNEY UPDATE
+       ========================================================================= */
+    .county-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .county-manual-form {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+
+    .m3-text-input {
+      flex: 1 1 200px;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 18px;
+      border: 1px solid var(--md-outline);
+      background: var(--md-container-low);
+      color: var(--md-on-surface);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .m3-text-input:focus {
+      border-color: var(--md-primary);
+      background: var(--md-container);
+    }
+
+    .m3-text-input::placeholder {
+      color: var(--md-on-surface-variant);
+      opacity: 0.8;
+    }
+
+    .m3-tonal-btn {
+      min-height: 48px;
+      padding: 0 18px;
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--r-pill);
+      background: var(--md-container-high);
+      color: var(--md-on-surface);
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, transform 0.28s var(--spring-bouncy), border-radius 0.26s var(--spring);
+    }
+
+    .m3-tonal-btn:hover { background: var(--md-container-highest); transform: scale(1.01); }
+    .m3-tonal-btn:active { transform: scale(0.96); border-radius: 16px; }
+    .m3-tonal-btn.danger {
+      background: rgba(255, 107, 107, 0.14);
+      color: #ffb4ab;
+      border-color: rgba(255, 107, 107, 0.36);
+    }
+    [data-theme="light"] .m3-tonal-btn.danger {
+      background: rgba(186, 26, 26, 0.10);
+      color: #93000a;
+      border-color: rgba(186, 26, 26, 0.28);
+    }
+
+    .county-privacy-note {
+      padding: 13px 15px;
+      border-radius: 20px;
+      background: var(--md-container-low);
+      border: 1px solid var(--md-outline-variant);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--md-on-surface-variant);
+    }
+
+    .county-privacy-note strong {
+      color: var(--md-primary);
+    }
+
+    .county-wx-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .county-metric-tile {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    [data-theme="light"] .county-metric-tile {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .county-metric-k {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      opacity: 0.78;
+    }
+
+    .county-metric-v {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .alert-breakdown-card {
+      padding: 16px;
+      border-radius: 22px;
+      background: var(--md-container-high);
+      border: 1px solid var(--md-outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .alert-breakdown-card.severity-extreme,
+    .alert-breakdown-card.severity-severe {
+      border-color: rgba(255, 114, 114, 0.55);
+      background: linear-gradient(165deg, rgba(160, 28, 38, 0.24), var(--md-container-high));
+    }
+
+    .alert-breakdown-card.severity-moderate {
+      border-color: rgba(255, 209, 102, 0.52);
+      background: linear-gradient(165deg, rgba(173, 120, 14, 0.20), var(--md-container-high));
+    }
+
+    .alert-breakdown-card.severity-clear {
+      border-color: rgba(139, 228, 181, 0.35);
+      background: linear-gradient(165deg, rgba(20, 108, 67, 0.18), var(--md-container-high));
+    }
+
+    .alert-sev-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
+
+    .alert-sev-badge.sev-severe { background: #93000a; color: #ffdad6; }
+    .alert-sev-badge.sev-moderate { background: #5c4300; color: #ffe08a; }
+    .alert-sev-badge.sev-clear { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+
+    .alert-section-block {
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: rgba(0, 0, 0, 0.16);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    [data-theme="light"] .alert-section-block {
+      background: rgba(0, 0, 0, 0.045);
+    }
+
+    .alert-sleigh-quote {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .journey-progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--r-pill);
+      background: var(--md-container-highest);
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+
+    .journey-progress-fill {
+      height: 100%;
+      border-radius: var(--r-pill);
+      background: linear-gradient(90deg, var(--md-primary), var(--md-tertiary));
+      transition: width 0.35s var(--ease-out);
+    }
+
+    .journey-region-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .journey-chip {
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      background: var(--md-container-highest);
+      color: var(--md-on-surface);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .journey-verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .journey-verdict-pill.tailwind { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .journey-verdict-pill.smooth   { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+    .journey-verdict-pill.winter   { background: #5c4300; color: #ffe08a; }
+
+    .journey-expand-summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      min-height: 44px;
+    }
+
+    .journey-expand-summary::-webkit-details-marker { display: none; }
   </style>
 </head>
 <body>
@@ -2703,6 +2948,8 @@
     <!-- M3 Expressive Connected Button Group (pills morphing corner radius on active) -->
     <div class="connected-group-wrap">
       <div class="m3-connected-group" role="tablist" aria-label="Quick views">
+        <button class="m3-seg-btn" data-quick="localAlertsTab" type="button">Local Alerts</button>
+        <button class="m3-seg-btn" data-quick="journeyUpdateTab" type="button">Journey Update</button>
         <button class="m3-seg-btn" data-quick="northPoleModal" type="button">North Pole Live</button>
         <button class="m3-seg-btn" data-quick="screeningRoomModal" type="button">Screening Room</button>
         <button class="m3-seg-btn" data-quick="howItWorksModal" type="button">NOEL-01 Radar</button>
@@ -2744,6 +2991,7 @@
       <label class="check-row"><span>Animated Weather Radar</span><input id="chkRadar" type="checkbox" /></label>
       <label class="check-row"><span>Live ISS Orbit</span><input id="chkIss" type="checkbox" checked /></label>
       <label class="check-row"><span>Route Forecast Pins</span><input id="chkTownPins" type="checkbox" checked /></label>
+      <label class="check-row"><span>County Privacy Zone</span><input id="chkCountyOverlay" type="checkbox" checked /></label>
       <label class="check-row"><span>Edge Snowfall</span><input id="chkSnow" type="checkbox" checked /></label>
     </div>
 
@@ -2846,6 +3094,12 @@
       <div>
         <div class="section-eyebrow">Command Center</div>
         <div class="drawer-nav-list">
+          <button class="drawer-nav-btn" data-open="localAlertsTab" type="button">
+            <span>County Weather &amp; Alerts</span><span class="drawer-nav-sub" id="drawerCountyShort">Set Area</span>
+          </button>
+          <button class="drawer-nav-btn" data-open="journeyUpdateTab" type="button">
+            <span>Christmas Eve Journey Update</span><span class="drawer-nav-sub" id="drawerJourneyShort">Snapshot</span>
+          </button>
           <button class="drawer-nav-btn" data-open="northPoleModal" type="button">
             <span>North Pole Live</span><span class="drawer-nav-sub" id="drawerAkstClock">North Pole</span>
           </button>
@@ -2882,8 +3136,8 @@
       <div>
         <div class="section-eyebrow">Privacy Guarantee</div>
         <div class="tonal-card primary" id="openPrivacyBox" style="cursor:pointer;">
-          <strong>Zero-Tracking &bull; Local-Only &bull; GitHub-Hosted</strong><br/>
-          <span style="font-size:12px;">Zero API keys, zero GPS, zero cookies. Tap for full details.</span>
+          <strong>Privacy-First &bull; County-Level Only &bull; Local Storage</strong><br/>
+          <span style="font-size:12px;">Zero API keys, zero tracking, ~7-mile rounded grid only. Tap for details.</span>
         </div>
       </div>
     </div>
@@ -3310,19 +3564,115 @@
   <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">Zero-Tracking &bull; Local-Only</h2>
+        <h2 class="modal-title">Privacy-First &bull; Local-Only</h2>
         <button class="m3-icon-btn" data-close="privacyModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="tonal-card primary">
-          <strong>100% Client-Side &amp; Keyless:</strong> No API keys, no backend servers, no databases, no tracking cookies, no address inputs, and <strong>zero</strong> calls to <code>navigator.geolocation</code>.
+          <strong>100% Client-Side &amp; Keyless:</strong> No API keys, no backend servers, no accounts, and no tracking cookies. Your exact location is never saved or shared.
         </div>
         <div class="tonal-card">
-          <strong>Public Keyless Data Only:</strong><br/>
-          &bull; Open-source keyless 3D Globe (MapLibre GL JS + OpenStreetMap tiles with Snowy Dark/Light CSS filters, Esri World Imagery + Esri World Boundaries &amp; Places labels, optional RainViewer animated radar).<br/>
-          &bull; Keyless Open-Meteo weather using <strong>Santa&rsquo;s public route coordinates only</strong> and keyless WhereTheISS orbital tracking.<br/>
-          &bull; Local device clock only (<code>Date</code> / <code>Intl</code>) — zero external time servers and zero location tracking.<br/><br/>
-          <strong>Strictly Local Storage:</strong> Your theme, display time zone, and map preferences remain strictly in browser <code>localStorage</code>.
+          <strong>County-Level Privacy Grid (~7-Mile / 11 km Rounding):</strong><br/>
+          &bull; If you optionally tap <em>Use Approximate Location</em> (with <code>enableHighAccuracy: false</code>) or enter a town/ZIP/region manually, coordinates are immediately rounded on your device to <strong>1 decimal place</strong> before any public weather or alert lookup.<br/>
+          &bull; Street addresses and exact town pins are never stored, sent, or rendered—only a broad county/regional shaded overlay.<br/><br/>
+          <strong>Public Keyless Feeds Only:</strong><br/>
+          &bull; Open-Meteo weather, official keyless NOAA/NWS (US), Environment Canada (ECCC), and MeteoAlarm (EU/UK) public alerts.<br/>
+          &bull; Theme, rounded county area, cached weather, and Journey Update snapshots remain strictly in browser <code>localStorage</code> and can be wiped anytime with <em>Clear Saved Location</em>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 8B: COUNTY-LEVEL LOCAL ALERTS & CHRISTMAS EVE JOURNEY UPDATE
+       ========================================================================= -->
+  <div id="localJourneyModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title">County Alerts &amp; Journey Update</h2>
+        <button class="m3-icon-btn" data-close="localJourneyModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="sub-tab-bar" id="localJourneyTabs" role="tablist">
+          <button class="sub-tab-btn active" data-ljtab="alerts" type="button">Local Area &amp; Alerts</button>
+          <button class="sub-tab-btn" data-ljtab="journey" type="button">Journey Update</button>
+        </div>
+
+        <!-- TAB 1: PRIVACY-FIRST COUNTY LOCATION, WEATHER & MULTI-COUNTRY ALERTS -->
+        <div id="ljPaneAlerts" class="list-stack">
+          <div class="county-privacy-note">
+            <strong>Privacy Guarantee:</strong> Your exact location is never saved or shared. Coordinates are rounded locally to a ~7-mile grid and shown at the county/regional level solely to check local weather and public alerts.
+          </div>
+
+          <div class="tonal-card">
+            <div class="section-eyebrow" style="margin-bottom:8px;">Set Your County / Broad Region (No Account)</div>
+            <div class="county-action-row">
+              <button id="useApproxLocBtn" class="m3-primary-btn" type="button" style="flex:1 1 220px;">
+                Use Approximate Location
+              </button>
+              <button id="refreshCountyWxBtn" class="m3-tonal-btn" type="button" style="display:none;">
+                Refresh Weather &amp; Alerts
+              </button>
+            </div>
+
+            <form id="manualRegionForm" class="county-manual-form" style="margin-top:10px;">
+              <input
+                id="manualRegionInput"
+                class="m3-text-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Town, ZIP, county, or region (e.g., 12401, Ulster County, Toronto, London)..."
+                aria-label="Enter town, ZIP code, county, or region"
+              />
+              <button id="manualRegionSubmitBtn" class="m3-tonal-btn" type="submit">Set County Area</button>
+            </form>
+
+            <div id="countyLocationStatus" style="font-size:12.5px;color:var(--md-on-surface-variant);margin-top:10px;">
+              No local area saved yet. Choose approximate location or enter a town/ZIP/region above.
+            </div>
+
+            <div id="countySavedBar" class="county-action-row" style="margin-top:12px;display:none;">
+              <button id="focusCountyMapBtn" class="m3-tonal-btn" type="button" style="flex:1 1 170px;">
+                View County Area on Map
+              </button>
+              <button id="clearSavedLocationBtn" class="m3-tonal-btn danger" type="button" style="flex:1 1 170px;">
+                Clear Saved Location
+              </button>
+            </div>
+          </div>
+
+          <!-- Current Open-Meteo County Weather Reading -->
+          <div id="countyWeatherCard" class="tonal-card primary" style="display:none;"></div>
+
+          <!-- Multi-Country Official Alerts & Plain-English Breakdown -->
+          <div>
+            <div class="section-eyebrow">Official Weather Alerts &amp; Ground Impact</div>
+            <div id="countyAlertsContainer" class="list-stack">
+              <div class="tonal-card" style="font-size:13px;color:var(--md-on-surface-variant);">
+                Set your county/region above to check official keyless government alerts (NOAA/NWS in the US, Environment Canada, MeteoAlarm in Europe/UK, or Open-Meteo weather advisories worldwide).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CHRISTMAS EVE "JOURNEY UPDATE" SNAPSHOT SUMMARY -->
+        <div id="ljPaneJourney" class="list-stack" style="display:none;">
+          <div id="journeyGlobalCard" class="tonal-card primary"></div>
+
+          <details id="journeyCountyDetails" class="tonal-card" open>
+            <summary class="journey-expand-summary">
+              <span id="journeyCountySummaryTitle">How the Journey Went in Your County / Region</span>
+              <span class="pill-tag secondary">Expand / Collapse</span>
+            </summary>
+            <div id="journeyCountyBody" style="margin-top:12px;display:flex;flex-direction:column;gap:10px;"></div>
+          </details>
+
+          <div class="tonal-card" style="font-size:12.5px;color:var(--md-on-surface-variant);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="journeySavedMeta">Saved locally in browser storage so you can check back anytime.</span>
+            <button id="journeyQuickClearBtn" class="m3-tonal-btn danger" type="button" style="min-height:48px;display:none;">
+              Clear Saved Location
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -5843,6 +6193,9 @@
        ========================================================================= */
     const STORAGE_KEY = "northmesh_santa_2026_m3_prefs_v3";
     const WEATHER_CACHE_KEY = "northmesh_santa_2026_wx_v3";
+    const COUNTY_LOC_STORAGE_KEY = "northmesh_county_location_v1";
+    const COUNTY_WX_STORAGE_KEY = "northmesh_county_wx_v1";
+    const JOURNEY_UPDATE_STORAGE_KEY = "northmesh_journey_update_v1";
 
     function loadLocalPrefs() {
       try {
@@ -5876,17 +6229,28 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.prefs)); } catch (_) {}
     }
 
+    function loadJsonLocal(key, fallback = null) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
     const state = {
       prefs: loadLocalPrefs(),
       activeNpTab: "daily",
       activeScreeningTab: "all",
       activeScreeningCat: "All",
+      activeLocalJourneyTab: "alerts",
       isGlobe: true,
       showTerminator: true,
       showRadar: false,
       radarPlaying: true,
       showIss: true,
       showTownPins: true,
+      showCountyOverlay: true,
       followSanta: false,
       testFlightMode: false,
       testFlightPlaying: true,
@@ -5916,7 +6280,11 @@
       radarUsingFallback: false,
       issState: null,
       issOrbitGeoJson: { type: "FeatureCollection", features: [] },
-      visitedGeoJson: { type: "FeatureCollection", features: [] }
+      visitedGeoJson: { type: "FeatureCollection", features: [] },
+      countyLocation: loadJsonLocal(COUNTY_LOC_STORAGE_KEY, null),
+      countyWeatherBundle: loadJsonLocal(COUNTY_WX_STORAGE_KEY, null),
+      journeySnapshot: loadJsonLocal(JOURNEY_UPDATE_STORAGE_KEY, null),
+      countyFetchInFlight: false
     };
 
     try {
@@ -6198,6 +6566,7 @@
       radarFallbackGroup: null,
       northPoleMarker: null,
       santaMarker: null,
+      userCountyCircle: null,
       activePopup: null
     };
 
@@ -6517,7 +6886,36 @@
         });
       }
 
-      // 6. Re-attach animated radar frames if radar is active
+      // 6. Soft Translucent County/Region Privacy Circle Overlay (Never a precise street/town pin)
+      if (!map.getSource("user-county-zone-src")) {
+        map.addSource("user-county-zone-src", { type: "geojson", data: buildCountyPrivacyCircleGeoJson(state.countyLocation) });
+      }
+      if (!map.getLayer("user-county-zone-fill")) {
+        map.addLayer({
+          id: "user-county-zone-fill",
+          type: "fill",
+          source: "user-county-zone-src",
+          paint: {
+            "fill-color": "#8be4b5",
+            "fill-opacity": (state.showCountyOverlay && state.countyLocation) ? 0.20 : 0
+          }
+        }, beforeLabels);
+      }
+      if (!map.getLayer("user-county-zone-outline")) {
+        map.addLayer({
+          id: "user-county-zone-outline",
+          type: "line",
+          source: "user-county-zone-src",
+          paint: {
+            "line-color": "#8be4b5",
+            "line-width": 2,
+            "line-dasharray": [4, 3],
+            "line-opacity": (state.showCountyOverlay && state.countyLocation) ? 0.80 : 0
+          }
+        }, beforeLabels);
+      }
+
+      // 7. Re-attach animated radar frames if radar is active
       if (state.showRadar && state.radarFrames.length) {
         mountRadarLayersOnMap();
       }
@@ -6919,6 +7317,21 @@
         }
       }
 
+      // Soft Translucent County Privacy Circle on Canvas 3D Globe
+      if (state.showCountyOverlay && state.countyLocation) {
+        const cp = project(state.countyLocation.lon, state.countyLocation.lat);
+        if (cp.visible) {
+          const haloR = Math.max(10, Math.min(24, radius * 0.055));
+          ctx.fillStyle = "rgba(139, 228, 181, 0.24)";
+          ctx.strokeStyle = "rgba(139, 228, 181, 0.85)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cp.x, cp.y, haloR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
       // ISS Dot
       if (state.showIss && state.issState) {
         const ip = project(state.issState.lon, state.issState.lat);
@@ -7001,6 +7414,7 @@
         if (state.showRadar && state.radarFrames.length) {
           mountRadarLayersOnMap();
         }
+        syncCountyOverlayOnMap();
       } catch (_) {}
     }
 
@@ -9198,6 +9612,7 @@
         adsbFrame
       };
       renderLiveHeaderAndDock();
+      maybeRefreshJourneySnapshotFromFlight(clamped);
 
       // Smooth damped 60fps camera follow on the active map/globe
       if (state.followSanta && !state.cameraFlying) {
@@ -9470,11 +9885,29 @@
 
     function syncConnectedButtons(activeModalId) {
       document.querySelectorAll(".m3-seg-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.quick === activeModalId);
+        const key = btn.dataset.quick;
+        const isLocalTabMatch = activeModalId === "localJourneyModal" && (
+          (state.activeLocalJourneyTab === "alerts" && key === "localAlertsTab") ||
+          (state.activeLocalJourneyTab === "journey" && key === "journeyUpdateTab")
+        );
+        btn.classList.toggle("active", key === activeModalId || isLocalTabMatch);
       });
     }
 
+    window.openLocalJourneyModal = function(tab = "alerts") {
+      state.activeLocalJourneyTab = tab === "journey" ? "journey" : "alerts";
+      openModal("localJourneyModal");
+    };
+
     window.openModal = function(id) {
+      if (id === "localAlertsTab") {
+        window.openLocalJourneyModal("alerts");
+        return;
+      }
+      if (id === "journeyUpdateTab") {
+        window.openLocalJourneyModal("journey");
+        return;
+      }
       closeDrawer();
       document.getElementById("layersPopover").classList.remove("open");
       document.getElementById("layersBtn").classList.remove("active");
@@ -9485,6 +9918,7 @@
       if (id === "regionModal") populateRegionAndSchedule();
       if (id === "routeModal") populateRouteModal();
       if (id === "howItWorksModal") noelAdsb.renderConsole();
+      if (id === "localJourneyModal") renderLocalJourneyModal();
       const el = document.getElementById(id);
       if (el) {
         const sheet = el.querySelector(".modal-sheet");
@@ -9751,6 +10185,1209 @@
       } catch (_) {}
     });
 
+    document.getElementById("chkCountyOverlay").addEventListener("change", e => {
+      state.showCountyOverlay = e.target.checked;
+      syncCountyOverlayOnMap();
+    });
+
+    /* =========================================================================
+       PRIVACY-FIRST COUNTY LOCATION, MULTI-COUNTRY KEYLESS ALERTS & JOURNEY UPDATE
+       ========================================================================= */
+    const METEOALARM_COUNTRY_SLUGS = {
+      AT: "austria", BE: "belgium", BG: "bulgaria", CH: "switzerland", CY: "cyprus",
+      CZ: "czechia", DE: "germany", DK: "denmark", EE: "estonia", ES: "spain",
+      FI: "finland", FR: "france", GB: "united-kingdom", UK: "united-kingdom",
+      GR: "greece", HR: "croatia", HU: "hungary", IE: "ireland", IS: "iceland",
+      IT: "italy", LT: "lithuania", LU: "luxembourg", LV: "latvia", MT: "malta",
+      NL: "netherlands", NO: "norway", PL: "poland", PT: "portugal", RO: "romania",
+      RS: "serbia", SE: "sweden", SI: "slovenia", SK: "slovakia"
+    };
+
+    function escapeHtmlSafe(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function roundCoord1Dec(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return 0;
+      return Math.round(n * 10) / 10;
+    }
+
+    function formatExactDateTime(dateInput, tzOverride = null) {
+      try {
+        const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+        if (Number.isNaN(d.getTime())) return String(dateInput || "");
+        const opts = {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+          timeZoneName: "short"
+        };
+        if (tzOverride) opts.timeZone = tzOverride;
+        return new Intl.DateTimeFormat(undefined, opts).format(d);
+      } catch (_) {
+        return new Date().toLocaleString();
+      }
+    }
+
+    function windDegreesToCardinal(deg) {
+      const dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+      const idx = Math.round((((Number(deg) || 0) % 360) + 360) % 360 / 45) % 8;
+      return dirs[idx];
+    }
+
+    function buildCountyPrivacyCircleGeoJson(loc) {
+      if (!loc || !Number.isFinite(loc.lat) || !Number.isFinite(loc.lon)) {
+        return { type: "FeatureCollection", features: [] };
+      }
+      const radiusKm = 13.0; // ~8-mile county/regional translucent privacy circle
+      const steps = 48;
+      const latRad = loc.lat * Math.PI / 180;
+      const dLat = radiusKm / 111.32;
+      const dLon = radiusKm / Math.max(18, 111.32 * Math.cos(latRad));
+      const ring = [];
+      for (let i = 0; i <= steps; i++) {
+        const ang = (i / steps) * Math.PI * 2;
+        ring.push([
+          Number((loc.lon + dLon * Math.cos(ang)).toFixed(4)),
+          Number(Math.max(-85, Math.min(85, loc.lat + dLat * Math.sin(ang))).toFixed(4))
+        ]);
+      }
+      return {
+        type: "FeatureCollection",
+        features: [{
+          type: "Feature",
+          properties: { countyLabel: loc.countyLabel || "Saved County Area" },
+          geometry: { type: "Polygon", coordinates: [ring] }
+        }]
+      };
+    }
+
+    function syncCountyOverlayOnMap() {
+      const loc = state.countyLocation;
+      const visible = Boolean(state.showCountyOverlay && loc);
+      try {
+        if (mapEngine.kind === "maplibre" && map) {
+          const src = map.getSource("user-county-zone-src");
+          if (src) src.setData(buildCountyPrivacyCircleGeoJson(loc));
+          if (map.getLayer("user-county-zone-fill")) {
+            map.setPaintProperty("user-county-zone-fill", "fill-opacity", visible ? 0.20 : 0);
+          }
+          if (map.getLayer("user-county-zone-outline")) {
+            map.setPaintProperty("user-county-zone-outline", "line-opacity", visible ? 0.80 : 0);
+          }
+        } else if (mapEngine.kind === "leaflet" && lfState.map && typeof window.L !== "undefined") {
+          if (lfState.userCountyCircle) {
+            lfState.map.removeLayer(lfState.userCountyCircle);
+            lfState.userCountyCircle = null;
+          }
+          if (visible) {
+            lfState.userCountyCircle = window.L.circle([loc.lat, loc.lon], {
+              radius: 13000,
+              color: "#8be4b5",
+              weight: 2,
+              dashArray: "6 5",
+              opacity: 0.82,
+              fillColor: "#8be4b5",
+              fillOpacity: 0.20
+            })
+              .bindTooltip(`${loc.countyLabel} (~7-mi county privacy zone)`, { sticky: true })
+              .addTo(lfState.map);
+          }
+        } else if (mapEngine.kind === "canvas") {
+          renderCanvas3DGlobe();
+        }
+      } catch (_) {}
+    }
+
+    function focusCountyAreaOnMap() {
+      const loc = state.countyLocation;
+      if (!loc) return;
+      closeModal("localJourneyModal");
+      state.followSanta = false;
+      updateFollowUI();
+      try {
+        if (mapEngine.kind === "maplibre" && map) {
+          map.flyTo({
+            center: [loc.lon, loc.lat],
+            zoom: 8, // Broad county/regional level — never street zoom
+            padding: SAFE_VIEW_PADDING,
+            duration: 900,
+            essential: true
+          });
+        } else if (mapEngine.kind === "leaflet" && lfState.map) {
+          lfState.map.flyTo([loc.lat, loc.lon], 8, { duration: 0.9 });
+        } else if (mapEngine.kind === "canvas") {
+          cvState.rotLon = loc.lon;
+          cvState.rotLat = Math.max(-80, Math.min(80, loc.lat));
+          cvState.zoom = Math.max(1.35, cvState.zoom);
+          renderCanvas3DGlobe();
+        }
+      } catch (_) {}
+      syncCountyOverlayOnMap();
+    }
+
+    function buildCountyOnlyLabel(address, fallbackAdmin = "", fallbackCountry = "") {
+      const a = address || {};
+      // Strictly select broad county/district/province/region — NEVER street, postcode, or exact town
+      const countyRaw = a.county || a.state_district || a.district || a.region || a.province || a.municipality || "";
+      const stateRaw = a.state || a.region || a.province || fallbackAdmin || "";
+      const countryRaw = a.country || fallbackCountry || "";
+
+      const primaryPart = countyRaw
+        ? countyRaw
+        : (stateRaw ? `${stateRaw} Region` : (countryRaw ? `${countryRaw} Region` : "Broad Regional Area"));
+
+      const parts = [primaryPart];
+      if (stateRaw && !primaryPart.toLowerCase().includes(stateRaw.toLowerCase())) {
+        parts.push(stateRaw);
+      }
+      if (countryRaw && !parts.some(p => p.toLowerCase().includes(countryRaw.toLowerCase()))) {
+        parts.push(countryRaw);
+      }
+      return {
+        countyShort: primaryPart,
+        countyLabel: parts.slice(0, 3).join(", "),
+        adminRegion: stateRaw,
+        countryName: countryRaw || "Region"
+      };
+    }
+
+    async function resolveCountyFromRoundedCoords(rawLat, rawLon, sourceTag = "manual") {
+      // Immediately round locally on the client to 1 decimal place (~7-mile / 11 km grid)
+      const lat = roundCoord1Dec(rawLat);
+      const lon = roundCoord1Dec(rawLon);
+
+      let countryCode = "";
+      let labelInfo = {
+        countyShort: `Grid ${lat.toFixed(1)}°, ${lon.toFixed(1)}°`,
+        countyLabel: `Regional Grid (${lat.toFixed(1)}°, ${lon.toFixed(1)}°)`,
+        adminRegion: "",
+        countryName: "Global"
+      };
+
+      // 1. Keyless Nominatim county-level reverse lookup (zoom=8 requests county/admin level only)
+      try {
+        const nomUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat.toFixed(1)}&lon=${lon.toFixed(1)}&zoom=8&addressdetails=1`;
+        const res = await fetch(nomUrl, { headers: { "Accept": "application/json" } });
+        if (res.ok) {
+          const data = await res.json();
+          const addr = data.address || {};
+          countryCode = String(addr.country_code || "").toUpperCase();
+          labelInfo = buildCountyOnlyLabel(addr, "", addr.country || "");
+        }
+      } catch (_) {}
+
+      // 2. Keyless BigDataCloud reverse-geocode fallback if Nominatim didn't return a county/country
+      if (!countryCode) {
+        try {
+          const bdcUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat.toFixed(1)}&longitude=${lon.toFixed(1)}&localityLanguage=en`;
+          const res = await fetch(bdcUrl);
+          if (res.ok) {
+            const b = await res.json();
+            countryCode = String(b.countryCode || "").toUpperCase();
+            const adminList = (b.localityInfo && Array.isArray(b.localityInfo.administrative)) ? b.localityInfo.administrative : [];
+            const countyAdmin = adminList.find(x => x.adminLevel === 6 || /county|parish|borough|district|shire/i.test(x.name || ""));
+            labelInfo = buildCountyOnlyLabel(
+              {
+                county: countyAdmin ? countyAdmin.name : "",
+                state: b.principalSubdivision || "",
+                country: b.countryName || ""
+              },
+              b.principalSubdivision || "",
+              b.countryName || ""
+            );
+          }
+        } catch (_) {}
+      }
+
+      // 3. For US rounded points, verify official NOAA/NWS county zone name when needed
+      if (countryCode === "US" && !/county|parish|borough|district/i.test(labelInfo.countyShort)) {
+        try {
+          const ptsRes = await fetch(`https://api.weather.gov/points/${lat.toFixed(1)},${lon.toFixed(1)}`, {
+            headers: { "Accept": "application/geo+json" }
+          });
+          if (ptsRes.ok) {
+            const ptsJson = await ptsRes.json();
+            const countyUrl = ptsJson && ptsJson.properties ? ptsJson.properties.county : "";
+            const stateAbbr = ptsJson && ptsJson.properties && ptsJson.properties.relativeLocation && ptsJson.properties.relativeLocation.properties
+              ? ptsJson.properties.relativeLocation.properties.state
+              : "";
+            if (countyUrl) {
+              const cRes = await fetch(countyUrl, { headers: { "Accept": "application/geo+json" } });
+              if (cRes.ok) {
+                const cJson = await cRes.json();
+                const cName = cJson && cJson.properties ? cJson.properties.name : "";
+                if (cName) {
+                  const formattedCounty = /county|parish|borough|city/i.test(cName) ? cName : `${cName} County`;
+                  labelInfo.countyShort = formattedCounty;
+                  labelInfo.countyLabel = stateAbbr ? `${formattedCounty}, ${stateAbbr}, United States` : `${formattedCounty}, United States`;
+                }
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
+      return {
+        lat,
+        lon,
+        countyShort: labelInfo.countyShort,
+        countyLabel: labelInfo.countyLabel,
+        adminRegion: labelInfo.adminRegion,
+        countryName: labelInfo.countryName,
+        countryCode: countryCode || "INTL",
+        source: sourceTag,
+        updatedAt: Date.now()
+      };
+    }
+
+    function saveCountyLocationRecord(record) {
+      state.countyLocation = record;
+      try { localStorage.setItem(COUNTY_LOC_STORAGE_KEY, JSON.stringify(record)); } catch (_) {}
+      syncCountyOverlayOnMap();
+      updateDrawerCountyBadges();
+    }
+
+    function updateDrawerCountyBadges() {
+      const countySub = document.getElementById("drawerCountyShort");
+      const journeySub = document.getElementById("drawerJourneyShort");
+      if (countySub) {
+        if (state.countyLocation) {
+          const s = state.countyLocation.countyShort || state.countyLocation.countyLabel;
+          countySub.textContent = s.length > 15 ? s.slice(0, 14) + "…" : s;
+        } else {
+          countySub.textContent = "Set Area";
+        }
+      }
+      if (journeySub) {
+        if (state.journeySnapshot && state.journeySnapshot.countyRecap) {
+          journeySub.textContent = state.journeySnapshot.countyRecap.verdictShort || "Saved";
+        } else {
+          journeySub.textContent = "Snapshot";
+        }
+      }
+    }
+
+    async function requestApproxBrowserLocation() {
+      const statusEl = document.getElementById("countyLocationStatus");
+      const btn = document.getElementById("useApproxLocBtn");
+      if (!navigator.geolocation) {
+        if (statusEl) statusEl.textContent = "Approximate browser geolocation is unavailable here. Use the town/ZIP/region box below instead.";
+        return;
+      }
+      if (btn) btn.disabled = true;
+      if (statusEl) statusEl.textContent = "Requesting coarse approximate location (enableHighAccuracy: false) and rounding to ~7-mile grid...";
+
+      navigator.geolocation.getCurrentPosition(
+        async pos => {
+          // Immediately round on-client to 1 decimal place (~7-mile / 11 km grid)
+          const roundedLat = roundCoord1Dec(pos.coords.latitude);
+          const roundedLon = roundCoord1Dec(pos.coords.longitude);
+          try {
+            const record = await resolveCountyFromRoundedCoords(roundedLat, roundedLon, "approx-browser");
+            saveCountyLocationRecord(record);
+            if (statusEl) {
+              statusEl.textContent = `Saved county area: ${record.countyLabel} (rounded locally to ${record.lat.toFixed(1)}°, ${record.lon.toFixed(1)}° ~7-mile grid).`;
+            }
+            await fetchCountyWeatherAndAlerts(true);
+            computeAndPersistJourneySnapshot();
+            renderLocalJourneyModal();
+          } catch (err) {
+            console.warn("[NorthMesh County] Reverse lookup fallback:", err);
+            if (statusEl) statusEl.textContent = "Could not resolve county name right now. Please try manual region entry below.";
+          } finally {
+            if (btn) btn.disabled = false;
+          }
+        },
+        err => {
+          console.warn("[NorthMesh County] Approximate location declined or unavailable:", err);
+          if (statusEl) {
+            statusEl.textContent = "Location permission was not granted or unavailable. You can enter any town, ZIP, county, or region below with zero permissions.";
+          }
+          if (btn) btn.disabled = false;
+        },
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
+      );
+    }
+
+    async function handleManualRegionSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("manualRegionInput");
+      const statusEl = document.getElementById("countyLocationStatus");
+      const submitBtn = document.getElementById("manualRegionSubmitBtn");
+      const query = (input ? input.value : "").trim();
+      if (!query) {
+        if (statusEl) statusEl.textContent = "Enter a town, ZIP/postal code, county, or region name first.";
+        return;
+      }
+      if (submitBtn) submitBtn.disabled = true;
+      if (statusEl) statusEl.textContent = `Converting "${query}" locally to a rounded ~7-mile county grid...`;
+
+      try {
+        let matchedLat = null;
+        let matchedLon = null;
+
+        // 1. Keyless Nominatim search (handles US/global ZIP codes, counties, towns, provinces)
+        try {
+          const nomSearch = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(query)}&addressdetails=1&limit=3`;
+          const res = await fetch(nomSearch, { headers: { "Accept": "application/json" } });
+          if (res.ok) {
+            const arr = await res.json();
+            if (Array.isArray(arr) && arr.length > 0) {
+              matchedLat = Number(arr[0].lat);
+              matchedLon = Number(arr[0].lon);
+            }
+          }
+        } catch (_) {}
+
+        // 2. Keyless Open-Meteo Geocoding fallback
+        if (!Number.isFinite(matchedLat) || !Number.isFinite(matchedLon)) {
+          try {
+            const omGeo = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=3&language=en&format=json`;
+            const res = await fetch(omGeo);
+            if (res.ok) {
+              const json = await res.json();
+              if (json && Array.isArray(json.results) && json.results.length > 0) {
+                matchedLat = Number(json.results[0].latitude);
+                matchedLon = Number(json.results[0].longitude);
+              }
+            }
+          } catch (_) {}
+        }
+
+        if (!Number.isFinite(matchedLat) || !Number.isFinite(matchedLon)) {
+          if (statusEl) statusEl.textContent = `Could not find "${query}". Try adding a state, province, or country (e.g., "Ulster County NY" or "12401 US").`;
+          return;
+        }
+
+        // Immediately round to 1 decimal place and resolve strictly at county/region level
+        const record = await resolveCountyFromRoundedCoords(matchedLat, matchedLon, "manual");
+        saveCountyLocationRecord(record);
+        if (input) input.value = "";
+        if (statusEl) {
+          statusEl.textContent = `Saved county area: ${record.countyLabel} (rounded locally to ${record.lat.toFixed(1)}°, ${record.lon.toFixed(1)}° ~7-mile grid).`;
+        }
+        await fetchCountyWeatherAndAlerts(true);
+        computeAndPersistJourneySnapshot();
+        renderLocalJourneyModal();
+      } catch (err) {
+        console.warn("[NorthMesh County] Manual lookup failed:", err);
+        if (statusEl) statusEl.textContent = "Unable to look up that region right now (check network connection).";
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    function buildPlainEnglishAlertDetails(eventTitle, severityRaw, descriptionText, instructionText, agency, loc, wx, exactDateTimeStr) {
+      const ev = String(eventTitle || "Weather Advisory");
+      const evLow = ev.toLowerCase();
+      const sev = String(severityRaw || "Moderate");
+
+      let groundImpact = "changing local weather conditions, gusty winds, or slick patches on outdoor surfaces";
+      let sleighNote = "Santa is monitoring local radar telemetry and adjusting altitude trim smoothly over the corridor";
+
+      if (/blizzard|heavy snow|winter storm|lake effect|snow squall/i.test(evLow)) {
+        groundImpact = "heavy snowfall, blowing snow, snow-covered roadways, and sharply reduced visibility";
+        sleighNote = "Rudolph's 650nm red optical nose is on high beam while heated sleigh runners slice cleanly through blowing snow";
+      } else if (/ice|freezing rain|freezing drizzle|sleet|wintry mix|winter weather/i.test(evLow)) {
+        groundImpact = "icy glazing on roads, slippery sidewalks, and hazardous evening travel traction";
+        sleighNote = "anti-slip candy-cane roof skids are locked in and Dasher's harness trim is keeping rooftop touchdowns extra gentle";
+      } else if (/wind|gale|storm|hurricane|cyclone|tornado/i.test(evLow)) {
+        groundImpact = "strong wind gusts, potential downed tree limbs, and blowing debris on exposed roads";
+        sleighNote = "strong upper-level tailwinds are boosting sleigh groundspeed while the reindeer V-formation holds rock-steady crosswind balance";
+      } else if (/fog|visibility|smoke|haze/i.test(evLow)) {
+        groundImpact = "dense low visibility along highways, bridges, and neighborhood streets";
+        sleighNote = "Rudolph's nose is dialed to maximum high beam with NOEL-01 radar guiding pinpoint chimney approaches";
+      } else if (/cold|freeze|frost|wind chill/i.test(evLow)) {
+        groundImpact = "bitterly cold temperatures, dangerous wind chills, and rapid frostbite risk outdoors";
+        sleighNote = "crisp sub-freezing Arctic air is giving the sleigh peak aerodynamic lift and frosty chimney updrafts";
+      } else if (/flood|heavy rain|rain|thunderstorm|lightning/i.test(evLow)) {
+        groundImpact = "heavy downpours, localized road ponding, wet pavement, and possible gusty storm cells";
+        sleighNote = "the sleigh climbs cleanly above storm anvils and deploys waterproof tarp seals over the toy sack";
+      } else if (/heat|excessive/i.test(evLow)) {
+        groundImpact = "high summer-hemisphere temperatures and warm rooftop surfaces";
+        sleighNote = "lightweight summer sleigh trim is active and elves packed chilled milk thermoses";
+      }
+
+      const cleanInstruction = (instructionText || "").replace(/\s+/g, " ").trim();
+      const shortGuidance = cleanInstruction
+        ? (cleanInstruction.length > 220 ? cleanInstruction.slice(0, 217) + "…" : cleanInstruction)
+        : "";
+
+      const countyDisplay = loc ? loc.countyLabel : "your region";
+      const datedSleighSentence =
+        `As of ${exactDateTimeStr}, ${agency} has issued a ${ev} for ${countyDisplay}. Expect ${groundImpact}. On the flight path: ${sleighNote}.`;
+
+      return {
+        groundImpact,
+        shortGuidance,
+        sleighNote,
+        datedSleighSentence,
+        severity: sev
+      };
+    }
+
+    function deriveOpenMeteoThresholdAlerts(wx, loc, sourceLabel) {
+      if (!wx) return [];
+      const alerts = [];
+      const code = Number(wx.weatherCode || 0);
+      const tempF = Number(wx.tempF);
+      const feelsF = Number(wx.apparentTempF);
+      const windMph = Number(wx.windMph || 0);
+      const gustMph = Number(wx.windGustsMph || windMph);
+      const snowIn = Number(wx.snowfallIn || 0);
+      const precipIn = Number(wx.precipIn || 0);
+      const windowLabel = `Active reading at ${wx.exactDateTime}`;
+
+      if (code === 75 || code === 86 || (snowIn >= 0.2 && windMph >= 22)) {
+        alerts.push({
+          event: "Blizzard / Heavy Snow Advisory",
+          severity: "Severe",
+          agency: sourceLabel,
+          sourceTag: "Open-Meteo Threshold Advisory",
+          timeWindow: windowLabel,
+          description: `Heavy snowfall (${snowIn.toFixed(2)} in/hr) with winds ${windMph} mph (gusts ${gustMph} mph).`,
+          instruction: "Allow extra stopping distance on snowy roads and watch for blowing drifts."
+        });
+      } else if ([56, 57, 66, 67].includes(code)) {
+        alerts.push({
+          event: "Freezing Rain & Ice Advisory",
+          severity: "Severe",
+          agency: sourceLabel,
+          sourceTag: "Open-Meteo Threshold Advisory",
+          timeWindow: windowLabel,
+          description: `Freezing precipitation detected at ${tempF}°F with slick surface ice potential.`,
+          instruction: "Watch for black ice on bridges, driveways, and untreated walkways."
+        });
+      } else if (code >= 95) {
+        alerts.push({
+          event: "Severe Thunderstorm Advisory",
+          severity: "Severe",
+          agency: sourceLabel,
+          sourceTag: "Open-Meteo Threshold Advisory",
+          timeWindow: windowLabel,
+          description: `Active thunderstorm cells detected (WMO ${code}) with gusts up to ${gustMph} mph.`,
+          instruction: "Stay indoors away from exposed areas until storm cells pass."
+        });
+      }
+
+      if (windMph >= 25 || gustMph >= 38) {
+        alerts.push({
+          event: "High Wind Advisory",
+          severity: gustMph >= 50 ? "Severe" : "Moderate",
+          agency: sourceLabel,
+          sourceTag: "Open-Meteo Threshold Advisory",
+          timeWindow: windowLabel,
+          description: `Sustained winds ${windMph} mph with gusts reaching ${gustMph} mph from the ${wx.windDirCardinal}.`,
+          instruction: "Secure loose outdoor holiday decorations and use caution in high-profile vehicles."
+        });
+      }
+
+      if (code === 45 || code === 48) {
+        alerts.push({
+          event: "Dense Fog Visibility Advisory",
+          severity: "Moderate",
+          agency: sourceLabel,
+          sourceTag: "Open-Meteo Threshold Advisory",
+          timeWindow: windowLabel,
+          description: `Dense fog or rime fog conditions detected (WMO ${code}).`,
+          instruction: "Use low-beam headlights and leave extra space while driving."
+        });
+      }
+
+      if (tempF <= 5 || feelsF <= -5) {
+        alerts.push({
+          event: "Extreme Cold / Wind Chill Advisory",
+          severity: feelsF <= -20 ? "Severe" : "Moderate",
+          agency: sourceLabel,
+          sourceTag: "Open-Meteo Threshold Advisory",
+          timeWindow: windowLabel,
+          description: `Air temperature ${tempF}°F (feels like ${feelsF}°F) with ${windMph} mph wind.`,
+          instruction: "Bundle up in warm insulated layers and limit prolonged outdoor exposure."
+        });
+      }
+
+      if (!alerts.length && ([71, 73, 85].includes(code) || snowIn >= 0.04)) {
+        alerts.push({
+          event: "Winter Snowfall Advisory",
+          severity: "Moderate",
+          agency: sourceLabel,
+          sourceTag: "Open-Meteo Threshold Advisory",
+          timeWindow: windowLabel,
+          description: `Active snowfall detected (${snowIn.toFixed(2)} in/hr) at ${tempF}°F.`,
+          instruction: "Expect snow-dusted streets and slower evening travel."
+        });
+      }
+
+      if (!alerts.length && (code === 65 || code === 82 || precipIn >= 0.35)) {
+        alerts.push({
+          event: "Heavy Rain Advisory",
+          severity: "Moderate",
+          agency: sourceLabel,
+          sourceTag: "Open-Meteo Threshold Advisory",
+          timeWindow: windowLabel,
+          description: `Heavy rain rate (${precipIn.toFixed(2)} in/hr) recorded across the region.`,
+          instruction: "Watch for pooled water on roads and reduced visibility in downpours."
+        });
+      }
+
+      return alerts;
+    }
+
+    async function fetchOfficialCountryAlerts(loc, wx) {
+      const cc = String(loc.countryCode || "").toUpperCase();
+      const latStr = loc.lat.toFixed(1);
+      const lonStr = loc.lon.toFixed(1);
+
+      // 1. UNITED STATES — Official Keyless National Weather Service (NWS / NOAA)
+      if (cc === "US") {
+        try {
+          const url = `https://api.weather.gov/alerts/active?point=${latStr},${lonStr}`;
+          const res = await fetch(url, { headers: { "Accept": "application/geo+json" } });
+          if (!res.ok) throw new Error("NWS HTTP " + res.status);
+          const json = await res.json();
+          const features = Array.isArray(json.features) ? json.features : [];
+          const parsed = features.slice(0, 6).map(f => {
+            const p = f.properties || {};
+            const startStr = p.onset || p.effective ? formatExactDateTime(p.onset || p.effective, state.prefs.timeZone) : "Active now";
+            const endStr = p.expires || p.ends ? formatExactDateTime(p.expires || p.ends, state.prefs.timeZone) : "Until further notice";
+            return {
+              event: p.event || "Weather Alert",
+              severity: p.severity || "Moderate",
+              agency: p.senderName || "National Weather Service (NOAA)",
+              sourceTag: "Official NWS / NOAA Feed",
+              timeWindow: `${startStr} – ${endStr}`,
+              description: p.headline || p.description || "",
+              instruction: p.instruction || ""
+            };
+          });
+          return {
+            agencyChecked: "National Weather Service (NOAA / api.weather.gov)",
+            usedFallback: false,
+            alerts: parsed
+          };
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] NWS query failed; using Open-Meteo threshold fallback:", err);
+          return {
+            agencyChecked: "Open-Meteo Threshold Advisory (NWS temporarily unreachable)",
+            usedFallback: true,
+            alerts: deriveOpenMeteoThresholdAlerts(wx, loc, "Open-Meteo Advisory Engine")
+          };
+        }
+      }
+
+      // 2. CANADA — Official Keyless Environment & Climate Change Canada (ECCC GeoMet API)
+      if (cc === "CA") {
+        try {
+          const d = 0.35;
+          const bbox = `${(loc.lon - d).toFixed(2)},${(loc.lat - d).toFixed(2)},${(loc.lon + d).toFixed(2)},${(loc.lat + d).toFixed(2)}`;
+          const url = `https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=${bbox}&limit=8`;
+          const res = await fetch(url, { headers: { "Accept": "application/json" } });
+          if (!res.ok) throw new Error("ECCC HTTP " + res.status);
+          const json = await res.json();
+          const features = Array.isArray(json.features) ? json.features : [];
+          const parsed = features.slice(0, 5).map(f => {
+            const p = f.properties || {};
+            const title = p.alert_name_en || p.event_en || p.headline_en || p.alert_type || "ECCC Weather Alert";
+            const startStr = p.effective_datetime ? formatExactDateTime(p.effective_datetime, state.prefs.timeZone) : "Active now";
+            const endStr = p.expiry_datetime ? formatExactDateTime(p.expiry_datetime, state.prefs.timeZone) : "Until updated";
+            return {
+              event: title,
+              severity: /warning|emergency/i.test(title) ? "Severe" : "Moderate",
+              agency: "Environment and Climate Change Canada (ECCC)",
+              sourceTag: "Official ECCC Public Feed",
+              timeWindow: `${startStr} – ${endStr}`,
+              description: p.alert_text_en || p.description_en || "",
+              instruction: ""
+            };
+          });
+          return {
+            agencyChecked: "Environment and Climate Change Canada (ECCC GeoMet)",
+            usedFallback: false,
+            alerts: parsed
+          };
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] ECCC feed unavailable from browser; falling back to Open-Meteo thresholds:", err);
+          return {
+            agencyChecked: "Open-Meteo Threshold Advisory (ECCC public feed unavailable in browser)",
+            usedFallback: true,
+            alerts: deriveOpenMeteoThresholdAlerts(wx, loc, "Open-Meteo Advisory (Canada)")
+          };
+        }
+      }
+
+      // 3. EUROPEAN UNION & UNITED KINGDOM — Official Keyless MeteoAlarm CAP Public Feeds
+      if (METEOALARM_COUNTRY_SLUGS[cc]) {
+        const slug = METEOALARM_COUNTRY_SLUGS[cc];
+        try {
+          const url = `https://feeds.meteoalarm.org/api/v1/warnings/feeds-${slug}`;
+          const res = await fetch(url, { headers: { "Accept": "application/json" } });
+          if (!res.ok) throw new Error("MeteoAlarm HTTP " + res.status);
+          const json = await res.json();
+          const warnings = Array.isArray(json.warnings) ? json.warnings : [];
+          const regionNeedle = (loc.adminRegion || loc.countyShort || "").toLowerCase();
+          const matched = [];
+          for (const w of warnings) {
+            const infoArr = w && w.alert && Array.isArray(w.alert.info) ? w.alert.info : [];
+            const info = infoArr.find(i => /^en/i.test(i.language || "")) || infoArr[0];
+            if (!info) continue;
+            const areaNames = Array.isArray(info.area) ? info.area.map(a => String(a.areaDesc || "")).join(", ") : "";
+            if (regionNeedle && areaNames && !areaNames.toLowerCase().includes(regionNeedle.split(" ")[0])) {
+              continue;
+            }
+            const startStr = info.onset || info.effective ? formatExactDateTime(info.onset || info.effective, state.prefs.timeZone) : "Active now";
+            const endStr = info.expires ? formatExactDateTime(info.expires, state.prefs.timeZone) : "Until updated";
+            matched.push({
+              event: info.event || "MeteoAlarm Weather Warning",
+              severity: info.severity || "Moderate",
+              agency: info.senderName || `MeteoAlarm (${loc.countryName})`,
+              sourceTag: "Official MeteoAlarm CAP Feed",
+              timeWindow: `${startStr} – ${endStr}`,
+              description: info.headline || info.description || "",
+              instruction: info.instruction || ""
+            });
+            if (matched.length >= 4) break;
+          }
+          return {
+            agencyChecked: `MeteoAlarm / EUMETNET Public CAP Feed (${loc.countryName})`,
+            usedFallback: false,
+            alerts: matched
+          };
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] MeteoAlarm CAP feed blocked/unavailable; falling back to Open-Meteo thresholds:", err);
+          return {
+            agencyChecked: `Open-Meteo Threshold Advisory (MeteoAlarm CAP feed unavailable in browser for ${loc.countryName})`,
+            usedFallback: true,
+            alerts: deriveOpenMeteoThresholdAlerts(wx, loc, `Open-Meteo Advisory (${loc.countryName})`)
+          };
+        }
+      }
+
+      // 4. OTHER COUNTRIES — Graceful Keyless Open-Meteo Threshold Advisory Derivation
+      return {
+        agencyChecked: `Open-Meteo Threshold Advisory (${loc.countryName || "International"} — direct government CORS feed unavailable)`,
+        usedFallback: true,
+        alerts: deriveOpenMeteoThresholdAlerts(wx, loc, `Open-Meteo Advisory (${loc.countryName || "Regional"})`)
+      };
+    }
+
+    async function fetchCountyWeatherAndAlerts(forceRefresh = false) {
+      const loc = state.countyLocation;
+      if (!loc || state.countyFetchInFlight) return;
+
+      const cached = state.countyWeatherBundle;
+      const CACHE_TTL = 7 * 60 * 1000;
+      if (!forceRefresh && cached && cached.lat === loc.lat && cached.lon === loc.lon && (Date.now() - cached.fetchedAt) < CACHE_TTL) {
+        return;
+      }
+
+      state.countyFetchInFlight = true;
+      const statusEl = document.getElementById("countyLocationStatus");
+      if (statusEl) statusEl.textContent = `Fetching live Open-Meteo weather & official alerts for ${loc.countyLabel}...`;
+
+      try {
+        // Strictly send ONLY the 1-decimal rounded coordinates (~7-mile grid)
+        const latStr = loc.lat.toFixed(1);
+        const lonStr = loc.lon.toFixed(1);
+        const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latStr}&longitude=${lonStr}&current=temperature_2m,apparent_temperature,precipitation,rain,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto`;
+        const wxRes = await fetch(wxUrl);
+        if (!wxRes.ok) throw new Error("Open-Meteo HTTP " + wxRes.status);
+        const wxJson = await wxRes.json();
+        const cur = wxJson.current || {};
+        const obsDate = cur.time ? new Date(cur.time) : new Date();
+        const exactDateTime = formatExactDateTime(obsDate, wxJson.timezone || state.prefs.timeZone);
+        const wmo = getWmoInfo(cur.weather_code ?? 0);
+
+        const wx = {
+          tempF: Math.round(cur.temperature_2m ?? 32),
+          tempC: Math.round(((cur.temperature_2m ?? 32) - 32) * 5 / 9),
+          apparentTempF: Math.round(cur.apparent_temperature ?? cur.temperature_2m ?? 32),
+          windMph: Math.round(cur.wind_speed_10m ?? 6),
+          windKmh: Math.round((cur.wind_speed_10m ?? 6) * 1.60934),
+          windGustsMph: Math.round(cur.wind_gusts_10m ?? cur.wind_speed_10m ?? 8),
+          windDirDeg: Math.round(cur.wind_direction_10m ?? 270),
+          windDirCardinal: windDegreesToCardinal(cur.wind_direction_10m ?? 270),
+          precipIn: Number(cur.precipitation ?? 0),
+          snowfallIn: Number(cur.snowfall ?? 0),
+          weatherCode: Number(cur.weather_code ?? 0),
+          conditionLabel: wmo.label || wmo.short || "Clear",
+          observationTimeRaw: cur.time || new Date().toISOString(),
+          exactDateTime,
+          timeZone: wxJson.timezone || state.prefs.timeZone
+        };
+
+        const alertResult = await fetchOfficialCountryAlerts(loc, wx);
+        const enrichedAlerts = alertResult.alerts.map(a => ({
+          ...a,
+          plain: buildPlainEnglishAlertDetails(
+            a.event, a.severity, a.description, a.instruction, a.agency, loc, wx, exactDateTime
+          )
+        }));
+
+        const bundle = {
+          lat: loc.lat,
+          lon: loc.lon,
+          fetchedAt: Date.now(),
+          weather: wx,
+          agencyChecked: alertResult.agencyChecked,
+          usedFallback: alertResult.usedFallback,
+          alerts: enrichedAlerts
+        };
+
+        state.countyWeatherBundle = bundle;
+        try { localStorage.setItem(COUNTY_WX_STORAGE_KEY, JSON.stringify(bundle)); } catch (_) {}
+        computeAndPersistJourneySnapshot();
+      } catch (err) {
+        console.warn("[NorthMesh County] Weather/alerts fetch error:", err);
+        if (statusEl) statusEl.textContent = `Saved ${loc.countyLabel}, but live weather/alerts could not be reached right now.`;
+      } finally {
+        state.countyFetchInFlight = false;
+        renderLocalJourneyModal();
+      }
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+
+    function computeWindAdjustedSleighMetrics(wx, alerts, trackHeadingDeg = 270) {
+      const baseCruiseMph = 1840;
+      const windSpeed = wx ? Number(wx.windMph || 0) : 8;
+      const windGust = wx ? Number(wx.windGustsMph || windSpeed) : 10;
+      const windFromDeg = wx ? Number(wx.windDirDeg || 270) : 270;
+      // Wind travels toward (windFromDeg + 180); dot product with sleigh heading gives tailwind (+) or headwind (-)
+      const windToDeg = (windFromDeg + 180) % 360;
+      const angleDiffRad = (windToDeg - trackHeadingDeg) * Math.PI / 180;
+      const componentMph = Math.round(windSpeed * Math.cos(angleDiffRad));
+      // Scale jet-stream corridor wind impact cleanly for sleigh groundspeed
+      const jetScaledDeltaMph = Math.max(-115, Math.min(135, Math.round(componentMph * 3.2)));
+      const groundspeedMph = Math.max(1520, baseCruiseMph + jetScaledDeltaMph);
+      const groundspeedKt = Math.round(groundspeedMph * 0.868976);
+
+      const code = wx ? Number(wx.weatherCode || 0) : 0;
+      const hasSevereAlert = Array.isArray(alerts) && alerts.some(a => /severe|extreme|moderate/i.test(a.severity || ""));
+      const hasWinterWx = [45, 48, 56, 57, 66, 67, 71, 73, 75, 85, 86, 95, 96, 99].includes(code);
+
+      let verdictKey = "smooth";
+      let verdictLabel = "Smooth Sailing";
+      let verdictShort = "Smooth";
+      let verdictDetail = "Calm skies and gentle breezes allowed crisp, effortless chimney landings across the county.";
+
+      if (hasSevereAlert || hasWinterWx || componentMph <= -16 || windGust >= 36) {
+        verdictKey = "winter";
+        verdictLabel = "Slowed by Winter Weather";
+        verdictShort = "Winter Trim";
+        verdictDetail = hasSevereAlert
+          ? "Active weather alerts and wintry air triggered Rudolph's high-beam beacon and careful low-altitude sleigh trim."
+          : "Winter precipitation or headwinds nudged groundspeed down slightly while heated runners kept deliveries right on track.";
+      } else if (componentMph >= 6) {
+        verdictKey = "tailwind";
+        verdictLabel = "Boosted by Tailwinds";
+        verdictShort = "Tailwind Boost";
+        verdictDetail = `Favorable ${wx ? wx.windDirCardinal : "westward"} tailwinds gave the sleigh a +${Math.abs(jetScaledDeltaMph)} mph groundspeed boost through the region!`;
+      }
+
+      return {
+        baseCruiseMph,
+        componentMph,
+        jetScaledDeltaMph,
+        groundspeedMph,
+        groundspeedKt,
+        verdictKey,
+        verdictLabel,
+        verdictShort,
+        verdictDetail
+      };
+    }
+
+    function computeAndPersistJourneySnapshot(progressOverride = null) {
+      const activeProgress = progressOverride !== null
+        ? Math.max(0, Math.min(1, progressOverride))
+        : (state.testFlightMode ? state.testProgress : getLiveMissionProgress(Date.now()));
+
+      let stopIdx = 0;
+      for (let i = 0; i < ROUTE_STOPS.length - 1; i++) {
+        if (activeProgress >= ROUTE_STOPS[i].progress && activeProgress <= ROUTE_STOPS[i + 1].progress) {
+          stopIdx = i;
+          break;
+        }
+      }
+      if (activeProgress >= 1) stopIdx = ROUTE_STOPS.length - 1;
+
+      const visitedRegions = [];
+      const seenRegions = new Set();
+      if (activeProgress > 0.005) {
+        for (let i = 1; i <= stopIdx; i++) {
+          const st = ROUTE_STOPS[i];
+          if (st && st.country && !seenRegions.has(st.country)) {
+            seenRegions.add(st.country);
+            visitedRegions.push(st.country);
+          }
+        }
+      }
+
+      const currentStop = ROUTE_STOPS[stopIdx] || ROUTE_STOPS[0];
+      const nextStop = ROUTE_STOPS[Math.min(stopIdx + 1, ROUTE_STOPS.length - 1)] || currentStop;
+      const giftsDelivered = state.flightState && Number.isFinite(state.flightState.gifts)
+        ? state.flightState.gifts
+        : Math.round(currentStop.gifts * Math.min(1, activeProgress > 0 ? 1 : 0));
+
+      let countyRecap = null;
+      const loc = state.countyLocation;
+      if (loc) {
+        // Find nearest route corridor stop to the user's rounded county coordinates
+        let bestIdx = 1;
+        let bestDist = Infinity;
+        for (let i = 1; i < ROUTE_STOPS.length - 1; i++) {
+          const d = haversineKm(loc.lat, loc.lon, ROUTE_STOPS[i].lat, ROUTE_STOPS[i].lon);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        }
+        const nearStop = ROUTE_STOPS[bestIdx];
+        const prevCorridor = ROUTE_STOPS[Math.max(1, bestIdx - 1)];
+        const nextCorridor = ROUTE_STOPS[Math.min(ROUTE_STOPS.length - 2, bestIdx + 1)];
+
+        // Estimate county corridor progress smoothly from nearest stop + longitude offset
+        const lonDelta = (nearStop.lon - loc.lon) / 360;
+        const estCountyProgress = Math.max(0.032, Math.min(0.985, nearStop.progress + Math.max(-0.025, Math.min(0.025, lonDelta))));
+        const arriveMs = SCHEDULE_UTC.LIFTOFF + Math.max(0, estCountyProgress - 0.007) * MISSION_DURATION_MS;
+        const departMs = SCHEDULE_UTC.LIFTOFF + Math.min(1, estCountyProgress + 0.007) * MISSION_DURATION_MS;
+
+        let visitStatus = "Scheduled Ahead";
+        if (activeProgress >= estCountyProgress + 0.008) visitStatus = "Visited & Completed";
+        else if (activeProgress >= estCountyProgress - 0.008) visitStatus = "Over Your County Now";
+        else if (activeProgress >= estCountyProgress - 0.04) visitStatus = "Approaching Your Region";
+
+        const wx = state.countyWeatherBundle ? state.countyWeatherBundle.weather : null;
+        const alerts = state.countyWeatherBundle ? state.countyWeatherBundle.alerts : [];
+        const trackHeadingDeg = nextCorridor && prevCorridor
+          ? ((Math.atan2(nextCorridor.lon - prevCorridor.lon, nextCorridor.lat - prevCorridor.lat) * 180 / Math.PI) + 360) % 360
+          : 270;
+        const speedMetrics = computeWindAdjustedSleighMetrics(wx, alerts, trackHeadingDeg);
+
+        const tz = (wx && wx.timeZone) || state.prefs.timeZone;
+        const arriveStr = formatInZone(arriveMs, tz);
+        const departStr = formatInZone(departMs, tz);
+        const primaryAlert = alerts && alerts.length ? alerts[0] : null;
+
+        countyRecap = {
+          countyLabel: loc.countyLabel,
+          countyShort: loc.countyShort,
+          nearestCorridorStop: nearStop.name,
+          estCountyProgress,
+          visitStatus,
+          arrivalWindow: `${arriveStr} – ${departStr}`,
+          weatherSummary: wx
+            ? `${wx.tempF}°F (${wx.tempC}°C), ${wx.conditionLabel}, Wind ${wx.windMph} mph ${wx.windDirCardinal} (as of ${wx.exactDateTime})`
+            : "Fetch county weather to log exact temperature & wind encountered.",
+          activeAlertSummary: primaryAlert
+            ? `${primaryAlert.event} (${primaryAlert.agency})`
+            : "No active weather warnings reported for your county.",
+          groundspeedMph: speedMetrics.groundspeedMph,
+          groundspeedKt: speedMetrics.groundspeedKt,
+          windDeltaMph: speedMetrics.jetScaledDeltaMph,
+          verdictKey: speedMetrics.verdictKey,
+          verdictLabel: speedMetrics.verdictLabel,
+          verdictShort: speedMetrics.verdictShort,
+          verdictDetail: speedMetrics.verdictDetail
+        };
+      }
+
+      const snapshot = {
+        savedAt: Date.now(),
+        savedAtText: formatExactDateTime(new Date(), state.prefs.timeZone),
+        isTestFlight: Boolean(state.testFlightMode),
+        progressPct: Number((activeProgress * 100).toFixed(1)),
+        phase: state.flightState ? state.flightState.phase : "preflight",
+        currentStopName: currentStop.name,
+        nextStopName: nextStop.name,
+        giftsDelivered,
+        visitedRegions,
+        countyRecap
+      };
+
+      state.journeySnapshot = snapshot;
+      try { localStorage.setItem(JOURNEY_UPDATE_STORAGE_KEY, JSON.stringify(snapshot)); } catch (_) {}
+      updateDrawerCountyBadges();
+      return snapshot;
+    }
+
+    let lastJourneyAutoSyncMs = 0;
+    function maybeRefreshJourneySnapshotFromFlight(progress) {
+      const now = Date.now();
+      if (now - lastJourneyAutoSyncMs < 4000) return;
+      lastJourneyAutoSyncMs = now;
+      if (state.countyLocation || state.testFlightMode || progress > 0) {
+        computeAndPersistJourneySnapshot(progress);
+        const modal = document.getElementById("localJourneyModal");
+        if (modal && modal.classList.contains("open") && state.activeLocalJourneyTab === "journey") {
+          renderJourneyUpdatePane();
+        }
+      }
+    }
+
+    function clearSavedCountyLocation() {
+      state.countyLocation = null;
+      state.countyWeatherBundle = null;
+      state.journeySnapshot = null;
+      try {
+        localStorage.removeItem(COUNTY_LOC_STORAGE_KEY);
+        localStorage.removeItem(COUNTY_WX_STORAGE_KEY);
+        localStorage.removeItem(JOURNEY_UPDATE_STORAGE_KEY);
+      } catch (_) {}
+
+      syncCountyOverlayOnMap();
+      updateDrawerCountyBadges();
+
+      const input = document.getElementById("manualRegionInput");
+      if (input) input.value = "";
+      const statusEl = document.getElementById("countyLocationStatus");
+      if (statusEl) {
+        statusEl.textContent = "Saved county location, cached weather, and Journey Update data cleared from this device.";
+      }
+      renderLocalJourneyModal();
+    }
+
+    function renderAlertsPane() {
+      const loc = state.countyLocation;
+      const bundle = state.countyWeatherBundle;
+      const savedBar = document.getElementById("countySavedBar");
+      const refreshBtn = document.getElementById("refreshCountyWxBtn");
+      const statusEl = document.getElementById("countyLocationStatus");
+      const wxCard = document.getElementById("countyWeatherCard");
+      const alertsBox = document.getElementById("countyAlertsContainer");
+      if (!savedBar || !wxCard || !alertsBox) return;
+
+      if (!loc) {
+        savedBar.style.display = "none";
+        if (refreshBtn) refreshBtn.style.display = "none";
+        wxCard.style.display = "none";
+        alertsBox.innerHTML = `
+          <div class="tonal-card" style="font-size:13px;color:var(--md-on-surface-variant);">
+            Set your county/region above to check keyless Open-Meteo weather and official public alerts (NOAA/NWS in the US, Environment Canada, MeteoAlarm in Europe/UK, or Open-Meteo weather advisories worldwide).
+          </div>`;
+        return;
+      }
+
+      savedBar.style.display = "flex";
+      if (refreshBtn) refreshBtn.style.display = "inline-flex";
+      if (statusEl && !state.countyFetchInFlight) {
+        statusEl.innerHTML = `<strong>Active County Area:</strong> ${escapeHtmlSafe(loc.countyLabel)} &bull; Rounded grid: <code>${loc.lat.toFixed(1)}°, ${loc.lon.toFixed(1)}°</code> (~7-mile / 11 km privacy radius)`;
+      }
+
+      if (bundle && bundle.weather) {
+        const wx = bundle.weather;
+        wxCard.style.display = "block";
+        wxCard.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.88;">
+                County Weather &bull; ${escapeHtmlSafe(loc.countyLabel)}
+              </div>
+              <div style="font-size:28px;font-weight:900;font-family:var(--mono);letter-spacing:-0.03em;margin-top:4px;">
+                ${wx.tempF}&deg;F <span style="font-size:16px;font-weight:700;opacity:0.82;">(${wx.tempC}&deg;C) &bull; ${escapeHtmlSafe(wx.conditionLabel)}</span>
+              </div>
+            </div>
+            <span class="pill-tag secondary">~7-mi Grid</span>
+          </div>
+          <div style="font-size:12px;font-weight:700;margin-top:6px;opacity:0.92;">
+            Observed: ${escapeHtmlSafe(wx.exactDateTime)}
+          </div>
+          <div class="county-wx-metrics">
+            <div class="county-metric-tile">
+              <div class="county-metric-k">Feels Like</div>
+              <div class="county-metric-v">${wx.apparentTempF}&deg;F</div>
+            </div>
+            <div class="county-metric-tile">
+              <div class="county-metric-k">Wind / Gusts</div>
+              <div class="county-metric-v">${wx.windMph} / ${wx.windGustsMph} mph ${escapeHtmlSafe(wx.windDirCardinal)}</div>
+            </div>
+            <div class="county-metric-tile">
+              <div class="county-metric-k">Precip / Snow</div>
+              <div class="county-metric-v">${wx.precipIn.toFixed(2)}&Prime; / ${wx.snowfallIn.toFixed(2)}&Prime;</div>
+            </div>
+          </div>`;
+
+        if (bundle.alerts && bundle.alerts.length > 0) {
+          alertsBox.innerHTML = `
+            <div style="font-size:11.5px;color:var(--md-on-surface-variant);margin-bottom:4px;">
+              Alert source: <strong>${escapeHtmlSafe(bundle.agencyChecked)}</strong>
+            </div>` +
+            bundle.alerts.map(a => {
+              const sevLow = String(a.severity || "moderate").toLowerCase();
+              const sevCardClass = /extreme|severe/.test(sevLow) ? "severity-severe" : "severity-moderate";
+              const sevBadgeClass = /extreme|severe/.test(sevLow) ? "sev-severe" : "sev-moderate";
+              const p = a.plain || buildPlainEnglishAlertDetails(a.event, a.severity, a.description, a.instruction, a.agency, loc, wx, wx.exactDateTime);
+              return `
+                <div class="alert-breakdown-card ${sevCardClass}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <div style="font-size:16px;font-weight:800;letter-spacing:-0.015em;">${escapeHtmlSafe(a.event)}</div>
+                    <span class="alert-sev-badge ${sevBadgeClass}">${escapeHtmlSafe(a.severity || "Advisory")}</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--md-on-surface-variant);">
+                    <strong>${escapeHtmlSafe(a.agency)}</strong> &bull; ${escapeHtmlSafe(a.sourceTag)}<br/>
+                    <strong>Active Window:</strong> ${escapeHtmlSafe(a.timeWindow)}
+                  </div>
+                  <div class="alert-section-block">
+                    <strong>What It Is &amp; How It Affects You:</strong><br/>
+                    Expect ${escapeHtmlSafe(p.groundImpact)}.${p.shortGuidance ? `<div style="margin-top:6px;opacity:0.9;"><strong>Agency Tip:</strong> ${escapeHtmlSafe(p.shortGuidance)}</div>` : ""}
+                  </div>
+                  <div class="alert-sleigh-quote">
+                    ${escapeHtmlSafe(p.datedSleighSentence)}
+                  </div>
+                </div>`;
+            }).join("");
+        } else {
+          alertsBox.innerHTML = `
+            <div class="alert-breakdown-card severity-clear">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div style="font-size:15.5px;font-weight:800;">All Clear &mdash; No Active Weather Alerts</div>
+                <span class="alert-sev-badge sev-clear">Clear Corridor</span>
+              </div>
+              <div style="font-size:12px;color:var(--md-on-surface-variant);">
+                Checked: <strong>${escapeHtmlSafe(bundle.agencyChecked)}</strong> &bull; Observed ${escapeHtmlSafe(wx.exactDateTime)}
+              </div>
+              <div class="alert-sleigh-quote">
+                As of ${escapeHtmlSafe(wx.exactDateTime)}, no active weather alerts are in effect for ${escapeHtmlSafe(loc.countyLabel)} (${wx.tempF}&deg;F, ${escapeHtmlSafe(wx.conditionLabel)}, ${wx.windMph} mph ${escapeHtmlSafe(wx.windDirCardinal)}). On the flight path: clear skies and smooth sleigh cruise ahead!
+              </div>
+            </div>`;
+        }
+      } else {
+        wxCard.style.display = "none";
+        alertsBox.innerHTML = `<div class="tonal-card" style="font-size:13px;">Loading live county weather &amp; official alerts for ${escapeHtmlSafe(loc.countyLabel)}...</div>`;
+      }
+    }
+
+    function renderJourneyUpdatePane() {
+      const snap = state.journeySnapshot || computeAndPersistJourneySnapshot();
+      const globalCard = document.getElementById("journeyGlobalCard");
+      const countyTitle = document.getElementById("journeyCountySummaryTitle");
+      const countyBody = document.getElementById("journeyCountyBody");
+      const metaEl = document.getElementById("journeySavedMeta");
+      const quickClear = document.getElementById("journeyQuickClearBtn");
+      if (!globalCard || !countyBody) return;
+
+      const visitedHtml = snap.visitedRegions && snap.visitedRegions.length > 0
+        ? snap.visitedRegions.slice(-14).map(r => `<span class="journey-chip">${escapeHtmlSafe(r)}</span>`).join("")
+        : `<span class="journey-chip">Preparing at North Pole Launchpad (Dec 24 · 10:00 UTC Liftoff)</span>`;
+
+      globalCard.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;">
+            Christmas Eve Journey Update ${snap.isTestFlight ? "&bull; Test Flight Preview" : "&bull; Live Snapshot"}
+          </div>
+          <span class="pill-tag secondary tabular">${snap.progressPct.toFixed(1)}% Complete</span>
+        </div>
+        <div style="font-size:20px;font-weight:900;letter-spacing:-0.02em;margin-top:4px;">
+          ${snap.progressPct <= 0 ? "Staging at North Pole Command" : (snap.progressPct >= 100 ? "Mission Complete — Returned to North Pole!" : `Latest Stop: ${escapeHtmlSafe(snap.currentStopName)}`)}
+        </div>
+        <div class="journey-progress-track" aria-label="Route completion progress">
+          <div class="journey-progress-fill" style="width:${Math.max(2, snap.progressPct)}%;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;opacity:0.9;gap:10px;flex-wrap:wrap;">
+          <span>Gifts Delivered: <strong class="tabular">${Number(snap.giftsDelivered || 0).toLocaleString()}</strong></span>
+          <span>Next Corridor: <strong>${escapeHtmlSafe(snap.nextStopName)}</strong></span>
+        </div>
+        <div style="margin-top:10px;">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;">Regions Already Visited (${snap.visitedRegions.length})</div>
+          <div class="journey-region-chips">${visitedHtml}</div>
+        </div>`;
+
+      if (snap.countyRecap) {
+        const c = snap.countyRecap;
+        if (countyTitle) countyTitle.textContent = `Your Area Recap: ${c.countyShort}`;
+        if (quickClear) quickClear.style.display = "inline-flex";
+        const windSign = c.windDeltaMph >= 0 ? `+${c.windDeltaMph}` : `${c.windDeltaMph}`;
+        countyBody.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>${escapeHtmlSafe(c.countyLabel)}</strong>
+            <span class="journey-verdict-pill ${escapeHtmlSafe(c.verdictKey)}">${escapeHtmlSafe(c.verdictLabel)}</span>
+          </div>
+          <div class="county-wx-metrics">
+            <div class="county-metric-tile">
+              <div class="county-metric-k">Corridor Status</div>
+              <div class="county-metric-v" style="font-size:13.5px;">${escapeHtmlSafe(c.visitStatus)}</div>
+            </div>
+            <div class="county-metric-tile">
+              <div class="county-metric-k">Wind-Adjusted Speed</div>
+              <div class="county-metric-v">${c.groundspeedMph.toLocaleString()} mph</div>
+              <div style="font-size:11px;opacity:0.8;">${windSign} mph wind effect (${c.groundspeedKt.toLocaleString()} kt)</div>
+            </div>
+          </div>
+          <div class="alert-section-block">
+            <strong>Arrival / Departure Window (Dec 24&ndash;25):</strong> ${escapeHtmlSafe(c.arrivalWindow)}<br/>
+            <strong>Nearest Corridor Reference:</strong> ${escapeHtmlSafe(c.nearestCorridorStop)}<br/>
+            <strong>Weather Encountered:</strong> ${escapeHtmlSafe(c.weatherSummary)}<br/>
+            <strong>Alert Status:</strong> ${escapeHtmlSafe(c.activeAlertSummary)}
+          </div>
+          <div class="alert-sleigh-quote">
+            ${escapeHtmlSafe(c.verdictDetail)}
+          </div>`;
+      } else {
+        if (countyTitle) countyTitle.textContent = "How the Journey Went in Your County / Region";
+        if (quickClear) quickClear.style.display = "none";
+        countyBody.innerHTML = `
+          <div style="font-size:13px;color:var(--md-on-surface-variant);">
+            Set your rounded county area in the <strong>Local Area &amp; Alerts</strong> tab to track Santa&rsquo;s arrival/departure window, wind-adjusted groundspeed, and weather conditions for your county&mdash;saved locally so you can check back anytime even if you head to bed early.
+          </div>
+          <button type="button" class="m3-tonal-btn" onclick="window.openLocalJourneyModal('alerts')">
+            Set County Area for Personalized Recap
+          </button>`;
+      }
+
+      if (metaEl) {
+        metaEl.textContent = `Snapshot saved locally (${snap.savedAtText}) — persists in browser localStorage so you can check back anytime.`;
+      }
+    }
+
+    function renderLocalJourneyModal() {
+      const tab = state.activeLocalJourneyTab === "journey" ? "journey" : "alerts";
+      document.querySelectorAll("#localJourneyTabs .sub-tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.ljtab === tab);
+      });
+      const alertsPane = document.getElementById("ljPaneAlerts");
+      const journeyPane = document.getElementById("ljPaneJourney");
+      if (alertsPane) alertsPane.style.display = tab === "alerts" ? "flex" : "none";
+      if (journeyPane) journeyPane.style.display = tab === "journey" ? "flex" : "none";
+
+      renderAlertsPane();
+      renderJourneyUpdatePane();
+      syncConnectedButtons("localJourneyModal");
+
+      if (state.countyLocation && !state.countyWeatherBundle && !state.countyFetchInFlight) {
+        fetchCountyWeatherAndAlerts(false);
+      }
+    }
+
+    document.querySelectorAll("#localJourneyTabs .sub-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeLocalJourneyTab = btn.dataset.ljtab === "journey" ? "journey" : "alerts";
+        renderLocalJourneyModal();
+      });
+    });
+
+    document.getElementById("useApproxLocBtn").addEventListener("click", requestApproxBrowserLocation);
+    document.getElementById("manualRegionForm").addEventListener("submit", handleManualRegionSubmit);
+    document.getElementById("refreshCountyWxBtn").addEventListener("click", () => fetchCountyWeatherAndAlerts(true));
+    document.getElementById("focusCountyMapBtn").addEventListener("click", focusCountyAreaOnMap);
+    document.getElementById("clearSavedLocationBtn").addEventListener("click", clearSavedCountyLocation);
+    document.getElementById("journeyQuickClearBtn").addEventListener("click", clearSavedCountyLocation);
+
     document.getElementById("chkSnow").addEventListener("change", e => {
       state.prefs.snowEnabled = e.target.checked;
       saveLocalPrefs();
@@ -9930,6 +11567,8 @@
       } catch (_) {}
     }, 9500);
 
+    try { updateDrawerCountyBadges(); } catch (_) {}
+    try { if (state.countyLocation) fetchCountyWeatherAndAlerts(false); } catch (_) {}
     try { updateFlightPosition(getLiveMissionProgress(Date.now())); } catch (_) {}
     requestAnimationFrame(tickLoop);
 
