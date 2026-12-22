@@ -1892,6 +1892,43 @@
 
     .routine-row.now .routine-time { color: var(--md-on-primary-container); }
 
+    .np-rule-status-note {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 24px 12px 24px 24px;
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+      margin-bottom: 4px;
+    }
+
+    .np-rule-status-note.is-dec23 {
+      background: var(--md-tertiary-container);
+      color: var(--md-on-tertiary-container);
+    }
+
+    .np-rule-status-eyebrow {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .np-rule-status-text {
+      font-size: 13px;
+      line-height: 1.48;
+      font-weight: 600;
+    }
+
+    .np-rule-status-sub {
+      font-size: 12px;
+      line-height: 1.45;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
     /* =========================================================================
        NORTH POLE SCREENING ROOM (3-TRACK CATALOG, STATUS TAGS & REFLECTION CARD)
        ========================================================================= */
@@ -3546,20 +3583,25 @@
 
       if (m < breakfastMins || m >= lightsOutMins) {
         return {
-          title: "Sleeping & Resting",
+          title: isDec23 && m >= lightsOutMins ? "Early Bedtime · Sleeping & Resting" : "Sleeping & Resting",
           windowLabel: isDec23 ? "8:00 PM–5:00 AM" : "10:30 PM–7:00 AM",
           detail: isDec23
-            ? "Santa is getting a full night of rest before Christmas Eve!"
+            ? "Santa has turned in nice and early on December 23 to rest up for tomorrow's flight—no movie tonight!"
             : "Santa & Mrs. Claus are asleep for the night. The kitchen reopens for breakfast at 7:00 AM!"
+        };
+      }
+      if (isDec23 && m >= 1140 && m < lightsOutMins) {
+        return {
+          title: "Early Bedtime Prep (No Movie Tonight)",
+          windowLabel: "7:00–8:00 PM",
+          detail: "Santa is getting into his flannel pajamas early to rest up for Christmas Eve—no movie for Santa or the village tonight."
         };
       }
       if (m >= 1260 && m < lightsOutMins) {
         return {
-          title: "Cozy Evening Wind-Down",
+          title: "Quiet Cottage Wind-Down",
           windowLabel: "9:00–10:30 PM",
-          detail: todayScreening && todayScreening.bedtimeMovieItem
-            ? `Santa & Mrs. Claus are snuggled up watching ${todayScreening.bedtimeMovieItem.title} before bedtime.`
-            : "Santa & Mrs. Claus are relaxing by the fireplace before lights out at 10:30 PM."
+          detail: (todayScreening && todayScreening.cottageEveningActivity) || "Santa & Mrs. Claus are enjoying a quiet, screen-free cottage evening by the fireplace before lights out at 10:30 PM."
         };
       }
       if (m >= 1155 && m < 1260) {
@@ -3570,19 +3612,26 @@
             detail: "Quiet evening reflection in the North Pole Library."
           };
         }
+        if (todayScreening && todayScreening.hasLibraryMovie && todayScreening.eveningItem) {
+          return {
+            title: "Quiet Cottage Evening (Skipping Library Movie)",
+            windowLabel: "7:15–9:00 PM",
+            detail: `${todayScreening.cottageEveningActivity} (Elves are watching ${todayScreening.eveningItem.title} in the Library.)`
+          };
+        }
         return {
-          title: todayScreening && todayScreening.eveningItem
-            ? `Movie Night: ${todayScreening.eveningItem.title}`
-            : "Nightly Library Movie",
+          title: "Quiet Cottage Evening",
           windowLabel: "7:15–9:00 PM",
-          detail: "Everyone still awake is enjoying tonight's Christmas movie in the Library!"
+          detail: (todayScreening && todayScreening.cottageEveningActivity) || "Quiet evening at the North Pole cottage before bedtime."
         };
       }
       if (m >= 1140 && m < 1155) {
         return {
           title: "Junior Elves Bedtime",
           windowLabel: "7:00–7:15 PM",
-          detail: "The little elves are tucked into bed before tonight's 7:15 PM Library movie."
+          detail: todayScreening && todayScreening.hasLibraryMovie
+            ? "The little elves are tucked into bed before tonight's 7:15 PM Library movie."
+            : "The little elves are tucked into bed for a quiet North Pole evening."
         };
       }
       if (m >= 1080 && m < 1140) {
@@ -4066,11 +4115,156 @@
     }
 
     const QUIET_NIGHT_ACTIVITIES = [
-      "Sipping peppermint cocoa and reading newly arrived children's letters by the hearth — no movie tonight.",
-      "Baking cinnamon gingerbread together and wrapping special ribbon spools before turning in early.",
-      "Playing a cozy round of cribbage by the fireplace — taking a quiet night off from movies before bed.",
-      "Reviewing the reindeer harness notes and listening to the Arctic wind outside the cabin before turning in."
+      "Sipping peppermint tea by the fireplace and reviewing flight routes together in the cottage.",
+      "Sipping warm peppermint tea, double-checking sleigh route maps, and resting quietly by the hearth.",
+      "Reviewing polar weather charts over peppermint tea and enjoying a peaceful cottage rest before bed.",
+      "Baking cinnamon gingerbread, checking reindeer harness notes, and resting quietly in the cottage."
     ];
+
+    const COTTAGE_EVENING_TITLES = [
+      "Quiet Cottage Evening · Peppermint Tea & Flight Routes",
+      "Quiet Cottage Evening · Hearthside Rest & Route Review",
+      "Quiet Cottage Evening · Cozy Tea & Sleigh Map Check",
+      "Quiet Cottage Evening · Fireside Rest & Gingerbread"
+    ];
+
+    function buildEveningMovieAndBedtimePolicy(dateKey, baseEveningType, libraryItem, track1Ids) {
+      const mmdd = String(dateKey || "").slice(5);
+      const isDec23 = mmdd === "12-23";
+      const isDec24 = mmdd === "12-24";
+      const policyRng = createSeededRng(`northpole-evening-policy-${dateKey}`);
+      const quietIdx = Math.floor(policyRng() * QUIET_NIGHT_ACTIVITIES.length);
+      const cottageEveningTitle = COTTAGE_EVENING_TITLES[quietIdx % COTTAGE_EVENING_TITLES.length];
+      const cottageEveningActivity = QUIET_NIGHT_ACTIVITIES[quietIdx % QUIET_NIGHT_ACTIVITIES.length];
+
+      // RULE 2: Hard Override for December 23 ("The 23rd")
+      // - NO ONE watches a movie by default (no Library movie, no Santa/Mrs. Claus movie, no village screening).
+      // - Santa Claus NEVER watches a movie on the 23rd; he turns in nice and early to rest up for the flight.
+      // - Optional Elf Exception: date-seeded chance for a quiet, optional back-corner movie while tying final ribbons.
+      if (isDec23) {
+        const elfCornerRng = createSeededRng(`northpole-dec23-elf-corner-${dateKey}`);
+        const hasOptionalElfCornerMovie = elfCornerRng() < 0.45 && track1Ids.length > 0;
+        const elfCornerMovieId = hasOptionalElfCornerMovie ? pickSeeded(track1Ids, elfCornerRng) : null;
+        const elfCornerMovieItem = elfCornerMovieId ? SCREENING_BY_ID[elfCornerMovieId] : null;
+        return {
+          ruleCode: "dec23_override",
+          isDec23Override: true,
+          hasLibraryMovie: false,
+          eveningType: "bedtime_skip",
+          eveningItem: null,
+          bedtimeMovieId: null,
+          bedtimeMovieItem: null,
+          clausMovieAllowed: false,
+          santaEarlyBedtime: true,
+          movieCutoffMins: 1200,
+          movieCutoffLabel: "8:00 PM",
+          cottageEveningTitle: "Early Bedtime · Resting for Tomorrow's Flight",
+          cottageEveningActivity: "Santa Claus has turned in nice and early to rest up for tomorrow's flight, while Mrs. Claus keeps the cottage cozy and quiet.",
+          elfCornerMovieId,
+          elfCornerMovieItem,
+          ruleBadge: "Dec 23 Early Bedtime Rule",
+          ruleSummary: "No main village or Library movie tonight—Santa Claus never watches a movie on the 23rd and has turned in nice and early to rest up for tomorrow's big flight!",
+          ruleSubnote: elfCornerMovieItem
+            ? `Optional Elf Exception: A few wrapping elves have ${formatItemTitleWithTag(elfCornerMovieItem)} playing softly in a back corner room while finishing final ribbon ties.`
+            : "Every screen in the village is dark tonight while the elves quietly finish final ribbon ties."
+        };
+      }
+
+      if (isDec24) {
+        return {
+          ruleCode: "christmas_eve_flight",
+          isDec23Override: false,
+          hasLibraryMovie: false,
+          eveningType: "flight_night",
+          eveningItem: null,
+          bedtimeMovieId: null,
+          bedtimeMovieItem: null,
+          clausMovieAllowed: false,
+          santaEarlyBedtime: false,
+          movieCutoffMins: 1260,
+          movieCutoffLabel: "9:00 PM",
+          cottageEveningTitle: "Christmas Eve Flight Underway",
+          cottageEveningActivity: "Santa is airborne delivering presents while Mrs. Claus tracks the sleigh from the cottage hearth.",
+          elfCornerMovieId: null,
+          elfCornerMovieItem: null,
+          ruleBadge: "Christmas Eve Flight Night",
+          ruleSummary: "Santa and the reindeer are flying around the world tonight delivering presents!",
+          ruleSubnote: ""
+        };
+      }
+
+      // RULE 1: Regular Days (before December 23)
+      // - If a "Movie in the Library" is scheduled today, Mr. Santa Claus & Mrs. Claus MUST NOT have
+      //   any movie-watching event on their schedule. Instead, assign a quiet cottage evening activity.
+      if (baseEveningType === "movie" && libraryItem) {
+        return {
+          ruleCode: "regular_library_movie_claus_cottage",
+          isDec23Override: false,
+          hasLibraryMovie: true,
+          eveningType: "movie",
+          eveningItem: libraryItem,
+          bedtimeMovieId: null,
+          bedtimeMovieItem: null,
+          clausMovieAllowed: false,
+          santaEarlyBedtime: false,
+          movieCutoffMins: 1260,
+          movieCutoffLabel: "9:00 PM",
+          cottageEveningTitle,
+          cottageEveningActivity,
+          elfCornerMovieId: null,
+          elfCornerMovieItem: null,
+          ruleBadge: "Library Movie Night · Quiet Cottage Evening",
+          ruleSummary: `Tonight's Library screening (${libraryItem.title}) is for the elves—Mr. and Mrs. Claus are skipping tonight's movie for a quiet cottage evening.`,
+          ruleSubnote: `In the cottage tonight: ${cottageEveningActivity}`
+        };
+      }
+
+      if (baseEveningType === "reflection" && libraryItem) {
+        return {
+          ruleCode: "regular_reflection_night",
+          isDec23Override: false,
+          hasLibraryMovie: false,
+          eveningType: "reflection",
+          eveningItem: libraryItem,
+          bedtimeMovieId: null,
+          bedtimeMovieItem: null,
+          clausMovieAllowed: false,
+          santaEarlyBedtime: false,
+          movieCutoffMins: 1260,
+          movieCutoffLabel: "9:00 PM",
+          cottageEveningTitle,
+          cottageEveningActivity,
+          elfCornerMovieId: null,
+          elfCornerMovieItem: null,
+          ruleBadge: "Special Reflection Evening",
+          ruleSummary: `No competing movie tonight—the North Pole gathers in the Library for Special Reflection (${libraryItem.title}), followed by a quiet cottage wind-down.`,
+          ruleSubnote: cottageEveningActivity
+        };
+      }
+
+      // Regular quiet-Library night (no Movie in the Library scheduled today):
+      // Santa Claus and Mrs. Claus never watch movies in their bedroom — always keep 9:00–10:30 PM screen-free and peaceful.
+      return {
+        ruleCode: "regular_quiet_night",
+        isDec23Override: false,
+        hasLibraryMovie: false,
+        eveningType: "quiet_library",
+        eveningItem: null,
+        bedtimeMovieId: null,
+        bedtimeMovieItem: null,
+        clausMovieAllowed: false,
+        santaEarlyBedtime: false,
+        movieCutoffMins: 1260,
+        movieCutoffLabel: "9:00 PM",
+        cottageEveningTitle,
+        cottageEveningActivity,
+        elfCornerMovieId: null,
+        elfCornerMovieItem: null,
+        ruleBadge: "Peaceful North Pole Evening",
+        ruleSummary: "No Library movie is scheduled tonight, and Santa & Mrs. Claus keep their bedroom screen-free for a quiet, cozy cottage evening before bed.",
+        ruleSubnote: cottageEveningActivity
+      };
+    }
 
     function buildDeterministicSeasonScreeningSchedule() {
       const dateKeys = buildSeasonDateKeys2026(); // 54 days: 2026-11-01 .. 2026-12-24
@@ -4086,29 +4280,23 @@
       reflectionDates.forEach((dk, idx) => { reflectionByDate[dk] = reflectionIds[idx]; });
 
       // Track 1 (25 Christmas Movies / Specials):
-      //  - Nightly Library Movie (7:15 PM–9:00 PM AKST) plays on all 44 non-reflection nights (Nov 1–Dec 22)
-      //  - Santa & Mrs. Claus Wind-Down (9:00 PM–10:30 PM AKST): deterministic date-seeded trigger (~65% of regular nights)
-      //    picks a distinct family-friendly Christmas movie for snuggling up in bed before 10:30 PM lights out!
+      //  - Regular nights before Dec 23 deterministically schedule a Library Movie (~75% of regular nights, including Dec 22)
+      //    or a Quiet Library Night (~25%).
+      //  - Strict Rule 1: Whenever a Library Movie IS scheduled, Mr. Santa Claus & Mrs. Claus NEVER have a movie-watching event!
+      //  - Strict Rule 2: On Dec 23, NO main movie is scheduled for anyone and Santa turns in nice and early (with optional date-seeded elf corner movie).
       const regularEveningDates = dateKeys.filter(dk => !reflectionByDate[dk] && dk !== "2026-12-23" && dk !== "2026-12-24"); // 44 nights
       const track1Ids = SCREENING_CATALOG.filter(x => x.track === 1).map(x => x.id); // 25 Christmas movies/specials
       const libraryPool = [
         ...seededShuffle(track1Ids, rng),
         ...seededShuffle(track1Ids, rng)
-      ].slice(0, regularEveningDates.length);
+      ];
+      let libraryPoolCursor = 0;
       const libraryMovieByDate = {};
-      regularEveningDates.forEach((dk, idx) => { libraryMovieByDate[dk] = libraryPool[idx]; });
-
-      // Deterministic per-day Santa & Mrs. Claus bedtime movie trigger (9:00 PM – 10:30 PM AKST)
-      const bedtimeMovieByDate = {};
       regularEveningDates.forEach((dk) => {
-        const dayRng = createDailyNorthPoleRng(dk);
-        // Advance past kitchen picks cleanly or derive independent sub-roll from same date key
-        const bedRng = createSeededRng(`northpole-daily-2026-${dk}-bedtime`);
-        const watchInBed = bedRng() < 0.65;
-        if (watchInBed) {
-          const libId = libraryMovieByDate[dk];
-          const choices = track1Ids.filter(id => id !== libId);
-          bedtimeMovieByDate[dk] = pickSeeded(choices, bedRng);
+        const libRollRng = createSeededRng(`northpole-library-screen-toggle-${dk}`);
+        const scheduleLibraryMovie = dk === "2026-12-22" || libRollRng() < 0.75;
+        if (scheduleLibraryMovie) {
+          libraryMovieByDate[dk] = libraryPool[libraryPoolCursor++ % libraryPool.length];
         }
       });
 
@@ -4244,42 +4432,44 @@
       let preteenCursor = 0;
       let juniorCursor = 0;
       dateKeys.forEach((dk, idx) => {
-        let eveningType = "movie";
-        let eveningId = null;
-        let eveningStartMins = 1155; // 7:15 PM AKST Nightly Library Movie / Special Reflection
-        let eveningEndMins = 1260;   // 9:00 PM AKST Library Cutoff
-        let eveningTimeLabel = "7:15 PM";
-        let eveningEndLabel = "9:00 PM";
-        let movieCutoffMins = 1260;  // 9:00 PM AKST Library / Screening Room Cutoff
-        let movieCutoffLabel = "9:00 PM";
-        let bedtimeMovieId = null;
-        let quietNote = "";
+        const eveningStartMins = 1155; // 7:15 PM AKST Nightly Library Movie / Special Reflection
+        const eveningEndMins = 1260;   // 9:00 PM AKST Library Cutoff
+        const eveningTimeLabel = "7:15 PM";
+        const eveningEndLabel = "9:00 PM";
 
-        if (dk === "2026-12-23") {
-          eveningType = "bedtime_skip";
-          movieCutoffMins = 1200; // 8:00 PM AKST early lights-out
-          movieCutoffLabel = "8:00 PM";
-        } else if (dk === "2026-12-24") {
-          eveningType = "flight_night";
-        } else if (reflectionByDate[dk]) {
-          eveningType = "reflection";
-          eveningId = reflectionByDate[dk];
+        let baseEveningType = "quiet_library";
+        let candidateEveningItem = null;
+        if (reflectionByDate[dk]) {
+          baseEveningType = "reflection";
+          candidateEveningItem = SCREENING_BY_ID[reflectionByDate[dk]] || null;
+        } else if (libraryMovieByDate[dk]) {
+          baseEveningType = "movie";
+          candidateEveningItem = SCREENING_BY_ID[libraryMovieByDate[dk]] || null;
+        }
+
+        const policy = buildEveningMovieAndBedtimePolicy(dk, baseEveningType, candidateEveningItem, track1Ids);
+        const eveningType = policy.eveningType;
+        const eveningId = policy.eveningItem ? policy.eveningItem.id : null;
+        const movieCutoffMins = policy.movieCutoffMins;
+        const movieCutoffLabel = policy.movieCutoffLabel;
+        const bedtimeMovieId = policy.bedtimeMovieId;
+        const quietNote = policy.cottageEveningActivity;
+
+        if (eveningId && seasonCounts[eveningId] != null) {
           seasonCounts[eveningId]++;
-          seasonDatesById[eveningId].push(`${dk.slice(5)} (${eveningTimeLabel})`);
-          quietNote = QUIET_NIGHT_ACTIVITIES[idx % QUIET_NIGHT_ACTIVITIES.length];
-        } else {
-          eveningType = "movie";
-          eveningId = libraryMovieByDate[dk];
-          seasonCounts[eveningId]++;
-          seasonDatesById[eveningId].push(`${dk.slice(5)} (7:15 PM Library)`);
-          if (bedtimeMovieByDate[dk]) {
-            bedtimeMovieId = bedtimeMovieByDate[dk];
-            seasonCounts[bedtimeMovieId]++;
-            if (seasonDatesById[bedtimeMovieId].length < 8) {
-              seasonDatesById[bedtimeMovieId].push(`${dk.slice(5)} (9:00 PM Bedtime)`);
-            }
-          } else {
-            quietNote = QUIET_NIGHT_ACTIVITIES[idx % QUIET_NIGHT_ACTIVITIES.length];
+          const labelTag = eveningType === "reflection" ? eveningTimeLabel : "7:15 PM Library";
+          seasonDatesById[eveningId].push(`${dk.slice(5)} (${labelTag})`);
+        }
+        if (bedtimeMovieId && seasonCounts[bedtimeMovieId] != null) {
+          seasonCounts[bedtimeMovieId]++;
+          if (seasonDatesById[bedtimeMovieId].length < 8) {
+            seasonDatesById[bedtimeMovieId].push(`${dk.slice(5)} (9:00 PM Cottage)`);
+          }
+        }
+        if (policy.elfCornerMovieId && seasonCounts[policy.elfCornerMovieId] != null) {
+          seasonCounts[policy.elfCornerMovieId]++;
+          if (seasonDatesById[policy.elfCornerMovieId].length < 8) {
+            seasonDatesById[policy.elfCornerMovieId].push(`${dk.slice(5)} (Optional Elf Corner)`);
           }
         }
 
@@ -4376,14 +4566,25 @@
           lunchShow: lunchSlot.item,
           afternoonShow: afternoonSlot.item,
           eveningType,
-          eveningItem: eveningId ? SCREENING_BY_ID[eveningId] : null,
+          eveningItem: policy.eveningItem,
+          hasLibraryMovie: policy.hasLibraryMovie,
+          isDec23Override: policy.isDec23Override,
+          clausMovieAllowed: policy.clausMovieAllowed,
+          santaEarlyBedtime: policy.santaEarlyBedtime,
+          cottageEveningTitle: policy.cottageEveningTitle,
+          cottageEveningActivity: policy.cottageEveningActivity,
+          elfCornerMovieItem: policy.elfCornerMovieItem,
+          ruleCode: policy.ruleCode,
+          ruleBadge: policy.ruleBadge,
+          ruleSummary: policy.ruleSummary,
+          ruleSubnote: policy.ruleSubnote,
           eveningStartMins,
           eveningEndMins,
           eveningTimeLabel,
           eveningEndLabel,
           movieCutoffMins,
           movieCutoffLabel,
-          bedtimeMovieItem: bedtimeMovieId ? SCREENING_BY_ID[bedtimeMovieId] : null,
+          bedtimeMovieItem: policy.bedtimeMovieItem,
           bedtimeStartMins: 1260, // 9:00 PM AKST
           bedtimeEndMins: 1350,   // 10:30 PM AKST
           bedtimeTimeLabel: "9:00 PM",
@@ -4392,16 +4593,67 @@
         };
       });
 
-      return { dateKeys, byDate, seasonCounts, seasonDatesById };
+      return { dateKeys, byDate, seasonCounts, seasonDatesById, track1Ids };
     }
 
     const SEASON_SCREENING = buildDeterministicSeasonScreeningSchedule();
 
     function getScreeningForDateKey(dateKey) {
       if (SEASON_SCREENING.byDate[dateKey]) return SEASON_SCREENING.byDate[dateKey];
-      const idx = hashStringToSeed(`screening-fallback-${dateKey}`) % SEASON_SCREENING.dateKeys.length;
-      const mappedKey = SEASON_SCREENING.dateKeys[idx];
-      return { ...SEASON_SCREENING.byDate[mappedKey], dateKey };
+      const mmdd = String(dateKey || "").slice(5);
+      // Enforce Dec 23 / Dec 24 rules accurately in any calendar year
+      if (mmdd === "12-23" || mmdd === "12-24") {
+        const templateKey = mmdd === "12-23" ? "2026-12-23" : "2026-12-24";
+        const base = SEASON_SCREENING.byDate[templateKey];
+        const policy = buildEveningMovieAndBedtimePolicy(dateKey, base.eveningType, null, SEASON_SCREENING.track1Ids);
+        return {
+          ...base,
+          dateKey,
+          eveningType: policy.eveningType,
+          eveningItem: policy.eveningItem,
+          hasLibraryMovie: policy.hasLibraryMovie,
+          isDec23Override: policy.isDec23Override,
+          clausMovieAllowed: policy.clausMovieAllowed,
+          santaEarlyBedtime: policy.santaEarlyBedtime,
+          cottageEveningTitle: policy.cottageEveningTitle,
+          cottageEveningActivity: policy.cottageEveningActivity,
+          elfCornerMovieItem: policy.elfCornerMovieItem,
+          bedtimeMovieItem: policy.bedtimeMovieItem,
+          movieCutoffMins: policy.movieCutoffMins,
+          movieCutoffLabel: policy.movieCutoffLabel,
+          ruleCode: policy.ruleCode,
+          ruleBadge: policy.ruleBadge,
+          ruleSummary: policy.ruleSummary,
+          ruleSubnote: policy.ruleSubnote,
+          quietNote: policy.cottageEveningActivity
+        };
+      }
+      const regularKeys = SEASON_SCREENING.dateKeys.filter(k => k !== "2026-12-23" && k !== "2026-12-24");
+      const idx = hashStringToSeed(`screening-fallback-${dateKey}`) % regularKeys.length;
+      const mappedKey = regularKeys[idx];
+      const base = SEASON_SCREENING.byDate[mappedKey];
+      const policy = buildEveningMovieAndBedtimePolicy(dateKey, base.eveningType, base.eveningItem, SEASON_SCREENING.track1Ids);
+      return {
+        ...base,
+        dateKey,
+        eveningType: policy.eveningType,
+        eveningItem: policy.eveningItem,
+        hasLibraryMovie: policy.hasLibraryMovie,
+        isDec23Override: policy.isDec23Override,
+        clausMovieAllowed: policy.clausMovieAllowed,
+        santaEarlyBedtime: policy.santaEarlyBedtime,
+        cottageEveningTitle: policy.cottageEveningTitle,
+        cottageEveningActivity: policy.cottageEveningActivity,
+        elfCornerMovieItem: policy.elfCornerMovieItem,
+        bedtimeMovieItem: policy.bedtimeMovieItem,
+        movieCutoffMins: policy.movieCutoffMins,
+        movieCutoffLabel: policy.movieCutoffLabel,
+        ruleCode: policy.ruleCode,
+        ruleBadge: policy.ruleBadge,
+        ruleSummary: policy.ruleSummary,
+        ruleSubnote: policy.ruleSubnote,
+        quietNote: policy.cottageEveningActivity
+      };
     }
 
     function formatItemTitleWithTag(item) {
@@ -4488,8 +4740,8 @@
       const mainRoomOpen = m >= 480 && m < 1080;
       const preteenRoomOpen = m >= 480 && m < 1155;
       const juniorRoomOpen = m >= 480 && m < 1140;
-      const libraryOpen = m >= 1155 && m < 1260 && today.eveningType !== "bedtime_skip" && today.eveningType !== "flight_night";
-      const libraryClosedForNight = m >= 1260 || (isDec23 && m >= 1200);
+      const libraryOpen = m >= 1155 && m < 1260 && (today.eveningType === "movie" || today.eveningType === "reflection") && Boolean(today.eveningItem);
+      const libraryClosedForNight = m >= 1260 || (isDec23 && m >= 1200) || today.eveningType === "quiet_library";
       const isWindDownWindow = !isDec23 && m >= 1260 && m < 1350 && today.eveningType !== "flight_night";
       const isLightsOut = (isDec23 && m >= 1200) || (!isDec23 && (m >= 1350 || m < 420));
 
@@ -4725,39 +4977,51 @@
         }
       }
 
-      // 9:00 PM – 10:30 PM AKST: Santa & Mrs. Claus Wind-Down Bedtime Movie (on deterministic triggered nights)
+      // 9:00 PM – 10:30 PM AKST: Santa & Mrs. Claus Wind-Down (strictly NO movie on Library movie nights or Dec 23)
       const bedtimeMoviePlayingNow = (
         Boolean(today.bedtimeMovieItem) &&
+        !today.hasLibraryMovie &&
+        !today.isDec23Override &&
         isWindDownWindow &&
         !reflectionPlayingNow
       );
-      if (today.bedtimeMovieItem && !reflectionPlayingNow) {
+      if (today.bedtimeMovieItem && !today.hasLibraryMovie && !today.isDec23Override && !reflectionPlayingNow) {
         if (bedtimeMoviePlayingNow) {
           setItemStatus(today.bedtimeMovieItem.id, {
             status: "Playing Now",
             cls: "playing-now",
-            slotText: "Santa & Mrs. Claus Snuggled in Bed • 9:00 PM–10:30 PM AKST"
+            slotText: "Santa & Mrs. Claus Cozy Cottage Movie • 9:00 PM–10:30 PM AKST"
           });
           nowPlayingList.unshift({
             item: today.bedtimeMovieItem,
             track: 1,
             feed: "bedtime_movie",
-            label: "Santa & Mrs. Claus Wind-Down (Snuggled in Bed)",
+            label: "Santa & Mrs. Claus Cozy Cottage Movie",
             windowText: "9:00 PM – 10:30 PM AKST"
           });
         } else if (m < 1260) {
           setItemStatus(today.bedtimeMovieItem.id, {
             status: "Tonight Before Bed",
             cls: "watching-tonight",
-            slotText: "Santa & Mrs. Claus Wind-Down • 9:00 PM–10:30 PM AKST"
+            slotText: "Santa & Mrs. Claus Cozy Cottage Movie • 9:00 PM–10:30 PM AKST"
           });
         } else {
           setItemStatus(today.bedtimeMovieItem.id, {
             status: "Aired Earlier",
             cls: "in-library",
-            slotText: "Santa & Mrs. Claus Bedtime Watch • 9:00 PM–10:30 PM AKST"
+            slotText: "Santa & Mrs. Claus Cottage Watch • 9:00 PM–10:30 PM AKST"
           });
         }
+      }
+
+      // Optional Dec 23 back-corner elf movie (strictly optional, elves only — never Santa, Mrs. Claus, or main village)
+      if (today.isDec23Override && today.elfCornerMovieItem) {
+        const elfCornerNow = m >= 1200 && m < 1320;
+        setItemStatus(today.elfCornerMovieItem.id, {
+          status: elfCornerNow ? "Playing Now" : (m < 1200 ? "Scheduled Today" : "Aired Earlier"),
+          cls: elfCornerNow ? "playing-now" : "scheduled-today",
+          slotText: "Optional Elf Back-Corner Room • 8:00 PM–10:00 PM AKST (Elves Only)"
+        });
       }
 
       // Mark next upcoming Christmas Movie / Special & next Special Reflection across the season
@@ -4841,30 +5105,39 @@
       const isDec23 = akst.month === 12 && akst.day === 23;
       const isDec24 = akst.month === 12 && akst.day === 24;
 
-      let libraryTitle = "Nightly Library Movie";
-      let libraryDetail = "Evening family-friendly Christmas movie in the Screening Room / Library for everyone still awake.";
-      if (today.eveningType === "movie" && today.eveningItem) {
-        libraryTitle = `Nightly Library Movie: ${formatItemTitleWithTag(today.eveningItem)}`;
-        libraryDetail = `Family-friendly Christmas movie playing in the North Pole Screening Room / Library (7:15 PM–9:00 PM AKST). Evening snack: ${kitchen.eveningSnack.dish}.`;
-      } else if (today.eveningType === "reflection" && today.eveningItem) {
-        libraryTitle = `Special Reflection: ${formatItemTitleWithTag(today.eveningItem)}`;
-        libraryDetail = `${today.eveningItem.santaMessage} (7:15 PM–9:00 PM AKST — no competing movie tonight.)`;
-      } else if (isDec23) {
-        libraryTitle = "Early Bedtime Prep (No Library Movie)";
-        libraryDetail = "Library movie skipped on Dec 23 so Santa turns in early at 8:00 PM AKST ahead of Christmas Eve liftoff.";
+      let libraryTitle = "Quiet Library Reading & Hearth Time";
+      let libraryDetail = "No Library movie is scheduled tonight—elves and villagers enjoy quiet reading and cocoa.";
+      if (isDec23) {
+        libraryTitle = "Early Bedtime Prep (No Village Movie)";
+        libraryDetail = "No movie is scheduled on December 23! Santa Claus never watches a movie on the 23rd and turns in nice and early at 8:00 PM to rest up for tomorrow's flight.";
       } else if (isDec24) {
         libraryTitle = "Christmas Eve Flight Underway";
         libraryDetail = "Santa and the reindeer are airborne delivering gifts across the globe!";
+      } else if (today.hasLibraryMovie && today.eveningItem) {
+        libraryTitle = `Movie in the Library (Elves): ${formatItemTitleWithTag(today.eveningItem)}`;
+        libraryDetail = `Playing for the elves in the Library (7:15–9:00 PM). Mr. and Mrs. Claus skip tonight's movie for a quiet cottage evening: ${today.cottageEveningActivity}`;
+      } else if (today.eveningType === "reflection" && today.eveningItem) {
+        libraryTitle = `Special Reflection: ${formatItemTitleWithTag(today.eveningItem)}`;
+        libraryDetail = `${today.eveningItem.santaMessage} (7:15–9:00 PM — no competing movie tonight.)`;
       }
 
-      let windDownTitle = "Santa & Mrs. Claus Wind-Down";
-      let windDownDetail = today.quietNote || "Cozy quiet wind-down by the fireplace with hot cocoa before 10:30 PM lights out (no bedtime movie tonight).";
-      if (today.bedtimeMovieItem && !isDec23 && !isDec24) {
-        windDownTitle = `Santa & Mrs. Claus Wind-Down Movie: ${formatItemTitleWithTag(today.bedtimeMovieItem)}`;
-        windDownDetail = `Snuggled up in bed watching ${formatItemTitleWithTag(today.bedtimeMovieItem)} together (${kitchen.eveningSnack.dish} • ${kitchen.eveningSnack.drink}).`;
-      } else if (isDec23) {
-        windDownTitle = "Lights Out Early (Dec 23)";
-        windDownDetail = "Santa is already asleep for 9 hours of rest ahead of Christmas Eve liftoff.";
+      let windDownTitle = today.cottageEveningTitle || "Mr. & Mrs. Claus Quiet Cottage Evening";
+      let windDownDetail = today.cottageEveningActivity || "Sipping peppermint tea, reviewing flight routes, and resting quietly in the cottage before 10:30 PM lights out.";
+      if (isDec23) {
+        windDownTitle = "Santa Sleeping Early (Dec 23 Bedtime Rule)";
+        windDownDetail = today.elfCornerMovieItem
+          ? `Santa Claus is fast asleep resting up for tomorrow's flight. Optional elf exception: a few wrapping elves have ${formatItemTitleWithTag(today.elfCornerMovieItem)} playing softly in a back corner room while finishing final ribbon ties.`
+          : "Santa Claus is fast asleep resting up for tomorrow's flight while the elves finish final ribbon ties in quiet.";
+      } else if (isDec24) {
+        windDownTitle = "Christmas Eve Sleigh Operations";
+        windDownDetail = "Santa is delivering presents around the globe while Mrs. Claus keeps the cottage hearth glowing.";
+      } else if (today.hasLibraryMovie) {
+        // Strict Rule 1: Library movie tonight -> NO movie-watching event for Mr. & Mrs. Claus!
+        windDownTitle = today.cottageEveningTitle || "Mr. & Mrs. Claus Quiet Cottage Evening";
+        windDownDetail = `Skipping tonight's Library movie—Mr. and Mrs. Claus spend a peaceful evening in the cottage: ${today.cottageEveningActivity}`;
+      } else if (today.bedtimeMovieItem) {
+        windDownTitle = `Mr. & Mrs. Claus Cozy Cottage Movie: ${formatItemTitleWithTag(today.bedtimeMovieItem)}`;
+        windDownDetail = `No Library movie tonight, so Mr. and Mrs. Claus are snuggled up in the cottage watching ${formatItemTitleWithTag(today.bedtimeMovieItem)} (${kitchen.eveningSnack.dish} • ${kitchen.eveningSnack.drink}).`;
       }
 
       const story = buildDailyStorytimePick(akst);
@@ -4873,7 +5146,7 @@
         ? `${slot.dish} (${slot.drink})`
         : `Coming up at ${slot.time}`;
 
-      return [
+      const rows = [
         { mins: 420,  endMins: 480,  time: "7:00–8:00 AM",   title: "Wake Up & Breakfast", detail: `Elves wake up and get ready while Santa enjoys ${mealOrComingUp(kitchen.breakfast)}.` },
         { mins: 480,  endMins: 600,  time: "8:00–10:00 AM",  title: "Workshop Shift Begins", detail: "Toy benches & Tech Elves electronics labs power up; the Breakrooms open for the morning." },
         { mins: 600,  endMins: 630,  time: "10:00 AM",       title: "Morning Snack Break", detail: `Quick snack time: ${mealOrComingUp(kitchen.snack)}.` },
@@ -4882,28 +5155,47 @@
         { mins: 780,  endMins: 1020, time: "1:00–5:00 PM",   title: "Afternoon Toy Push & Console Testing", detail: "Elves finish toys, test gaming controllers, and visit the reindeer before dinner." },
         { mins: 1020, endMins: 1080, time: "5:00–6:00 PM",   title: "Dinner Time", detail: `Everyone heads to dinner! Santa's dinner: ${mealOrComingUp(kitchen.dinner)}.` },
         { mins: 1080, endMins: 1140, time: "6:00–7:00 PM",   title: "Shift Ends & Evening Storytime", detail: `Workshop closes for the day. Santa reads "${story.featured.title}" and shares the Nativity story with the animals and young elves, reminding everyone that Jesus is the reason for the season.` },
-        { mins: 1140, endMins: 1155, time: "7:00 PM",        title: "Junior Elves Bedtime", detail: "The little elves finish their bedtime story and head off to sleep until 8:00 AM." },
-        { mins: 1155, endMins: 1260, time: "7:15–9:00 PM",   title: libraryTitle, detail: m >= 1155 ? libraryDetail : "Coming up at 7:15 PM — check back for tonight's North Pole Library movie!" },
-        { mins: 1260, endMins: 1350, time: "9:00–10:30 PM",  title: windDownTitle, detail: m >= 1260 ? `The Library is closed for the night. ${windDownDetail}` : "Coming up at 9:00 PM — Santa & Mrs. Claus wind down before bedtime." },
-        { mins: 1350, endMins: 1440, time: "10:30 PM–7 AM",  title: "Lights Out & Sleeping", detail: "Santa & Mrs. Claus are asleep and resting for the night until 7:00 AM." }
+        { mins: 1140, endMins: 1155, time: "7:00 PM",        title: isDec23 ? "Junior Elves Bedtime & Santa's Early Bedtime Prep" : "Junior Elves Bedtime", detail: isDec23 ? "Little elves head to bed and Santa gets into his pajamas early—no movie tonight on December 23!" : "The little elves finish their bedtime story and head off to sleep until 8:00 AM." },
+        { mins: 1155, endMins: 1260, time: isDec23 ? "7:15–8:00 PM" : "7:15–9:00 PM", title: libraryTitle, detail: isDec23 ? libraryDetail : (m >= 1155 ? libraryDetail : (today.hasLibraryMovie ? `Coming up at 7:15 PM for the elves (${today.eveningItem.title}). Mr. & Mrs. Claus will skip the screening for a quiet cottage evening.` : libraryDetail)) },
+        { mins: 1260, endMins: 1350, time: isDec23 ? "8:00–10:00 PM" : "9:00–10:30 PM", title: windDownTitle, detail: isDec23 ? windDownDetail : (m >= 1260 ? `The Library is closed for the night. ${windDownDetail}` : (today.hasLibraryMovie ? `Coming up at 9:00 PM — ${today.cottageEveningActivity}` : `Coming up at 9:00 PM — ${windDownDetail}`)) },
+        { mins: 1350, endMins: 1440, time: isDec23 ? "8:00 PM–5 AM" : "10:30 PM–7 AM", title: isDec23 ? "Lights Out Early · Sleeping for Christmas Eve" : "Lights Out & Sleeping", detail: isDec23 ? "Santa is tucked in early for a full 9 hours of rest before Christmas Eve liftoff!" : "Santa & Mrs. Claus are asleep and resting for the night until 7:00 AM." }
       ];
+      return rows;
     }
 
     function buildDailyMrsClausRoutine(akst) {
       const today = getScreeningForDateKey(akst.dateKey);
       const kitchen = buildDailySantaKitchen(akst);
-      let eveningTitle = "Quiet Wind-Down (9:00 PM)";
-      let eveningDetail = today.quietNote || "Knitting winter scarves by the fireplace before 10:30 PM lights out.";
-      if (today.bedtimeMovieItem) {
-        eveningTitle = `Cozy Bedtime Movie (9:00–10:30 PM)`;
-        eveningDetail = `Snuggled up with Santa watching ${formatItemTitleWithTag(today.bedtimeMovieItem)} before 10:30 PM lights out.`;
+      const isDec23 = akst.month === 12 && akst.day === 23;
+
+      let slot715Title = "Quiet Cottage Hearth Time with Santa";
+      let slot715Detail = today.cottageEveningActivity || "Sipping peppermint tea and reviewing flight routes with Santa in the cottage.";
+      let eveningTitle = today.cottageEveningTitle || "Quiet Cottage Wind-Down (9:00 PM)";
+      let eveningDetail = today.cottageEveningActivity || "Sipping peppermint tea and resting quietly by the fireplace before 10:30 PM lights out.";
+
+      if (isDec23 || today.isDec23Override) {
+        slot715Title = "Early Bedtime Prep (No Movie Tonight)";
+        slot715Detail = "Helping Santa tuck in nice and early at 8:00 PM on December 23—no movie night for anyone in the village.";
+        eveningTitle = "Quiet Cottage & Final Cocoa Prep";
+        eveningDetail = "Keeping the cottage hushed while Santa sleeps early for tomorrow's flight, and setting out his red velvet suit.";
+      } else if (today.hasLibraryMovie) {
+        // Strict Rule 1: Library movie scheduled -> Mrs. Claus MUST NOT have any movie-watching event!
+        slot715Title = "Quiet Cottage Evening with Santa (Skipping Library Movie)";
+        slot715Detail = `While the elves watch tonight's Library movie, Mrs. Claus and Santa stay in the cottage: ${today.cottageEveningActivity}`;
+        eveningTitle = "Peaceful Cottage Wind-Down (No Movie Tonight)";
+        eveningDetail = `Cozy fireside rest with Santa before lights out at 10:30 PM—no bedtime movie on Library screening nights.`;
       } else if (today.eveningType === "reflection" && today.eveningItem) {
-        eveningTitle = `Special Reflection (7:15–9:00 PM)`;
-        eveningDetail = `Quiet Special Reflection with Santa: ${formatItemTitleWithTag(today.eveningItem)} — remembering that Jesus is the reason for the season.`;
-      } else if (today.eveningType === "bedtime_skip") {
-        eveningTitle = "Early Bedtime Prep";
-        eveningDetail = "Helping Santa get to bed early at 8:00 PM before Christmas Eve.";
+        slot715Title = `Library Special Reflection: ${today.eveningItem.title}`;
+        slot715Detail = `Quiet Special Reflection with Santa — remembering that Jesus is the reason for the season.`;
+        eveningTitle = "Quiet Cottage Wind-Down (9:00 PM)";
+        eveningDetail = today.cottageEveningActivity;
+      } else if (today.bedtimeMovieItem) {
+        slot715Title = "Quiet Cottage Hearth & Letter Sorting";
+        slot715Detail = "No Library movie tonight—enjoying warm tea and cozy cottage time with Santa.";
+        eveningTitle = `Cozy Cottage Movie with Santa (9:00–10:30 PM)`;
+        eveningDetail = `No Library movie tonight, so Mrs. Claus and Santa snuggle up watching ${formatItemTitleWithTag(today.bedtimeMovieItem)} before 10:30 PM lights out.`;
       }
+
       return [
         { mins: 420,  time: "7:00 AM",  title: "Wake Up & Breakfast with Santa", detail: kitchen.breakfast.isUnlocked ? `Sharing ${kitchen.breakfast.dish} (${kitchen.breakfast.drink}) together.` : "Coming up at 7:00 AM." },
         { mins: 480,  time: "8:00 AM",  title: "Workshop Opening & Kitchen Check", detail: "Checking the ovens, cocoa mugs, and cookie jars as the workshop opens." },
@@ -4913,9 +5205,9 @@
         { mins: 780,  time: "1:00 PM",  title: "Workshop Kitchen Check", detail: "Bringing warm cocoa and water to the toy-making benches." },
         { mins: 900,  time: "3:00 PM",  title: "Afternoon Treats & Folding Crew", detail: "Wrapping up afternoon laundry baskets and getting dinner ready." },
         { mins: 1020, time: "5:00 PM",  title: "Dinner with Santa (5:00–6:00 PM)", detail: kitchen.dinner.isUnlocked ? `Cozy ${kitchen.dinner.dish} with ${kitchen.dinner.drink} after the afternoon toy shift.` : "Coming up at 5:00 PM." },
-        { mins: 1155, time: "7:15 PM",  title: today.eveningType === "reflection" && today.eveningItem ? `Library Reflection: ${today.eveningItem.title}` : (today.eveningItem ? `Nightly Library Movie: ${today.eveningItem.title}` : "Evening Hearth Time"), detail: "Checking in on the 7:15–9:00 PM Library screening." },
-        { mins: 1260, time: "9:00 PM",  title: eveningTitle, detail: eveningDetail },
-        { mins: 1350, time: "10:30 PM", title: "Lights Out", detail: "Asleep and resting with Santa until 7:00 AM." }
+        { mins: 1155, time: "7:15 PM",  title: slot715Title, detail: slot715Detail },
+        { mins: 1260, time: isDec23 ? "8:00 PM" : "9:00 PM", title: eveningTitle, detail: eveningDetail },
+        { mins: 1350, time: isDec23 ? "8:15 PM" : "10:30 PM", title: "Lights Out", detail: isDec23 ? "Resting quietly so Santa gets 9 full hours of sleep before Christmas Eve." : "Asleep and resting with Santa until 7:00 AM." }
       ];
     }
 
@@ -4980,12 +5272,12 @@
         bonusPick
       ];
 
-      if (todayScreening.eveningType === "movie" && todayScreening.eveningItem) {
+      if (todayScreening.hasLibraryMovie && todayScreening.eveningItem) {
         rows.push({
           mins: 1155,
           time: "7:15 PM",
-          title: `Nightly Library Movie: ${formatItemTitleWithTag(todayScreening.eveningItem)}`,
-          detail: `Plays in the Screening Room / Library (7:15 PM–9:00 PM AKST) before the 9:00 PM cutoff.`
+          title: `Movie in the Library (Elves): ${formatItemTitleWithTag(todayScreening.eveningItem)}`,
+          detail: `Plays in the Library (7:15–9:00 PM). Mr. and Mrs. Claus skip tonight's movie for a quiet cottage evening.`
         });
       } else if (todayScreening.eveningType === "reflection" && todayScreening.eveningItem) {
         rows.push({
@@ -4996,34 +5288,51 @@
         });
       }
 
-      if (todayScreening.bedtimeMovieItem) {
-        rows.push({
-          mins: 1260,
-          time: "9:00 PM",
-          title: `Santa & Mrs. Claus Wind-Down Movie: ${formatItemTitleWithTag(todayScreening.bedtimeMovieItem)}`,
-          detail: formatSantaMovieSentence(todayScreening.bedtimeMovieItem)
-        });
-      } else if (todayScreening.eveningType === "bedtime_skip") {
+      if (todayScreening.isDec23Override || todayScreening.eveningType === "bedtime_skip") {
         rows.push({
           mins: 1140,
           time: "7:00 PM",
-          title: "Early Bedtime Prep (Movie Night Skipped)",
-          detail: "Santa skips evening movie night on December 23 to turn in at 8:00 PM AKST ahead of Christmas Eve liftoff."
+          title: "Early Bedtime Prep (No Movie on the 23rd)",
+          detail: "No main movie tonight! Santa Claus never watches a movie on December 23 and turns in nice and early at 8:00 PM to rest up for tomorrow's flight."
+        });
+        if (todayScreening.elfCornerMovieItem) {
+          rows.push({
+            mins: 1200,
+            time: "8:00 PM",
+            title: `Optional Elf Back-Corner Movie: ${formatItemTitleWithTag(todayScreening.elfCornerMovieItem)}`,
+            detail: "Quiet, optional late-evening screening in a back corner room for elves finishing final ribbon ties—Santa & Mrs. Claus are already tucked in for the night."
+          });
+        }
+      } else if (todayScreening.hasLibraryMovie) {
+        rows.push({
+          mins: 1260,
+          time: "9:00 PM",
+          title: todayScreening.cottageEveningTitle || "Mr. & Mrs. Claus Quiet Cottage Evening",
+          detail: todayScreening.cottageEveningActivity
+        });
+      } else if (todayScreening.bedtimeMovieItem) {
+        rows.push({
+          mins: 1260,
+          time: "9:00 PM",
+          title: `Mr. & Mrs. Claus Cozy Cottage Movie: ${formatItemTitleWithTag(todayScreening.bedtimeMovieItem)}`,
+          detail: formatSantaMovieSentence(todayScreening.bedtimeMovieItem)
         });
       } else if (todayScreening.eveningType !== "flight_night") {
         rows.push({
           mins: 1260,
           time: "9:00 PM",
-          title: "Santa & Mrs. Claus Quiet Wind-Down",
-          detail: todayScreening.quietNote
+          title: todayScreening.cottageEveningTitle || "Mr. & Mrs. Claus Quiet Cottage Evening",
+          detail: todayScreening.cottageEveningActivity
         });
       }
 
       rows.push({
-        mins: 1350,
-        time: "10:30 PM",
-        title: "Lights Out for Santa & Mrs. Claus",
-        detail: "Asleep and resting for the night until 7:00 AM AKST."
+        mins: todayScreening.isDec23Override ? 1200 : 1350,
+        time: todayScreening.isDec23Override ? "8:00 PM" : "10:30 PM",
+        title: todayScreening.isDec23Override ? "Lights Out Early for Santa Claus" : "Lights Out for Santa & Mrs. Claus",
+        detail: todayScreening.isDec23Override
+          ? "Santa is asleep early for 9 full hours of rest ahead of Christmas Eve!"
+          : "Asleep and resting for the night until 7:00 AM."
       });
 
       return rows.sort((a, b) => a.mins - b.mins);
@@ -5096,15 +5405,15 @@
         });
       }
 
-      // 7:15 PM – 9:00 PM AKST Nightly Library Movie or Special Reflection
-      if (today.eveningType === "movie" && today.eveningItem) {
+      // 7:15 PM – 9:00 PM AKST Nightly Library Movie, Special Reflection, Quiet Library, or Dec 23 Override
+      if (today.hasLibraryMovie && today.eveningItem) {
         rows.push({
           mins: 1155,
           time: "7:15–9:00 PM",
-          title: `${roomStates.library.isOpen ? "ON AIR NOW · " : ""}Nightly Library Movie · ${formatItemTitleWithTag(today.eveningItem)}`,
+          title: `${roomStates.library.isOpen ? "ON AIR NOW · " : ""}Movie in the Library (Elves) · ${formatItemTitleWithTag(today.eveningItem)}`,
           detail: roomStates.library.isClosedForNight
-            ? "Screening Room closed for the night • Opens tomorrow at 7:15 PM AKST."
-            : `Playing in the North Pole Library / Screening Room until the 9:00 PM AKST cutoff.`,
+            ? "Library screening finished for tonight. Mr. and Mrs. Claus skipped the screening for a quiet cottage evening."
+            : `Playing in the North Pole Library until 9:00 PM for the elves. Mr. and Mrs. Claus are skipping tonight's screening for a quiet cottage evening.`,
           isLiveSlot: roomStates.library.isOpen
         });
       } else if (today.eveningType === "reflection" && today.eveningItem) {
@@ -5115,12 +5424,27 @@
           detail: today.eveningItem.santaMessage,
           isLiveSlot: roomStates.library.isOpen
         });
-      } else if (today.eveningType === "bedtime_skip") {
+      } else if (today.isDec23Override || today.eveningType === "bedtime_skip") {
         rows.push({
           mins: 1200,
           time: "8:00 PM",
-          title: "Early Bedtime · Library Movie Skipped",
-          detail: "Santa turns in early at 8:00 PM AKST on Dec 23 for 9 hours of rest before Christmas Eve departure."
+          title: "Dec 23 Early Bedtime · No Village Movie Tonight",
+          detail: "No main movie is scheduled on December 23! Santa Claus has turned in nice and early to rest up for tomorrow's Christmas Eve flight."
+        });
+        if (today.elfCornerMovieItem) {
+          rows.push({
+            mins: 1215,
+            time: "8:00–10:00 PM",
+            title: `Optional Elf Back-Corner Room · ${formatItemTitleWithTag(today.elfCornerMovieItem)}`,
+            detail: "Quiet, optional back-corner screening only for elves finishing final ribbon ties—never for Santa, Mrs. Claus, or the main village."
+          });
+        }
+      } else if (today.eveningType === "quiet_library") {
+        rows.push({
+          mins: 1155,
+          time: "7:15–9:00 PM",
+          title: "North Pole Library · Quiet Reading Evening (No Library Movie)",
+          detail: "No Library movie is scheduled tonight—elves are reading and sipping cocoa."
         });
       } else {
         rows.push({
@@ -5131,30 +5455,40 @@
         });
       }
 
-      // 9:00 PM – 10:30 PM AKST Santa & Mrs. Claus Wind-Down + 10:30 PM Lights Out
-      if (today.bedtimeMovieItem) {
+      // 9:00 PM – 10:30 PM AKST Santa & Mrs. Claus Evening + Lights Out
+      if (today.hasLibraryMovie) {
         rows.push({
           mins: 1260,
           time: "9:00–10:30 PM",
-          title: `${roomStates.santaWindDown.bedtimeMoviePlayingNow ? "COZY NOW · " : ""}Santa & Mrs. Claus Wind-Down · ${formatItemTitleWithTag(today.bedtimeMovieItem)}`,
+          title: `${today.cottageEveningTitle || "Mr. & Mrs. Claus Quiet Cottage Evening"} (No Movie)`,
+          detail: `Because a Library movie is scheduled today, Mr. and Mrs. Claus have no movie on their schedule: ${today.cottageEveningActivity}`,
+          isLiveSlot: roomStates.santaWindDown.isWindDownWindow
+        });
+      } else if (today.bedtimeMovieItem && !today.isDec23Override) {
+        rows.push({
+          mins: 1260,
+          time: "9:00–10:30 PM",
+          title: `${roomStates.santaWindDown.bedtimeMoviePlayingNow ? "COZY NOW · " : ""}Mr. & Mrs. Claus Cottage Movie · ${formatItemTitleWithTag(today.bedtimeMovieItem)}`,
           detail: formatSantaMovieSentence(today.bedtimeMovieItem),
           isLiveSlot: roomStates.santaWindDown.bedtimeMoviePlayingNow
         });
-      } else if (today.eveningType !== "bedtime_skip" && today.eveningType !== "flight_night") {
+      } else if (!today.isDec23Override && today.eveningType !== "bedtime_skip" && today.eveningType !== "flight_night") {
         rows.push({
           mins: 1260,
           time: "9:00–10:30 PM",
-          title: "Santa & Mrs. Claus Wind-Down · Quiet Night (No Bedtime Movie)",
-          detail: today.quietNote,
+          title: today.cottageEveningTitle || "Mr. & Mrs. Claus Quiet Cottage Evening",
+          detail: today.cottageEveningActivity,
           isLiveSlot: roomStates.santaWindDown.isWindDownWindow
         });
       }
 
       rows.push({
-        mins: 1350,
-        time: "10:30 PM–7 AM",
-        title: "Lights Out for Santa & Mrs. Claus",
-        detail: "Asleep and resting for the night until 7:00 AM AKST.",
+        mins: today.isDec23Override ? 1200 : 1350,
+        time: today.isDec23Override ? "8:00 PM–5 AM" : "10:30 PM–7 AM",
+        title: today.isDec23Override ? "Lights Out Early for Santa Claus" : "Lights Out for Santa & Mrs. Claus",
+        detail: today.isDec23Override
+          ? "Santa is resting early on December 23 for tomorrow's flight."
+          : "Asleep and resting for the night until 7:00 AM.",
         isLiveSlot: roomStates.santaWindDown.isLightsOut
       });
 
@@ -7785,18 +8119,26 @@
           ? "Santa is resting early (8:00 PM–5:00 AM) before Christmas Eve!"
           : "Santa & Mrs. Claus are asleep for the night until 7:00 AM.";
       } else if (roomStates.santaWindDown.isWindDownWindow) {
-        statusPillEl.textContent = "Cozy Evening Wind-Down";
-        liveSummaryEl.textContent = todayScreening.bedtimeMovieItem
+        statusPillEl.textContent = todayScreening.hasLibraryMovie ? "Quiet Cottage Evening" : "Cozy Evening Wind-Down";
+        liveSummaryEl.textContent = todayScreening.bedtimeMovieItem && !todayScreening.hasLibraryMovie
           ? `Snuggled up watching ${todayScreening.bedtimeMovieItem.title} before bedtime.`
-          : "Relaxing by the fireplace before lights out at 10:30 PM.";
+          : (todayScreening.cottageEveningActivity || "Relaxing by the fireplace before lights out at 10:30 PM.");
       } else if (roomStates.library.isOpen) {
-        statusPillEl.textContent = todayScreening.eveningType === "reflection" ? "Special Reflection" : "Movie Night";
-        liveSummaryEl.textContent = todayScreening.eveningItem
-          ? `Playing in the Library: ${todayScreening.eveningItem.title}`
-          : "Tonight's Christmas movie is playing in the Library!";
+        statusPillEl.textContent = todayScreening.eveningType === "reflection"
+          ? "Special Reflection"
+          : "Quiet Cottage Evening";
+        liveSummaryEl.textContent = todayScreening.eveningType === "reflection" && todayScreening.eveningItem
+          ? `Special Reflection in the Library: ${todayScreening.eveningItem.title}`
+          : (todayScreening.eveningItem
+            ? `Mr. & Mrs. Claus are skipping tonight's Library movie (${todayScreening.eveningItem.title}) for a quiet cottage evening.`
+            : todayScreening.cottageEveningActivity);
       } else if (m >= 1140 && m < 1155) {
-        statusPillEl.textContent = "Junior Elves Bedtime";
-        liveSummaryEl.textContent = "Little elves are off to bed! Movie Night starts at 7:15 PM.";
+        statusPillEl.textContent = isDec23 ? "Early Bedtime Prep" : "Junior Elves Bedtime";
+        liveSummaryEl.textContent = isDec23
+          ? "No movie tonight! Santa is turning in nice and early to rest up for Christmas Eve."
+          : (todayScreening.hasLibraryMovie
+            ? "Little elves are off to bed! The Library movie for elves starts at 7:15 PM."
+            : "Little elves are tucked in for a quiet evening at the North Pole.");
       } else if (m >= 1080 && m < 1140) {
         statusPillEl.textContent = "Evening Storytime";
         liveSummaryEl.textContent = "The workshop is closed for the day while Santa reads stories by the fire.";
@@ -7889,24 +8231,26 @@
         let nowClass = "is-resting";
 
         if (roomStates.santaWindDown.isLightsOut) {
-          nowTitle = "Lights Out · Sleeping";
+          nowTitle = isDec23 ? "Lights Out Early · Dec 23" : "Lights Out · Sleeping";
           nowSub = isDec23
-            ? "Santa & Mrs. Claus are resting early for Christmas Eve."
+            ? (todayScreening.elfCornerMovieItem
+              ? `Santa is asleep early for Christmas Eve (no village movie). Quiet optional elf corner screen: ${todayScreening.elfCornerMovieItem.title}.`
+              : "Santa has turned in nice and early for Christmas Eve—all screens are dark.")
             : "Everyone at the North Pole is asleep until 7:00 AM.";
           nowClass = "is-resting";
         } else if (roomStates.santaWindDown.isWindDownWindow) {
-          nowTitle = todayScreening.bedtimeMovieItem
+          nowTitle = (todayScreening.bedtimeMovieItem && !todayScreening.hasLibraryMovie)
             ? todayScreening.bedtimeMovieItem.title
-            : "Quiet Fireside Wind-Down";
-          nowSub = todayScreening.bedtimeMovieItem
-            ? "Santa & Mrs. Claus cozy bedtime movie (9:00–10:30 PM)"
-            : "Cozy fireplace time before 10:30 PM bedtime.";
+            : (todayScreening.cottageEveningTitle || "Quiet Cottage Evening");
+          nowSub = (todayScreening.bedtimeMovieItem && !todayScreening.hasLibraryMovie)
+            ? "Mr. & Mrs. Claus cozy cottage movie (9:00–10:30 PM)"
+            : (todayScreening.cottageEveningActivity || "Cozy fireplace time before 10:30 PM bedtime.");
           nowClass = "is-now";
         } else if (roomStates.library.isOpen && todayScreening.eveningItem) {
           nowTitle = formatItemTitleWithTag(todayScreening.eveningItem);
           nowSub = todayScreening.eveningType === "reflection"
             ? "Special Reflection in the Library (7:15–9:00 PM)"
-            : "Tonight's Library Christmas Movie (7:15–9:00 PM)";
+            : "Library Movie for Elves (7:15–9:00 PM) • Mr. & Mrs. Claus are skipping tonight for a quiet cottage evening";
           nowClass = "is-now";
         } else if (activeMainSlot || activeJuniorSlot || activePreteenSlot) {
           const primaryNow = activeMainSlot || activePreteenSlot || activeJuniorSlot;
@@ -7917,10 +8261,14 @@
           nowSub = roomNotes.join(" • ");
           nowClass = "is-now";
         } else if (m >= 1080 && m < 1155) {
-          nowTitle = m < 1140 ? "Evening Storytime" : "Junior Elves Bedtime";
+          nowTitle = m < 1140 ? "Evening Storytime" : (isDec23 ? "Early Bedtime Prep" : "Junior Elves Bedtime");
           nowSub = m < 1140
             ? "Main Breakroom closed for the evening while Santa reads stories."
-            : "Little elves are tucked into bed before Movie Night!";
+            : (isDec23
+              ? "No village movie tonight—Santa is getting ready for an early 8:00 PM bedtime!"
+              : (todayScreening.hasLibraryMovie
+                ? "Little elves are tucked into bed before the elves' 7:15 PM Library movie!"
+                : "Little elves are tucked into bed for a quiet North Pole evening."));
           nowClass = "is-resting";
         }
 
@@ -7929,17 +8277,27 @@
         if (roomStates.main.isOpen && nextMainSlot && !nextMainSlot.isTomorrow) {
           nextTitle = formatItemTitleWithTag(nextMainSlot.item);
           nextSub = `Coming up at ${nextMainSlot.timeLabel} in the Main Breakroom`;
-          if (todayScreening.eveningItem && todayScreening.eveningType === "movie") {
-            nextSub += ` • Tonight at 7:15 PM: ${todayScreening.eveningItem.title}`;
+          if (isDec23) {
+            nextSub += " • No village movie tonight (Santa turns in early at 8:00 PM)";
+          } else if (todayScreening.hasLibraryMovie && todayScreening.eveningItem) {
+            nextSub += ` • 7:15 PM Library Movie for Elves: ${todayScreening.eveningItem.title} (Mr. & Mrs. Claus quiet cottage night)`;
           }
+        } else if (isDec23 && m < 1200) {
+          nextTitle = "Santa's Early Bedtime (8:00 PM)";
+          nextSub = todayScreening.elfCornerMovieItem
+            ? `No village movie on Dec 23 • Optional quiet elf corner room: ${todayScreening.elfCornerMovieItem.title}`
+            : "No movie on Dec 23 — Santa rests early for tomorrow's flight";
         } else if (m < 1155 && todayScreening.eveningItem) {
           nextTitle = formatItemTitleWithTag(todayScreening.eveningItem);
           nextSub = todayScreening.eveningType === "reflection"
             ? "Coming up at 7:15 PM in the Library (Special Reflection)"
-            : "Coming up at 7:15 PM in the Library";
-        } else if (roomStates.library.isOpen && todayScreening.bedtimeMovieItem) {
+            : "Coming up at 7:15 PM in the Library for Elves (Mr. & Mrs. Claus quiet cottage night)";
+        } else if (roomStates.library.isOpen && todayScreening.hasLibraryMovie) {
+          nextTitle = "Quiet Cottage Wind-Down (9:00 PM)";
+          nextSub = "Library closes at 9:00 PM • No bedtime movie for Mr. & Mrs. Claus tonight";
+        } else if (roomStates.library.isOpen && todayScreening.bedtimeMovieItem && !todayScreening.hasLibraryMovie) {
           nextTitle = formatItemTitleWithTag(todayScreening.bedtimeMovieItem);
-          nextSub = "Coming up at 9:00 PM for Santa & Mrs. Claus";
+          nextSub = "Coming up at 9:00 PM for Mr. & Mrs. Claus";
         } else if (roomStates.santaWindDown.isWindDownWindow) {
           nextTitle = "Lights Out at 10:30 PM";
           nextSub = "Breakrooms reopen tomorrow at 8:00 AM";
@@ -8051,12 +8409,24 @@
       else if (tab === "viewing") { rows = buildDailyViewingRows(akst); highlightNow = false; }
       else if (tab === "sleep") { rows = DEC_23_24_SLEEP_SCHEDULE; highlightNow = false; }
 
+      const renderEveningRuleStatusNoteHtml = (screening) => {
+        if (!screening || !screening.ruleSummary) return "";
+        const dec23Cls = screening.isDec23Override ? " is-dec23" : "";
+        return `
+          <div class="np-rule-status-note${dec23Cls}" id="npEveningRuleNote">
+            <div class="np-rule-status-eyebrow">${screening.ruleBadge || "Tonight's North Pole Note"}</div>
+            <div class="np-rule-status-text">${screening.ruleSummary}</div>
+            ${screening.ruleSubnote ? `<div class="np-rule-status-sub">${screening.ruleSubnote}</div>` : ""}
+          </div>`;
+      };
+
+      const showEveningRuleBanner = (tab === "daily" || tab === "mrsclaus" || tab === "activities" || tab === "viewing" || tab === "sleep");
       const activeItem = highlightNow
         ? (tab === "daily" && roomStates.santaWindDown.isLightsOut
           ? rows[rows.length - 1]
           : getCurrentRoutineItem(rows, akst.minsOfDay))
         : null;
-      container.innerHTML = rows.map(r => `
+      container.innerHTML = (showEveningRuleBanner ? renderEveningRuleStatusNoteHtml(todayScreening) : "") + rows.map(r => `
         <div class="routine-row ${(r.isLiveSlot || (activeItem && activeItem.time === r.time)) ? "now" : ""}">
           <div class="routine-time tabular">${r.time}</div>
           <div>
@@ -8095,6 +8465,7 @@
     function renderScreeningRoom() {
       syncScreeningCountBadges();
       const akst = getNorthPoleAkstParts(new Date());
+      const isDec23 = akst.month === 12 && akst.day === 23;
       const { today, statusMap, nowPlayingList, roomStates, activeMainSlot, nextMainSlot, activePreteenSlot, nextPreteenSlot, activeJuniorSlot, nextJuniorSlot } = computeScreeningStatusMap(akst);
       const bannerEl = document.getElementById("screeningTonightBanner");
 
@@ -8103,19 +8474,19 @@
       let nowClass = "is-resting";
 
       if (roomStates.santaWindDown.isLightsOut) {
-        nowTitle = "Lights Out · Sleeping";
-        nowSub = "Santa & Mrs. Claus are asleep for the night. Breakrooms reopen at 8:00 AM!";
+        nowTitle = isDec23 ? "Lights Out Early · Dec 23" : "Lights Out · Sleeping";
+        nowSub = isDec23
+          ? "Santa Claus has turned in nice and early for Christmas Eve. Breakrooms reopen at 8:00 AM!"
+          : "Santa & Mrs. Claus are asleep for the night. Breakrooms reopen at 8:00 AM!";
       } else if (roomStates.santaWindDown.isWindDownWindow) {
-        nowTitle = today.bedtimeMovieItem ? formatItemTitleWithTag(today.bedtimeMovieItem) : "Quiet Fireside Wind-Down";
-        nowSub = today.bedtimeMovieItem
-          ? "Santa & Mrs. Claus cozy bedtime movie (9:00–10:30 PM)"
-          : "Relaxing by the fire before 10:30 PM lights out.";
-        nowClass = "is-now";
+        nowTitle = today.cottageEveningTitle || "Quiet Cottage Wind-Down";
+        nowSub = today.cottageEveningActivity || "Screen-free fireside wind-down before 10:30 PM lights out.";
+        nowClass = "is-resting";
       } else if (roomStates.library.isOpen && today.eveningItem) {
         nowTitle = formatItemTitleWithTag(today.eveningItem);
         nowSub = today.eveningType === "reflection"
           ? "Special Reflection in the Library (7:15–9:00 PM)"
-          : "Tonight's Library Christmas Movie (7:15–9:00 PM)";
+          : "Tonight's Library Christmas Movie for Elves (7:15–9:00 PM)";
         nowClass = "is-now";
       } else if (activeMainSlot || activeJuniorSlot || activePreteenSlot) {
         const primaryNow = activeMainSlot || activePreteenSlot || activeJuniorSlot;
@@ -8134,16 +8505,16 @@
         nextTitle = formatItemTitleWithTag(nextMainSlot.item);
         nextSub = `Coming up at ${nextMainSlot.timeLabel}`;
         if (today.eveningItem && today.eveningType === "movie") {
-          nextSub += ` • Tonight's Movie at 7:15 PM: ${today.eveningItem.title}`;
+          nextSub += ` • Tonight's Library Movie for Elves at 7:15 PM: ${today.eveningItem.title}`;
         }
       } else if (akst.minsOfDay < 1155 && today.eveningItem) {
         nextTitle = formatItemTitleWithTag(today.eveningItem);
         nextSub = today.eveningType === "reflection"
           ? "Coming up at 7:15 PM in the Library (Special Reflection)"
-          : "Coming up at 7:15 PM in the Library";
-      } else if (roomStates.library.isOpen && today.bedtimeMovieItem) {
-        nextTitle = formatItemTitleWithTag(today.bedtimeMovieItem);
-        nextSub = "Coming up at 9:00 PM for Santa & Mrs. Claus";
+          : "Coming up at 7:15 PM in the Library for Elves";
+      } else if (roomStates.library.isOpen) {
+        nextTitle = "Quiet Cottage Wind-Down (9:00 PM)";
+        nextSub = "Library closes at 9:00 PM • Screen-free evening for Santa & Mrs. Claus";
       }
 
       bannerEl.innerHTML = `
@@ -8160,7 +8531,13 @@
             <div style="font-size:15.5px;font-weight:900;">${nextTitle}</div>
             <div style="font-size:12.5px;color:var(--md-on-surface-variant);">${nextSub}</div>
           </div>
-        </div>`;
+        </div>
+        ${today.ruleSummary ? `
+          <div class="np-rule-status-note${today.isDec23Override ? " is-dec23" : ""}" style="margin-top:10px;">
+            <div class="np-rule-status-eyebrow">${today.ruleBadge}</div>
+            <div class="np-rule-status-text">${today.ruleSummary}</div>
+            ${today.ruleSubnote ? `<div class="np-rule-status-sub">${today.ruleSubnote}</div>` : ""}
+          </div>` : ""}`;
 
       const tabKey = state.activeScreeningTab || "all";
       const filterWrap = document.getElementById("screeningCatFilterWrap");
@@ -8228,7 +8605,7 @@
         } else if (state.activeScreeningCat !== "All") {
           items = items.filter(x => x.category === state.activeScreeningCat);
         }
-        introEl.textContent = `Complete ${totalCount}-title family-friendly Christmas library on North Pole Time — Main Breakroom 8 AM–6 PM (${mainAll.length}), Older Kids / Pre-Teen 8 AM–7:15 PM (${preteenAll.length}), Junior Elves 8 AM–7 PM (${juniorAll.length}), Nightly Library Movies 7:15–9:00 PM & Cozy Bedtime Movies 9:00–10:30 PM (${t1All.length}), plus The Chosen (${t3Count}).`;
+        introEl.textContent = `Complete ${totalCount}-title family-friendly Christmas library on North Pole Time — Main Breakroom 8 AM–6 PM (${mainAll.length}), Older Kids / Pre-Teen 8 AM–7:15 PM (${preteenAll.length}), Junior Elves 8 AM–7 PM (${juniorAll.length}), Nightly Library Movies for Elves 7:15–9:00 PM (${t1All.length}), plus The Chosen (${t3Count}).`;
       } else if (tabKey === "track1") {
         items = [...t1All];
         filterWrap.style.display = "block";
