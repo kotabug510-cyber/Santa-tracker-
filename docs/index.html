@@ -2894,6 +2894,41 @@
     }
 
     .journey-expand-summary::-webkit-details-marker { display: none; }
+
+    /* =========================================================================
+       ORGANIC NORTH POLE LANDMASS GLOW & LABEL
+       ========================================================================= */
+    .np-landmass-glow {
+      filter: drop-shadow(0 0 10px rgba(135, 214, 255, 0.58)) drop-shadow(0 0 22px rgba(205, 240, 255, 0.34));
+    }
+
+    .np-landmass-label {
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: var(--r-pill);
+      background: rgba(12, 23, 38, 0.72);
+      border: 1px solid rgba(173, 224, 255, 0.62);
+      color: #f0f9ff;
+      font-family: var(--font);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 4px 14px rgba(100, 190, 255, 0.28);
+      backdrop-filter: blur(6px);
+    }
+
+    [data-theme="light"] .np-landmass-label {
+      background: rgba(242, 250, 255, 0.86);
+      border-color: rgba(45, 114, 168, 0.45);
+      color: #0b2b46;
+      text-shadow: none;
+    }
   </style>
 </head>
 <body>
@@ -6067,14 +6102,16 @@
     /* =========================================================================
        GLOBAL ROUTE — BEDTIME-OPTIMIZED WESTWARD PATH (BROAD REGIONS & TIME ZONES)
        ========================================================================= */
-    const NORTH_POLE_BASE_3D_LNGLAT = [-12.0, 88.2]; // Stylized Arctic Ice-Cap Home Base at 90°N
-    const NORTH_POLE_BASE_2D_LNGLAT = [-12.0, 82.8]; // Mercator-safe polar fallback when toggled to 2D
-    const SANTA_STAGING_3D_LNGLAT   = [22.0, 83.4];  // Cleanly offset from North Pole base icon
-    const SANTA_STAGING_2D_LNGLAT   = [22.0, 80.6];
+    const NORTH_POLE_BASE_3D_LNGLAT = [-26.0, 87.6]; // North Pole signpost neatly offset on the Arctic landmass
+    const NORTH_POLE_BASE_2D_LNGLAT = [-26.0, 83.4]; // Mercator-safe signpost offset in 2D Leaflet
+    const NORTH_POLE_LABEL_3D_LNGLAT = [0.0, 86.3];  // Clean "North Pole" landmass label in 3D Globe
+    const NORTH_POLE_LABEL_2D_LNGLAT = [0.0, 82.9];  // Clean "North Pole" landmass label on Leaflet Mercator
+    const SANTA_STAGING_3D_LNGLAT   = [0.0, 89.9];   // Santa Claus stationed directly at the North Pole (89.9°N, 0°E) until takeoff
+    const SANTA_STAGING_2D_LNGLAT   = [0.0, 84.45];  // Safely inside Leaflet Web Mercator top edge (~85.05°N) without clipping
     const SANTA_STAGING_LNGLAT      = [...SANTA_STAGING_3D_LNGLAT];
 
     const ROUTE_STOPS = [
-      { name: "North Pole Command", region: "Arctic Launchpad", country: "North Pole", lat: 83.4, lon: 22.0, progress: 0.000, gifts: 0, sensor: "SAT-IR", major: true },
+      { name: "North Pole Command", region: "Arctic Launchpad", country: "North Pole", lat: 89.9, lon: 0.0, progress: 0.000, gifts: 0, sensor: "SAT-IR", major: true },
       { name: "Kiritimati, Kiribati", region: "Line Islands (UTC+14)", country: "Kiribati", lat: 1.87, lon: -157.40, progress: 0.032, gifts: 148000, sensor: "SAT-IR", major: true },
       { name: "Apia, Samoa", region: "Upolu Island (UTC+13)", country: "Samoa", lat: -13.83, lon: -171.76, progress: 0.055, gifts: 392000, sensor: "WX-TEMPEST" },
       { name: "Auckland, New Zealand", region: "North Island (UTC+13)", country: "New Zealand", lat: -36.85, lon: 174.76, progress: 0.082, gifts: 19400000, sensor: "ADS-B", major: true },
@@ -6429,6 +6466,12 @@
         : SANTA_STAGING_2D_LNGLAT;
     }
 
+    function getNorthPoleLabelLngLat() {
+      return state.isGlobe && mapEngine.kind === "maplibre"
+        ? NORTH_POLE_LABEL_3D_LNGLAT
+        : NORTH_POLE_LABEL_2D_LNGLAT;
+    }
+
     /* =========================================================================
        PURE VANILLA JS ASTRONOMICAL DAY/NIGHT TERMINATOR & 90°N ARCTIC ICE CAP
        ========================================================================= */
@@ -6470,14 +6513,23 @@
       };
     }
 
-    // Custom stylized Arctic island / ice-cap polygon centered at 90°N
+    // Custom organic Arctic snow-and-ice landmass centered around the North Pole (85°N–90°N on 3D Globe, Mercator-safe top polar continent on Leaflet)
     function buildNorthPoleIceCapGeoJson(isGlobe = true) {
-      function makePolarCapRing(baseLat, amp1, amp2, capLat) {
+      function makeOrganicArcticCoastRing(baseLat, ampScale, capLat, phaseShift = 0) {
         const ring = [];
-        for (let lon = -180; lon <= 180; lon += 6) {
-          const rad = lon * Math.PI / 180;
-          const wave = amp1 * Math.sin(rad * 3 + 0.6) + amp2 * Math.cos(rad * 5 - 0.4);
-          const lat = Math.min(capLat - 0.08, baseLat + wave);
+        for (let lon = -180; lon <= 180; lon += 3) {
+          const rad = (lon + phaseShift) * Math.PI / 180;
+          // Multi-harmonic irregular coastline creating realistic Arctic bays, fjords, and glacial peninsulas
+          const coastOffset =
+            ampScale * (
+              0.52 * Math.sin(rad * 2 + 0.55) +
+              0.38 * Math.cos(rad * 3 - 0.80) +
+              0.27 * Math.sin(rad * 5 + 1.25) +
+              0.19 * Math.cos(rad * 7 - 0.35) +
+              0.12 * Math.sin(rad * 11 + 2.10) +
+              0.08 * Math.cos(rad * 15 + 0.90)
+            );
+          const lat = Math.max(79.2, Math.min(capLat - 0.04, baseLat + coastOffset));
           ring.push([lon, Number(lat.toFixed(3))]);
         }
         ring.push([180, capLat]);
@@ -6486,14 +6538,16 @@
         return ring;
       }
 
-      const capLat = isGlobe ? 89.94 : 84.95;
-      const outerRing = makePolarCapRing(isGlobe ? 85.4 : 81.2, isGlobe ? 0.55 : 0.4, isGlobe ? 0.28 : 0.18, capLat);
-      const snowRing  = makePolarCapRing(isGlobe ? 86.7 : 82.3, isGlobe ? 0.42 : 0.3, isGlobe ? 0.22 : 0.14, capLat);
-      const coreRing  = makePolarCapRing(isGlobe ? 88.2 : 83.5, isGlobe ? 0.24 : 0.18, isGlobe ? 0.12 : 0.08, capLat);
+      const capLat = isGlobe ? 89.96 : 85.04;
+      const glowRing  = makeOrganicArcticCoastRing(isGlobe ? 84.85 : 81.35, isGlobe ? 0.95 : 0.72, capLat, 4);
+      const outerRing = makeOrganicArcticCoastRing(isGlobe ? 85.35 : 81.85, isGlobe ? 0.92 : 0.68, capLat, 0);
+      const snowRing  = makeOrganicArcticCoastRing(isGlobe ? 86.45 : 82.65, isGlobe ? 0.66 : 0.48, capLat, -6);
+      const coreRing  = makeOrganicArcticCoastRing(isGlobe ? 87.95 : 83.75, isGlobe ? 0.34 : 0.25, capLat, 10);
 
       return {
         type: "FeatureCollection",
         features: [
+          { type: "Feature", properties: { tier: "glow" },  geometry: { type: "Polygon", coordinates: [glowRing] } },
           { type: "Feature", properties: { tier: "outer" }, geometry: { type: "Polygon", coordinates: [outerRing] } },
           { type: "Feature", properties: { tier: "snow" },  geometry: { type: "Polygon", coordinates: [snowRing] } },
           { type: "Feature", properties: { tier: "core" },  geometry: { type: "Polygon", coordinates: [coreRing] } }
@@ -6544,7 +6598,9 @@
     let map = null;
     let northPolePopup = null;
     let northPoleMarker = null;
+    let northPoleLabelMarker = null;
     let santaMarker = null;
+    let santaPopup = null;
     let issMarker = null;
     let giftMarkers = [];
     let activeTownPopup = null;
@@ -6556,6 +6612,7 @@
       baseLayer: null,
       labelLayer: null,
       iceCapGroup: null,
+      northPoleLabelMarker: null,
       terminatorLayer: null,
       visitedLayer: null,
       issOrbitLayer: null,
@@ -6622,9 +6679,70 @@
       return `
         <div class="stop-popup">
           <h4>North Pole Home Base</h4>
-          <p>Santa&rsquo;s stylized Arctic island command center at 90&deg;N. 2026 liftoff locked to Dec 24, 2026 at 10:00 UTC (5:00 AM EST).</p>
+          <p>Santa&rsquo;s charted Arctic snow-and-ice island at 90&deg;N. 2026 liftoff locked to Dec 24, 2026 at 10:00 UTC (5:00 AM EST).</p>
           <button class="popup-btn" onclick="openModal('northPoleModal')">Open North Pole Live</button>
         </div>`;
+    }
+
+    function getSantaMarkerTooltipText(phase = "preflight", stopName = "North Pole Command") {
+      if (phase === "preflight") {
+        return "Santa Claus \u2022 Stationed at the North Pole (Awaiting Takeoff)";
+      }
+      if (phase === "complete") {
+        return "Santa Claus \u2022 Mission Complete at the North Pole";
+      }
+      return `Santa Claus \u2022 Active Flight (${stopName})`;
+    }
+
+    function getSantaStatusPopupHtml(phase = "preflight", stopName = "North Pole Command", countryName = "North Pole") {
+      if (phase === "preflight") {
+        return `
+          <div class="stop-popup">
+            <h4>Santa Claus &mdash; North Pole</h4>
+            <p>Stationed directly at the North Pole awaiting Christmas Eve takeoff (Dec 24, 2026 &bull; 10:00 UTC). Sleigh staging, reindeer checks, and gift loading are underway.</p>
+            <button class="popup-btn" onclick="openModal('northPoleModal')">Open North Pole Live</button>
+          </div>`;
+      }
+      if (phase === "complete") {
+        return `
+          <div class="stop-popup">
+            <h4>Santa Claus &mdash; Back at the North Pole</h4>
+            <p>All worldwide deliveries complete! Santa and the reindeer are resting back at North Pole Command.</p>
+            <button class="popup-btn" onclick="window.openLocalJourneyModal('journey')">Open Journey Update</button>
+          </div>`;
+      }
+      const safeCountry = String(countryName || "United States").replace(/'/g, "\\'");
+      return `
+        <div class="stop-popup">
+          <h4>Santa Claus &mdash; Airborne!</h4>
+          <p>Active Christmas Eve flight near <strong>${escapeHtmlSafe(stopName)}</strong>. Tap below to see what treats families leave out here.</p>
+          <button class="popup-btn" onclick="openTreatsModal('${safeCountry}')">View Treats in ${escapeHtmlSafe(countryName)}</button>
+        </div>`;
+    }
+
+    let lastSantaPopupPhaseKey = "";
+    function syncSantaMarkerStatusUi(phase, stopName, countryName) {
+      const phaseKey = `${phase}|${stopName}|${countryName}`;
+      if (phaseKey === lastSantaPopupPhaseKey) return;
+      lastSantaPopupPhaseKey = phaseKey;
+      const tipText = getSantaMarkerTooltipText(phase, stopName);
+      const popupHtml = getSantaStatusPopupHtml(phase, stopName, countryName);
+      try {
+        if (mapEngine.kind === "leaflet" && lfState.santaMarker) {
+          if (lfState.santaMarker.getTooltip()) {
+            lfState.santaMarker.setTooltipContent(tipText);
+          } else {
+            lfState.santaMarker.bindTooltip(tipText, { direction: "top", offset: [0, -76] });
+          }
+          if (lfState.santaMarker.getPopup()) {
+            lfState.santaMarker.setPopupContent(popupHtml);
+          } else {
+            lfState.santaMarker.bindPopup(popupHtml, { maxWidth: 280, autoPanPaddingTopLeft: [16, 155], autoPanPaddingBottomRight: [16, 136] });
+          }
+        } else if (mapEngine.kind === "maplibre" && santaPopup) {
+          santaPopup.setHTML(popupHtml);
+        }
+      } catch (_) {}
     }
 
     function isSafeGlForced() {
@@ -6789,9 +6907,18 @@
       const colors = getCanvasCompensatedColors();
       const beforeLabels = map.getLayer("esri-labels-layer") ? "esri-labels-layer" : undefined;
 
-      // 1. Custom North Pole Arctic Ice-Cap Island Polygon (90°N)
+      // 1. Custom Organic North Pole Arctic Snow-and-Ice Landmass (85°N–90°N)
       if (!map.getSource("np-icecap-src")) {
         map.addSource("np-icecap-src", { type: "geojson", data: buildNorthPoleIceCapGeoJson(state.isGlobe) });
+      }
+      if (!map.getLayer("np-icecap-glow")) {
+        map.addLayer({
+          id: "np-icecap-glow",
+          type: "fill",
+          source: "np-icecap-src",
+          filter: ["==", ["get", "tier"], "glow"],
+          paint: { "fill-color": "#7ec8ff", "fill-opacity": 0.24 }
+        }, beforeLabels);
       }
       if (!map.getLayer("np-icecap-outer")) {
         map.addLayer({
@@ -6799,7 +6926,16 @@
           type: "fill",
           source: "np-icecap-src",
           filter: ["==", ["get", "tier"], "outer"],
-          paint: { "fill-color": colors.iceOuterFill, "fill-opacity": 0.78, "fill-outline-color": colors.iceOuterLine }
+          paint: { "fill-color": "#e9f6ff", "fill-opacity": 0.90, "fill-outline-color": "#78c4ff" }
+        }, beforeLabels);
+      }
+      if (!map.getLayer("np-icecap-outline")) {
+        map.addLayer({
+          id: "np-icecap-outline",
+          type: "line",
+          source: "np-icecap-src",
+          filter: ["==", ["get", "tier"], "outer"],
+          paint: { "line-color": "#8dd4ff", "line-width": 2.2, "line-opacity": 0.90 }
         }, beforeLabels);
       }
       if (!map.getLayer("np-icecap-snow")) {
@@ -6808,7 +6944,7 @@
           type: "fill",
           source: "np-icecap-src",
           filter: ["==", ["get", "tier"], "snow"],
-          paint: { "fill-color": colors.iceSnowFill, "fill-opacity": 0.92, "fill-outline-color": colors.iceSnowLine }
+          paint: { "fill-color": "#ffffff", "fill-opacity": 0.95, "fill-outline-color": "#cbe9ff" }
         }, beforeLabels);
       }
       if (!map.getLayer("np-icecap-core")) {
@@ -6817,7 +6953,7 @@
           type: "fill",
           source: "np-icecap-src",
           filter: ["==", ["get", "tier"], "core"],
-          paint: { "fill-color": colors.iceCoreFill, "fill-opacity": 0.56 }
+          paint: { "fill-color": colors.iceCoreFill, "fill-opacity": 0.42 }
         }, beforeLabels);
       }
 
@@ -6976,7 +7112,15 @@
           .setPopup(northPolePopup)
           .addTo(map);
 
-        // Santa Live Marker (Offset from North Pole Base)
+        // Clean "North Pole" label directly on the Arctic landmass (stays permanently in place)
+        const npLabelEl = document.createElement("div");
+        npLabelEl.className = "np-landmass-label";
+        npLabelEl.textContent = "North Pole";
+        northPoleLabelMarker = new window.maplibregl.Marker({ element: npLabelEl, anchor: "center" })
+          .setLngLat(getNorthPoleLabelLngLat())
+          .addTo(map);
+
+        // Santa Live Marker (Stationed directly on the North Pole until takeoff)
         const santaEl = document.createElement("div");
         santaEl.className = "santa-pin";
         santaEl.innerHTML = `
@@ -6986,10 +7130,17 @@
             </div>
           </div>
           <div class="santa-pin-triangle"></div>`;
-        santaEl.addEventListener("click", () => openTreatsModal(state.currentCountry));
+
+        santaPopup = new window.maplibregl.Popup({
+          anchor: "top",
+          offset: [0, 14],
+          maxWidth: "280px",
+          closeOnClick: true
+        }).setHTML(getSantaStatusPopupHtml(state.flightState.phase || "preflight", "North Pole Command", state.currentCountry));
 
         santaMarker = new window.maplibregl.Marker({ element: santaEl, anchor: "bottom" })
           .setLngLat(state.currentLngLat || getSantaStagingLngLat())
+          .setPopup(santaPopup)
           .addTo(map);
 
         map.on("dragstart", () => {
@@ -7098,18 +7249,33 @@
         applyLeafletStyle(state.prefs.mapStyle || "snowy-dark");
         syncSnowyCanvasClasses(state.prefs.mapStyle || "snowy-dark");
 
-        // North Pole Arctic Ice-Cap Polygon
+        // Organic Snow-and-Ice North Pole Landmass Polygon with Crisp Frosted Border & Soft Glow
         lfState.iceCapGroup = L.layerGroup().addTo(lfState.map);
         const cap = buildNorthPoleIceCapGeoJson(false);
         const tierStyles = {
-          outer: { color: "#8dd4ff", fillColor: "#cdeeff", fillOpacity: 0.78, weight: 1 },
-          snow:  { color: "#ffffff", fillColor: "#f5fbff", fillOpacity: 0.92, weight: 1 },
-          core:  { color: "#1d6346", fillColor: "#1d6346", fillOpacity: 0.56, weight: 0 }
+          glow:  { color: "#7ec8ff", fillColor: "#8ed4ff", fillOpacity: 0.22, weight: 0, interactive: false },
+          outer: { color: "#67beff", fillColor: "#eef8ff", fillOpacity: 0.92, weight: 2.2, className: "np-landmass-glow", interactive: false },
+          snow:  { color: "#c9e9ff", fillColor: "#ffffff", fillOpacity: 0.96, weight: 1.1, interactive: false },
+          core:  { color: "#1d6346", fillColor: "#1d6346", fillOpacity: 0.34, weight: 0, interactive: false }
         };
         cap.features.forEach(f => {
           const latLngs = f.geometry.coordinates[0].map(([lon, lat]) => [lat, lon]);
           L.polygon(latLngs, tierStyles[f.properties.tier] || tierStyles.outer).addTo(lfState.iceCapGroup);
         });
+
+        // Clean "North Pole" label directly on the landmass (remains in place after takeoff)
+        const npLabelPos = getNorthPoleLabelLngLat();
+        const npLabelIcon = L.divIcon({
+          className: "",
+          iconSize: [120, 26],
+          iconAnchor: [60, 13],
+          html: `<div class="np-landmass-label">North Pole</div>`
+        });
+        lfState.northPoleLabelMarker = L.marker([npLabelPos[1], npLabelPos[0]], {
+          icon: npLabelIcon,
+          interactive: false,
+          zIndexOffset: 200
+        }).addTo(lfState.map);
 
         // Day/Night Terminator Polygon
         const termGeo = computeTerminatorGeoJson();
@@ -7150,7 +7316,7 @@
         // Gift Markers Group
         lfState.giftGroup = L.layerGroup().addTo(lfState.map);
 
-        // North Pole Pole Icon (No text label, downward-friendly popup)
+        // North Pole Pole Icon (offset on landmass so Santa sits cleanly at center until takeoff)
         const npBase = getNorthPoleBaseLngLat();
         const npIcon = L.divIcon({
           className: "",
@@ -7162,7 +7328,7 @@
           .bindPopup(getNorthPolePopupHtml(), { maxWidth: 290, autoPanPaddingTopLeft: [16, 155], autoPanPaddingBottomRight: [16, 136] })
           .addTo(lfState.map);
 
-        // Santa Live Marker
+        // Santa Live Marker (Positioned directly on the North Pole until takeoff)
         const santaPos = state.currentLngLat || getSantaStagingLngLat();
         const santaIcon = L.divIcon({
           className: "",
@@ -7171,8 +7337,10 @@
           html: `<div class="santa-pin"><div class="santa-pin-square"><div class="santa-pin-circle"><img src="${SANTA_HEAD_ICON_URL}" alt="Santa Claus Live Position" /></div></div><div class="santa-pin-triangle"></div></div>`
         });
         lfState.santaMarker = L.marker([santaPos[1], santaPos[0]], { icon: santaIcon, zIndexOffset: 500 })
+          .bindTooltip(getSantaMarkerTooltipText("preflight"), { direction: "top", offset: [0, -76] })
+          .bindPopup(getSantaStatusPopupHtml("preflight"), { maxWidth: 280, autoPanPaddingTopLeft: [16, 155], autoPanPaddingBottomRight: [16, 136] })
           .addTo(lfState.map);
-        lfState.santaMarker.on("click", () => openTreatsModal(state.currentCountry));
+        lastSantaPopupPhaseKey = "";
 
         lfState.map.on("dragstart", () => {
           state.cameraFlying = false;
@@ -9523,13 +9691,15 @@
         const s1ArriveGifts = prevStop.gifts + (s1.gifts - prevStop.gifts) * 0.90;
         gifts = Math.round(s1ArriveGifts + (s1.gifts - s1ArriveGifts) * dwellFrac);
       } else {
-        // Actively flying along great-circle arc toward s2
+        // Actively flying along great-circle arc toward s2 (smoothly departing North Pole on leg 0)
         phase = "enroute";
         const legSpan = Math.max(1e-6, s2.progress - sched.departProgress);
         flightT = Math.max(0, Math.min(1, (clamped - sched.departProgress) / legSpan));
         // Gentle acceleration out of departure city and smooth deceleration into arrival
         easedT = 0.72 * flightT + 0.28 * (flightT * flightT * (3 - 2 * flightT));
-        const pos = interpolateGreatCircle(s1.lat, s1.lon, s2.lat, s2.lon, easedT);
+        const startLon = idx === 0 ? getSantaStagingLngLat()[0] : s1.lon;
+        const startLat = idx === 0 ? getSantaStagingLngLat()[1] : s1.lat;
+        const pos = interpolateGreatCircle(startLat, startLon, s2.lat, s2.lon, easedT);
         lon = pos[0];
         lat = pos[1];
         etaSimSec = Math.max(0, (s2.progress - clamped) * MISSION_DURATION_SEC);
@@ -9612,6 +9782,7 @@
         adsbFrame
       };
       renderLiveHeaderAndDock();
+      syncSantaMarkerStatusUi(phase, activeCountryStop.name, activeCountryStop.country);
       maybeRefreshJourneySnapshotFromFlight(clamped);
 
       // Smooth damped 60fps camera follow on the active map/globe
@@ -9693,19 +9864,50 @@
     }
 
     /* =========================================================================
-       BACKGROUND SOUNDTRACK PLAYER (5-TRACK PLAYLIST TIED TO SPEAKER BUTTON)
+       BACKGROUND SOUNDTRACK PLAYER (FISHER-YATES TRUE SHUFFLE + SPEAKER BUTTON)
        ========================================================================= */
     const SPEAKER_ON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
     const SPEAKER_OFF_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
 
     const bgAudio = new Audio();
+    bgAudio.loop = false;     // Explicitly false so "ended" fires cleanly after every track
     bgAudio.preload = "none";
     bgAudio.volume = 0.5;
 
-    let currentTrackIndex = 0;
+    let shuffleQueue = [];
+    let shuffleCursor = -1;
+    let currentTrackIndex = -1;
+    let lastPlayedTrackIndex = -1;
     let currentTrackLoadedIndex = -1;
     let triedDirectPathFallback = false;
     let consecutiveTrackErrors = 0;
+
+    function buildFisherYatesQueue(avoidFirstIndex = -1) {
+      const indices = TRACK_PLAYLIST.map((_, idx) => idx);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      // Prevent the exact same song from playing twice in a row after a reshuffle
+      if (avoidFirstIndex >= 0 && indices.length > 1 && indices[0] === avoidFirstIndex) {
+        const swapWith = 1 + Math.floor(Math.random() * (indices.length - 1));
+        [indices[0], indices[swapWith]] = [indices[swapWith], indices[0]];
+      }
+      return indices;
+    }
+
+    function nextShuffledTrackIndex() {
+      if (!TRACK_PLAYLIST.length) return -1;
+      if (!shuffleQueue.length || shuffleCursor + 1 >= shuffleQueue.length) {
+        shuffleQueue = buildFisherYatesQueue(lastPlayedTrackIndex);
+        shuffleCursor = 0;
+      } else {
+        shuffleCursor += 1;
+      }
+      currentTrackIndex = shuffleQueue[shuffleCursor];
+      lastPlayedTrackIndex = currentTrackIndex;
+      return currentTrackIndex;
+    }
 
     function formatTrackDisplay(track) {
       return `${track.title} \u2014 ${track.soundfont}`;
@@ -9717,20 +9919,20 @@
       const label = document.getElementById("musicTrackLabel");
       if (!btn || !icon || !label) return;
 
-      if (state.musicPlaying && TRACK_PLAYLIST.length > 0) {
+      if (state.musicPlaying && TRACK_PLAYLIST.length > 0 && currentTrackIndex >= 0) {
         const track = TRACK_PLAYLIST[currentTrackIndex];
         const nowPlayingText = formatTrackDisplay(track);
         btn.classList.add("active");
         btn.setAttribute("aria-pressed", "true");
         btn.setAttribute("aria-label", `Pause Soundtrack: ${nowPlayingText}`);
-        btn.title = `Now Playing: ${nowPlayingText} (Click to mute)`;
+        btn.title = `Now Playing (Shuffle): ${nowPlayingText} (Click to mute)`;
         icon.innerHTML = SPEAKER_ON_SVG;
         label.textContent = nowPlayingText;
       } else {
         btn.classList.remove("active");
         btn.setAttribute("aria-pressed", "false");
         btn.setAttribute("aria-label", "Toggle Background Soundtrack: Audio Off");
-        btn.title = "Audio Off \u2014 Click to play soundtrack";
+        btn.title = "Audio Off \u2014 Click to play shuffled soundtrack";
         icon.innerHTML = SPEAKER_OFF_SVG;
         label.textContent = "Audio Off";
       }
@@ -9740,6 +9942,7 @@
       const track = TRACK_PLAYLIST[index];
       if (!track) return;
       const prefix = useDirectRootPath ? "./" : TRACK_AUDIO_BASE_PATH;
+      bgAudio.loop = false;
       bgAudio.src = `${prefix}${track.file}`;
       bgAudio.volume = 0.5;
       currentTrackLoadedIndex = index;
@@ -9753,12 +9956,17 @@
         return;
       }
 
+      if (currentTrackIndex < 0) {
+        nextShuffledTrackIndex();
+      }
+
       const track = TRACK_PLAYLIST[currentTrackIndex];
       if (forceReload || currentTrackLoadedIndex !== currentTrackIndex || !bgAudio.src) {
         triedDirectPathFallback = false;
         loadTrackSource(currentTrackIndex, false);
       }
 
+      bgAudio.loop = false;
       bgAudio.volume = 0.5;
       updateSpeakerButtonUI();
 
@@ -9782,15 +9990,16 @@
     bgAudio.addEventListener("ended", () => {
       if (!state.musicPlaying || !TRACK_PLAYLIST.length) return;
       consecutiveTrackErrors = 0;
-      currentTrackIndex = (currentTrackIndex + 1) % TRACK_PLAYLIST.length;
+      nextShuffledTrackIndex();
       playCurrentTrack(true);
     });
 
     bgAudio.addEventListener("error", () => {
       if (!state.musicPlaying || !TRACK_PLAYLIST.length) return;
       const track = TRACK_PLAYLIST[currentTrackIndex];
+      if (!track) return;
 
-      // Graceful fallback: if ./assets/<file> wasn't found, try ./<file> once for standalone HTML usage
+      // Graceful fallback: if ./assets/<file> isn't found, retry ./<file> once for single-folder HTML usage
       if (!triedDirectPathFallback && TRACK_AUDIO_BASE_PATH) {
         triedDirectPathFallback = true;
         console.warn(`[NorthMesh Audio] "${TRACK_AUDIO_BASE_PATH}${track.file}" unavailable; retrying "./${track.file}".`);
@@ -9805,7 +10014,7 @@
       consecutiveTrackErrors += 1;
 
       if (consecutiveTrackErrors < TRACK_PLAYLIST.length) {
-        currentTrackIndex = (currentTrackIndex + 1) % TRACK_PLAYLIST.length;
+        nextShuffledTrackIndex();
         playCurrentTrack(true);
       } else {
         console.warn("[NorthMesh Audio] No playable soundtrack files found. Reverting to Audio Off.");
@@ -9821,6 +10030,7 @@
       if (!state.musicPlaying) {
         state.musicPlaying = true;
         consecutiveTrackErrors = 0;
+        if (currentTrackIndex < 0) nextShuffledTrackIndex();
         playCurrentTrack(false);
       } else {
         state.musicPlaying = false;
@@ -11409,6 +11619,7 @@
           const termSrc = map.getSource("terminator-src");
           if (termSrc) termSrc.setData(computeTerminatorGeoJson());
           if (northPoleMarker) northPoleMarker.setLngLat(getNorthPoleBaseLngLat());
+          if (northPoleLabelMarker) northPoleLabelMarker.setLngLat(getNorthPoleLabelLngLat());
           if (state.flightState.phase === "preflight" || state.flightState.phase === "complete") {
             const stage = getSantaStagingLngLat();
             state.currentLngLat = [...stage];

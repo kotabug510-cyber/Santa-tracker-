@@ -84,7 +84,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 private const val LOCAL_GLOBE_URL =
-    "https://appassets.androidplatform.net/assets/santa-tracker/index.html?v=8"
+    "https://appassets.androidplatform.net/assets/santa-tracker/index.html?v=9"
 
 private val M3EDarkSurface = Color(0xFF121316)
 private val M3EDarkContainer = Color(0xFF1C1F24)
