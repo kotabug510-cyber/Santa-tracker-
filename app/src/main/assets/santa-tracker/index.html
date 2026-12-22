@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#121316" />
+  <link rel="icon" type="image/png" href="./assets/santa-head.png?v=3" />
+  <link rel="apple-touch-icon" href="./assets/santa-head.png?v=3" />
   <title>NorthMesh Santa Tracker 2026 — Mission Control</title>
 
   <!-- Keyless 3D Globe & Map Engine (MapLibre GL JS v5 + Keyless OSM/Esri Fallback — Loaded Non-Blocking) -->
@@ -361,9 +363,12 @@
     }
 
     .santa-pin-circle img {
-      width: 36px;
-      height: 36px;
+      width: 100%;
+      height: 100%;
+      padding: 3px;
+      box-sizing: border-box;
       object-fit: contain;
+      background: transparent;
       display: block;
     }
 
@@ -705,10 +710,15 @@
     }
 
     .header-line-1 img {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
+      padding: 1px;
+      box-sizing: border-box;
       object-fit: contain;
+      background: transparent;
+      display: block;
       flex-shrink: 0;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22));
     }
 
     .header-line-2 {
@@ -784,8 +794,10 @@
 
     /* M3E Organic Scalloped Polygon Cutout Frame */
     .m3e-scallop-badge {
-      width: 58px;
-      height: 58px;
+      width: 62px;
+      height: 62px;
+      padding: 8px;
+      box-sizing: border-box;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -807,9 +819,12 @@
     }
 
     .m3e-scallop-badge img {
-      width: 34px;
-      height: 34px;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
+      display: block;
+      background: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
     }
 
     @keyframes m3e-gentle-float {
@@ -1349,7 +1364,16 @@
       color: var(--md-on-surface);
     }
 
-    .drawer-brand img { width: 32px; height: 32px; object-fit: contain; }
+    .drawer-brand img {
+      width: 34px;
+      height: 34px;
+      padding: 1px;
+      box-sizing: border-box;
+      object-fit: contain;
+      background: transparent;
+      display: block;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    }
 
     .drawer-scroll {
       flex: 1;
@@ -2532,7 +2556,7 @@
 
         <div id="statusClickArea" class="header-status-click" title="Open menu & 2026 schedule">
           <div class="header-line-1">
-            <img id="brandSantaImg" alt="Santa" />
+            <img id="brandSantaImg" src="./assets/santa-head.png?v=3" alt="Santa" />
             <span id="headerTitle">At the North Pole</span>
           </div>
           <div class="header-line-2 tabular">
@@ -2666,7 +2690,7 @@
   <aside id="sideDrawer" class="side-drawer" aria-label="Navigation Drawer">
     <div class="drawer-header">
       <div class="drawer-brand">
-        <img id="drawerSantaImg" alt="Santa" />
+        <img id="drawerSantaImg" src="./assets/santa-head.png?v=3" alt="Santa" />
         <span>NorthMesh Santa</span>
       </div>
       <button id="drawerCloseBtn" class="m3-icon-btn" type="button" aria-label="Close drawer">&times;</button>
@@ -2760,7 +2784,7 @@
         <div class="clock-banner">
           <div class="clock-banner-left">
             <div class="m3e-scallop-badge" aria-hidden="true">
-              <img id="npScallopSantaImg" alt="" />
+              <img id="npScallopSantaImg" src="./assets/santa-head.png?v=3" alt="" />
             </div>
             <div>
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.88;">North Pole Time</div>
@@ -3262,7 +3286,9 @@
     /* =========================================================================
        CUSTOM LOCAL ASSETS (GitHub Pages Ready — Place files inside ./assets/)
        ========================================================================= */
-    const SANTA_HEAD_ICON_URL = "./assets/santa-head.png";
+    const SANTA_HEAD_ICON_URL = "./assets/santa-head.png?v=3";
+    const canvasSantaIconImg = new Image();
+    canvasSantaIconImg.src = SANTA_HEAD_ICON_URL;
     const NORTH_POLE_ICON_URL = "./assets/north-pole.png";
     const GIFT_MARKER_ICON_URL = "./assets/gift.png";
     const SLEIGH_BELL_AUDIO_URL = "./assets/sleigh-bells.mp3";
@@ -6404,9 +6430,12 @@
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.arc(sp.x, sp.y, 11, 0, Math.PI * 2);
+        ctx.arc(sp.x, sp.y, 18, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
+        if (canvasSantaIconImg.complete && canvasSantaIconImg.naturalWidth > 0) {
+          ctx.drawImage(canvasSantaIconImg, sp.x - 14, sp.y - 14, 28, 28);
+        }
       }
 
       // ISS Dot

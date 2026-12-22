@@ -58,6 +58,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -75,7 +76,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 private const val LOCAL_GLOBE_URL =
-    "https://appassets.androidplatform.net/assets/santa-tracker/index.html"
+    "https://appassets.androidplatform.net/assets/santa-tracker/index.html?v=3"
 
 private val M3EDarkSurface = Color(0xFF121316)
 private val M3EDarkContainer = Color(0xFF1C1F24)
@@ -237,7 +238,16 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                             view: WebView?,
                             request: WebResourceRequest
                         ): WebResourceResponse? {
-                            return assetLoader.shouldInterceptRequest(request.url)
+                            val cleanUri = if (request.url.host == "appassets.androidplatform.net") {
+                                request.url.buildUpon().clearQuery().fragment(null).build()
+                            } else {
+                                request.url
+                            }
+                            return assetLoader.shouldInterceptRequest(cleanUri)?.apply {
+                                val headers = responseHeaders?.toMutableMap() ?: mutableMapOf()
+                                headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+                                responseHeaders = headers
+                            }
                         }
 
                         override fun onPageFinished(view: WebView?, url: String?) {
@@ -264,6 +274,7 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                         }
                     }
 
+                    runCatching { clearCache(true) }
                     loadUrl(LOCAL_GLOBE_URL)
                     webViewRef = this
                 }
@@ -299,9 +310,10 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                     Image(
                         painter = painterResource(id = R.drawable.ic_santa_launcher),
                         contentDescription = stringResource(id = R.string.app_name),
+                        contentScale = ContentScale.Fit,
                         modifier = Modifier
-                            .size(70.dp)
-                            .clip(RoundedCornerShape(22.dp))
+                            .size(76.dp)
+                            .padding(4.dp)
                     )
                 }
                 Spacer(modifier = Modifier.height(22.dp))
