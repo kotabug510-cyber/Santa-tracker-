@@ -1,9 +1,10 @@
 package com.custom.pixelboard.ui.theme
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -12,30 +13,61 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.custom.pixelboard.R
 
 /**
- * Editorial Dispatch Palette for North Pole Dispatch.
- * Strictly restrained: warm off-white canvas, charcoal ink, muted warm gray secondary ink,
- * crisp 1px hairline borders, and a single muted forest green accent.
+ * Material 3 Expressive dark palette for NorthMesh Santa Tracker:
+ * tonal slate containers, luminous pine primary, festive berry secondary,
+ * warm sleigh-gold tertiary, paired with playful rounded Fredoka display
+ * typography and clean Plus Jakarta Sans body text.
  */
-object DispatchColors {
-    val Canvas = Color(0xFFF8F7F4)
-    val SurfaceMuted = Color(0xFFF1EFE9)
-    val MapLand = Color(0xFFEBE8E0)
-    val MapCoastline = Color(0xFFC8C5BC)
-    val MapGraticule = Color(0xFFE7E5DF)
-    val Ink = Color(0xFF18181B)
-    val SecondaryInk = Color(0xFF6E6D68)
-    val Hairline = Color(0xFFE5E4DF)
-    val RemainingRoute = Color(0xFFD4D2CB)
-    val ForestAccent = Color(0xFF2D5A43)
-    val ForestAccentTint = Color(0xFFEBF2EE)
-    val OnForestAccent = Color(0xFFF8F7F4)
-    val AdvisoryAmber = Color(0xFF9A5B13)
-    val AdvisoryAmberBg = Color(0xFFF7F0E4)
+object ExpressiveColors {
+    val Surface = Color(0xFF121316)
+    val ContainerLow = Color(0xFF17191D)
+    val Container = Color(0xFF1C1F24)
+    val ContainerHigh = Color(0xFF262A31)
+    val Primary = Color(0xFF8BE4B5)
+    val OnPrimary = Color(0xFF003820)
+    val PrimaryContainer = Color(0xFF0B5234)
+    val OnPrimaryContainer = Color(0xFFB5F8D2)
+    val Secondary = Color(0xFFFFB3AE)
+    val OnSecondary = Color(0xFF680008)
+    val SecondaryContainer = Color(0xFF7D1B20)
+    val OnSecondaryContainer = Color(0xFFFFDAD7)
+    val Tertiary = Color(0xFFFFD166)
+    val OnTertiary = Color(0xFF412D00)
+    val TertiaryContainer = Color(0xFF5E4200)
+    val OnTertiaryContainer = Color(0xFFFFE6A8)
+    val OnSurface = Color(0xFFE6E8EC)
+    val OnSurfaceVariant = Color(0xFFB8BEC8)
+    val Outline = Color(0xFF474D57)
 }
+
+/** Semantic color tokens preserved for native dispatch map/telemetry components. */
+object DispatchColors {
+    val Canvas = ExpressiveColors.Surface
+    val SurfaceMuted = ExpressiveColors.Container
+    val Ink = ExpressiveColors.OnSurface
+    val SecondaryInk = ExpressiveColors.OnSurfaceVariant
+    val Hairline = ExpressiveColors.Outline
+    val ForestAccent = ExpressiveColors.Primary
+    val OnForestAccent = ExpressiveColors.OnPrimary
+    val ForestAccentTint = ExpressiveColors.PrimaryContainer
+    val AdvisoryAmber = ExpressiveColors.Tertiary
+    val AdvisoryAmberBg = ExpressiveColors.TertiaryContainer
+    val MapLand = Color(0xFF1D262B)
+    val MapCoastline = Color(0xFF3A4952)
+    val MapGraticule = Color(0xFF232B30)
+    val RemainingRoute = Color(0xFF5A6572)
+}
+
+val JetBrainsMono: FontFamily = FontFamily.Monospace
+
+val FredokaDisplay = FontFamily(
+    Font(R.font.fredoka, FontWeight.Medium),
+    Font(R.font.fredoka, FontWeight.SemiBold),
+    Font(R.font.fredoka, FontWeight.Bold)
+)
 
 val PlusJakartaSans = FontFamily(
     Font(R.font.plus_jakarta_sans, FontWeight.Normal),
@@ -44,70 +76,67 @@ val PlusJakartaSans = FontFamily(
     Font(R.font.plus_jakarta_sans, FontWeight.Bold)
 )
 
-val JetBrainsMono = FontFamily(
-    Font(R.font.jetbrains_mono, FontWeight.Normal),
-    Font(R.font.jetbrains_mono, FontWeight.Medium),
-    Font(R.font.jetbrains_mono, FontWeight.Bold)
+private val SantaExpressiveDarkScheme = darkColorScheme(
+    primary = ExpressiveColors.Primary,
+    onPrimary = ExpressiveColors.OnPrimary,
+    primaryContainer = ExpressiveColors.PrimaryContainer,
+    onPrimaryContainer = ExpressiveColors.OnPrimaryContainer,
+    secondary = ExpressiveColors.Secondary,
+    onSecondary = ExpressiveColors.OnSecondary,
+    secondaryContainer = ExpressiveColors.SecondaryContainer,
+    onSecondaryContainer = ExpressiveColors.OnSecondaryContainer,
+    tertiary = ExpressiveColors.Tertiary,
+    onTertiary = ExpressiveColors.OnTertiary,
+    tertiaryContainer = ExpressiveColors.TertiaryContainer,
+    onTertiaryContainer = ExpressiveColors.OnTertiaryContainer,
+    background = ExpressiveColors.Surface,
+    onBackground = ExpressiveColors.OnSurface,
+    surface = ExpressiveColors.Surface,
+    onSurface = ExpressiveColors.OnSurface,
+    surfaceVariant = ExpressiveColors.ContainerHigh,
+    onSurfaceVariant = ExpressiveColors.OnSurfaceVariant,
+    outline = ExpressiveColors.Outline
 )
 
-private val NorthPoleDispatchColorScheme = lightColorScheme(
-    primary = DispatchColors.ForestAccent,
-    onPrimary = DispatchColors.OnForestAccent,
-    primaryContainer = DispatchColors.ForestAccentTint,
-    onPrimaryContainer = DispatchColors.ForestAccent,
-    secondary = DispatchColors.Ink,
-    onSecondary = DispatchColors.Canvas,
-    secondaryContainer = DispatchColors.SurfaceMuted,
-    onSecondaryContainer = DispatchColors.Ink,
-    tertiary = DispatchColors.AdvisoryAmber,
-    onTertiary = DispatchColors.Canvas,
-    tertiaryContainer = DispatchColors.AdvisoryAmberBg,
-    onTertiaryContainer = DispatchColors.AdvisoryAmber,
-    background = DispatchColors.Canvas,
-    onBackground = DispatchColors.Ink,
-    surface = DispatchColors.Canvas,
-    onSurface = DispatchColors.Ink,
-    surfaceVariant = DispatchColors.SurfaceMuted,
-    onSurfaceVariant = DispatchColors.SecondaryInk,
-    outline = DispatchColors.Hairline,
-    outlineVariant = DispatchColors.RemainingRoute
-)
-
-val DispatchTypography = Typography(
+val SantaExpressiveTypography = Typography(
     displaySmall = TextStyle(
-        fontFamily = PlusJakartaSans,
+        fontFamily = FredokaDisplay,
         fontWeight = FontWeight.Bold,
-        fontSize = 28.sp,
-        lineHeight = 32.sp,
-        letterSpacing = (-0.6).sp
+        fontSize = 30.sp,
+        lineHeight = 36.sp,
+        letterSpacing = (-0.4).sp
     ),
     headlineMedium = TextStyle(
-        fontFamily = PlusJakartaSans,
+        fontFamily = FredokaDisplay,
         fontWeight = FontWeight.Bold,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = (-0.5).sp
+        fontSize = 24.sp,
+        lineHeight = 30.sp,
+        letterSpacing = (-0.3).sp
     ),
     headlineSmall = TextStyle(
-        fontFamily = PlusJakartaSans,
+        fontFamily = FredokaDisplay,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 18.sp,
-        lineHeight = 24.sp,
-        letterSpacing = (-0.35).sp
+        fontSize = 20.sp,
+        lineHeight = 26.sp,
+        letterSpacing = (-0.2).sp
+    ),
+    titleLarge = TextStyle(
+        fontFamily = FredokaDisplay,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 20.sp,
+        lineHeight = 26.sp
     ),
     titleMedium = TextStyle(
         fontFamily = PlusJakartaSans,
         fontWeight = FontWeight.SemiBold,
         fontSize = 15.sp,
-        lineHeight = 20.sp,
-        letterSpacing = (-0.2).sp
+        lineHeight = 20.sp
     ),
     titleSmall = TextStyle(
         fontFamily = PlusJakartaSans,
         fontWeight = FontWeight.SemiBold,
         fontSize = 13.sp,
-        lineHeight = 18.sp,
-        letterSpacing = (-0.1).sp
+        lineHeight = 18.sp
     ),
     bodyLarge = TextStyle(
         fontFamily = PlusJakartaSans,
@@ -118,7 +147,7 @@ val DispatchTypography = Typography(
     bodyMedium = TextStyle(
         fontFamily = PlusJakartaSans,
         fontWeight = FontWeight.Normal,
-        fontSize = 13.sp,
+        fontSize = 13.5.sp,
         lineHeight = 19.sp
     ),
     bodySmall = TextStyle(
@@ -130,39 +159,25 @@ val DispatchTypography = Typography(
     labelLarge = TextStyle(
         fontFamily = PlusJakartaSans,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.2.sp
-    ),
-    labelMedium = TextStyle(
-        fontFamily = JetBrainsMono,
-        fontWeight = FontWeight.Medium,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = JetBrainsMono,
-        fontWeight = FontWeight.Normal,
-        fontSize = 11.sp,
-        lineHeight = 14.sp,
-        letterSpacing = 0.2.sp
+        fontSize = 13.sp,
+        lineHeight = 18.sp
     )
 )
 
-val DispatchShapes = Shapes(
-    extraSmall = RoundedCornerShape(2.dp),
-    small = RoundedCornerShape(4.dp),
-    medium = RoundedCornerShape(6.dp),
-    large = RoundedCornerShape(8.dp)
+val SantaExpressiveShapes = Shapes(
+    extraSmall = RoundedCornerShape(10.dp),
+    small = RoundedCornerShape(16.dp),
+    medium = RoundedCornerShape(22.dp),
+    large = RoundedCornerShape(28.dp),
+    extraLarge = RoundedCornerShape(34.dp)
 )
 
 @Composable
 fun SantaTrackerTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = NorthPoleDispatchColorScheme,
-        typography = DispatchTypography,
-        shapes = DispatchShapes,
+        colorScheme = SantaExpressiveDarkScheme,
+        typography = SantaExpressiveTypography,
+        shapes = SantaExpressiveShapes,
         content = content
     )
 }

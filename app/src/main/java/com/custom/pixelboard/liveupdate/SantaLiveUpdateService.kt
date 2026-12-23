@@ -16,6 +16,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.ServiceCompat
 import com.custom.pixelboard.MainActivity
 import com.custom.pixelboard.R
@@ -36,16 +37,18 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * Google Maps–style Android Live Updates Foreground Service for NorthMesh Santa.
+ * Compliant Android Live Updates Foreground Service (API 36 / 37+ & API 29–35 fallback).
  *
- * - On Android 16+ (API 36+, Pixel Live Updates): posts a promoted ongoing
- *   [Notification.ProgressStyle] card with compact status bar chip text
- *   ([Notification.Builder.setShortCriticalText]), colorized journey segments,
- *   a custom Santa tracker icon, and an explicit "Unpin" action.
- * - On Android 10–15 (API 29–35): posts a clean, ongoing high-visibility
- *   progress notification in the shade and lock screen.
- * - Runs strictly on-device using deterministic UTC mission math (zero GPS
- *   or background location collection).
+ * Compliance checklist:
+ * - Declares android.permission.POST_PROMOTED_NOTIFICATIONS in AndroidManifest.xml.
+ * - Uses native Notification.ProgressStyle on API 36+ with custom Santa tracker icon
+ *   and clear end-of-journey dot at MAX_PROGRESS (1000).
+ * - Never uses custom RemoteViews, setGroupSummary(true), setColorized(true), or IMPORTANCE_MIN.
+ * - Sets FLAG_ONGOING_EVENT, concise contentTitle, active non-empty placeholder text,
+ *   and EXTRA_REQUEST_PROMOTED_ONGOING only when imminent/active or explicitly pinned by user.
+ * - Keeps status bar chip text strictly under 7 characters (fits within 96dp) or uses a
+ *   countdown chronometer when arriving soon.
+ * - Respects user dismissals via setDeleteIntent() and never aggressively reposts.
  */
 class SantaLiveUpdateService : Service() {
 
@@ -71,22 +74,38 @@ class SantaLiveUpdateService : Service() {
         if (action == ACTION_STOP || action == ACTION_DISMISSED) {
             isServiceRunning = false
             saveUserEnabledPreference(this, false)
+            if (action == ACTION_DISMISSED) {
+                setUserDismissed(this, true)
+            }
+            stopSelf()
+            return START_NOT_STICKY
+        }
+
+        val explicitlyPinned = action == ACTION_START
+        if (explicitlyPinned) {
+            setUserDismissed(this, false)
+            saveUserEnabledPreference(this, true)
+        } else if (isUserDismissed(this)) {
+            // Strictly respect user dismissal — never aggressively repost.
+            isServiceRunning = false
             stopSelf()
             return START_NOT_STICKY
         }
 
         if (action == ACTION_UPDATE && intent != null) {
             val phase = intent.getStringExtra(EXTRA_PHASE) ?: "preflight"
-            val destination = intent.getStringExtra(EXTRA_DESTINATION) ?: "North Pole Base"
-            val subtitle = intent.getStringExtra(EXTRA_SUBTITLE) ?: "Awaiting Christmas Eve liftoff"
-            val chipText = intent.getStringExtra(EXTRA_CHIP_TEXT) ?: "90°N"
+            val destination = intent.getStringExtra(EXTRA_DESTINATION).orEmpty().ifBlank { "North Pole" }
+            val subtitle = intent.getStringExtra(EXTRA_SUBTITLE).orEmpty().ifBlank { "Calculating ETA..." }
+            val rawChip = intent.getStringExtra(EXTRA_CHIP_TEXT).orEmpty().ifBlank { "LIVE" }
             val progress = intent.getIntExtra(EXTRA_PROGRESS, 0).coerceIn(0, MAX_PROGRESS)
+            val etaEpochMs = intent.getLongExtra(EXTRA_ETA_EPOCH_MS, 0L)
             latestState = LiveTrackSnapshot(
                 phase = phase,
                 destination = destination,
                 subtitle = subtitle,
-                chipText = chipText.take(10),
-                progress = progress
+                chipText = sanitizeChipText(rawChip),
+                progress = progress,
+                etaEpochMs = etaEpochMs
             )
             lastExternalPushMs = System.currentTimeMillis()
         } else {
@@ -94,8 +113,6 @@ class SantaLiveUpdateService : Service() {
         }
 
         isServiceRunning = true
-        saveUserEnabledPreference(this, true)
-
         val notification = buildLiveUpdateNotification(latestState)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             ServiceCompat.startForeground(
@@ -109,7 +126,7 @@ class SantaLiveUpdateService : Service() {
         }
 
         startBackgroundTickerIfNeeded()
-        return START_STICKY
+        return START_NOT_STICKY
     }
 
     override fun onDestroy() {
@@ -129,8 +146,10 @@ class SantaLiveUpdateService : Service() {
             val nm = getSystemService(NotificationManager::class.java)
             while (isActive) {
                 delay(15_000L)
-                // If the WebView hasn't pushed a custom state (e.g. app is in background or closed),
-                // compute Santa's live status deterministically on-device.
+                if (isUserDismissed(this@SantaLiveUpdateService) || !isUserEnabled(this@SantaLiveUpdateService)) {
+                    stopSelf()
+                    break
+                }
                 if (System.currentTimeMillis() - lastExternalPushMs > 12_000L) {
                     latestState = computeDeterministicSnapshot(System.currentTimeMillis())
                 }
@@ -173,20 +192,28 @@ class SantaLiveUpdateService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        // Concise contentTitle & guaranteed non-empty active placeholder text
         val title = when (snapshot.phase) {
-            "preflight" -> "Santa at North Pole Base"
-            "complete" -> "Mission Complete • Back at North Pole"
-            "dwelling" -> "Delivering in ${snapshot.destination}"
-            else -> "En route to ${snapshot.destination}"
+            "preflight" -> "Santa at North Pole"
+            "complete" -> "Back at North Pole"
+            "dwelling" -> "In ${snapshot.destination.substringBefore(",")}"
+            else -> "Next: ${snapshot.destination.substringBefore(",")}"
         }
+        val contentText = snapshot.subtitle.ifBlank { "Calculating ETA..." }
+        val shortChip = sanitizeChipText(snapshot.chipText)
 
-        val subText = when (snapshot.phase) {
-            "preflight" -> "NorthMesh Santa • Pre-Flight"
-            "complete" -> "NorthMesh Santa • Complete"
-            else -> "NorthMesh Santa • Live Flight"
-        }
+        // Only request promotion when journey is imminent/active OR explicitly pinned by user
+        val nowMs = System.currentTimeMillis()
+        val isJourneyImminentOrActive = isJourneyImminentOrActive(nowMs) ||
+            snapshot.phase == "enroute" || snapshot.phase == "dwelling"
+        val shouldPromote = (isUserEnabled(this) || isJourneyImminentOrActive) &&
+            canPostPromotedUpdates(this)
 
-        // Android 16+ (API 36+): Native Promoted Live Updates with ProgressStyle & Status Bar Pill
+        // Use countdown chronometer if a short future ETA (< 60 min) is active; else concise chip (< 7 chars)
+        val hasCountdownEta = snapshot.etaEpochMs > nowMs + 5_000L &&
+            (snapshot.etaEpochMs - nowMs) <= 59L * 60L * 1000L
+
+        // Android 16+ (API 36 / 37+): Native Promoted Live Updates using ProgressStyle
         if (Build.VERSION.SDK_INT >= 36) {
             val progressStyle = Notification.ProgressStyle()
                 .setStyledByProgress(true)
@@ -194,17 +221,18 @@ class SantaLiveUpdateService : Service() {
                 .setProgressTrackerIcon(Icon.createWithResource(this, R.drawable.ic_santa_live_tracker))
                 .setProgressSegments(
                     listOf(
-                        Notification.ProgressStyle.Segment(250).setColor(Color.parseColor("#38BDF8")), // Arctic & Pacific
+                        Notification.ProgressStyle.Segment(250).setColor(Color.parseColor("#38BDF8")), // Pacific
                         Notification.ProgressStyle.Segment(250).setColor(Color.parseColor("#34D399")), // Asia & Oceania
                         Notification.ProgressStyle.Segment(250).setColor(Color.parseColor("#FBBF24")), // Europe & Africa
-                        Notification.ProgressStyle.Segment(250).setColor(Color.parseColor("#F87171"))  // Americas & Return
+                        Notification.ProgressStyle.Segment(250).setColor(Color.parseColor("#F87171"))  // Americas & Home
                     )
                 )
                 .setProgressPoints(
                     listOf(
                         Notification.ProgressStyle.Point(250).setColor(Color.parseColor("#E0F2FE")),
                         Notification.ProgressStyle.Point(500).setColor(Color.parseColor("#DCFCE7")),
-                        Notification.ProgressStyle.Point(750).setColor(Color.parseColor("#FEF3C7"))
+                        Notification.ProgressStyle.Point(750).setColor(Color.parseColor("#FEF3C7")),
+                        Notification.ProgressStyle.Point(MAX_PROGRESS).setColor(Color.parseColor("#8BE4B5")) // End-of-journey dot
                     )
                 )
 
@@ -217,60 +245,78 @@ class SantaLiveUpdateService : Service() {
             val builder = Notification.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_santa_live_small)
                 .setContentTitle(title)
-                .setContentText(snapshot.subtitle)
-                .setSubText(subText)
-                .setShortCriticalText(snapshot.chipText)
+                .setContentText(contentText)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
-                .setShowWhen(false)
-                .setColor(Color.parseColor("#146C43"))
                 .setCategory(Notification.CATEGORY_PROGRESS)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setContentIntent(contentPendingIntent)
                 .setDeleteIntent(dismissPendingIntent)
                 .setStyle(progressStyle)
                 .addAction(unpinAction)
-                .addExtras(Bundle().apply {
-                    putBoolean("android.requestPromotedOngoing", true)
-                })
+
+            if (hasCountdownEta) {
+                builder
+                    .setWhen(snapshot.etaEpochMs)
+                    .setShowWhen(true)
+                    .setUsesChronometer(true)
+                    .setChronometerCountDown(true)
+            } else {
+                builder
+                    .setShowWhen(false)
+                    .setShortCriticalText(shortChip)
+            }
+
+            if (shouldPromote) {
+                builder.addExtras(
+                    Bundle().apply {
+                        putBoolean(EXTRA_REQUEST_PROMOTED_ONGOING, true)
+                    }
+                )
+            }
 
             santaAvatarBitmap?.let { bmp ->
                 builder.setLargeIcon(Icon.createWithBitmap(bmp))
             }
 
-            return builder.build()
+            return builder.build().apply {
+                flags = flags or Notification.FLAG_ONGOING_EVENT
+            }
         }
 
-        // Android 10–15 (API 29–35): Rich Ongoing Progress Notification (Lock Screen + Shade)
+        // Android 10–15 (API 29–35): Ongoing Progress Card (No custom RemoteViews, no colorized, no groupSummary)
         val compatBuilder = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_santa_live_small)
             .setContentTitle(title)
-            .setContentText(snapshot.subtitle)
-            .setSubText(subText)
+            .setContentText(contentText)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setSilent(true)
-            .setShowWhen(false)
-            .setColor(Color.parseColor("#146C43"))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setCategory(NotificationCompat.CATEGORY_PROGRESS)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setProgress(MAX_PROGRESS, snapshot.progress, false)
-            .setStyle(
-                NotificationCompat.BigTextStyle()
-                    .setBigContentTitle(title)
-                    .bigText("${snapshot.subtitle}\nTap to jump back to Santa's live 3D globe.")
-            )
             .setContentIntent(contentPendingIntent)
             .setDeleteIntent(dismissPendingIntent)
-            .addAction(0, "Open Tracker", contentPendingIntent)
             .addAction(0, "Unpin", stopPendingIntent)
+
+        if (hasCountdownEta) {
+            compatBuilder
+                .setWhen(snapshot.etaEpochMs)
+                .setShowWhen(true)
+                .setUsesChronometer(true)
+                .setChronometerCountDown(true)
+        } else {
+            compatBuilder.setShowWhen(false)
+        }
 
         santaAvatarBitmap?.let { bmp ->
             compatBuilder.setLargeIcon(bmp)
         }
 
-        return compatBuilder.build()
+        return compatBuilder.build().apply {
+            flags = flags or Notification.FLAG_ONGOING_EVENT
+        }
     }
 
     private fun loadSantaAvatarBitmap(): Bitmap? {
@@ -286,13 +332,15 @@ class SantaLiveUpdateService : Service() {
         val destination: String,
         val subtitle: String,
         val chipText: String,
-        val progress: Int
+        val progress: Int,
+        val etaEpochMs: Long = 0L
     )
 
     companion object {
         const val CHANNEL_ID = "santa_live_updates_v1"
         const val NOTIFICATION_ID = 2412
         const val MAX_PROGRESS = 1000
+        const val EXTRA_REQUEST_PROMOTED_ONGOING = "android.requestPromotedOngoing"
 
         const val ACTION_START = "com.custom.pixelboard.liveupdate.START"
         const val ACTION_UPDATE = "com.custom.pixelboard.liveupdate.UPDATE"
@@ -304,14 +352,23 @@ class SantaLiveUpdateService : Service() {
         const val EXTRA_SUBTITLE = "extra_subtitle"
         const val EXTRA_CHIP_TEXT = "extra_chip_text"
         const val EXTRA_PROGRESS = "extra_progress"
+        const val EXTRA_ETA_EPOCH_MS = "extra_eta_epoch_ms"
         const val EXTRA_FROM_LIVE_UPDATE = "extra_from_live_update"
 
         private const val PREFS_NAME = "northmesh_live_updates_prefs"
         private const val KEY_ENABLED = "live_updates_enabled"
+        private const val KEY_DISMISSED = "live_updates_dismissed"
 
         @Volatile
         var isServiceRunning: Boolean = false
             private set
+
+        /** Keep status bar chip text strictly under 7 characters so it fits within 96dp. */
+        fun sanitizeChipText(raw: String): String {
+            val trimmed = raw.trim()
+            if (trimmed.isEmpty()) return "LIVE"
+            return if (trimmed.length <= 6) trimmed else trimmed.take(6).trim()
+        }
 
         fun isUserEnabled(context: Context): Boolean {
             return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -325,20 +382,43 @@ class SantaLiveUpdateService : Service() {
                 .apply()
         }
 
+        fun isUserDismissed(context: Context): Boolean {
+            return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .getBoolean(KEY_DISMISSED, false)
+        }
+
+        fun setUserDismissed(context: Context, dismissed: Boolean) {
+            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean(KEY_DISMISSED, dismissed)
+                .apply()
+        }
+
         fun canPostPromotedUpdates(context: Context): Boolean {
+            if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+                return false
+            }
             if (Build.VERSION.SDK_INT < 36) return true
             val nm = context.getSystemService(NotificationManager::class.java) ?: return false
             return runCatching { nm.canPostPromotedNotifications() }.getOrDefault(false)
         }
 
+        fun isJourneyImminentOrActive(nowMs: Long): Boolean {
+            val liftoffMs = getLiftoffUtcMs()
+            val touchdownMs = liftoffMs + 24L * 3600L * 1000L
+            val imminentWindowStart = liftoffMs - 24L * 3600L * 1000L
+            return nowMs in imminentWindowStart..touchdownMs
+        }
+
         fun ensureNotificationChannel(context: Context) {
             val nm = context.getSystemService(NotificationManager::class.java) ?: return
+            // Strictly IMPORTANCE_DEFAULT (never IMPORTANCE_MIN)
             val channel = NotificationChannel(
                 CHANNEL_ID,
                 "Santa Live Updates",
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
-                description = "Ongoing Google Maps–style live status card tracking Santa's progress and destination."
+                description = "Live status pill and progress card showing Santa's next stop and gifts delivered."
                 setShowBadge(false)
                 setSound(null, null)
                 enableVibration(false)
@@ -347,32 +427,36 @@ class SantaLiveUpdateService : Service() {
             nm.createNotificationChannel(channel)
         }
 
-        private data class Milestone(val progress: Double, val name: String, val code: String)
-
-        private val MILESTONES = listOf(
-            Milestone(0.00, "North Pole Base", "90°N"),
-            Milestone(0.04, "Kiritimati, Kiribati", "CXI"),
-            Milestone(0.11, "Auckland, New Zealand", "AKL"),
-            Milestone(0.18, "Sydney, Australia", "SYD"),
-            Milestone(0.26, "Tokyo, Japan", "TYO"),
-            Milestone(0.35, "Singapore", "SIN"),
-            Milestone(0.45, "New Delhi, India", "DEL"),
-            Milestone(0.55, "Cairo, Egypt", "CAI"),
-            Milestone(0.63, "Paris, France", "PAR"),
-            Milestone(0.69, "London, UK", "LON"),
-            Milestone(0.77, "Rio de Janeiro, Brazil", "RIO"),
-            Milestone(0.84, "New York, USA", "NYC"),
-            Milestone(0.91, "Los Angeles, USA", "LAX"),
-            Milestone(0.96, "Honolulu, Hawaii", "HNL"),
-            Milestone(1.00, "North Pole Base", "90°N")
-        )
-
-        fun computeDeterministicSnapshot(nowMs: Long): LiveTrackSnapshot {
+        private fun getLiftoffUtcMs(): Long {
             val cal = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
                 set(2026, Calendar.DECEMBER, 24, 10, 0, 0)
                 set(Calendar.MILLISECOND, 0)
             }
-            val liftoffMs = cal.timeInMillis
+            return cal.timeInMillis
+        }
+
+        private data class Milestone(val progress: Double, val name: String)
+
+        private val MILESTONES = listOf(
+            Milestone(0.00, "North Pole"),
+            Milestone(0.04, "Kiritimati"),
+            Milestone(0.11, "Auckland"),
+            Milestone(0.18, "Sydney"),
+            Milestone(0.26, "Tokyo"),
+            Milestone(0.35, "Singapore"),
+            Milestone(0.45, "New Delhi"),
+            Milestone(0.55, "Cairo"),
+            Milestone(0.63, "Paris"),
+            Milestone(0.69, "London"),
+            Milestone(0.77, "Rio de Janeiro"),
+            Milestone(0.84, "New York"),
+            Milestone(0.91, "Los Angeles"),
+            Milestone(0.96, "Honolulu"),
+            Milestone(1.00, "North Pole")
+        )
+
+        fun computeDeterministicSnapshot(nowMs: Long): LiveTrackSnapshot {
+            val liftoffMs = getLiftoffUtcMs()
             val durationMs = 24L * 3600L * 1000L
 
             if (nowMs < liftoffMs) {
@@ -381,17 +465,19 @@ class SantaLiveUpdateService : Service() {
                 val hrs = (remSec % 86400L) / 3600L
                 val mins = (remSec % 3600L) / 60L
                 val chip = when {
-                    days > 0L -> "${days}d ${hrs}h"
-                    hrs > 0L -> "${hrs}h ${mins}m"
-                    else -> "${mins}m"
+                    days > 0L -> "${days}d"
+                    hrs > 0L -> "${hrs}h"
+                    mins > 0L -> "${mins}m"
+                    else -> "SOON"
                 }
-                val countdown = if (days > 0L) "${days}d ${hrs}h ${mins}m" else "${hrs}h ${mins}m"
+                val countdown = if (days > 0L) "${days}d ${hrs}h" else "${hrs}h ${mins}m"
                 return LiveTrackSnapshot(
                     phase = "preflight",
-                    destination = "Kiritimati, Kiribati",
-                    subtitle = "Liftoff in $countdown • First stop: Kiritimati",
-                    chipText = chip,
-                    progress = 0
+                    destination = "Kiritimati",
+                    subtitle = "Liftoff in $countdown · First stop: Kiritimati",
+                    chipText = sanitizeChipText(chip),
+                    progress = 0,
+                    etaEpochMs = if (remSec < 3600L) liftoffMs else 0L
                 )
             }
 
@@ -399,27 +485,32 @@ class SantaLiveUpdateService : Service() {
             if (rawProgress >= 1.0) {
                 return LiveTrackSnapshot(
                     phase = "complete",
-                    destination = "North Pole Base",
-                    subtitle = "8.1B gifts delivered • Sleigh parked on Arctic sea ice",
+                    destination = "North Pole",
+                    subtitle = "8.1B gifts delivered · Sleigh parked on Arctic ice",
                     chipText = "100%",
-                    progress = MAX_PROGRESS
+                    progress = MAX_PROGRESS,
+                    etaEpochMs = 0L
                 )
             }
 
             val clamped = min(1.0, max(0.0, rawProgress))
             val next = MILESTONES.firstOrNull { it.progress > clamped } ?: MILESTONES.last()
+            val remLegMs = ((next.progress - clamped) * durationMs).toLong().coerceAtLeast(0L)
+            val etaMins = max(1L, remLegMs / 60_000L)
             val pct = (clamped * 100.0).roundToInt()
             val giftsBillions = NumberFormat.getNumberInstance(Locale.US).apply {
                 maximumFractionDigits = 2
                 minimumFractionDigits = 2
             }.format(clamped * 8.1)
 
+            val chip = if (etaMins < 60L) "${etaMins}m" else "LIVE"
             return LiveTrackSnapshot(
                 phase = "enroute",
                 destination = next.name,
-                subtitle = "$pct% complete • ${giftsBillions}B gifts delivered",
-                chipText = "$pct% ${next.code}",
-                progress = (clamped * MAX_PROGRESS).roundToInt().coerceIn(0, MAX_PROGRESS)
+                subtitle = "$pct% complete · ${giftsBillions}B gifts delivered",
+                chipText = sanitizeChipText(chip),
+                progress = (clamped * MAX_PROGRESS).roundToInt().coerceIn(0, MAX_PROGRESS),
+                etaEpochMs = if (remLegMs < 59L * 60_000L) nowMs + remLegMs else 0L
             )
         }
     }

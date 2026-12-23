@@ -8,17 +8,45 @@
   <link rel="apple-touch-icon" href="./assets/santa-head.png?v=3" />
   <title>NorthMesh Santa Tracker 2026 — Mission Control</title>
 
-  <!-- Keyless 3D Globe & Map Engine (MapLibre GL JS v5 + Keyless OSM/Esri Fallback — Loaded Non-Blocking) -->
+  <script>
+    /* Synchronous edge-to-edge WindowInsets hydration from Android query params before first paint */
+    (function() {
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        var root = document.documentElement.style;
+        var map = { st: "--safe-top", sb: "--safe-bottom", sl: "--safe-left", sr: "--safe-right" };
+        Object.keys(map).forEach(function(k) {
+          var v = parseFloat(qs.get(k));
+          if (!isNaN(v) && v >= 0) root.setProperty(map[k], Math.round(v) + "px");
+        });
+      } catch (_) {}
+    })();
+  </script>
   <style>
+    @font-face {
+      font-family: "Fredoka";
+      src: url("./fonts/fredoka.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("./fonts/plus_jakarta_sans.ttf") format("truetype");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
     /* =========================================================================
-       MATERIAL 3 EXPRESSIVE (M3E) DARK MODE DESIGN SYSTEM (CUSTOM CSS)
-       Tonal container elevation (no pure black, no hard 1px divider lines),
-       luminous pastel accents, asymmetric & polygon shapes, high-contrast
-       display typography, wavy progress bars, split buttons & spring physics.
+       MATERIAL 3 EXPRESSIVE (M3E) DARK MODE DESIGN SYSTEM
+       Tonal container elevation, playful rounded display typography (Fredoka)
+       paired with crisp sans-serif body text (Plus Jakarta Sans), color-blocked
+       cards, generous safe-area insets, and spring motion physics.
        ========================================================================= */
     :root,
     [data-theme="dark"] {
-      /* Deep low-chroma dark slate surfaces — strictly no #000000 pure black */
       --md-surface: #121316;
       --md-surface-dim: #0d0f11;
       --md-container-lowest: #0c0e10;
@@ -27,11 +55,10 @@
       --md-container-high: #262a31;
       --md-container-highest: #31363f;
 
-      /* High-chroma luminous pastel accents & rich saturated containers */
       --md-primary: #8be4b5;
       --md-on-primary: #003820;
       --md-primary-container: #0b5234;
-      --md-on-primary-container: #b5f8d2;
+      --md-on-primary-container: #c5fce0;
 
       --md-secondary: #ffb3ae;
       --md-on-secondary: #680008;
@@ -41,7 +68,7 @@
       --md-tertiary: #ffd166;
       --md-on-tertiary: #412d00;
       --md-tertiary-container: #5e4200;
-      --md-on-tertiary-container: #ffe6a8;
+      --md-on-tertiary-container: #ffebb8;
 
       --md-on-surface: #e6e8ec;
       --md-on-surface-variant: #b8bec8;
@@ -92,7 +119,6 @@
     }
 
     [data-theme="muted-green"] {
-      /* Muted Pine & Evergreen M3E Dark Surface Palette */
       --md-surface: #101915;
       --md-surface-dim: #0b120f;
       --md-container-lowest: #09100d;
@@ -129,7 +155,6 @@
     }
 
     :root {
-      /* Authentic M3E Spring Motion Physics */
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --spring-bouncy: cubic-bezier(0.22, 1.68, 0.36, 1);
       --spring-settle: cubic-bezier(0.18, 1.32, 0.42, 1);
@@ -140,9 +165,16 @@
       --r-md: 18px;
       --r-sm: 12px;
       --r-pill: 9999px;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --safe-top: 0px;
+      --safe-bottom: 0px;
+      --safe-left: 0px;
+      --safe-right: 0px;
+      --inset-top: max(var(--safe-top, 0px), env(safe-area-inset-top, 0px));
+      --inset-bottom: max(var(--safe-bottom, 0px), env(safe-area-inset-bottom, 0px));
+      --inset-left: max(var(--safe-left, 0px), env(safe-area-inset-left, 0px));
+      --inset-right: max(var(--safe-right, 0px), env(safe-area-inset-right, 0px));
+      --font-display: "Fredoka", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
@@ -616,54 +648,129 @@
     }
 
     /* =========================================================================
-       TOP OVERLAY: M3E FLOATING PILL TOOLBAR + CONNECTED BUTTON GROUP
+       TOP OVERLAY: M3E FLOATING PILL TOOLBAR + FLOATING NORTH POLE WEATHER PILL
        ========================================================================= */
     .top-overlay {
       position: fixed;
-      top: calc(var(--safe-top) + 12px);
-      left: 12px;
-      right: 12px;
+      top: calc(var(--inset-top) + 12px);
+      left: calc(var(--inset-left) + 12px);
+      right: calc(var(--inset-right) + 12px);
       z-index: 300;
       display: flex;
       flex-direction: column;
-      align-items: stretch;
-      gap: 9px;
+      align-items: center;
+      gap: 8px;
       pointer-events: none;
     }
 
     .top-row-primary {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 10px;
-      flex-wrap: wrap;
+      width: 100%;
       pointer-events: none;
     }
 
     .top-row-primary > *,
+    .top-weather-row > *,
     .connected-group-wrap {
       pointer-events: auto;
+    }
+
+    .top-weather-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 440px;
+      pointer-events: none;
+    }
+
+    .np-weather-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 8px 18px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(139, 228, 181, 0.24);
+      background: rgba(23, 25, 29, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--md-on-surface);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      max-width: 100%;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      transition: transform 0.32s var(--spring-bouncy), background 0.18s ease, border-color 0.2s ease;
+    }
+
+    [data-theme="light"] .np-weather-pill {
+      background: rgba(255, 255, 255, 0.90);
+      border-color: rgba(15, 109, 67, 0.22);
+      box-shadow: 0 6px 16px rgba(18, 19, 22, 0.12);
+    }
+
+    .np-weather-pill:hover { transform: translateY(-1px); background: var(--md-container-high); }
+    .np-weather-pill:active { transform: scale(0.95); }
+
+    .np-weather-icon {
+      font-size: 16px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .np-weather-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .np-weather-loc {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      flex-shrink: 0;
     }
 
     .header-pill {
       display: flex;
       align-items: center;
       gap: 6px;
-      background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
+      background: rgba(28, 31, 36, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: var(--r-pill);
       padding: 5px 6px;
-      min-height: 54px;
+      min-height: 58px;
       max-width: 440px;
       width: 100%;
       margin: 0 auto;
-      box-shadow: var(--elev-2);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
       transition: transform 0.34s var(--spring), background 0.2s ease;
     }
 
+    [data-theme="light"] .header-pill {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(18, 19, 22, 0.08);
+      box-shadow: 0 8px 22px rgba(18, 19, 22, 0.10);
+    }
+
     .m3-icon-btn {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
       border: none;
       border-radius: var(--r-pill);
       background: var(--md-container-high);
@@ -703,9 +810,10 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
       color: var(--md-on-surface);
       white-space: nowrap;
       overflow: hidden;
@@ -750,7 +858,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      min-height: 46px;
+      min-height: 48px;
       padding: 8px 18px;
       border-radius: var(--r-pill);
       border: none;
@@ -1119,8 +1227,8 @@
     /* Right Vertical Floating Pill Controls */
     .right-controls {
       position: fixed;
-      right: 12px;
-      bottom: calc(var(--safe-bottom) + 106px);
+      right: calc(var(--inset-right) + 12px);
+      bottom: calc(var(--inset-bottom) + 122px);
       z-index: 300;
       display: flex;
       flex-direction: column;
@@ -1131,25 +1239,35 @@
 
     .ctrl-stack {
       pointer-events: auto;
-      background: var(--md-container);
-      border: none;
+      background: rgba(28, 31, 36, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: var(--r-pill);
       padding: 4px;
       display: flex;
       flex-direction: column;
       gap: 4px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+
+    [data-theme="light"] .ctrl-stack {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(18, 19, 22, 0.08);
     }
 
     .ctrl-btn {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
       border: none;
       border-radius: var(--r-pill);
       background: var(--md-container-high);
       color: var(--md-on-surface);
-      font-family: var(--font);
+      font-family: var(--font-display);
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1164,12 +1282,12 @@
       color: var(--md-on-primary);
     }
 
-    /* Floating Bottom Telemetry Dock — Oversized M3E Pill Dock + Split Button */
+    /* Floating Bottom Telemetry Dock — M3E Color-Blocked Expressive Cards */
     .bottom-dock-wrap {
       position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: calc(var(--safe-bottom) + 12px);
+      left: calc(var(--inset-left) + 12px);
+      right: calc(var(--inset-right) + 12px);
+      bottom: calc(var(--inset-bottom) + 12px);
       z-index: 310;
       display: flex;
       flex-direction: column;
@@ -1182,78 +1300,125 @@
     .telemetry-dock {
       pointer-events: auto;
       width: 100%;
-      max-width: 440px;
-      background: var(--md-container);
-      border: 1px solid var(--md-outline-variant);
+      max-width: 460px;
+      background: rgba(23, 25, 29, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: var(--r-2xl);
-      padding: 8px 10px;
-      box-shadow: var(--elev-2);
+      padding: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
       display: flex;
       flex-direction: column;
       gap: 8px;
       transition: all 0.38s var(--spring-settle);
     }
 
+    [data-theme="light"] .telemetry-dock {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(18, 19, 22, 0.08);
+      box-shadow: 0 10px 24px rgba(18, 19, 22, 0.12);
+    }
+
     .dock-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .dock-metrics-pair {
       display: grid;
-      grid-template-columns: 1fr 1.25fr;
+      grid-template-columns: 0.92fr 1.38fr;
       gap: 8px;
       flex: 1;
       min-width: 0;
     }
 
     .dock-metric-cell {
-      background: var(--md-container-high);
-      border-radius: 22px;
-      padding: 9px 14px;
+      border-radius: 24px;
+      padding: 11px 14px;
       min-width: 0;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       cursor: pointer;
       border: none;
-      transition: background 0.18s ease, transform 0.32s var(--spring);
+      text-align: left;
+      transition: filter 0.18s ease, transform 0.32s var(--spring);
     }
 
-    .dock-metric-cell:hover { background: var(--md-container-highest); }
+    .dock-metric-cell.card-gifts {
+      background: var(--md-tertiary-container);
+      color: var(--md-on-tertiary-container);
+      border-radius: 26px 14px 26px 26px;
+    }
+
+    .dock-metric-cell.card-next {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-radius: 14px 26px 26px 26px;
+    }
+
+    .dock-metric-cell:hover { filter: brightness(1.07); }
     .dock-metric-cell:active { transform: scale(0.96); }
 
     .dock-metric-k {
       font-size: 10.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--md-on-surface-variant);
+      letter-spacing: 0.07em;
+      opacity: 0.85;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .dock-next-wx {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: none;
+      padding: 1px 7px;
+      border-radius: var(--r-pill);
+      background: rgba(0, 0, 0, 0.22);
+      color: inherit;
+      white-space: nowrap;
+    }
+
+    [data-theme="light"] .dock-next-wx {
+      background: rgba(0, 0, 0, 0.08);
     }
 
     .dock-metric-v {
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: -0.025em;
-      color: var(--md-on-surface);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 1px;
-    }
-
-    .dock-metric-v.gold {
-      font-size: 19px;
-      color: var(--md-tertiary);
-    }
-
-    .dock-metric-sub {
-      font-size: 11px;
+      font-family: var(--font-display);
+      font-size: 18px;
       font-weight: 700;
-      color: var(--md-primary);
+      letter-spacing: -0.015em;
+      color: inherit;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       margin-top: 2px;
+      line-height: 1.15;
+    }
+
+    .dock-metric-v.gold {
+      font-size: 22px;
+      color: inherit;
+    }
+
+    .dock-metric-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      opacity: 0.90;
+      color: inherit;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 3px;
     }
 
     /* M3E Expressive Split Button (Primary Action + Attached Chevron Toggle) */
@@ -1399,8 +1564,8 @@
       left: 0;
       bottom: 0;
       z-index: 710;
-      width: 360px;
-      max-width: 90vw;
+      width: 348px;
+      max-width: 88vw;
       background: var(--md-container-low);
       border: none;
       border-top-right-radius: var(--r-2xl);
@@ -1409,8 +1574,9 @@
       transition: transform 0.42s var(--spring-settle);
       display: flex;
       flex-direction: column;
-      padding-top: var(--safe-top);
-      padding-bottom: var(--safe-bottom);
+      padding-top: calc(var(--inset-top) + 8px);
+      padding-bottom: calc(var(--inset-bottom) + 12px);
+      padding-left: var(--inset-left);
       pointer-events: none;
       visibility: hidden;
     }
@@ -1429,19 +1595,21 @@
     }
 
     .drawer-header {
-      padding: 18px 18px 12px;
+      padding: 12px 16px 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
 
     .drawer-brand {
       display: flex;
       align-items: center;
       gap: 11px;
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: -0.03em;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       color: var(--md-on-surface);
     }
 
@@ -1459,7 +1627,7 @@
     .drawer-scroll {
       flex: 1;
       overflow-y: auto;
-      padding: 8px 16px 28px;
+      padding: 6px 14px 28px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -1476,8 +1644,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 16px;
-      border-radius: 24px;
+      padding: 10px 14px;
+      border-radius: 22px;
       background: var(--md-container-high);
       border: none;
     }
@@ -1491,15 +1659,15 @@
     }
 
     .theme-opt-btn {
-      height: 34px;
-      padding: 0 14px;
+      height: 36px;
+      padding: 0 13px;
       border: none;
       border-radius: var(--r-pill);
       background: transparent;
       color: var(--md-on-surface-variant);
       font-family: var(--font);
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       transition: background 0.22s ease, color 0.22s ease, transform 0.28s var(--spring);
     }
@@ -1516,7 +1684,7 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--md-on-surface-variant);
-      margin: 2px 4px 8px;
+      margin: 2px 10px 6px;
     }
 
     .tonal-card {
@@ -1528,7 +1696,6 @@
       font-size: 13.5px;
     }
 
-    /* Asymmetric expressive organic framing on hero tonal containers */
     .tonal-card.primary {
       background: var(--md-primary-container);
       color: var(--md-on-primary-container);
@@ -1547,45 +1714,88 @@
       border-radius: 30px 30px 14px 30px;
     }
 
+    /* Clean M3 Navigation Drawer Section Grouping */
+    .drawer-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 4px 0;
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 4px 10px;
+    }
+
+    [data-theme="light"] .drawer-divider {
+      background: rgba(18, 19, 22, 0.08);
+    }
+
     .drawer-nav-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 2px;
     }
 
     .drawer-nav-btn {
       width: 100%;
-      padding: 14px 16px;
-      border-radius: 22px;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--r-pill);
       border: none;
-      background: var(--md-container);
+      background: transparent;
       color: var(--md-on-surface);
       font-family: var(--font);
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: -0.01em;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      transition: background 0.18s ease, border-radius 0.34s var(--spring-bouncy), transform 0.3s var(--spring);
+      gap: 10px;
+      transition: background 0.18s ease, transform 0.28s var(--spring);
     }
 
-    .drawer-nav-btn:hover { background: var(--md-container-high); border-radius: var(--r-pill); }
-    .drawer-nav-btn:active { transform: scale(0.97); }
+    .drawer-nav-lead {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .drawer-nav-ico {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--md-primary);
+      flex-shrink: 0;
+    }
+
+    .drawer-nav-btn:hover { background: var(--md-container-high); }
+    .drawer-nav-btn:active { transform: scale(0.98); background: var(--md-primary-container); color: var(--md-on-primary-container); }
+
     .drawer-nav-sub {
       font-size: 11.5px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: var(--r-pill);
-      background: var(--md-container-high);
+      background: var(--md-container);
       color: var(--md-on-surface-variant);
+      flex-shrink: 0;
+      max-width: 115px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* =========================================================================
-       MODALS — FULL-DOCUMENT FLOW M3E SHEETS (ANDROID "CAPTURE MORE" READY)
+       MODALS — FULL-DOCUMENT FLOW M3E SHEETS WITH EDGE-TO-EDGE SAFE INSETS
        ========================================================================= */
     .modal-backdrop {
       display: none;
@@ -1598,9 +1808,10 @@
       background: var(--scrim);
       align-items: flex-start;
       justify-content: center;
-      padding: 14px;
-      padding-top: calc(var(--safe-top) + 14px);
-      padding-bottom: calc(var(--safe-bottom) + 28px);
+      padding-left: calc(var(--inset-left) + 12px);
+      padding-right: calc(var(--inset-right) + 12px);
+      padding-top: calc(var(--inset-top) + 16px);
+      padding-bottom: calc(var(--inset-bottom) + 28px);
     }
 
     .modal-backdrop.open { display: flex; pointer-events: auto; }
@@ -1618,7 +1829,7 @@
     }
 
     .modal-header {
-      padding: 22px 22px 14px;
+      padding: 18px 18px 12px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1628,9 +1839,10 @@
 
     .modal-title {
       margin: 0;
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: -0.03em;
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       color: var(--md-on-surface);
       line-height: 1.15;
     }
@@ -3176,15 +3388,15 @@
   <!-- Optional Subtle Edge Snowfall -->
   <div id="snowLayer" class="snow-edge-layer" aria-hidden="true"></div>
 
-  <!-- Minimal Top Header Pill (Globe-First Decluttered Main View) -->
+  <!-- Map-First Top Bar + Tappable Floating North Pole Weather Pill -->
   <header class="top-overlay">
     <div class="top-row-primary">
       <div class="header-pill">
-        <button id="menuBtn" class="m3-icon-btn" type="button" aria-label="Open navigation drawer" style="min-width:48px;min-height:48px;">
+        <button id="menuBtn" class="m3-icon-btn" type="button" aria-label="Open menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
 
-        <div id="statusClickArea" class="header-status-click" title="Open menu & 2026 schedule">
+        <div id="statusClickArea" class="header-status-click" title="Open menu & schedule">
           <div class="header-line-1">
             <img id="brandSantaImg" src="./assets/santa-head.png?v=3" alt="Santa" />
             <span id="headerTitle">At the North Pole</span>
@@ -3195,17 +3407,26 @@
           </div>
         </div>
 
-        <button id="musicBtn" class="m3-icon-btn" type="button" aria-label="Toggle Background Soundtrack: Audio Off" aria-pressed="false" title="Audio Off — Click to play soundtrack" style="min-width:48px;min-height:48px;">
+        <button id="musicBtn" class="m3-icon-btn" type="button" aria-label="Toggle holiday soundtrack" aria-pressed="false" title="Holiday Soundtrack">
           <span id="musicIcon" class="m3-audio-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
           </span>
         </button>
 
-        <button id="settingsQuickBtn" class="m3-icon-btn" type="button" aria-label="Open Settings, Weather Alerts & Options" title="Settings, Weather Alerts & Options" style="position:relative;min-width:48px;min-height:48px;">
+        <button id="settingsQuickBtn" class="m3-icon-btn" type="button" aria-label="Open Options & Settings" title="Options & Settings" style="position:relative;">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span id="settingsAlertDot" class="settings-alert-dot" aria-hidden="true"></span>
         </button>
       </div>
+    </div>
+
+    <!-- Floating Live North Pole / Sleigh Weather Pill -->
+    <div class="top-weather-row">
+      <button id="npWeatherPill" class="np-weather-pill tabular" type="button" aria-label="View live North Pole and sleigh weather details" title="Tap for live weather details">
+        <span id="npWeatherIcon" class="np-weather-icon" aria-hidden="true">&#10052;&#65039;</span>
+        <span id="npWeatherText" class="np-weather-text">Checking North Pole weather&hellip;</span>
+        <span id="npWeatherBadge" class="np-weather-loc">North Pole</span>
+      </button>
     </div>
   </header>
 
@@ -3228,31 +3449,34 @@
   <!-- Minimal Right Map Controls: 3D Globe Toggle, North Pole Base, Follow Santa -->
   <div class="right-controls">
     <div class="ctrl-stack">
-      <button id="projBtn" class="ctrl-btn active" type="button" title="Toggle 3D Globe / 2D Map" style="min-width:48px;min-height:48px;">3D</button>
-      <button id="homeBaseBtn" class="ctrl-btn" type="button" title="Fly to North Pole Home Base (90°N)" style="min-width:48px;min-height:48px;">NP</button>
-      <button id="followBtn" class="ctrl-btn" type="button" title="Follow Santa" style="min-width:48px;min-height:48px;">&#8982;</button>
+      <button id="projBtn" class="ctrl-btn active" type="button" title="Toggle 3D Globe / 2D Map">3D</button>
+      <button id="homeBaseBtn" class="ctrl-btn" type="button" title="Center on North Pole">NP</button>
+      <button id="followBtn" class="ctrl-btn" type="button" title="Recenter on Santa">&#8982;</button>
     </div>
   </div>
 
-  <!-- Streamlined Bottom Telemetry Dock (Essential Tracking Info Only) -->
+  <!-- Expressive Color-Blocked Bottom Telemetry Dock -->
   <div class="bottom-dock-wrap">
-    <section class="telemetry-dock" aria-label="Live Sleigh Telemetry Dock">
+    <section class="telemetry-dock" aria-label="Live Santa Tracking Summary">
       <div class="dock-top-row">
         <div class="dock-metrics-pair">
-          <div class="dock-metric-cell" id="dockGiftsCell" title="View Season Timeline & Delivery Stats">
+          <button class="dock-metric-cell card-gifts" id="dockGiftsCell" type="button" title="View Season Timeline &amp; Delivery Stats">
             <div class="dock-metric-k">Gifts Delivered</div>
             <div class="dock-metric-v gold tabular" id="dockGiftsVal">0</div>
-          </div>
-          <div class="dock-metric-cell" id="dockLocCell" title="View Full 2026 Westward Flight Route & Town Forecasts">
-            <div class="dock-metric-k" id="dockLocK">Santa&rsquo;s Status</div>
+          </button>
+          <button class="dock-metric-cell card-next" id="dockLocCell" type="button" title="View 2026 Westward Flight Route">
+            <div class="dock-metric-k">
+              <span id="dockLocK">Next Stop</span>
+              <span class="dock-next-wx tabular" id="dockNextWx">--&deg;F</span>
+            </div>
             <div class="dock-metric-v" id="dockLocVal">At the North Pole</div>
-            <div class="dock-metric-sub tabular" id="dockEtaSub">Getting ready &middot; First stop: Kiritimati</div>
-          </div>
+            <div class="dock-metric-sub tabular" id="dockEtaSub">First stop: Kiritimati &middot; Dec 24</div>
+          </button>
         </div>
       </div>
 
       <div id="scrubberBar" class="scrubber-bar">
-        <button id="playPauseBtn" class="m3-icon-btn active" type="button" style="width:36px;height:36px;" title="Play / Pause">&#9208;</button>
+        <button id="playPauseBtn" class="m3-icon-btn active" type="button" style="width:40px;height:40px;min-width:40px;min-height:40px;" title="Play / Pause">&#9208;</button>
         <input id="flightScrubber" class="scrubber-range" type="range" min="0" max="1000" value="0" aria-label="Test Flight Scrubber" />
         <span id="scrubberPct" class="scrubber-pct tabular">0.0%</span>
         <div class="speed-group" role="group" aria-label="Simulation speed">
@@ -3266,7 +3490,7 @@
   </div>
 
   <!-- =========================================================================
-       NAVIGATION DRAWER (Dark / Muted Green / Light Toggle at Top)
+       CLEAN MATERIAL 3 NAVIGATION DRAWER (4 STRUCTURED SECTIONS)
        ========================================================================= -->
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
   <aside id="sideDrawer" class="side-drawer" aria-label="Navigation Drawer">
@@ -3275,16 +3499,13 @@
         <img id="drawerSantaImg" src="./assets/santa-head.png?v=3" alt="Santa" />
         <span>NorthMesh Santa</span>
       </div>
-      <button id="drawerCloseBtn" class="m3-icon-btn" type="button" aria-label="Close drawer">&times;</button>
+      <button id="drawerCloseBtn" class="m3-icon-btn" type="button" aria-label="Close menu">&times;</button>
     </div>
 
     <div class="drawer-scroll">
-      <!-- Theme Toggle at Very Top of Drawer -->
+      <!-- Theme Switcher -->
       <div class="theme-toggle-card">
-        <div>
-          <div style="font-weight:700;font-size:13px;">Appearance</div>
-          <div style="font-size:11.5px;color:var(--md-on-surface-variant);">Local device only</div>
-        </div>
+        <div style="font-weight:700;font-size:13px;">Theme</div>
         <div class="theme-seg" role="group" aria-label="Theme mode">
           <button id="themeDarkBtn" class="theme-opt-btn active" type="button">Dark</button>
           <button id="themeGreenBtn" class="theme-opt-btn" type="button">Pine</button>
@@ -3292,68 +3513,93 @@
         </div>
       </div>
 
-      <div>
-        <div class="section-eyebrow">Sleep-Before-He-Arrives (Dec 24)</div>
-        <div class="tonal-card secondary tabular" id="drawerBedtimeBox">
-          Calculating Dec 24 (9:00 PM&ndash;Midnight) local window...
-        </div>
+      <!-- Countdown Hero Card -->
+      <div class="tonal-card primary tabular">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.86;">Liftoff Countdown</div>
+        <div style="font-family:var(--font-display);font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-top:2px;" id="drawerCountdown">--d --h --m --s</div>
+        <div style="font-size:12px;opacity:0.88;margin-top:3px;" id="drawerNextStop">Next: Kiritimati, Kiribati</div>
       </div>
 
-      <div>
-        <div class="section-eyebrow">2026 Liftoff Countdown</div>
-        <div class="tonal-card tabular">
-          <div style="font-family:var(--mono);font-size:24px;font-weight:900;letter-spacing:-0.03em;color:var(--md-primary);" id="drawerCountdown">--d --h --m --s</div>
-          <div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:4px;" id="drawerNextStop">Next: Kiritimati, Kiribati</div>
-        </div>
+      <!-- Bedtime Reminder Card -->
+      <div class="tonal-card secondary tabular" id="drawerBedtimeBox">
+        Checking your Dec 24 bedtime window&hellip;
       </div>
 
-      <div>
-        <div class="section-eyebrow">Command Center</div>
+      <!-- Section 1: Live Tracking -->
+      <div class="drawer-group">
+        <div class="section-eyebrow">Live Tracking</div>
         <div class="drawer-nav-list">
-          <button class="drawer-nav-btn" data-open="localAlertsTab" type="button">
-            <span>County Weather &amp; Alerts</span><span class="drawer-nav-sub" id="drawerCountyShort">Set Area</span>
-          </button>
           <button class="drawer-nav-btn" data-open="journeyUpdateTab" type="button">
-            <span>Christmas Eve Journey Update</span><span class="drawer-nav-sub" id="drawerJourneyShort">Snapshot</span>
-          </button>
-          <button class="drawer-nav-btn" data-open="northPoleModal" type="button">
-            <span>North Pole Live</span><span class="drawer-nav-sub" id="drawerAkstClock">North Pole</span>
-          </button>
-          <button class="drawer-nav-btn" data-open="screeningRoomModal" type="button">
-            <span>North Pole Screening Room</span><span class="drawer-nav-sub" id="drawerScreeningCount">137 titles</span>
-          </button>
-          <button class="drawer-nav-btn" data-open="timelineModal" type="button">
-            <span>2026 Season Timeline</span><span class="drawer-nav-sub">Nov 1 &ndash; Dec 24</span>
-          </button>
-          <button class="drawer-nav-btn" data-open="sleighSpecsModal" type="button">
-            <span>Sleigh Specs &amp; Blueprint</span><span class="drawer-nav-sub">K. Kringle Inc.</span>
-          </button>
-          <button class="drawer-nav-btn" data-open="howItWorksModal" type="button">
-            <span>NOEL-01 ADS-B Radar</span><span class="drawer-nav-sub">5-Layer Mesh</span>
-          </button>
-          <button class="drawer-nav-btn" data-open="settingsModal" type="button">
-            <span>Settings &amp; Test Flight</span><span class="drawer-nav-sub" id="drawerTestFlightStatus">Live Mode</span>
-          </button>
-          <button class="drawer-nav-btn" data-open="regionModal" type="button">
-            <span>2026 Schedule &amp; Time Zone</span><span class="drawer-nav-sub" id="drawerRegionShort">Local TZ</span>
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#10024;</span><span>Journey Snapshot</span></span>
+            <span class="drawer-nav-sub" id="drawerJourneyShort">Live</span>
           </button>
           <button class="drawer-nav-btn" data-open="routeModal" type="button">
-            <span>2026 Westward Route</span><span class="drawer-nav-sub">61 stops</span>
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#127757;</span><span>Westward Route</span></span>
+            <span class="drawer-nav-sub">61 stops</span>
           </button>
-          <button class="drawer-nav-btn" data-open="treatsModal" type="button">
-            <span>Cultural Treats</span><span class="drawer-nav-sub">31 regions</span>
-          </button>
-          <button class="drawer-nav-btn" data-open="weatherModal" type="button">
-            <span>Live Weather &amp; WMO Codes</span><span class="drawer-nav-sub" id="drawerWxShort">--&deg;F</span>
+          <button class="drawer-nav-btn" data-open="northPoleModal" type="button">
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#10052;&#65039;</span><span>North Pole Live</span></span>
+            <span class="drawer-nav-sub" id="drawerAkstClock">North Pole</span>
           </button>
         </div>
       </div>
 
-      <div>
-        <div class="section-eyebrow">Privacy Guarantee</div>
-        <div class="tonal-card primary" id="openPrivacyBox" style="cursor:pointer;">
-          <strong>Privacy-First &bull; County-Level Only &bull; Local Storage</strong><br/>
-          <span style="font-size:12px;">Zero API keys, zero tracking, ~7-mile rounded grid only. Tap for details.</span>
+      <div class="drawer-divider" aria-hidden="true"></div>
+
+      <!-- Section 2: Weather & Radar -->
+      <div class="drawer-group">
+        <div class="section-eyebrow">Weather &amp; Radar</div>
+        <div class="drawer-nav-list">
+          <button class="drawer-nav-btn" data-open="localAlertsTab" type="button">
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#127780;&#65039;</span><span>Local Area Alerts</span></span>
+            <span class="drawer-nav-sub" id="drawerCountyShort">Set Area</span>
+          </button>
+          <button class="drawer-nav-btn" data-open="howItWorksModal" type="button">
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#128225;</span><span>ADS-B Radar</span></span>
+            <span class="drawer-nav-sub">NOEL-01</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-divider" aria-hidden="true"></div>
+
+      <!-- Section 3: Fun & Extras -->
+      <div class="drawer-group">
+        <div class="section-eyebrow">Fun &amp; Extras</div>
+        <div class="drawer-nav-list">
+          <button class="drawer-nav-btn" data-open="screeningRoomModal" type="button">
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#127916;</span><span>Screening Room</span></span>
+            <span class="drawer-nav-sub" id="drawerScreeningCount">137 titles</span>
+          </button>
+          <button class="drawer-nav-btn" data-open="treatsModal" type="button">
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#127850;</span><span>Cultural Treats</span></span>
+            <span class="drawer-nav-sub">31 regions</span>
+          </button>
+          <button class="drawer-nav-btn" data-open="sleighSpecsModal" type="button">
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#128759;</span><span>Sleigh Specs</span></span>
+            <span class="drawer-nav-sub">Blueprint</span>
+          </button>
+          <button class="drawer-nav-btn" data-open="timelineModal" type="button">
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#128197;</span><span>Season Timeline</span></span>
+            <span class="drawer-nav-sub">Nov &ndash; Dec</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-divider" aria-hidden="true"></div>
+
+      <!-- Section 4: Settings -->
+      <div class="drawer-group">
+        <div class="section-eyebrow">Settings</div>
+        <div class="drawer-nav-list">
+          <button class="drawer-nav-btn" data-open="regionModal" type="button">
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#128338;</span><span>Time Zone</span></span>
+            <span class="drawer-nav-sub" id="drawerRegionShort">Local</span>
+          </button>
+          <button class="drawer-nav-btn" data-open="settingsModal" type="button">
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#128747;</span><span>Test Flight Mode</span></span>
+            <span class="drawer-nav-sub" id="drawerTestFlightStatus">Live</span>
+          </button>
         </div>
       </div>
     </div>
@@ -3483,24 +3729,24 @@
             <div class="layer-card">
               <div class="layer-badge-num">3</div>
               <div>
-                <div class="layer-title">Live Weather &amp; Atmospheric Telemetry <span class="pill-tag tertiary">Mesoscale</span></div>
-                <div class="layer-desc">Keyless weather networks (Open-Meteo, RainViewer) and backyard WeatherFlow Tempest stations detect sudden ultrasonic wind gusts, reindeer downdrafts, and localized barometric pressure drops below the cloud deck.</div>
+                <div class="layer-title">Live Weather &amp; Atmospheric Telemetry <span class="pill-tag tertiary">Weather</span></div>
+                <div class="layer-desc">Public weather networks (Open-Meteo, RainViewer) and backyard WeatherFlow Tempest stations detect sudden wind gusts, reindeer downdrafts, and localized barometric pressure drops below the cloud deck.</div>
               </div>
             </div>
 
             <div class="layer-card">
               <div class="layer-badge-num">4</div>
               <div>
-                <div class="layer-title">Local Household Micro-Sensor Coalition <span class="pill-tag secondary">Privacy-First Edge</span></div>
-                <div class="layer-desc">Edge confirmations including PurpleAir monitors (snow/stardust particulate spikes), Ring/Arlo/Wyze porch cameras (rooftop sleigh silhouettes), Ecobee/Honeywell thermostats (chimney air-pressure drops), Sense energy monitors (magnetic induction), and Amazon Echo (Alexa) &amp; Apple HomePod speakers (4.2 kHz silver sleigh-bell audio signatures).</div>
+                <div class="layer-title">Neighborhood Rooftop Sensors <span class="pill-tag secondary">On-Device</span></div>
+                <div class="layer-desc">Local confirmations including PurpleAir monitors (snow/stardust spikes), porch cameras (rooftop sleigh silhouettes), smart thermostats (chimney air-pressure drops), energy monitors, and smart speakers listening for silver sleigh bells.</div>
               </div>
             </div>
 
             <div class="layer-card">
               <div class="layer-badge-num small">5</div>
               <div>
-                <div class="layer-title">Predictive Routing AI <span class="pill-tag">Only 2&ndash;5% of System</span></div>
-                <div class="layer-desc">The smallest, final layer. Lightweight deterministic logic evaluates the North Pole departure point, local 9:00 PM&ndash;midnight bedtime windows, and the logical westward path strictly to <strong>fill brief tracking gaps</strong> (such as remote open-ocean stretches) when physical sensors temporarily miss him.</div>
+                <div class="layer-title">Route Prediction <span class="pill-tag">Backup</span></div>
+                <div class="layer-desc">Used only to fill brief gaps (such as remote open-ocean stretches) by following Santa&rsquo;s westward 9:00 PM&ndash;midnight bedtime corridor.</div>
               </div>
             </div>
           </div>
@@ -3513,15 +3759,15 @@
               <thead>
                 <tr>
                   <th>Capability</th>
-                  <th>Our Micro Mesh</th>
+                  <th>NorthMesh</th>
                   <th>NORAD</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Primary Telemetry</strong></td>
-                  <td class="col-mesh">5-Layer Macro-to-Micro Stack</td>
-                  <td>Satellites &amp; 1955-Era Radar</td>
+                  <td><strong>Tracking Sources</strong></td>
+                  <td class="col-mesh">Satellites, ADS-B &amp; Weather</td>
+                  <td>Satellites &amp; Radar</td>
                 </tr>
                 <tr>
                   <td><strong>U.S. Granularity</strong></td>
@@ -3691,26 +3937,26 @@
       </div>
       <div class="modal-body">
         <div class="tonal-card primary">
-          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;" id="wxModalStop">North Pole Command</div>
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;" id="wxModalStop">North Pole</div>
           <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:6px 0;">
-            <span style="font-family:var(--mono);font-size:44px;font-weight:900;letter-spacing:-0.04em;line-height:1;" class="tabular" id="wxModalTemp">--&deg;F</span>
+            <span style="font-family:var(--font-display);font-size:48px;font-weight:700;letter-spacing:-0.02em;line-height:1;" class="tabular" id="wxModalTemp">--&deg;F</span>
             <span id="wxModalWind" style="font-weight:700;">Wind: -- mph</span>
             <span id="wxModalCond" style="font-weight:800;">Loading...</span>
           </div>
-          <div style="font-size:15px;font-weight:800;letter-spacing:-0.015em;margin-top:8px;" id="wxModalJoke">Checking sleigh instruments...</div>
+          <div style="font-size:15px;font-weight:700;letter-spacing:-0.01em;margin-top:8px;" id="wxModalJoke">Checking sleigh instruments...</div>
           <div style="font-size:11.5px;opacity:0.85;margin-top:6px;" id="wxModalMeta">
-            Keyless Open-Meteo API &bull; Santa&rsquo;s public route coordinates only &bull; cached 7 min
+            Live weather along Santa&rsquo;s route &bull; updated automatically
           </div>
         </div>
 
         <div class="tonal-card">
-          <strong>Temperature &amp; Wind Flight Ranges:</strong><br/>
+          <strong>Flying Conditions Guide:</strong><br/>
           &bull; <strong>&lt; 0&deg;F:</strong> Polar glide &bull; <strong>0&ndash;32&deg;F:</strong> Crisp snowpack &bull; <strong>33&ndash;60&deg;F:</strong> Ideal rooftops &bull; <strong>&gt; 60&deg;F:</strong> Summer cruise.<br/>
           &bull; <strong>&lt; 10 mph:</strong> Calm &bull; <strong>10&ndash;25 mph:</strong> Reindeer V-draft &bull; <strong>&gt; 25 mph:</strong> High-torque harness trim.
         </div>
 
         <div>
-          <div class="section-eyebrow">WMO Weather Code Reference (0&ndash;99)</div>
+          <div class="section-eyebrow">Weather Conditions Reference</div>
           <div id="wmoListContainer" class="list-stack"></div>
         </div>
       </div>
@@ -3743,31 +3989,28 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 7: 2026 SCHEDULE & TIME ZONE (ZERO ADDRESS / ZERO LOCATION INPUTS)
+       MODAL 7: 2026 SCHEDULE & TIME ZONE
        ========================================================================= -->
   <div id="regionModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">2026 Schedule &amp; Time Zone</h2>
+        <h2 class="modal-title">Schedule &amp; Time Zone</h2>
         <button class="m3-icon-btn" data-close="regionModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="tonal-card secondary tabular" id="bedtimeModalAlert">
-          Calculating Dec 24 (9:00 PM&ndash;Midnight) arrival window...
-        </div>
-        <div class="tonal-card primary">
-          <strong>Zero Location &amp; Address Data:</strong> Browser GPS/Geolocation is never requested and no home address, city, or personal location is ever collected. Only your display time zone is stored locally in browser <code>localStorage</code>.
+          Checking your Dec 24 bedtime window&hellip;
         </div>
 
         <div class="field">
-          <label for="timezoneSelect">Display Time Zone (Auto-Detected by Default)</label>
+          <label for="timezoneSelect">Display Time Zone</label>
           <select id="timezoneSelect" class="m3-select"></select>
         </div>
 
         <button id="saveRegionBtn" class="m3-primary-btn" type="button">Save Time Zone</button>
 
         <div>
-          <div class="section-eyebrow">Synchronized 2026 Global Schedule</div>
+          <div class="section-eyebrow">2026 Holiday Schedule</div>
           <div id="scheduleList" class="list-stack"></div>
         </div>
       </div>
@@ -3780,54 +4023,49 @@
   <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">Privacy-First &bull; Local-Only</h2>
+        <h2 class="modal-title">Privacy</h2>
         <button class="m3-icon-btn" data-close="privacyModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="tonal-card primary">
-          <strong>Strict On-Device &amp; Kid-Friendly Privacy:</strong> Approximate location is used <strong>strictly</strong> to determine your <strong>local time zone</strong> and <strong>general area weather alerts/updates</strong>. Exact coordinates or street addresses are never collected, stored, or shared for any other tracking purpose.
+          <strong>Private &amp; Kid-Friendly:</strong> Your approximate area stays on this device and is only used for your time zone and local weather alerts. Exact locations and street addresses are never stored or shared.
         </div>
         <div class="tonal-card">
-          <strong>County-Level Privacy Grid (~7-Mile / 11 km Rounding):</strong><br/>
-          &bull; If you optionally tap <em>Use Approximate Location</em> (with <code>enableHighAccuracy: false</code>) or enter a town/ZIP/region manually, coordinates are immediately rounded on your device to <strong>1 decimal place</strong> strictly to resolve your local time zone and public area weather alerts.<br/>
-          &bull; Street addresses and exact locations are never stored, shared, or tracked—only a broad county/region stays in local storage on your device.<br/><br/>
-          <strong>Public Keyless Feeds Only:</strong><br/>
-          &bull; Official keyless national public weather feeds: US NWS (<code>api.weather.gov</code>), Canada ECCC GeoMet (<code>api.weather.gc.ca</code>), Mexico SMN, Europe 35+ countries via MeteoAlarm, SMHI, DWD, FMI, GeoSphere Austria &amp; MeteoSwiss OGD, Australia BOM, NZ MetService, Japan JMA Bosai, Singapore NEA, Hong Kong HKO, and T&uuml;rkiye MGM &mdash; backed globally by Open-Meteo and MET Norway (<code>api.met.no</code>).<br/>
-          &bull; Theme, local time zone, rounded county area, and cached weather remain strictly on-device and can be cleared anytime with <em>Clear Saved Location</em>.
+          <strong>Approximate Area Only:</strong><br/>
+          &bull; If you choose <em>Use Approximate Location</em> or enter a town or ZIP code, your position is rounded on your device to a broad regional area (~7 miles).<br/>
+          &bull; You can remove your saved area anytime with <em>Clear Saved Area</em>.<br/><br/>
+          <strong>Official Weather Sources:</strong><br/>
+          &bull; Regional weather and alerts come directly from official national weather agencies (NWS, ECCC, SMN, MeteoAlarm, BOM, MetService, JMA, NEA, HKO, MGM) along with Open-Meteo and MET Norway.
         </div>
       </div>
     </div>
   </div>
 
   <!-- =========================================================================
-       MODAL 8B: COUNTY-LEVEL LOCAL ALERTS & CHRISTMAS EVE JOURNEY UPDATE
+       MODAL 8B: LOCAL AREA ALERTS & CHRISTMAS EVE JOURNEY UPDATE
        ========================================================================= -->
   <div id="localJourneyModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">Area Weather Alerts &amp; Journey</h2>
+        <h2 class="modal-title">Local Alerts &amp; Journey</h2>
         <button class="m3-icon-btn" data-close="localJourneyModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="sub-tab-bar" id="localJourneyTabs" role="tablist">
-          <button class="sub-tab-btn active" data-ljtab="alerts" type="button">Local Area &amp; Alerts</button>
-          <button class="sub-tab-btn" data-ljtab="journey" type="button">Journey Update</button>
+          <button class="sub-tab-btn active" data-ljtab="alerts" type="button">Local Alerts</button>
+          <button class="sub-tab-btn" data-ljtab="journey" type="button">Journey Snapshot</button>
         </div>
 
-        <!-- TAB 1: PRIVACY-FIRST COUNTY LOCATION, WEATHER & MULTI-COUNTRY ALERTS -->
+        <!-- TAB 1: LOCAL AREA WEATHER & ALERTS -->
         <div id="ljPaneAlerts" class="list-stack">
-          <div class="county-privacy-note">
-            <strong>Kid-Friendly Privacy Guardrail:</strong> Location is used strictly on-device for your <strong>local time zone</strong> and <strong>general area weather alerts/updates</strong>. Never precise GPS, never stored off-device, never shared.
-          </div>
-
           <div class="tonal-card">
-            <div class="section-eyebrow" style="margin-bottom:8px;">Set Your County / Broad Region (No Account)</div>
+            <div class="section-eyebrow" style="margin:0 0 8px;">Your General Area</div>
             <div class="county-action-row">
               <button id="useApproxLocBtn" class="m3-primary-btn" type="button" style="flex:1 1 220px;">
                 Use Approximate Location
               </button>
               <button id="refreshCountyWxBtn" class="m3-tonal-btn" type="button" style="display:none;">
-                Refresh Weather &amp; Alerts
+                Refresh Alerts
               </button>
             </div>
 
@@ -3837,35 +4075,39 @@
                 class="m3-text-input"
                 type="text"
                 autocomplete="off"
-                placeholder="Town, ZIP, county, or region (e.g., 12401, Ulster County, Toronto, London)..."
+                placeholder="Town, ZIP, county, or region (e.g., 12401, Toronto, London)..."
                 aria-label="Enter town, ZIP code, county, or region"
               />
-              <button id="manualRegionSubmitBtn" class="m3-tonal-btn" type="submit">Set County Area</button>
+              <button id="manualRegionSubmitBtn" class="m3-tonal-btn" type="submit">Set Area</button>
             </form>
 
             <div id="countyLocationStatus" style="font-size:12.5px;color:var(--md-on-surface-variant);margin-top:10px;">
-              No local area saved yet. Choose approximate location or enter a town/ZIP/region above.
+              No area saved yet. Tap above or type a town, ZIP code, or region.
             </div>
 
             <div id="countySavedBar" class="county-action-row" style="margin-top:12px;display:none;">
               <button id="focusCountyMapBtn" class="m3-tonal-btn" type="button" style="flex:1 1 170px;">
-                View County Area on Map
+                Show Area on Map
               </button>
               <button id="clearSavedLocationBtn" class="m3-tonal-btn danger" type="button" style="flex:1 1 170px;">
-                Clear Saved Location
+                Clear Saved Area
               </button>
+            </div>
+
+            <div style="font-size:11.5px;color:var(--md-on-surface-variant);margin-top:10px;opacity:0.86;">
+              Your approximate area stays on this device and is only used for your time zone and local weather alerts.
             </div>
           </div>
 
-          <!-- Current Open-Meteo County Weather Reading -->
+          <!-- Current Local Weather Reading -->
           <div id="countyWeatherCard" class="tonal-card primary" style="display:none;"></div>
 
-          <!-- Multi-Country Official Alerts & Plain-English Breakdown -->
+          <!-- Official Alerts & Ground Impact -->
           <div>
-            <div class="section-eyebrow">Official Weather Alerts &amp; Ground Impact</div>
+            <div class="section-eyebrow">Official Weather Alerts</div>
             <div id="countyAlertsContainer" class="list-stack">
               <div class="tonal-card" style="font-size:13px;color:var(--md-on-surface-variant);">
-                Set your county/region above to check keyless official public weather feeds (US NWS, Canada ECCC, Mexico SMN, Europe MeteoAlarm/SMHI/DWD/FMI/GeoSphere/MeteoSwiss, Oceania BOM/MetService, Asia JMA/NEA/HKO/MGM) with global Open-Meteo &amp; MET Norway fallbacks.
+                Set your area above to check live weather and official alerts for your region.
               </div>
             </div>
           </div>
@@ -3877,16 +4119,16 @@
 
           <details id="journeyCountyDetails" class="tonal-card" open>
             <summary class="journey-expand-summary">
-              <span id="journeyCountySummaryTitle">How the Journey Went in Your County / Region</span>
-              <span class="pill-tag secondary">Expand / Collapse</span>
+              <span id="journeyCountySummaryTitle">How the Journey Went in Your Area</span>
+              <span class="pill-tag secondary">Details</span>
             </summary>
             <div id="journeyCountyBody" style="margin-top:12px;display:flex;flex-direction:column;gap:10px;"></div>
           </details>
 
           <div class="tonal-card" style="font-size:12.5px;color:var(--md-on-surface-variant);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span id="journeySavedMeta">Saved locally in browser storage so you can check back anytime.</span>
+            <span id="journeySavedMeta">Saved on this device so you can check back anytime.</span>
             <button id="journeyQuickClearBtn" class="m3-tonal-btn danger" type="button" style="min-height:48px;display:none;">
-              Clear Saved Location
+              Clear Saved Area
             </button>
           </div>
         </div>
@@ -3895,20 +4137,20 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 9: 2026 WESTWARD FLIGHT ROUTE (TAP ANY TOWN FOR FORECAST & IMPACT)
+       MODAL 9: 2026 WESTWARD FLIGHT ROUTE
        ========================================================================= -->
   <div id="routeModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">2026 Westward Flight Route</h2>
+        <h2 class="modal-title">Westward Flight Route</h2>
         <button class="m3-icon-btn" data-close="routeModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="tonal-card">
-          <strong>Bedtime-Optimized Westward Path:</strong> Departs the North Pole at 10:00 UTC (5:00 AM EST) on Dec 24, 2026 and follows Earth&rsquo;s 9:00 PM&ndash;midnight night corridor westward. Tap any town on the map or below to check predicted weather &amp; flight-impact notes.
+          <strong>Christmas Eve Flight Plan:</strong> Santa departs the North Pole at 10:00 UTC (5:00 AM EST) on Dec 24 and travels westward through each local bedtime window. Tap any stop to check its weather forecast.
         </div>
         <div class="tonal-card tertiary">
-          <strong>Cultural Routing Note:</strong> Regions where Christmas is not widely observed (including parts of Central Asia, North Africa, and areas of the Middle East outside historic holiday communities) are respectfully flown over at high altitude while orbital IR maintains lock.
+          <strong>Cultural Routing Note:</strong> Regions where Christmas is not widely observed are respectfully flown over at high altitude while keeping the route on schedule.
         </div>
         <div id="routeStopList" class="list-stack"></div>
       </div>
@@ -3916,7 +4158,7 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 10: COLLAPSIBLE SETTINGS, LIVE UPDATES, WEATHER & MAP OPTIONS MENU
+       MODAL 10: OPTIONS, LIVE UPDATES & SETTINGS
        ========================================================================= -->
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
@@ -3926,7 +4168,7 @@
       </div>
       <div class="modal-body">
 
-        <!-- 1. ANDROID LIVE UPDATES (GOOGLE MAPS–STYLE STATUS PILL & CARD) -->
+        <!-- 1. ANDROID LIVE UPDATES -->
         <details class="options-accordion" open>
           <summary>
             <span>Live Updates Notification</span>
@@ -3934,29 +4176,29 @@
           </summary>
           <div class="options-accordion-body">
             <div style="font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.5;padding-top:10px;">
-              Pin a Google Maps&ndash;style live Santa status pill in your status bar and lock screen showing Santa&rsquo;s progress even when the app is closed. Tap it anytime to jump straight back to Santa.
+              Pin a live Santa progress tracker in your status bar and lock screen while you use other apps. Tap it anytime to jump straight back to Santa.
             </div>
             <div id="liveUpdatesStatusText" style="font-size:12px;font-weight:700;color:var(--md-primary);">
               Status: Ready on Android
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button id="liveUpdatesToggleBtn" class="m3-primary-btn" type="button" style="flex:1 1 180px;min-height:48px;">Enable Live Updates</button>
-              <button id="liveUpdatesSysSettingsBtn" class="m3-tonal-btn" type="button" style="min-height:48px;display:none;">Allow Status Pill</button>
+              <button id="liveUpdatesSysSettingsBtn" class="m3-tonal-btn" type="button" style="min-height:48px;display:none;">Enable Live Updates in Settings</button>
             </div>
           </div>
         </details>
 
-        <!-- 2. AREA WEATHER ALERTS & LOCAL TIME ZONE -->
+        <!-- 2. LOCAL AREA ALERTS & TIME ZONE -->
         <details class="options-accordion" open>
           <summary>
-            <span>Area Weather Alerts &amp; Time Zone</span>
+            <span>Local Area &amp; Time Zone</span>
             <span class="options-accordion-chevron" aria-hidden="true">&#9662;</span>
           </summary>
           <div class="options-accordion-body" style="padding-top:10px;">
             <details id="regionalAlertCard" class="regional-alert-card sev-clear" aria-label="Regional Weather Alerts">
               <summary class="regional-alert-summary">
                 <div class="regional-alert-summary-left">
-                  <span id="regAlertRegionName" class="regional-alert-region">Area Weather Alerts</span>
+                  <span id="regAlertRegionName" class="regional-alert-region">Local Area Alerts</span>
                   <span id="regAlertSevBadge" class="alert-sev-badge sev-clear">Set Area</span>
                 </div>
                 <span class="regional-alert-chevron" aria-hidden="true">&#9662;</span>
@@ -3965,14 +4207,14 @@
             </details>
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button id="weatherChip" class="m3-tonal-btn tabular" type="button" style="flex:1 1 150px;min-height:48px;" title="Live Open-Meteo Weather Along Santa's Route">
-                <span id="wxChipLabel">Santa&rsquo;s Route Weather</span>
+              <button id="weatherChip" class="m3-tonal-btn tabular" type="button" style="flex:1 1 150px;min-height:48px;" title="Live weather at Santa's stop">
+                <span id="wxChipLabel">North Pole Weather</span>
               </button>
               <button type="button" class="m3-tonal-btn" style="flex:1 1 150px;min-height:48px;" onclick="window.openLocalJourneyModal('alerts')">Set General Area</button>
             </div>
-            <button type="button" class="m3-tonal-btn" style="width:100%;min-height:48px;" onclick="openModal('regionModal')">Configure Display Time Zone &amp; Schedule</button>
-            <div style="font-size:11.5px;color:var(--md-on-surface-variant);line-height:1.45;">
-              Privacy Guardrail: Approximate location is used strictly on-device for your local time zone and general area weather alerts/updates&mdash;never precise GPS or tracking.
+            <button type="button" class="m3-tonal-btn" style="width:100%;min-height:48px;" onclick="openModal('regionModal')">Time Zone &amp; Schedule</button>
+            <div style="font-size:11.5px;color:var(--md-on-surface-variant);line-height:1.45;opacity:0.86;">
+              Your approximate area stays on this device and is only used for your time zone and local weather alerts.
             </div>
           </div>
         </details>
@@ -3980,7 +4222,7 @@
         <!-- 3. SOUNDTRACK PLAYER -->
         <details class="options-accordion">
           <summary>
-            <span>Holiday Soundtrack (Shuffle)</span>
+            <span>Holiday Soundtrack</span>
             <span class="options-accordion-chevron" aria-hidden="true">&#9662;</span>
           </summary>
           <div class="options-accordion-body" style="padding-top:10px;">
@@ -3989,7 +4231,7 @@
           </div>
         </details>
 
-        <!-- 4. MAP STYLE & OVERLAYS (MOVED OFF MAIN MAP FOR A CLEAN GLOBE) -->
+        <!-- 4. MAP STYLE & OVERLAYS -->
         <details class="options-accordion">
           <summary>
             <span>Map Style &amp; Overlays</span>
@@ -4008,20 +4250,20 @@
             <label class="check-row"><span>Animated Weather Radar</span><input id="chkRadar" type="checkbox" /></label>
             <label class="check-row"><span>Live ISS Orbit</span><input id="chkIss" type="checkbox" /></label>
             <label class="check-row"><span>Route Forecast Pins</span><input id="chkTownPins" type="checkbox" /></label>
-            <label class="check-row"><span>County Privacy Zone</span><input id="chkCountyOverlay" type="checkbox" /></label>
+            <label class="check-row"><span>Local Area Circle</span><input id="chkCountyOverlay" type="checkbox" /></label>
             <label class="check-row"><span>Edge Snowfall</span><input id="chkSnow" type="checkbox" checked /></label>
           </div>
         </details>
 
-        <!-- 5. TEST FLIGHT SIMULATOR -->
+        <!-- 5. TEST FLIGHT MODE -->
         <details class="options-accordion">
           <summary>
-            <span>Test Flight Simulator (NOEL-01)</span>
+            <span>Test Flight Mode</span>
             <span class="options-accordion-chevron" aria-hidden="true">&#9662;</span>
           </summary>
           <div class="options-accordion-body" style="padding-top:10px;">
             <div style="font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.45;">
-              Preview Santa&rsquo;s 2026 westward flight, city stopovers, and live telemetry before Dec 24 liftoff.
+              Preview Santa&rsquo;s Christmas Eve route, city stops, and live countdown before liftoff.
             </div>
             <button id="testFlightBtn" class="m3-primary-btn" type="button" style="width:100%;min-height:48px;">Start Test Flight</button>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
@@ -4035,24 +4277,19 @@
           </div>
         </details>
 
-        <!-- 6. APPEARANCE & QUICK VIEWS -->
+        <!-- 6. APPEARANCE & PRIVACY -->
         <details class="options-accordion">
           <summary>
-            <span>Appearance &amp; Mission Views</span>
+            <span>Appearance &amp; Privacy</span>
             <span class="options-accordion-chevron" aria-hidden="true">&#9662;</span>
           </summary>
           <div class="options-accordion-body" style="padding-top:10px;">
             <div class="theme-seg" role="group" aria-label="Settings theme mode" style="width:100%;">
-              <button class="theme-opt-btn settings-theme-btn active" data-set-theme="dark" type="button" style="flex:1;">Dark Mode</button>
-              <button class="theme-opt-btn settings-theme-btn" data-set-theme="muted-green" type="button" style="flex:1;">Muted Green</button>
-              <button class="theme-opt-btn settings-theme-btn" data-set-theme="light" type="button" style="flex:1;">Snowy Light</button>
+              <button class="theme-opt-btn settings-theme-btn active" data-set-theme="dark" type="button" style="flex:1;">Dark</button>
+              <button class="theme-opt-btn settings-theme-btn" data-set-theme="muted-green" type="button" style="flex:1;">Pine</button>
+              <button class="theme-opt-btn settings-theme-btn" data-set-theme="light" type="button" style="flex:1;">Light</button>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
-              <button type="button" class="m3-tonal-btn" style="min-height:48px;" onclick="openModal('northPoleModal')">North Pole Live</button>
-              <button type="button" class="m3-tonal-btn" style="min-height:48px;" onclick="openModal('screeningRoomModal')">Screening Room</button>
-              <button type="button" class="m3-tonal-btn" style="min-height:48px;" onclick="openTreatsModal(state.currentCountry)">World Treats</button>
-              <button type="button" class="m3-tonal-btn" style="min-height:48px;" onclick="openModal('privacyModal')">Privacy Policy</button>
-            </div>
+            <button type="button" class="m3-tonal-btn" style="width:100%;min-height:48px;margin-top:4px;" onclick="openModal('privacyModal')">Privacy Details</button>
           </div>
         </details>
 
@@ -7262,7 +7499,7 @@
         }, beforeLabels);
       }
 
-      // 3. Clean Visited Great-Circle Flight Ribbon
+      // 3. Crisp Dashed Great-Circle Flight Path
       if (!map.getSource("visited-route-src")) {
         map.addSource("visited-route-src", { type: "geojson", data: state.visitedGeoJson });
       }
@@ -7272,7 +7509,12 @@
           type: "line",
           source: "visited-route-src",
           layout: { "line-cap": "round", "line-join": "round" },
-          paint: { "line-color": colors.ribbonColor, "line-width": 3.5, "line-opacity": 0.92 }
+          paint: {
+            "line-color": colors.ribbonColor,
+            "line-width": 3.5,
+            "line-opacity": 0.94,
+            "line-dasharray": [2.2, 2.2]
+          }
         });
       }
 
@@ -7578,9 +7820,9 @@
           interactive: false
         }).addTo(lfState.map);
 
-        // Visited Route Ribbon
+        // Visited Route Dashed Path
         lfState.visitedLayer = L.geoJSON(state.visitedGeoJson, {
-          style: { color: "#ff4d5a", weight: 3.5, opacity: 0.92 }
+          style: { color: "#ff4d5a", weight: 3.5, opacity: 0.94, dashArray: "7 7" }
         }).addTo(lfState.map);
 
         // ISS Orbit Line
@@ -8829,22 +9071,53 @@
       return WMO_CODES[closest] || WMO_CODES[0];
     }
 
+    function getWeatherEmoji(code, tempF) {
+      const c = Number(code) || 0;
+      if (c >= 95) return "\u26C8\uFE0F";
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return "\u2744\uFE0F";
+      if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return "\uD83C\uDF27\uFE0F";
+      if (c === 45 || c === 48) return "\uD83C\uDF2B\uFE0F";
+      if (c === 3) return (typeof tempF === "number" && tempF <= 32) ? "\u2744\uFE0F" : "\u2601\uFE0F";
+      if (c === 1 || c === 2) return "\u26C5";
+      return (typeof tempF === "number" && tempF <= 25) ? "\u2744\uFE0F" : "\u2600\uFE0F";
+    }
+
     function applyWeatherUI(wxContext, data, fromCache, isOffline = false) {
       const wmo = getWmoInfo(data.code);
       const condShort = wmo.short || wmo.label;
-      const chipPrefix = wxContext.isEnRoute ? "In Flight · " : "";
-      document.getElementById("wxChipLabel").textContent = `${chipPrefix}${data.tempF}°F · ${condShort}`;
-      document.getElementById("drawerWxShort").textContent = `${data.tempF}°F · ${condShort}`;
+      const emoji = getWeatherEmoji(data.code, data.tempF);
+      const chipPrefix = wxContext.isEnRoute ? "In Flight \u00B7 " : "";
+
+      const wxChipEl = document.getElementById("wxChipLabel");
+      if (wxChipEl) wxChipEl.textContent = `${emoji} ${chipPrefix}${data.tempF}\u00B0F \u00B7 ${condShort}`;
+
+      const npIconEl = document.getElementById("npWeatherIcon");
+      const npTextEl = document.getElementById("npWeatherText");
+      const npBadgeEl = document.getElementById("npWeatherBadge");
+      if (npIconEl) npIconEl.textContent = emoji;
+      if (npTextEl) npTextEl.textContent = `${data.tempF}\u00B0F \u00B7 ${condShort}`;
+      if (npBadgeEl) {
+        const stopLabel = (wxContext.displayName || "North Pole").replace(/\s+Command$/i, "");
+        npBadgeEl.textContent = stopLabel.length > 16 ? stopLabel.slice(0, 15) + "\u2026" : stopLabel;
+      }
+
+      const dockWxEl = document.getElementById("dockNextWx");
+      if (dockWxEl) dockWxEl.textContent = `${emoji} ${data.tempF}\u00B0F`;
+
+      const drawerWxEl = document.getElementById("drawerWxShort");
+      if (drawerWxEl) drawerWxEl.textContent = `${data.tempF}\u00B0F \u00B7 ${condShort}`;
+
+      const stopDisplay = (wxContext.displayName || "North Pole").replace(/\s+Command$/i, "");
       document.getElementById("wxModalStop").textContent = wxContext.displayRegion
-        ? `${wxContext.displayName} (${wxContext.displayRegion})`
-        : wxContext.displayName;
-      document.getElementById("wxModalTemp").textContent = `${data.tempF}°F`;
+        ? `${stopDisplay} (${wxContext.displayRegion})`
+        : stopDisplay;
+      document.getElementById("wxModalTemp").textContent = `${data.tempF}\u00B0F`;
       document.getElementById("wxModalWind").textContent = `Wind: ${data.windMph} mph`;
-      document.getElementById("wxModalCond").textContent = `${condShort} (WMO ${data.code})`;
-      document.getElementById("wxModalJoke").textContent = `“${wmo.joke}”`;
+      document.getElementById("wxModalCond").textContent = `${emoji} ${condShort}`;
+      document.getElementById("wxModalJoke").textContent = `\u201C${wmo.joke}\u201D`;
       document.getElementById("wxModalMeta").textContent = isOffline
-        ? "Offline atmospheric estimate — live Open-Meteo resumes automatically when online."
-        : `Live Open-Meteo (${fromCache ? "7-min cache" : "fresh poll"}) • Public Santa route coordinates only`;
+        ? "Offline estimate \u2014 live weather updates automatically when online."
+        : `Live weather at Santa\u2019s stop \u2022 ${fromCache ? "recently updated" : "just updated"}`;
       renderWmoReferenceList(data.code);
     }
 
@@ -10593,6 +10866,7 @@
       openModal("settingsModal");
     });
     document.getElementById("weatherChip")?.addEventListener("click", () => openModal("weatherModal"));
+    document.getElementById("npWeatherPill")?.addEventListener("click", () => openModal("weatherModal"));
 
     document.getElementById("themeDarkBtn").addEventListener("click", () => applyTheme("dark"));
     document.getElementById("themeGreenBtn").addEventListener("click", () => applyTheme("muted-green"));
@@ -10617,7 +10891,7 @@
       });
     });
 
-    document.getElementById("openPrivacyBox").addEventListener("click", () => openModal("privacyModal"));
+    document.getElementById("openPrivacyBox")?.addEventListener("click", () => openModal("privacyModal"));
     document.getElementById("dockGiftsCell").addEventListener("click", () => openModal("timelineModal"));
     document.getElementById("dockLocCell").addEventListener("click", () => openModal("routeModal"));
 
@@ -11090,7 +11364,7 @@
         return;
       }
       if (btn) btn.disabled = true;
-      if (statusEl) statusEl.textContent = "Requesting coarse approximate location (enableHighAccuracy: false) and rounding to ~7-mile grid...";
+      if (statusEl) statusEl.textContent = "Finding your general area…";
 
       navigator.geolocation.getCurrentPosition(
         async pos => {
@@ -11968,7 +12242,7 @@
 
       state.countyFetchInFlight = true;
       const statusEl = document.getElementById("countyLocationStatus");
-      if (statusEl) statusEl.textContent = `Fetching live weather & keyless official alerts for ${loc.countyLabel}...`;
+      if (statusEl) statusEl.textContent = `Checking live weather & official alerts for ${loc.countyLabel}…`;
 
       try {
         // Strictly send ONLY the 1-decimal rounded coordinates (~7-mile grid)
@@ -12297,13 +12571,12 @@
         badgeEl.textContent = "Set Region";
         bodyEl.innerHTML = `
           <div style="padding-top:10px;font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.45;">
-            Check active keyless public weather alerts for your general county or region (NWS, ECCC, SMN, MeteoAlarm, BOM, JMA, HKO &amp; global Open-Meteo/MET Norway fallbacks).
+            Check live weather and official alerts for your general region.
           </div>
           <div class="regional-alert-footer">
             <div class="regional-alert-actions">
-              <button class="m3-primary-btn" type="button" style="min-height:48px;flex:1;" onclick="window.openLocalJourneyModal('alerts')">Set County / Region</button>
+              <button class="m3-primary-btn" type="button" style="min-height:48px;flex:1;" onclick="window.openLocalJourneyModal('alerts')">Set General Area</button>
             </div>
-            <div class="privacy-ondevice-badge">&#128274; ${escapeHtmlSafe(PRIVACY_BADGE_TEXT)}</div>
           </div>`;
         return;
       }
@@ -12316,9 +12589,8 @@
         badgeEl.textContent = state.countyFetchInFlight ? "Checking..." : "Loading";
         bodyEl.innerHTML = `
           <div style="padding-top:10px;font-size:12.5px;color:var(--md-on-surface-variant);">
-            Checking keyless regional weather feeds for <strong>${escapeHtmlSafe(loc.countyLabel)}</strong>...
-          </div>
-          <div class="privacy-ondevice-badge">&#128274; ${escapeHtmlSafe(PRIVACY_BADGE_TEXT)}</div>`;
+            Checking local weather alerts for <strong>${escapeHtmlSafe(loc.countyLabel)}</strong>&hellip;
+          </div>`;
         return;
       }
 
@@ -12408,9 +12680,8 @@
         if (refreshBtn) refreshBtn.style.display = "none";
         wxCard.style.display = "none";
         alertsBox.innerHTML = `
-          <div class="tonal-card" style="font-size:13px;color:var(--md-on-surface-variant);display:flex;flex-direction:column;gap:10px;">
-            <div>Set your county/region above to check keyless official public weather feeds (US NWS, Canada ECCC, Mexico SMN, Europe 35+ MeteoAlarm/SMHI/DWD/FMI/GeoSphere/MeteoSwiss, Oceania BOM/MetService, Asia JMA/NEA/HKO/MGM) with global Open-Meteo &amp; MET Norway fallbacks.</div>
-            <div class="privacy-ondevice-badge">&#128274; ${escapeHtmlSafe(PRIVACY_BADGE_TEXT)}</div>
+          <div class="tonal-card" style="font-size:13px;color:var(--md-on-surface-variant);">
+            Set your general area above to check live weather and official regional alerts.
           </div>`;
         renderRegionalAlertCard();
         return;
@@ -12516,7 +12787,7 @@
         }
       } else {
         wxCard.style.display = "none";
-        alertsBox.innerHTML = `<div class="tonal-card" style="font-size:13px;">Loading live regional weather &amp; keyless official alerts for ${escapeHtmlSafe(loc.countyLabel)}...</div>`;
+        alertsBox.innerHTML = `<div class="tonal-card" style="font-size:13px;">Checking live weather &amp; official alerts for ${escapeHtmlSafe(loc.countyLabel)}&hellip;</div>`;
       }
       renderRegionalAlertCard();
     }
@@ -12599,7 +12870,7 @@
       }
 
       if (metaEl) {
-        metaEl.textContent = `Snapshot saved locally (${snap.savedAtText}) — persists in browser localStorage so you can check back anytime.`;
+        metaEl.textContent = `Updated ${snap.savedAtText} — saved on this device so you can check back anytime.`;
       }
     }
 
@@ -12744,14 +13015,14 @@
 
       if (enabled) {
         statusText.textContent = promoted
-          ? "Active: Pinned Live Update status pill & lock-screen tracker"
+          ? "Active: Pinned Live Update status chip & lock-screen progress tracker"
           : "Active: Ongoing status bar & lock-screen tracker card";
       } else {
-        statusText.textContent = "Off: Tap Enable to keep Santa pinned while the app is closed";
+        statusText.textContent = "Off: Tap Enable to track Santa from your status bar and lock screen";
       }
 
       if (sysBtn) {
-        sysBtn.style.display = (enabled && !promoted) ? "inline-flex" : "none";
+        sysBtn.style.display = !promoted ? "inline-flex" : "none";
       }
     }
 
@@ -12786,9 +13057,9 @@
       if (!bridge || typeof bridge.syncLiveSnapshot !== "function" || !bridge.isEnabled()) return;
       const now = Date.now();
       const dest = (phase === "preflight")
-        ? "North Pole Sea Ice Base"
+        ? "North Pole"
         : (phase === "complete")
-          ? "Back at North Pole"
+          ? "North Pole"
           : (s2 && s2.name ? s2.name : (s1 && s1.name ? s1.name : "En Route"));
       const key = `${phase}|${dest}|${Math.round(clampedProgress * 200)}`;
       if (key === lastLiveUpdateKey && (now - lastLiveUpdatePushMs) < 3500) return;
@@ -12796,19 +13067,34 @@
       lastLiveUpdatePushMs = now;
 
       const pct = Math.round(clampedProgress * 100);
-      const chipText = phase === "preflight"
-        ? "At Pole"
-        : phase === "complete"
-          ? "Done"
-          : `${pct}%`;
+      const etaSimSec = (state.flightState && typeof state.flightState.etaSimSec === "number")
+        ? state.flightState.etaSimSec
+        : 0;
+      const isEnRoute = (phase === "enroute" || phase === "dwelling");
+      const etaEpochMs = (isEnRoute && etaSimSec > 10 && etaSimSec < 3600)
+        ? (now + Math.round(etaSimSec * 1000))
+        : 0;
+
+      // Status bar chip text strictly under 7 characters (fits inside 96dp)
+      let chipText = "90\u00B0N";
+      if (phase === "complete") {
+        chipText = "100%";
+      } else if (isEnRoute) {
+        if (etaSimSec > 0 && etaSimSec < 3600) {
+          chipText = `${Math.max(1, Math.round(etaSimSec / 60))}m`;
+        } else {
+          chipText = `${pct}%`;
+        }
+      }
+
       const subtitle = phase === "preflight"
-        ? "Stationed at 90°N sea ice base · Liftoff Dec 24"
+        ? "At the North Pole \u00B7 Liftoff Dec 24"
         : phase === "complete"
           ? `${formatGiftsCompact(gifts)} gifts delivered worldwide`
-          : `Next: ${dest} · ${formatGiftsCompact(gifts)} gifts delivered`;
+          : (dest ? `Next: ${dest} \u00B7 ${formatGiftsCompact(gifts)} gifts delivered` : "Calculating ETA...");
 
       try {
-        bridge.syncLiveSnapshot(phase, dest, subtitle, chipText, Math.round(clampedProgress * 1000));
+        bridge.syncLiveSnapshot(phase, dest, subtitle, chipText, Math.round(clampedProgress * 1000), etaEpochMs);
       } catch (_) {}
     }
 
@@ -12828,7 +13114,13 @@
     });
 
     document.getElementById("liveUpdatesSysSettingsBtn")?.addEventListener("click", () => {
-      try { window.AndroidLiveUpdates?.openNotificationSettings(); } catch (_) {}
+      try {
+        if (typeof window.AndroidLiveUpdates?.openPromotionSettings === "function") {
+          window.AndroidLiveUpdates.openPromotionSettings();
+        } else {
+          window.AndroidLiveUpdates?.openNotificationSettings();
+        }
+      } catch (_) {}
     });
 
     syncLiveUpdatesUiFromNative();
@@ -12906,7 +13198,7 @@
 
     pushTelemetryLog("AI", "Routing logic standby (2–5% gap-fill calibrated for westward path)");
     pushTelemetryLog("IOT", "Household coalition online: PurpleAir, Ring/Arlo/Wyze, Ecobee, Sense, Alexa, HomePod");
-    pushTelemetryLog("WX", "Keyless Open-Meteo & Tempest atmospheric monitors standing by");
+    pushTelemetryLog("WX", "Weather & Tempest atmospheric monitors standing by");
     pushTelemetryLog("AIR", "NOEL-01 Airport-style ADS-B Mode-S 1090ES telemetry locked (Squawk 1225)");
     pushTelemetryLog("SAT", "SAT-IR & ISS orbital relay confirmed at North Pole Home Base");
 

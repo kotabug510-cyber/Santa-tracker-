@@ -3,6 +3,7 @@ package com.custom.pixelboard.ui
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color as AndroidColor
@@ -25,9 +26,6 @@ import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
-import com.custom.pixelboard.liveupdate.SantaLiveUpdateService
-import kotlinx.coroutines.delay
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -45,12 +43,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -73,6 +76,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -82,14 +86,22 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.webkit.WebViewAssetLoader
 import com.custom.pixelboard.R
+import com.custom.pixelboard.liveupdate.SantaLiveUpdateService
+import kotlinx.coroutines.delay
 import kotlin.math.PI
+import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.sin
 
-private const val LOCAL_GLOBE_URL =
-    "https://appassets.androidplatform.net/assets/santa-tracker/index.html?v=11"
+private const val LOCAL_GLOBE_BASE_URL =
+    "https://appassets.androidplatform.net/assets/santa-tracker/index.html"
+private const val ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS =
+    "android.settings.APP_NOTIFICATION_PROMOTION_SETTINGS"
 
 private val M3EDarkSurface = Color(0xFF121316)
 private val M3EDarkContainer = Color(0xFF1C1F24)
@@ -105,8 +117,27 @@ fun SantaGlobeScreen(
     focusTrackerSignal: Int = 0
 ) {
     val context = LocalContext.current
-    val statusBarTopDp = WindowInsets.statusBars.asPaddingValues().calculateTopPadding().value
-    val navBarBottomDp = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding().value
+    val layoutDir = LocalLayoutDirection.current
+
+    // Combine statusBars, navigationBars, and safeDrawing (cutouts) so no UI ever clips under system bars
+    val safeDrawingPadding = WindowInsets.safeDrawing.asPaddingValues()
+    val statusBarPadding = WindowInsets.statusBars.asPaddingValues()
+    val navBarPadding = WindowInsets.navigationBars.asPaddingValues()
+
+    val safeTopDp = ceil(
+        maxOf(
+            safeDrawingPadding.calculateTopPadding().value,
+            statusBarPadding.calculateTopPadding().value
+        )
+    ).toInt()
+    val safeBottomDp = ceil(
+        maxOf(
+            safeDrawingPadding.calculateBottomPadding().value,
+            navBarPadding.calculateBottomPadding().value
+        )
+    ).toInt()
+    val safeLeftDp = ceil(safeDrawingPadding.calculateStartPadding(layoutDir).value).toInt()
+    val safeRightDp = ceil(safeDrawingPadding.calculateEndPadding(layoutDir).value).toInt()
 
     var isPageLoaded by remember { mutableStateOf(false) }
     var hasMainFrameError by remember { mutableStateOf(false) }
@@ -115,6 +146,23 @@ fun SantaGlobeScreen(
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var pendingGeoOrigin by remember { mutableStateOf<String?>(null) }
     var pendingGeoCallback by remember { mutableStateOf<GeolocationPermissions.Callback?>(null) }
+
+    val injectSafeInsets: (WebView?) -> Unit = { wv ->
+        wv?.post {
+            wv.evaluateJavascript(
+                """
+                (function() {
+                  var r = document.documentElement.style;
+                  r.setProperty('--safe-top', '${safeTopDp}px');
+                  r.setProperty('--safe-bottom', '${safeBottomDp}px');
+                  r.setProperty('--safe-left', '${safeLeftDp}px');
+                  r.setProperty('--safe-right', '${safeRightDp}px');
+                })();
+                """.trimIndent(),
+                null
+            )
+        }
+    }
 
     val notifyJsLiveUpdateState: (Boolean) -> Unit = { enabled ->
         val promoted = SantaLiveUpdateService.canPostPromotedUpdates(context)
@@ -150,6 +198,38 @@ fun SantaGlobeScreen(
         }
     }
 
+    val openPromotedSettingsSafely: () -> Unit = {
+        val opened = if (Build.VERSION.SDK_INT >= 36) {
+            try {
+                val promoIntent = Intent(ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS).apply {
+                    putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                context.startActivity(promoIntent)
+                true
+            } catch (_: ActivityNotFoundException) {
+                false
+            } catch (_: Exception) {
+                false
+            }
+        } else {
+            false
+        }
+        if (!opened) {
+            try {
+                val fallbackIntent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                    putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                context.startActivity(fallbackIntent)
+            } catch (_: ActivityNotFoundException) {
+                // Gracefully ignore on minimal Android builds without Settings app
+            } catch (_: Exception) {
+                // Gracefully ignore
+            }
+        }
+    }
+
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
@@ -169,7 +249,14 @@ fun SantaGlobeScreen(
         pendingGeoCallback = null
     }
 
-    val activeGlobeUrl = if (useSafeMapMode) "$LOCAL_GLOBE_URL&safe_gl=1" else LOCAL_GLOBE_URL
+    val activeGlobeUrl = buildString {
+        append(LOCAL_GLOBE_BASE_URL)
+        append("?v=12&st=").append(safeTopDp)
+        append("&sb=").append(safeBottomDp)
+        append("&sl=").append(safeLeftDp)
+        append("&sr=").append(safeRightDp)
+        if (useSafeMapMode) append("&safe_gl=1")
+    }
 
     val assetLoader = remember(context) {
         WebViewAssetLoader.Builder()
@@ -177,7 +264,17 @@ fun SantaGlobeScreen(
             .build()
     }
 
-    // Close open modal, side drawer, or layers popover on Android back press before finishing
+    // Refresh promotion status & insets whenever returning from Android Settings
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        if (isPageLoaded) {
+            injectSafeInsets(webViewRef)
+            val enabled = SantaLiveUpdateService.isServiceRunning ||
+                (SantaLiveUpdateService.isUserEnabled(context) && !SantaLiveUpdateService.isUserDismissed(context))
+            notifyJsLiveUpdateState(enabled)
+        }
+    }
+
+    // Close open modal or navigation drawer on Android back press before finishing
     BackHandler(enabled = true) {
         val wv = webViewRef ?: return@BackHandler
         wv.evaluateJavascript(
@@ -209,13 +306,6 @@ fun SantaGlobeScreen(
                 }
                 return 'closed';
               }
-              var pop = document.getElementById('layersPopover');
-              if (pop && pop.classList.contains('open')) {
-                pop.classList.remove('open');
-                var lb = document.getElementById('layersBtn');
-                if (lb) lb.classList.remove('active');
-                return 'closed';
-              }
               return 'none';
             })();
             """.trimIndent()
@@ -232,22 +322,17 @@ fun SantaGlobeScreen(
         isPageLoaded = true
     }
 
-    // Inject system bar safe-area insets into CSS custom properties so controls never clip
-    LaunchedEffect(isPageLoaded, statusBarTopDp, navBarBottomDp, webViewGeneration) {
+    // Re-inject edge-to-edge WindowInsets whenever system bar measurements update
+    LaunchedEffect(isPageLoaded, safeTopDp, safeBottomDp, safeLeftDp, safeRightDp, webViewGeneration) {
         if (isPageLoaded) {
-            webViewRef?.evaluateJavascript(
-                """
-                document.documentElement.style.setProperty('--safe-top', '${statusBarTopDp}px');
-                document.documentElement.style.setProperty('--safe-bottom', '${navBarBottomDp}px');
-                """.trimIndent(),
-                null
-            )
-            val enabled = SantaLiveUpdateService.isServiceRunning || SantaLiveUpdateService.isUserEnabled(context)
+            injectSafeInsets(webViewRef)
+            val enabled = SantaLiveUpdateService.isServiceRunning ||
+                (SantaLiveUpdateService.isUserEnabled(context) && !SantaLiveUpdateService.isUserDismissed(context))
             notifyJsLiveUpdateState(enabled)
         }
     }
 
-    // When the user taps the Android Live Updates status pill or expandable card, close overlays and focus Santa
+    // Jump straight to Santa when user taps the Android Live Updates pill or card
     LaunchedEffect(focusTrackerSignal, isPageLoaded) {
         if (focusTrackerSignal > 0 && isPageLoaded) {
             webViewRef?.evaluateJavascript(
@@ -287,10 +372,8 @@ fun SantaGlobeScreen(
                         isVerticalScrollBarEnabled = true
                         isHorizontalScrollBarEnabled = false
                         overScrollMode = WebView.OVER_SCROLL_IF_CONTENT_SCROLLS
-
-                        // Keep default compositor layer (window is already hardware-accelerated)
-                        // to avoid allocating an extra offscreen FBO that increases renderer memory pressure.
                         setLayerType(View.LAYER_TYPE_NONE, null)
+
                         settings.apply {
                             javaScriptEnabled = true
                             domStorageEnabled = true
@@ -303,7 +386,6 @@ fun SantaGlobeScreen(
                             setSupportZoom(false)
                             builtInZoomControls = false
                             displayZoomControls = false
-                            // Optional coarse-only location strictly for local time zone & general area weather
                             setGeolocationEnabled(true)
                         }
 
@@ -314,7 +396,8 @@ fun SantaGlobeScreen(
 
                                 @JavascriptInterface
                                 fun isEnabled(): Boolean =
-                                    SantaLiveUpdateService.isServiceRunning || SantaLiveUpdateService.isUserEnabled(ctx)
+                                    SantaLiveUpdateService.isServiceRunning ||
+                                        (SantaLiveUpdateService.isUserEnabled(ctx) && !SantaLiveUpdateService.isUserDismissed(ctx))
 
                                 @JavascriptInterface
                                 fun canPostPromoted(): Boolean =
@@ -346,9 +429,12 @@ fun SantaGlobeScreen(
                                     destination: String,
                                     subtitle: String,
                                     chipText: String,
-                                    progressPermille: Int
+                                    progressPermille: Int,
+                                    etaEpochMs: Long
                                 ) {
-                                    if (!SantaLiveUpdateService.isServiceRunning) return
+                                    if (!SantaLiveUpdateService.isServiceRunning || SantaLiveUpdateService.isUserDismissed(ctx)) {
+                                        return
+                                    }
                                     runCatching {
                                         val intent = Intent(ctx, SantaLiveUpdateService::class.java).apply {
                                             action = SantaLiveUpdateService.ACTION_UPDATE
@@ -357,22 +443,20 @@ fun SantaGlobeScreen(
                                             putExtra(SantaLiveUpdateService.EXTRA_SUBTITLE, subtitle)
                                             putExtra(SantaLiveUpdateService.EXTRA_CHIP_TEXT, chipText)
                                             putExtra(SantaLiveUpdateService.EXTRA_PROGRESS, progressPermille)
+                                            putExtra(SantaLiveUpdateService.EXTRA_ETA_EPOCH_MS, etaEpochMs)
                                         }
                                         ctx.startService(intent)
                                     }
                                 }
 
                                 @JavascriptInterface
+                                fun openPromotionSettings() {
+                                    post { openPromotedSettingsSafely() }
+                                }
+
+                                @JavascriptInterface
                                 fun openNotificationSettings() {
-                                    post {
-                                        runCatching {
-                                            val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
-                                                putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)
-                                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                            }
-                                            ctx.startActivity(intent)
-                                        }
-                                    }
+                                    post { openPromotedSettingsSafely() }
                                 }
                             },
                             "AndroidLiveUpdates"
@@ -427,13 +511,7 @@ fun SantaGlobeScreen(
                             override fun onPageFinished(view: WebView?, url: String?) {
                                 super.onPageFinished(view, url)
                                 isPageLoaded = true
-                                view?.evaluateJavascript(
-                                    """
-                                    document.documentElement.style.setProperty('--safe-top', '${statusBarTopDp}px');
-                                    document.documentElement.style.setProperty('--safe-bottom', '${navBarBottomDp}px');
-                                    """.trimIndent(),
-                                    null
-                                )
+                                injectSafeInsets(view)
                             }
 
                             override fun onReceivedError(
@@ -486,6 +564,8 @@ fun SantaGlobeScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(M3EDarkSurface)
+                    .statusBarsPadding()
+                    .navigationBarsPadding()
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
@@ -523,8 +603,8 @@ fun SantaGlobeScreen(
                 Text(
                     text = stringResource(id = R.string.globe_loading_title),
                     style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = (-0.5).sp
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-0.3).sp
                     ),
                     color = M3EDarkOnSurface,
                     textAlign = TextAlign.Center
@@ -544,6 +624,8 @@ fun SantaGlobeScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(M3EDarkSurface)
+                    .statusBarsPadding()
+                    .navigationBarsPadding()
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
@@ -551,8 +633,8 @@ fun SantaGlobeScreen(
                 Text(
                     text = stringResource(id = R.string.globe_error_title),
                     style = MaterialTheme.typography.headlineSmall.copy(
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = (-0.6).sp
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-0.4).sp
                     ),
                     color = M3EDarkOnSurface,
                     textAlign = TextAlign.Center
@@ -582,7 +664,7 @@ fun SantaGlobeScreen(
                 ) {
                     Text(
                         text = stringResource(id = R.string.globe_retry_action),
-                        fontWeight = FontWeight.ExtraBold
+                        fontWeight = FontWeight.Bold
                     )
                 }
             }
@@ -590,10 +672,6 @@ fun SantaGlobeScreen(
     }
 }
 
-/**
- * Material 3 Expressive shape-morphing organic polygon loader:
- * smoothly blends between an 8-petal scalloped clover and a 4-lobe soft diamond while rotating.
- */
 @Composable
 private fun M3EPolygonLoader(
     size: Dp,
@@ -632,13 +710,12 @@ private fun M3EPolygonLoader(
             val cx = this.size.width / 2f
             val cy = this.size.height / 2f
             val baseRadius = this.size.minDimension * 0.38f
-            val blend = (sin(morphPhase) + 1f) * 0.5f // 0..1 smooth morph
+            val blend = (sin(morphPhase) + 1f) * 0.5f
 
             val path = Path()
             val samples = 96
             for (i in 0..samples) {
                 val theta = (i.toFloat() / samples) * (2.0 * PI)
-                // Blend between 4-lobe soft clover/diamond and 8-petal scalloped starburst
                 val lobe4 = 0.16f * cos(4.0 * theta).toFloat()
                 val lobe8 = 0.11f * cos(8.0 * theta).toFloat()
                 val r = baseRadius * (1f + (1f - blend) * lobe4 + blend * lobe8)
@@ -654,4 +731,3 @@ private fun M3EPolygonLoader(
         }
     }
 }
-
