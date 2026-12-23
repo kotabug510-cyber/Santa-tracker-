@@ -887,71 +887,6 @@
       max-width: 100%;
     }
 
-    .m3-audio-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 8px 16px;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--md-outline-variant);
-      background: var(--md-container-high);
-      color: var(--md-on-surface);
-      font-family: var(--font);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      cursor: pointer;
-      min-width: 0;
-      max-width: 360px;
-      white-space: nowrap;
-      transition:
-        transform 0.34s var(--spring-bouncy),
-        background 0.2s var(--ease-out),
-        color 0.2s var(--ease-out),
-        border-radius 0.34s var(--spring-bouncy),
-        border-color 0.2s ease;
-    }
-
-    .m3-audio-chip:hover {
-      background: var(--md-container-highest);
-      transform: translateY(-1px);
-    }
-
-    .m3-audio-chip:active {
-      transform: scale(0.95);
-      border-radius: 16px;
-    }
-
-    .m3-audio-chip.active {
-      background: var(--md-primary-container);
-      color: var(--md-on-primary-container);
-      border-color: transparent;
-      border-radius: 18px;
-    }
-
-    .m3-audio-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    .m3-audio-icon svg {
-      width: 20px;
-      height: 20px;
-      display: block;
-    }
-
-    .m3-audio-label {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      min-width: 0;
-    }
-
     /* M3E Shape-Morphing Polygon Loader (Inline SVG + CSS spring morph) */
     .m3e-morph-loader {
       width: 18px;
@@ -2862,10 +2797,9 @@
       .m3e-split-btn { width: 100%; }
       .test-flight-toggle { flex: 1; height: 42px; }
       .split-chevron-btn { height: 42px; }
-      .layers-anchor, .right-controls { bottom: calc(var(--safe-bottom) + 162px); }
+      .layers-anchor, .right-controls { bottom: calc(var(--inset-bottom) + 128px); }
       .header-pill { max-width: none; }
       .top-chip-cluster { width: 100%; justify-content: space-between; }
-      .m3-audio-chip { flex: 1 1 auto; max-width: none; min-height: 48px; padding: 0 14px; font-size: 12.5px; }
       .top-weather-chip { height: 48px; padding: 0 14px; font-size: 12.5px; }
     }
 
@@ -3406,12 +3340,6 @@
             <span id="headerSubText">Getting ready for Christmas Eve...</span>
           </div>
         </div>
-
-        <button id="musicBtn" class="m3-icon-btn" type="button" aria-label="Toggle holiday soundtrack" aria-pressed="false" title="Holiday Soundtrack">
-          <span id="musicIcon" class="m3-audio-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-          </span>
-        </button>
 
         <button id="settingsQuickBtn" class="m3-icon-btn" type="button" aria-label="Open Options & Settings" title="Options & Settings" style="position:relative;">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -4219,19 +4147,7 @@
           </div>
         </details>
 
-        <!-- 3. SOUNDTRACK PLAYER -->
-        <details class="options-accordion">
-          <summary>
-            <span>Holiday Soundtrack</span>
-            <span class="options-accordion-chevron" aria-hidden="true">&#9662;</span>
-          </summary>
-          <div class="options-accordion-body" style="padding-top:10px;">
-            <div style="font-size:12.5px;font-weight:700;color:var(--md-on-surface);" id="musicTrackLabel" aria-live="polite">Audio Off</div>
-            <button id="settingsMusicBtn" class="m3-tonal-btn" type="button" style="width:100%;min-height:48px;">Toggle Soundtrack</button>
-          </div>
-        </details>
-
-        <!-- 4. MAP STYLE & OVERLAYS -->
+        <!-- 3. MAP STYLE & OVERLAYS -->
         <details class="options-accordion">
           <summary>
             <span>Map Style &amp; Overlays</span>
@@ -4306,34 +4222,6 @@
     canvasSantaIconImg.src = SANTA_HEAD_ICON_URL;
     const NORTH_POLE_ICON_URL = "./assets/north-pole.png";
     const GIFT_MARKER_ICON_URL = "./assets/gift.png";
-    const TRACK_AUDIO_BASE_PATH = "./assets/";
-    const TRACK_PLAYLIST = [
-      {
-        title: "Christmas Medley",
-        soundfont: "Sonic the Hedgehog (STH)",
-        file: "xmasmedley_mid_Q9_STH.sf2.ogg"
-      },
-      {
-        title: "Winter Wonderland",
-        soundfont: "Sonic the Hedgehog (STH)",
-        file: "Winter-Wonderland-1_mid_Q9_STH.sf2.ogg"
-      },
-      {
-        title: "Santa Claus Is Coming to Town",
-        soundfont: "Mario Kart DS (MKDS)",
-        file: "Santa-Claus-Is-Coming-To-Town-1_mid_Q9_MKDS.sf2.ogg"
-      },
-      {
-        title: "Rudolph the Red-Nosed Reindeer",
-        soundfont: "Extended Super Mario 64",
-        file: "Christmas_Carols_-_Rudolph_The_Red_Nosed_Reindeer_mid_Q9_Extended_Super_Mario_64_Soundfont.sf2.ogg"
-      },
-      {
-        title: "White Christmas",
-        soundfont: "The Legend of Zelda: Spirit Tracks DS",
-        file: "Christmas_Carols_-_White_Christmas_mid_Q9_The_Legend_of_Zelda_Spirit_Tracks_DS_Soundfont.sf2.ogg"
-      }
-    ];
 
     /* =========================================================================
        SYNCHRONIZED 2026 GLOBAL UTC SCHEDULE
@@ -6821,7 +6709,6 @@
         isApproaching: false,
         gifts: 0
       },
-      musicPlaying: false,
       telemetryLogs: [],
       wxCache: {},
       radarFrames: [],
@@ -10454,187 +10341,6 @@
     }
 
     /* =========================================================================
-       BACKGROUND SOUNDTRACK PLAYER (FISHER-YATES TRUE SHUFFLE + SPEAKER BUTTON)
-       ========================================================================= */
-    const SPEAKER_ON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
-    const SPEAKER_OFF_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
-
-    const bgAudio = new Audio();
-    bgAudio.loop = false;     // Explicitly false so "ended" fires cleanly after every track
-    bgAudio.preload = "none";
-    bgAudio.volume = 0.5;
-
-    let shuffleQueue = [];
-    let shuffleCursor = -1;
-    let currentTrackIndex = -1;
-    let lastPlayedTrackIndex = -1;
-    let currentTrackLoadedIndex = -1;
-    let triedDirectPathFallback = false;
-    let consecutiveTrackErrors = 0;
-
-    function buildFisherYatesQueue(avoidFirstIndex = -1) {
-      const indices = TRACK_PLAYLIST.map((_, idx) => idx);
-      for (let i = indices.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [indices[i], indices[j]] = [indices[j], indices[i]];
-      }
-      // Prevent the exact same song from playing twice in a row after a reshuffle
-      if (avoidFirstIndex >= 0 && indices.length > 1 && indices[0] === avoidFirstIndex) {
-        const swapWith = 1 + Math.floor(Math.random() * (indices.length - 1));
-        [indices[0], indices[swapWith]] = [indices[swapWith], indices[0]];
-      }
-      return indices;
-    }
-
-    function nextShuffledTrackIndex() {
-      if (!TRACK_PLAYLIST.length) return -1;
-      if (!shuffleQueue.length || shuffleCursor + 1 >= shuffleQueue.length) {
-        shuffleQueue = buildFisherYatesQueue(lastPlayedTrackIndex);
-        shuffleCursor = 0;
-      } else {
-        shuffleCursor += 1;
-      }
-      currentTrackIndex = shuffleQueue[shuffleCursor];
-      lastPlayedTrackIndex = currentTrackIndex;
-      return currentTrackIndex;
-    }
-
-    function formatTrackDisplay(track) {
-      return `${track.title} \u2014 ${track.soundfont}`;
-    }
-
-    function updateSpeakerButtonUI() {
-      const btn = document.getElementById("musicBtn");
-      const icon = document.getElementById("musicIcon");
-      const label = document.getElementById("musicTrackLabel");
-      const settingsBtn = document.getElementById("settingsMusicBtn");
-      if (!btn || !icon) return;
-
-      if (state.musicPlaying && TRACK_PLAYLIST.length > 0 && currentTrackIndex >= 0) {
-        const track = TRACK_PLAYLIST[currentTrackIndex];
-        const nowPlayingText = formatTrackDisplay(track);
-        btn.classList.add("active");
-        btn.setAttribute("aria-pressed", "true");
-        btn.setAttribute("aria-label", `Pause Soundtrack: ${nowPlayingText}`);
-        btn.title = `Now Playing (Shuffle): ${nowPlayingText} (Click to mute)`;
-        icon.innerHTML = SPEAKER_ON_SVG;
-        if (label) label.textContent = nowPlayingText;
-        if (settingsBtn) settingsBtn.textContent = "Pause Soundtrack";
-      } else {
-        btn.classList.remove("active");
-        btn.setAttribute("aria-pressed", "false");
-        btn.setAttribute("aria-label", "Toggle Background Soundtrack: Audio Off");
-        btn.title = "Audio Off \u2014 Click to play shuffled soundtrack";
-        icon.innerHTML = SPEAKER_OFF_SVG;
-        if (label) label.textContent = "Audio Off";
-        if (settingsBtn) settingsBtn.textContent = "Play Shuffled Soundtrack";
-      }
-    }
-
-    function loadTrackSource(index, useDirectRootPath = false) {
-      const track = TRACK_PLAYLIST[index];
-      if (!track) return;
-      const prefix = useDirectRootPath ? "./" : TRACK_AUDIO_BASE_PATH;
-      bgAudio.loop = false;
-      bgAudio.src = `${prefix}${track.file}`;
-      bgAudio.volume = 0.5;
-      currentTrackLoadedIndex = index;
-    }
-
-    function playCurrentTrack(forceReload = false) {
-      if (!TRACK_PLAYLIST.length) {
-        console.warn("[NorthMesh Audio] Playlist is empty.");
-        state.musicPlaying = false;
-        updateSpeakerButtonUI();
-        return;
-      }
-
-      if (currentTrackIndex < 0) {
-        nextShuffledTrackIndex();
-      }
-
-      const track = TRACK_PLAYLIST[currentTrackIndex];
-      if (forceReload || currentTrackLoadedIndex !== currentTrackIndex || !bgAudio.src) {
-        triedDirectPathFallback = false;
-        loadTrackSource(currentTrackIndex, false);
-      }
-
-      bgAudio.loop = false;
-      bgAudio.volume = 0.5;
-      updateSpeakerButtonUI();
-
-      const playPromise = bgAudio.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch((err) => {
-          console.warn(`[NorthMesh Audio] Playback blocked or failed for "${track.file}":`, err);
-          if (err && err.name === "NotAllowedError") {
-            state.musicPlaying = false;
-            updateSpeakerButtonUI();
-          }
-        });
-      }
-    }
-
-    bgAudio.addEventListener("playing", () => {
-      consecutiveTrackErrors = 0;
-      updateSpeakerButtonUI();
-    });
-
-    bgAudio.addEventListener("ended", () => {
-      if (!state.musicPlaying || !TRACK_PLAYLIST.length) return;
-      consecutiveTrackErrors = 0;
-      nextShuffledTrackIndex();
-      playCurrentTrack(true);
-    });
-
-    bgAudio.addEventListener("error", () => {
-      if (!state.musicPlaying || !TRACK_PLAYLIST.length) return;
-      const track = TRACK_PLAYLIST[currentTrackIndex];
-      if (!track) return;
-
-      // Graceful fallback: if ./assets/<file> isn't found, retry ./<file> once for single-folder HTML usage
-      if (!triedDirectPathFallback && TRACK_AUDIO_BASE_PATH) {
-        triedDirectPathFallback = true;
-        console.warn(`[NorthMesh Audio] "${TRACK_AUDIO_BASE_PATH}${track.file}" unavailable; retrying "./${track.file}".`);
-        loadTrackSource(currentTrackIndex, true);
-        bgAudio.play().catch((err) => {
-          console.warn(`[NorthMesh Audio] Fallback playback failed for "${track.file}":`, err);
-        });
-        return;
-      }
-
-      console.warn(`[NorthMesh Audio] Missing or unreadable audio file: "${track.file}".`);
-      consecutiveTrackErrors += 1;
-
-      if (consecutiveTrackErrors < TRACK_PLAYLIST.length) {
-        nextShuffledTrackIndex();
-        playCurrentTrack(true);
-      } else {
-        console.warn("[NorthMesh Audio] No playable soundtrack files found. Reverting to Audio Off.");
-        consecutiveTrackErrors = 0;
-        currentTrackLoadedIndex = -1;
-        state.musicPlaying = false;
-        bgAudio.pause();
-        updateSpeakerButtonUI();
-      }
-    });
-
-    function toggleMusic() {
-      if (!state.musicPlaying) {
-        state.musicPlaying = true;
-        consecutiveTrackErrors = 0;
-        if (currentTrackIndex < 0) nextShuffledTrackIndex();
-        playCurrentTrack(false);
-      } else {
-        state.musicPlaying = false;
-        bgAudio.pause();
-        updateSpeakerButtonUI();
-      }
-    }
-
-    updateSpeakerButtonUI();
-
-    /* =========================================================================
        SNOWFALL, DRAWER, CONNECTED BUTTON GROUP & MODALS
        ========================================================================= */
     function initSnowfall() {
@@ -10862,8 +10568,6 @@
     document.getElementById("statusClickArea").addEventListener("click", openDrawer);
     document.getElementById("drawerCloseBtn").addEventListener("click", closeDrawer);
     document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
-    document.getElementById("musicBtn").addEventListener("click", toggleMusic);
-    document.getElementById("settingsMusicBtn")?.addEventListener("click", toggleMusic);
     document.getElementById("settingsQuickBtn").addEventListener("click", () => {
       syncLiveUpdatesUiFromNative();
       openModal("settingsModal");
