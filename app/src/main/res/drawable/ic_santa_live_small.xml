@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Minimalist crisp monochrome Santa sleigh / North Star silhouette for status bar Live Updates pill -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4,17.5 C4,16.67 4.67,16 5.5,16 L16.5,16 C18.16,16 19.5,14.66 19.5,13 L21,13 C21,15.49 18.99,17.5 16.5,17.5 L16,17.5 L16,19 L18.5,19 C19.33,19 20,18.33 20,17.5 L21.5,17.5 C21.5,19.16 20.16,20.5 18.5,20.5 L4.5,20.5 C3.67,20.5 3,19.83 3,19 L4.5,19 L4.5,17.5 Z M7,14.5 L7,10.5 C7,9.67 7.67,9 8.5,9 L11.5,9 C12.05,9 12.56,9.3 12.82,9.79 L14.1,12.1 C14.37,12.59 14.88,12.9 15.44,12.9 L17.5,12.9 C17.78,12.9 18,13.12 18,13.4 L18,14.5 Z M18.5,4 L19.25,6.25 L21.5,7 L19.25,7.75 L18.5,10 L17.75,7.75 L15.5,7 L17.75,6.25 Z" />
+</vector>

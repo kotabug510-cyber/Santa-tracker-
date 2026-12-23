@@ -3,13 +3,17 @@ package com.custom.pixelboard.ui
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color as AndroidColor
+import android.os.Build
+import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.ConsoleMessage
 import android.webkit.GeolocationPermissions
+import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
@@ -22,6 +26,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import com.custom.pixelboard.liveupdate.SantaLiveUpdateService
 import kotlinx.coroutines.delay
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
@@ -84,7 +89,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 private const val LOCAL_GLOBE_URL =
-    "https://appassets.androidplatform.net/assets/santa-tracker/index.html?v=10"
+    "https://appassets.androidplatform.net/assets/santa-tracker/index.html?v=11"
 
 private val M3EDarkSurface = Color(0xFF121316)
 private val M3EDarkContainer = Color(0xFF1C1F24)
@@ -95,7 +100,10 @@ private val M3EDarkOnSurfaceVariant = Color(0xFFB8BEC8)
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-fun SantaGlobeScreen(modifier: Modifier = Modifier) {
+fun SantaGlobeScreen(
+    modifier: Modifier = Modifier,
+    focusTrackerSignal: Int = 0
+) {
     val context = LocalContext.current
     val statusBarTopDp = WindowInsets.statusBars.asPaddingValues().calculateTopPadding().value
     val navBarBottomDp = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding().value
@@ -107,6 +115,51 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var pendingGeoOrigin by remember { mutableStateOf<String?>(null) }
     var pendingGeoCallback by remember { mutableStateOf<GeolocationPermissions.Callback?>(null) }
+
+    val notifyJsLiveUpdateState: (Boolean) -> Unit = { enabled ->
+        val promoted = SantaLiveUpdateService.canPostPromotedUpdates(context)
+        webViewRef?.post {
+            webViewRef?.evaluateJavascript(
+                "if (typeof window.onAndroidLiveUpdatesStateChanged === 'function') { window.onAndroidLiveUpdatesStateChanged($enabled, $promoted); }",
+                null
+            )
+        }
+    }
+
+    val startLiveUpdatesServiceNow: () -> Unit = {
+        runCatching {
+            val intent = Intent(context, SantaLiveUpdateService::class.java).apply {
+                action = SantaLiveUpdateService.ACTION_START
+            }
+            ContextCompat.startForegroundService(context, intent)
+            notifyJsLiveUpdateState(true)
+        }.onFailure { err ->
+            Log.w("SantaGlobeWebView", "Failed to start SantaLiveUpdateService", err)
+            notifyJsLiveUpdateState(false)
+        }
+    }
+
+    val stopLiveUpdatesServiceNow: () -> Unit = {
+        runCatching {
+            val intent = Intent(context, SantaLiveUpdateService::class.java).apply {
+                action = SantaLiveUpdateService.ACTION_STOP
+            }
+            context.startService(intent)
+            SantaLiveUpdateService.saveUserEnabledPreference(context, false)
+            notifyJsLiveUpdateState(false)
+        }
+    }
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            startLiveUpdatesServiceNow()
+        } else {
+            SantaLiveUpdateService.saveUserEnabledPreference(context, false)
+            notifyJsLiveUpdateState(false)
+        }
+    }
 
     val coarseLocationLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
@@ -189,6 +242,18 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                 """.trimIndent(),
                 null
             )
+            val enabled = SantaLiveUpdateService.isServiceRunning || SantaLiveUpdateService.isUserEnabled(context)
+            notifyJsLiveUpdateState(enabled)
+        }
+    }
+
+    // When the user taps the Android Live Updates status pill or expandable card, close overlays and focus Santa
+    LaunchedEffect(focusTrackerSignal, isPageLoaded) {
+        if (focusTrackerSignal > 0 && isPageLoaded) {
+            webViewRef?.evaluateJavascript(
+                "if (typeof window.focusSantaFromLiveUpdate === 'function') { window.focusSantaFromLiveUpdate(); }",
+                null
+            )
         }
     }
 
@@ -238,9 +303,80 @@ fun SantaGlobeScreen(modifier: Modifier = Modifier) {
                             setSupportZoom(false)
                             builtInZoomControls = false
                             displayZoomControls = false
-                            // Optional coarse-only approximate geolocation (client immediately rounds to 1 decimal place)
+                            // Optional coarse-only location strictly for local time zone & general area weather
                             setGeolocationEnabled(true)
                         }
+
+                        addJavascriptInterface(
+                            object {
+                                @JavascriptInterface
+                                fun isSupported(): Boolean = true
+
+                                @JavascriptInterface
+                                fun isEnabled(): Boolean =
+                                    SantaLiveUpdateService.isServiceRunning || SantaLiveUpdateService.isUserEnabled(ctx)
+
+                                @JavascriptInterface
+                                fun canPostPromoted(): Boolean =
+                                    SantaLiveUpdateService.canPostPromotedUpdates(ctx)
+
+                                @JavascriptInterface
+                                fun setEnabled(enabled: Boolean) {
+                                    post {
+                                        if (!enabled) {
+                                            stopLiveUpdatesServiceNow()
+                                            return@post
+                                        }
+                                        val needsRuntimePerm = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                                            ContextCompat.checkSelfPermission(
+                                                ctx,
+                                                Manifest.permission.POST_NOTIFICATIONS
+                                            ) != PackageManager.PERMISSION_GRANTED
+                                        if (needsRuntimePerm) {
+                                            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                        } else {
+                                            startLiveUpdatesServiceNow()
+                                        }
+                                    }
+                                }
+
+                                @JavascriptInterface
+                                fun syncLiveSnapshot(
+                                    phase: String,
+                                    destination: String,
+                                    subtitle: String,
+                                    chipText: String,
+                                    progressPermille: Int
+                                ) {
+                                    if (!SantaLiveUpdateService.isServiceRunning) return
+                                    runCatching {
+                                        val intent = Intent(ctx, SantaLiveUpdateService::class.java).apply {
+                                            action = SantaLiveUpdateService.ACTION_UPDATE
+                                            putExtra(SantaLiveUpdateService.EXTRA_PHASE, phase)
+                                            putExtra(SantaLiveUpdateService.EXTRA_DESTINATION, destination)
+                                            putExtra(SantaLiveUpdateService.EXTRA_SUBTITLE, subtitle)
+                                            putExtra(SantaLiveUpdateService.EXTRA_CHIP_TEXT, chipText)
+                                            putExtra(SantaLiveUpdateService.EXTRA_PROGRESS, progressPermille)
+                                        }
+                                        ctx.startService(intent)
+                                    }
+                                }
+
+                                @JavascriptInterface
+                                fun openNotificationSettings() {
+                                    post {
+                                        runCatching {
+                                            val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                                                putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)
+                                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                            }
+                                            ctx.startActivity(intent)
+                                        }
+                                    }
+                                }
+                            },
+                            "AndroidLiveUpdates"
+                        )
 
                         webChromeClient = object : WebChromeClient() {
                             override fun onGeolocationPermissionsShowPrompt(

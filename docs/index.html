@@ -324,24 +324,24 @@
     }
 
     /* =========================================================================
-       3D GLOBE MARKERS — CLEAN NON-OVERLAPPING NORTH POLE & GREEN SANTA PIN
+       3D GLOBE MARKERS — EXACT-CENTERED NORTH POLE BASE & SANTA PIN
        ========================================================================= */
     .santa-pin {
       position: relative;
-      width: 68px;
-      height: 80px;
+      width: 60px;
+      height: 70px;
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
       z-index: 25;
-      filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.44));
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
     }
 
     .santa-pin-square {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
       background: #146c43;
       border: 3px solid #ffffff;
       display: flex;
@@ -352,8 +352,8 @@
     }
 
     .santa-pin-circle {
-      width: 54px;
-      height: 54px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.16);
       display: flex;
@@ -376,9 +376,9 @@
       width: 0;
       height: 0;
       margin-top: -2px;
-      border-left: 10px solid transparent;
-      border-right: 10px solid transparent;
-      border-top: 13px solid #ffffff;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-top: 12px solid #ffffff;
       position: relative;
       z-index: 1;
     }
@@ -386,19 +386,19 @@
     .santa-pin-triangle::after {
       content: "";
       position: absolute;
-      top: -15px;
-      left: -7px;
+      top: -14px;
+      left: -6px;
       width: 0;
       height: 0;
-      border-left: 7px solid transparent;
-      border-right: 7px solid transparent;
-      border-top: 10px solid #146c43;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 9px solid #146c43;
     }
 
-    /* Scaled-Up North Pole Anchor Icon (No Text Label Beneath Pole Graphic) */
+    /* Compact Exact-Center North Pole Base Emblem (No Overlapping Radar Cone) */
     .north-pole-pin {
-      width: 74px;
-      height: 74px;
+      width: 54px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -408,22 +408,23 @@
     }
 
     .north-pole-sign-frame {
-      width: 70px;
-      height: 70px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, rgba(139, 228, 181, 0.14) 64%, transparent 100%);
+      background: rgba(226, 245, 255, 0.24);
+      border: 1.5px solid rgba(190, 232, 255, 0.72);
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.36));
       transition: transform 0.28s var(--spring);
     }
 
     .north-pole-sign-frame:hover { transform: scale(1.06); }
 
     .north-pole-sign-frame img {
-      width: 66px;
-      height: 66px;
+      width: 44px;
+      height: 44px;
       object-fit: contain;
       display: block;
     }
@@ -647,14 +648,16 @@
     .header-pill {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--md-container);
-      border: none;
+      border: 1px solid var(--md-outline-variant);
       border-radius: var(--r-pill);
-      padding: 6px 8px;
-      min-height: 56px;
-      max-width: 470px;
-      flex: 1 1 280px;
+      padding: 5px 6px;
+      min-height: 54px;
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+      box-shadow: var(--elev-2);
       transition: transform 0.34s var(--spring), background 0.2s ease;
     }
 
@@ -1179,14 +1182,15 @@
     .telemetry-dock {
       pointer-events: auto;
       width: 100%;
-      max-width: 710px;
+      max-width: 440px;
       background: var(--md-container);
-      border: none;
+      border: 1px solid var(--md-outline-variant);
       border-radius: var(--r-2xl);
-      padding: 10px 12px;
+      padding: 8px 10px;
+      box-shadow: var(--elev-2);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       transition: all 0.38s var(--spring-settle);
     }
 
@@ -2899,59 +2903,116 @@
     .journey-expand-summary::-webkit-details-marker { display: none; }
 
     /* =========================================================================
-       ORGANIC NORTH POLE LANDMASS GLOW & LABEL
+       ARCTIC FLOATING SEA ICE SHELF LABEL (NO OVERLAPPING GLOW HALO)
        ========================================================================= */
     .np-landmass-glow {
-      filter: drop-shadow(0 0 10px rgba(135, 214, 255, 0.58)) drop-shadow(0 0 22px rgba(205, 240, 255, 0.34));
+      filter: drop-shadow(0 1px 3px rgba(100, 196, 255, 0.34));
     }
 
     .np-landmass-label {
       pointer-events: none;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 12px;
+      gap: 4px;
+      padding: 3px 10px;
       border-radius: var(--r-pill);
-      background: rgba(12, 23, 38, 0.72);
-      border: 1px solid rgba(173, 224, 255, 0.62);
+      background: rgba(12, 23, 38, 0.78);
+      border: 1px solid rgba(160, 222, 255, 0.56);
       color: #f0f9ff;
       font-family: var(--font);
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       white-space: nowrap;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
-      box-shadow: 0 4px 14px rgba(100, 190, 255, 0.28);
-      backdrop-filter: blur(6px);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
     }
 
     [data-theme="light"] .np-landmass-label {
-      background: rgba(242, 250, 255, 0.86);
+      background: rgba(242, 250, 255, 0.88);
       border-color: rgba(45, 114, 168, 0.45);
       color: #0b2b46;
       text-shadow: none;
     }
 
+    /* Collapsible Settings & Options Accordions */
+    .options-accordion {
+      border-radius: 20px;
+      background: var(--md-container-high);
+      border: 1px solid var(--md-outline-variant);
+      overflow: hidden;
+    }
+
+    .options-accordion > summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 52px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--md-on-surface);
+      user-select: none;
+    }
+
+    .options-accordion > summary::-webkit-details-marker { display: none; }
+
+    .options-accordion-chevron {
+      font-size: 13px;
+      color: var(--md-on-surface-variant);
+      transition: transform 0.22s var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .options-accordion[open] .options-accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .options-accordion-body {
+      padding: 0 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    [data-theme="light"] .options-accordion-body {
+      border-top-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .settings-alert-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff6b6b;
+      border: 1.5px solid var(--md-container);
+      display: none;
+    }
+
+    .settings-alert-dot.visible { display: block; }
+
     /* =========================================================================
-       COLLAPSIBLE MATERIAL 3 EXPRESSIVE REGIONAL WEATHER ALERT CARD
+       COLLAPSIBLE MATERIAL 3 EXPRESSIVE REGIONAL WEATHER ALERT CARD (IN OPTIONS)
        ========================================================================= */
     .regional-alert-card {
       pointer-events: auto;
-      width: min(100%, 560px);
-      border-radius: 22px;
-      background: rgba(20, 26, 22, 0.90);
+      width: 100%;
+      border-radius: 16px;
+      background: var(--md-container);
       border: 1px solid var(--md-outline-variant);
-      box-shadow: var(--elev-2);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       color: var(--md-on-surface);
       overflow: hidden;
       transition: border-color 0.25s var(--ease-out), background 0.25s var(--ease-out);
     }
 
     [data-theme="light"] .regional-alert-card {
-      background: rgba(248, 252, 249, 0.94);
+      background: rgba(248, 252, 249, 0.96);
     }
 
     .regional-alert-card.sev-extreme,
@@ -3115,11 +3176,11 @@
   <!-- Optional Subtle Edge Snowfall -->
   <div id="snowLayer" class="snow-edge-layer" aria-hidden="true"></div>
 
-  <!-- Top M3 Expressive Bar + Connected Button Group -->
+  <!-- Minimal Top Header Pill (Globe-First Decluttered Main View) -->
   <header class="top-overlay">
     <div class="top-row-primary">
       <div class="header-pill">
-        <button id="menuBtn" class="m3-icon-btn" type="button" aria-label="Open navigation drawer">
+        <button id="menuBtn" class="m3-icon-btn" type="button" aria-label="Open navigation drawer" style="min-width:48px;min-height:48px;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
 
@@ -3134,44 +3195,21 @@
           </div>
         </div>
 
-        <button id="settingsQuickBtn" class="m3-icon-btn" type="button" aria-label="Open Settings & Test Flight" title="Settings & Test Flight">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-      </div>
-
-      <div class="top-chip-cluster">
-        <button id="musicBtn" class="m3-audio-chip" type="button" aria-label="Toggle Background Soundtrack: Audio Off" aria-pressed="false" title="Audio Off — Click to play soundtrack">
+        <button id="musicBtn" class="m3-icon-btn" type="button" aria-label="Toggle Background Soundtrack: Audio Off" aria-pressed="false" title="Audio Off — Click to play soundtrack" style="min-width:48px;min-height:48px;">
           <span id="musicIcon" class="m3-audio-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
           </span>
-          <span id="musicTrackLabel" class="m3-audio-label" aria-live="polite">Audio Off</span>
         </button>
 
-        <button id="weatherChip" class="top-weather-chip tabular" type="button" title="Live Open-Meteo Weather & WMO Jokes">
-          <span class="m3e-morph-loader" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 1.5 L15.1 4.2 L19.2 4.8 L19.8 8.9 L22.5 12 L19.8 15.1 L19.2 19.2 L15.1 19.8 L12 22.5 L8.9 19.8 L4.8 19.2 L4.2 15.1 L1.5 12 L4.2 8.9 L4.8 4.8 L8.9 4.2 Z"/></svg>
-          </span>
-          <span id="wxChipLabel">Weather</span>
+        <button id="settingsQuickBtn" class="m3-icon-btn" type="button" aria-label="Open Settings, Weather Alerts & Options" title="Settings, Weather Alerts & Options" style="position:relative;min-width:48px;min-height:48px;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span id="settingsAlertDot" class="settings-alert-dot" aria-hidden="true"></span>
         </button>
-      </div>
-    </div>
-
-    <!-- M3 Expressive Connected Button Group (pills morphing corner radius on active) -->
-    <div class="connected-group-wrap">
-      <div class="m3-connected-group" role="tablist" aria-label="Quick views">
-        <button class="m3-seg-btn" data-quick="localAlertsTab" type="button">Local Alerts</button>
-        <button class="m3-seg-btn" data-quick="journeyUpdateTab" type="button">Journey Update</button>
-        <button class="m3-seg-btn" data-quick="northPoleModal" type="button">North Pole Live</button>
-        <button class="m3-seg-btn" data-quick="screeningRoomModal" type="button">Screening Room</button>
-        <button class="m3-seg-btn" data-quick="howItWorksModal" type="button">NOEL-01 Radar</button>
-        <button class="m3-seg-btn" data-quick="treatsModal" type="button">Treats</button>
-        <button class="m3-seg-btn" data-quick="sleighSpecsModal" type="button">Sleigh Specs</button>
-        <button class="m3-seg-btn" data-quick="timelineModal" type="button">Season Timeline</button>
       </div>
     </div>
   </header>
 
-  <!-- Animated Weather Radar Legend & Playback Controls -->
+  <!-- Animated Weather Radar Legend (Only Visible When User Enables Radar in Options) -->
   <div id="radarLegendBar" class="radar-legend-bar" aria-live="polite">
     <div class="radar-legend-top">
       <span id="radarFrameLabel" class="tabular">Radar: Loading frames...</span>
@@ -3187,61 +3225,17 @@
     </div>
   </div>
 
-  <!-- Bottom-Left Stacked-Layers SVG Button & Popover -->
-  <div class="layers-anchor">
-    <div id="layersPopover" class="layers-popover" role="dialog" aria-label="Map Layers">
-      <div class="pop-heading">Map Theme (Zoom-Clamped)</div>
-      <div class="style-grid">
-        <button class="style-opt active" data-style="snowy-dark" type="button">Snowy Dark</button>
-        <button class="style-opt" data-style="snowy-light" type="button">Snowy Light</button>
-        <button class="style-opt" data-style="satellite" type="button">Satellite + Labels</button>
-        <button class="style-opt" data-style="street" type="button">Classic Map</button>
-      </div>
-      <div class="pop-heading">Map Overlays</div>
-      <label class="check-row"><span>Day / Night Shadow</span><input id="chkTerminator" type="checkbox" checked /></label>
-      <label class="check-row"><span>Animated Weather Radar</span><input id="chkRadar" type="checkbox" /></label>
-      <label class="check-row"><span>Live ISS Orbit</span><input id="chkIss" type="checkbox" checked /></label>
-      <label class="check-row"><span>Route Forecast Pins</span><input id="chkTownPins" type="checkbox" checked /></label>
-      <label class="check-row"><span>County Privacy Zone</span><input id="chkCountyOverlay" type="checkbox" checked /></label>
-      <label class="check-row"><span>Edge Snowfall</span><input id="chkSnow" type="checkbox" checked /></label>
-    </div>
-
-    <button id="layersBtn" class="layers-btn" type="button" aria-label="Map layers">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <polygon points="12 3 2 8.5 12 14 22 8.5 12 3"></polygon>
-        <polyline points="2 13 12 18.5 22 13"></polyline>
-        <polyline points="2 17.5 12 23 22 17.5"></polyline>
-      </svg>
-      <span>Layers</span>
-    </button>
-  </div>
-
-  <!-- Right Controls: 3D Globe Toggle, North Pole Base, Follow Santa, Zoom -->
+  <!-- Minimal Right Map Controls: 3D Globe Toggle, North Pole Base, Follow Santa -->
   <div class="right-controls">
     <div class="ctrl-stack">
-      <button id="projBtn" class="ctrl-btn active" type="button" title="Toggle 3D Globe / 2D Map">3D</button>
-      <button id="homeBaseBtn" class="ctrl-btn" type="button" title="Fly to North Pole Home Base (90°N)">NP</button>
-      <button id="followBtn" class="ctrl-btn" type="button" title="Follow Santa">&#8982;</button>
-    </div>
-    <div class="ctrl-stack">
-      <button id="zoomInBtn" class="ctrl-btn" type="button" aria-label="Zoom in">+</button>
-      <button id="zoomOutBtn" class="ctrl-btn" type="button" aria-label="Zoom out">&minus;</button>
+      <button id="projBtn" class="ctrl-btn active" type="button" title="Toggle 3D Globe / 2D Map" style="min-width:48px;min-height:48px;">3D</button>
+      <button id="homeBaseBtn" class="ctrl-btn" type="button" title="Fly to North Pole Home Base (90°N)" style="min-width:48px;min-height:48px;">NP</button>
+      <button id="followBtn" class="ctrl-btn" type="button" title="Follow Santa" style="min-width:48px;min-height:48px;">&#8982;</button>
     </div>
   </div>
 
-  <!-- Floating Bottom Telemetry Dock + Collapsible Material 3 Expressive Regional Alert Card -->
+  <!-- Streamlined Bottom Telemetry Dock (Essential Tracking Info Only) -->
   <div class="bottom-dock-wrap">
-    <details id="regionalAlertCard" class="regional-alert-card sev-clear" aria-label="Regional Weather Alerts">
-      <summary class="regional-alert-summary">
-        <div class="regional-alert-summary-left">
-          <span id="regAlertRegionName" class="regional-alert-region">Regional Weather Alerts</span>
-          <span id="regAlertSevBadge" class="alert-sev-badge sev-clear">Set Region</span>
-        </div>
-        <span class="regional-alert-chevron" aria-hidden="true">&#9662;</span>
-      </summary>
-      <div id="regionalAlertCardBody" class="regional-alert-body"></div>
-    </details>
-
     <section class="telemetry-dock" aria-label="Live Sleigh Telemetry Dock">
       <div class="dock-top-row">
         <div class="dock-metrics-pair">
@@ -3791,15 +3785,15 @@
       </div>
       <div class="modal-body">
         <div class="tonal-card primary">
-          <strong>100% Client-Side &amp; Keyless:</strong> No API keys, no backend servers, no accounts, and no tracking cookies. Your exact location is never saved or shared.
+          <strong>Strict On-Device &amp; Kid-Friendly Privacy:</strong> Approximate location is used <strong>strictly</strong> to determine your <strong>local time zone</strong> and <strong>general area weather alerts/updates</strong>. Exact coordinates or street addresses are never collected, stored, or shared for any other tracking purpose.
         </div>
         <div class="tonal-card">
           <strong>County-Level Privacy Grid (~7-Mile / 11 km Rounding):</strong><br/>
-          &bull; If you optionally tap <em>Use Approximate Location</em> (with <code>enableHighAccuracy: false</code>) or enter a town/ZIP/region manually, coordinates are immediately rounded on your device to <strong>1 decimal place</strong> before any public weather or alert lookup.<br/>
-          &bull; Street addresses and exact town pins are never stored, sent, or rendered—only a broad county/regional shaded overlay.<br/><br/>
+          &bull; If you optionally tap <em>Use Approximate Location</em> (with <code>enableHighAccuracy: false</code>) or enter a town/ZIP/region manually, coordinates are immediately rounded on your device to <strong>1 decimal place</strong> strictly to resolve your local time zone and public area weather alerts.<br/>
+          &bull; Street addresses and exact locations are never stored, shared, or tracked—only a broad county/region stays in local storage on your device.<br/><br/>
           <strong>Public Keyless Feeds Only:</strong><br/>
           &bull; Official keyless national public weather feeds: US NWS (<code>api.weather.gov</code>), Canada ECCC GeoMet (<code>api.weather.gc.ca</code>), Mexico SMN, Europe 35+ countries via MeteoAlarm, SMHI, DWD, FMI, GeoSphere Austria &amp; MeteoSwiss OGD, Australia BOM, NZ MetService, Japan JMA Bosai, Singapore NEA, Hong Kong HKO, and T&uuml;rkiye MGM &mdash; backed globally by Open-Meteo and MET Norway (<code>api.met.no</code>).<br/>
-          &bull; Theme, rounded county area, cached weather, and Journey Update snapshots remain strictly in browser <code>localStorage</code> and can be wiped anytime with <em>Clear Saved Location</em>.
+          &bull; Theme, local time zone, rounded county area, and cached weather remain strictly on-device and can be cleared anytime with <em>Clear Saved Location</em>.
         </div>
       </div>
     </div>
@@ -3811,7 +3805,7 @@
   <div id="localJourneyModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">County Alerts &amp; Journey Update</h2>
+        <h2 class="modal-title">Area Weather Alerts &amp; Journey</h2>
         <button class="m3-icon-btn" data-close="localJourneyModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
@@ -3823,7 +3817,7 @@
         <!-- TAB 1: PRIVACY-FIRST COUNTY LOCATION, WEATHER & MULTI-COUNTRY ALERTS -->
         <div id="ljPaneAlerts" class="list-stack">
           <div class="county-privacy-note">
-            <strong>Privacy Guarantee:</strong> Location stored on-device only &mdash; generalized to county/region. Exact addresses and raw GPS coordinates are never saved or sent to any tracking backend.
+            <strong>Kid-Friendly Privacy Guardrail:</strong> Location is used strictly on-device for your <strong>local time zone</strong> and <strong>general area weather alerts/updates</strong>. Never precise GPS, never stored off-device, never shared.
           </div>
 
           <div class="tonal-card">
@@ -3922,52 +3916,146 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 10: SETTINGS & TEST FLIGHT CONTROLS (TUCKED OUT OF MAIN VIEW)
+       MODAL 10: COLLAPSIBLE SETTINGS, LIVE UPDATES, WEATHER & MAP OPTIONS MENU
        ========================================================================= -->
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">Mission Control Settings</h2>
+        <h2 class="modal-title">Options &amp; Settings</h2>
         <button class="m3-icon-btn" data-close="settingsModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
-        <div class="tonal-card">
-          <div class="section-eyebrow" style="margin-bottom:6px;">Appearance &amp; Theme</div>
-          <div class="theme-seg" role="group" aria-label="Settings theme mode" style="width:100%;">
-            <button class="theme-opt-btn settings-theme-btn active" data-set-theme="dark" type="button" style="flex:1;">Dark Mode</button>
-            <button class="theme-opt-btn settings-theme-btn" data-set-theme="muted-green" type="button" style="flex:1;">Muted Green</button>
-            <button class="theme-opt-btn settings-theme-btn" data-set-theme="light" type="button" style="flex:1;">Snowy Light</button>
-          </div>
-          <div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:8px;">
-            Material 3 Expressive surfaces saved locally on your device.
-          </div>
-        </div>
 
-        <div class="tonal-card primary">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <div>
-              <strong style="font-size:15px;">Test Flight Simulator (NOEL-01)</strong>
-              <div style="font-size:12px;opacity:0.9;margin-top:2px;">Preview Santa&rsquo;s 2026 westward flight, city stopovers, and live ADS-B telemetry before Dec 24 liftoff.</div>
+        <!-- 1. ANDROID LIVE UPDATES (GOOGLE MAPS–STYLE STATUS PILL & CARD) -->
+        <details class="options-accordion" open>
+          <summary>
+            <span>Live Updates Notification</span>
+            <span class="options-accordion-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="options-accordion-body">
+            <div style="font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.5;padding-top:10px;">
+              Pin a Google Maps&ndash;style live Santa status pill in your status bar and lock screen showing Santa&rsquo;s progress even when the app is closed. Tap it anytime to jump straight back to Santa.
             </div>
-            <button id="testFlightBtn" class="m3-primary-btn" type="button" style="min-height:44px;">Start Test Flight</button>
-          </div>
-          <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <span style="font-size:12.5px;font-weight:700;">Simulation Pace</span>
-            <div class="speed-group" role="group" aria-label="Settings simulation speed">
-              <button class="speed-btn" data-speed="1" type="button">1x</button>
-              <button class="speed-btn active" data-speed="10" type="button">10x</button>
-              <button class="speed-btn" data-speed="60" type="button">60x</button>
+            <div id="liveUpdatesStatusText" style="font-size:12px;font-weight:700;color:var(--md-primary);">
+              Status: Ready on Android
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="liveUpdatesToggleBtn" class="m3-primary-btn" type="button" style="flex:1 1 180px;min-height:48px;">Enable Live Updates</button>
+              <button id="liveUpdatesSysSettingsBtn" class="m3-tonal-btn" type="button" style="min-height:48px;display:none;">Allow Status Pill</button>
             </div>
           </div>
-        </div>
+        </details>
 
-        <div class="tonal-card">
-          <div class="section-eyebrow" style="margin-bottom:6px;">Local Clock &amp; Privacy</div>
-          <div style="font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.5;">
-            All countdowns, menu unlocks, and forecast windows run strictly on your device&rsquo;s local clock (zero external time APIs and zero GPS location tracking).
+        <!-- 2. AREA WEATHER ALERTS & LOCAL TIME ZONE -->
+        <details class="options-accordion" open>
+          <summary>
+            <span>Area Weather Alerts &amp; Time Zone</span>
+            <span class="options-accordion-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="options-accordion-body" style="padding-top:10px;">
+            <details id="regionalAlertCard" class="regional-alert-card sev-clear" aria-label="Regional Weather Alerts">
+              <summary class="regional-alert-summary">
+                <div class="regional-alert-summary-left">
+                  <span id="regAlertRegionName" class="regional-alert-region">Area Weather Alerts</span>
+                  <span id="regAlertSevBadge" class="alert-sev-badge sev-clear">Set Area</span>
+                </div>
+                <span class="regional-alert-chevron" aria-hidden="true">&#9662;</span>
+              </summary>
+              <div id="regionalAlertCardBody" class="regional-alert-body"></div>
+            </details>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="weatherChip" class="m3-tonal-btn tabular" type="button" style="flex:1 1 150px;min-height:48px;" title="Live Open-Meteo Weather Along Santa's Route">
+                <span id="wxChipLabel">Santa&rsquo;s Route Weather</span>
+              </button>
+              <button type="button" class="m3-tonal-btn" style="flex:1 1 150px;min-height:48px;" onclick="window.openLocalJourneyModal('alerts')">Set General Area</button>
+            </div>
+            <button type="button" class="m3-tonal-btn" style="width:100%;min-height:48px;" onclick="openModal('regionModal')">Configure Display Time Zone &amp; Schedule</button>
+            <div style="font-size:11.5px;color:var(--md-on-surface-variant);line-height:1.45;">
+              Privacy Guardrail: Approximate location is used strictly on-device for your local time zone and general area weather alerts/updates&mdash;never precise GPS or tracking.
+            </div>
           </div>
-          <button type="button" class="m3-primary-btn" style="margin-top:10px;width:100%;" onclick="openModal('regionModal')">Configure Display Time Zone &amp; Schedule</button>
-        </div>
+        </details>
+
+        <!-- 3. SOUNDTRACK PLAYER -->
+        <details class="options-accordion">
+          <summary>
+            <span>Holiday Soundtrack (Shuffle)</span>
+            <span class="options-accordion-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="options-accordion-body" style="padding-top:10px;">
+            <div style="font-size:12.5px;font-weight:700;color:var(--md-on-surface);" id="musicTrackLabel" aria-live="polite">Audio Off</div>
+            <button id="settingsMusicBtn" class="m3-tonal-btn" type="button" style="width:100%;min-height:48px;">Toggle Soundtrack</button>
+          </div>
+        </details>
+
+        <!-- 4. MAP STYLE & OVERLAYS (MOVED OFF MAIN MAP FOR A CLEAN GLOBE) -->
+        <details class="options-accordion">
+          <summary>
+            <span>Map Style &amp; Overlays</span>
+            <span class="options-accordion-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="options-accordion-body" style="padding-top:10px;">
+            <div class="pop-heading">Map Theme</div>
+            <div class="style-grid">
+              <button class="style-opt active" data-style="snowy-dark" type="button">Snowy Dark</button>
+              <button class="style-opt" data-style="snowy-light" type="button">Snowy Light</button>
+              <button class="style-opt" data-style="satellite" type="button">Satellite + Labels</button>
+              <button class="style-opt" data-style="street" type="button">Classic Map</button>
+            </div>
+            <div class="pop-heading">Map Overlays</div>
+            <label class="check-row"><span>Day / Night Shadow</span><input id="chkTerminator" type="checkbox" checked /></label>
+            <label class="check-row"><span>Animated Weather Radar</span><input id="chkRadar" type="checkbox" /></label>
+            <label class="check-row"><span>Live ISS Orbit</span><input id="chkIss" type="checkbox" /></label>
+            <label class="check-row"><span>Route Forecast Pins</span><input id="chkTownPins" type="checkbox" /></label>
+            <label class="check-row"><span>County Privacy Zone</span><input id="chkCountyOverlay" type="checkbox" /></label>
+            <label class="check-row"><span>Edge Snowfall</span><input id="chkSnow" type="checkbox" checked /></label>
+          </div>
+        </details>
+
+        <!-- 5. TEST FLIGHT SIMULATOR -->
+        <details class="options-accordion">
+          <summary>
+            <span>Test Flight Simulator (NOEL-01)</span>
+            <span class="options-accordion-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="options-accordion-body" style="padding-top:10px;">
+            <div style="font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.45;">
+              Preview Santa&rsquo;s 2026 westward flight, city stopovers, and live telemetry before Dec 24 liftoff.
+            </div>
+            <button id="testFlightBtn" class="m3-primary-btn" type="button" style="width:100%;min-height:48px;">Start Test Flight</button>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <span style="font-size:12.5px;font-weight:700;">Simulation Pace</span>
+              <div class="speed-group" role="group" aria-label="Settings simulation speed">
+                <button class="speed-btn" data-speed="1" type="button">1x</button>
+                <button class="speed-btn active" data-speed="10" type="button">10x</button>
+                <button class="speed-btn" data-speed="60" type="button">60x</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 6. APPEARANCE & QUICK VIEWS -->
+        <details class="options-accordion">
+          <summary>
+            <span>Appearance &amp; Mission Views</span>
+            <span class="options-accordion-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="options-accordion-body" style="padding-top:10px;">
+            <div class="theme-seg" role="group" aria-label="Settings theme mode" style="width:100%;">
+              <button class="theme-opt-btn settings-theme-btn active" data-set-theme="dark" type="button" style="flex:1;">Dark Mode</button>
+              <button class="theme-opt-btn settings-theme-btn" data-set-theme="muted-green" type="button" style="flex:1;">Muted Green</button>
+              <button class="theme-opt-btn settings-theme-btn" data-set-theme="light" type="button" style="flex:1;">Snowy Light</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+              <button type="button" class="m3-tonal-btn" style="min-height:48px;" onclick="openModal('northPoleModal')">North Pole Live</button>
+              <button type="button" class="m3-tonal-btn" style="min-height:48px;" onclick="openModal('screeningRoomModal')">Screening Room</button>
+              <button type="button" class="m3-tonal-btn" style="min-height:48px;" onclick="openTreatsModal(state.currentCountry)">World Treats</button>
+              <button type="button" class="m3-tonal-btn" style="min-height:48px;" onclick="openModal('privacyModal')">Privacy Policy</button>
+            </div>
+          </div>
+        </details>
+
       </div>
     </div>
   </div>
@@ -6289,12 +6377,12 @@
     /* =========================================================================
        GLOBAL ROUTE — BEDTIME-OPTIMIZED WESTWARD PATH (BROAD REGIONS & TIME ZONES)
        ========================================================================= */
-    const NORTH_POLE_BASE_3D_LNGLAT = [-26.0, 87.6]; // North Pole signpost neatly offset on the Arctic landmass
-    const NORTH_POLE_BASE_2D_LNGLAT = [-26.0, 83.4]; // Mercator-safe signpost offset in 2D Leaflet
-    const NORTH_POLE_LABEL_3D_LNGLAT = [0.0, 86.3];  // Clean "North Pole" landmass label in 3D Globe
-    const NORTH_POLE_LABEL_2D_LNGLAT = [0.0, 82.9];  // Clean "North Pole" landmass label on Leaflet Mercator
-    const SANTA_STAGING_3D_LNGLAT   = [0.0, 89.9];   // Santa Claus stationed directly at the North Pole (89.9°N, 0°E) until takeoff
-    const SANTA_STAGING_2D_LNGLAT   = [0.0, 84.45];  // Safely inside Leaflet Web Mercator top edge (~85.05°N) without clipping
+    const NORTH_POLE_BASE_3D_LNGLAT = [0.0, 89.9];   // Exact center of the floating Arctic sea ice shelf at 90°N
+    const NORTH_POLE_BASE_2D_LNGLAT = [0.0, 84.35];  // Exact center of the Mercator-safe sea ice shelf over open Arctic Ocean
+    const NORTH_POLE_LABEL_3D_LNGLAT = [0.0, 86.35]; // Clean "North Pole" label neatly below the 3D sea ice shelf
+    const NORTH_POLE_LABEL_2D_LNGLAT = [0.0, 83.55]; // Clean "North Pole" label neatly below the 2D sea ice shelf
+    const SANTA_STAGING_3D_LNGLAT   = [0.0, 89.9];   // Santa pin anchored dead-center on North Pole emblem & sea ice shelf
+    const SANTA_STAGING_2D_LNGLAT   = [0.0, 84.35];  // Santa pin anchored dead-center on 2D North Pole emblem & sea ice shelf
     const SANTA_STAGING_LNGLAT      = [...SANTA_STAGING_3D_LNGLAT];
 
     const ROUTE_STOPS = [
@@ -6358,7 +6446,7 @@
       { name: "Anchorage, Alaska", region: "Southcentral Alaska (AKST)", country: "United States", lat: 61.22, lon: -149.90, progress: 0.972, gifts: 8080000000, sensor: "SAT-IR", major: true },
       { name: "Honolulu, Hawaii", region: "Oʻahu, Hawaiʻi (HST)", country: "United States", lat: 21.31, lon: -157.86, progress: 0.984, gifts: 8140000000, sensor: "ADS-B", major: true },
       { name: "Pago Pago, American Samoa", region: "Tutuila Island (UTC-11)", country: "Samoa", lat: -14.28, lon: -170.70, progress: 0.992, gifts: 8165000000, sensor: "AI-GAP" },
-      { name: "North Pole Command", region: "Mission Complete — Safe Return", country: "North Pole", lat: 83.4, lon: 22.0, progress: 1.000, gifts: 8172400000, sensor: "SAT-IR", major: true }
+      { name: "North Pole Command", region: "Mission Complete — Safe Return", country: "North Pole", lat: 89.9, lon: 0.0, progress: 1.000, gifts: 8172400000, sensor: "SAT-IR", major: true }
     ];
 
     // Precompute realistic stopover/dwell windows (1–2 min simulated time per city)
@@ -6472,9 +6560,9 @@
       showTerminator: true,
       showRadar: false,
       radarPlaying: true,
-      showIss: true,
-      showTownPins: true,
-      showCountyOverlay: true,
+      showIss: false,
+      showTownPins: false,
+      showCountyOverlay: false,
       followSanta: false,
       testFlightMode: false,
       testFlightPlaying: true,
@@ -6700,44 +6788,70 @@
       };
     }
 
-    // Custom organic Arctic snow-and-ice landmass centered around the North Pole (85°N–90°N on 3D Globe, Mercator-safe top polar continent on Leaflet)
+    // Stylized Floating Arctic Sea Ice Shelf directly at the North Pole (pure sea ice over the Arctic Ocean — zero green land/soil, zero overlap with Greenland/Svalbard/Ellesmere)
     function buildNorthPoleIceCapGeoJson(isGlobe = true) {
-      function makeOrganicArcticCoastRing(baseLat, ampScale, capLat, phaseShift = 0) {
-        const ring = [];
-        for (let lon = -180; lon <= 180; lon += 3) {
-          const rad = (lon + phaseShift) * Math.PI / 180;
-          // Multi-harmonic irregular coastline creating realistic Arctic bays, fjords, and glacial peninsulas
-          const coastOffset =
-            ampScale * (
-              0.52 * Math.sin(rad * 2 + 0.55) +
-              0.38 * Math.cos(rad * 3 - 0.80) +
-              0.27 * Math.sin(rad * 5 + 1.25) +
-              0.19 * Math.cos(rad * 7 - 0.35) +
-              0.12 * Math.sin(rad * 11 + 2.10) +
-              0.08 * Math.cos(rad * 15 + 0.90)
-            );
-          const lat = Math.max(79.2, Math.min(capLat - 0.04, baseLat + coastOffset));
-          ring.push([lon, Number(lat.toFixed(3))]);
+      if (isGlobe) {
+        // 3D Globe: compact faceted polar pack-ice floe strictly inside 87.3°N–89.96°N (well clear of Greenland 83.6°N & Svalbard 80.8°N)
+        function makeFacetedPolarSeaIceRing(baseLat, facetAmp, capLat, phaseShift = 0) {
+          const ring = [];
+          for (let lon = -180; lon <= 180; lon += 10) {
+            const rad = (lon + phaseShift) * Math.PI / 180;
+            const facetOffset =
+              facetAmp * (
+                0.46 * Math.sin(rad * 3 + 0.4) +
+                0.34 * Math.cos(rad * 5 - 0.7) +
+                0.20 * Math.sin(rad * 8 + 1.1)
+              );
+            const lat = Math.max(86.9, Math.min(capLat - 0.03, baseLat + facetOffset));
+            ring.push([lon, Number(lat.toFixed(3))]);
+          }
+          ring.push([180, capLat]);
+          ring.push([-180, capLat]);
+          ring.push(ring[0]);
+          return ring;
         }
-        ring.push([180, capLat]);
-        ring.push([-180, capLat]);
-        ring.push(ring[0]);
+
+        const capLat = 89.96;
+        const shelfEdgeRing = makeFacetedPolarSeaIceRing(87.35, 0.36, capLat, 6);
+        const iceFloeRing   = makeFacetedPolarSeaIceRing(87.75, 0.34, capLat, 0);
+        const snowDriftRing = makeFacetedPolarSeaIceRing(88.55, 0.24, capLat, -8);
+
+        return {
+          type: "FeatureCollection",
+          features: [
+            { type: "Feature", properties: { tier: "shelf-edge" }, geometry: { type: "Polygon", coordinates: [shelfEdgeRing] } },
+            { type: "Feature", properties: { tier: "ice-floe" },   geometry: { type: "Polygon", coordinates: [iceFloeRing] } },
+            { type: "Feature", properties: { tier: "snow-drift" }, geometry: { type: "Polygon", coordinates: [snowDriftRing] } }
+          ]
+        };
+      }
+
+      // 2D Web Mercator / Leaflet: compact floating Arctic sea ice floe centered cleanly at [0.0, 84.35] over open Arctic Ocean (zero collision with Greenland or Svalbard)
+      function makeCompact2DSeaIceFloe(centerLon, centerLat, rxLon, ryLat, jitter = 0.14, phase = 0) {
+        const ring = [];
+        const sides = 18;
+        for (let i = 0; i <= sides; i++) {
+          const theta = (i / sides) * Math.PI * 2;
+          const rScale = 1 + jitter * (
+            0.55 * Math.sin(theta * 3 + phase) +
+            0.35 * Math.cos(theta * 5 - phase * 0.7) +
+            0.18 * Math.sin(theta * 7 + 0.9)
+          );
+          const lon = Number((centerLon + Math.cos(theta) * rxLon * rScale).toFixed(3));
+          const lat = Number(Math.max(83.75, Math.min(84.95, centerLat + Math.sin(theta) * ryLat * rScale)).toFixed(3));
+          ring.push([lon, lat]);
+        }
+        ring[ring.length - 1] = ring[0];
         return ring;
       }
 
-      const capLat = isGlobe ? 89.96 : 85.04;
-      const glowRing  = makeOrganicArcticCoastRing(isGlobe ? 84.85 : 81.35, isGlobe ? 0.95 : 0.72, capLat, 4);
-      const outerRing = makeOrganicArcticCoastRing(isGlobe ? 85.35 : 81.85, isGlobe ? 0.92 : 0.68, capLat, 0);
-      const snowRing  = makeOrganicArcticCoastRing(isGlobe ? 86.45 : 82.65, isGlobe ? 0.66 : 0.48, capLat, -6);
-      const coreRing  = makeOrganicArcticCoastRing(isGlobe ? 87.95 : 83.75, isGlobe ? 0.34 : 0.25, capLat, 10);
-
+      const [cLon, cLat] = NORTH_POLE_BASE_2D_LNGLAT;
       return {
         type: "FeatureCollection",
         features: [
-          { type: "Feature", properties: { tier: "glow" },  geometry: { type: "Polygon", coordinates: [glowRing] } },
-          { type: "Feature", properties: { tier: "outer" }, geometry: { type: "Polygon", coordinates: [outerRing] } },
-          { type: "Feature", properties: { tier: "snow" },  geometry: { type: "Polygon", coordinates: [snowRing] } },
-          { type: "Feature", properties: { tier: "core" },  geometry: { type: "Polygon", coordinates: [coreRing] } }
+          { type: "Feature", properties: { tier: "shelf-edge" }, geometry: { type: "Polygon", coordinates: [makeCompact2DSeaIceFloe(cLon, cLat, 11.8, 0.48, 0.14, 0.3)] } },
+          { type: "Feature", properties: { tier: "ice-floe" },   geometry: { type: "Polygon", coordinates: [makeCompact2DSeaIceFloe(cLon, cLat, 10.2, 0.41, 0.15, 0.0)] } },
+          { type: "Feature", properties: { tier: "snow-drift" }, geometry: { type: "Polygon", coordinates: [makeCompact2DSeaIceFloe(cLon, cLat, 6.8, 0.27, 0.12, -0.5)] } }
         ]
       };
     }
@@ -6781,7 +6895,7 @@
        3. Safety:   Zero-Dependency Built-in HTML5 Canvas 3D Globe (Offline)
        UI buttons, modals, drawer, clocks & telemetry NEVER freeze on map error!
        ========================================================================= */
-    const SAFE_VIEW_PADDING = { top: 148, bottom: 136, left: 16, right: 16 };
+    const SAFE_VIEW_PADDING = { top: 88, bottom: 108, left: 16, right: 16 };
     let map = null;
     let northPolePopup = null;
     let northPoleMarker = null;
@@ -6865,8 +6979,8 @@
     function getNorthPolePopupHtml() {
       return `
         <div class="stop-popup">
-          <h4>North Pole Home Base</h4>
-          <p>Santa&rsquo;s charted Arctic snow-and-ice island at 90&deg;N. 2026 liftoff locked to Dec 24, 2026 at 10:00 UTC (5:00 AM EST).</p>
+          <h4>North Pole Sea Ice Base</h4>
+          <p>Santa&rsquo;s polar command anchored on drifting Arctic sea ice over the Arctic Ocean at 90&deg;N. 2026 liftoff locked to Dec 24, 2026 at 10:00 UTC (5:00 AM EST).</p>
           <button class="popup-btn" onclick="openModal('northPoleModal')">Open North Pole Live</button>
         </div>`;
     }
@@ -7094,26 +7208,26 @@
       const colors = getCanvasCompensatedColors();
       const beforeLabels = map.getLayer("esri-labels-layer") ? "esri-labels-layer" : undefined;
 
-      // 1. Custom Organic North Pole Arctic Snow-and-Ice Landmass (85°N–90°N)
+      // 1. Stylized Floating Arctic Sea Ice Shelf at 90°N (Pure Ice & Snowpack — No Green Land Core)
       if (!map.getSource("np-icecap-src")) {
         map.addSource("np-icecap-src", { type: "geojson", data: buildNorthPoleIceCapGeoJson(state.isGlobe) });
       }
-      if (!map.getLayer("np-icecap-glow")) {
+      if (!map.getLayer("np-icecap-shelf-edge")) {
         map.addLayer({
-          id: "np-icecap-glow",
+          id: "np-icecap-shelf-edge",
           type: "fill",
           source: "np-icecap-src",
-          filter: ["==", ["get", "tier"], "glow"],
-          paint: { "fill-color": "#7ec8ff", "fill-opacity": 0.24 }
+          filter: ["==", ["get", "tier"], "shelf-edge"],
+          paint: { "fill-color": "#67c8ff", "fill-opacity": 0.34 }
         }, beforeLabels);
       }
-      if (!map.getLayer("np-icecap-outer")) {
+      if (!map.getLayer("np-icecap-floe")) {
         map.addLayer({
-          id: "np-icecap-outer",
+          id: "np-icecap-floe",
           type: "fill",
           source: "np-icecap-src",
-          filter: ["==", ["get", "tier"], "outer"],
-          paint: { "fill-color": "#e9f6ff", "fill-opacity": 0.90, "fill-outline-color": "#78c4ff" }
+          filter: ["==", ["get", "tier"], "ice-floe"],
+          paint: { "fill-color": "#e2f5ff", "fill-opacity": 0.90, "fill-outline-color": "#7ecbff" }
         }, beforeLabels);
       }
       if (!map.getLayer("np-icecap-outline")) {
@@ -7121,8 +7235,8 @@
           id: "np-icecap-outline",
           type: "line",
           source: "np-icecap-src",
-          filter: ["==", ["get", "tier"], "outer"],
-          paint: { "line-color": "#8dd4ff", "line-width": 2.2, "line-opacity": 0.90 }
+          filter: ["==", ["get", "tier"], "ice-floe"],
+          paint: { "line-color": "#88d4ff", "line-width": 1.8, "line-opacity": 0.92 }
         }, beforeLabels);
       }
       if (!map.getLayer("np-icecap-snow")) {
@@ -7130,17 +7244,8 @@
           id: "np-icecap-snow",
           type: "fill",
           source: "np-icecap-src",
-          filter: ["==", ["get", "tier"], "snow"],
-          paint: { "fill-color": "#ffffff", "fill-opacity": 0.95, "fill-outline-color": "#cbe9ff" }
-        }, beforeLabels);
-      }
-      if (!map.getLayer("np-icecap-core")) {
-        map.addLayer({
-          id: "np-icecap-core",
-          type: "fill",
-          source: "np-icecap-src",
-          filter: ["==", ["get", "tier"], "core"],
-          paint: { "fill-color": colors.iceCoreFill, "fill-opacity": 0.42 }
+          filter: ["==", ["get", "tier"], "snow-drift"],
+          paint: { "fill-color": "#ffffff", "fill-opacity": 0.96, "fill-outline-color": "#d4efff" }
         }, beforeLabels);
       }
 
@@ -7436,18 +7541,17 @@
         applyLeafletStyle(state.prefs.mapStyle || "snowy-dark");
         syncSnowyCanvasClasses(state.prefs.mapStyle || "snowy-dark");
 
-        // Organic Snow-and-Ice North Pole Landmass Polygon with Crisp Frosted Border & Soft Glow
+        // Stylized Floating Arctic Sea Ice Shelf Polygon (Pure Sea Ice Over Open Arctic Ocean — Zero Land Overlap)
         lfState.iceCapGroup = L.layerGroup().addTo(lfState.map);
         const cap = buildNorthPoleIceCapGeoJson(false);
         const tierStyles = {
-          glow:  { color: "#7ec8ff", fillColor: "#8ed4ff", fillOpacity: 0.22, weight: 0, interactive: false },
-          outer: { color: "#67beff", fillColor: "#eef8ff", fillOpacity: 0.92, weight: 2.2, className: "np-landmass-glow", interactive: false },
-          snow:  { color: "#c9e9ff", fillColor: "#ffffff", fillOpacity: 0.96, weight: 1.1, interactive: false },
-          core:  { color: "#1d6346", fillColor: "#1d6346", fillOpacity: 0.34, weight: 0, interactive: false }
+          "shelf-edge": { color: "#67c8ff", fillColor: "#67c8ff", fillOpacity: 0.32, weight: 0, interactive: false },
+          "ice-floe":   { color: "#7ecbff", fillColor: "#e4f5ff", fillOpacity: 0.92, weight: 1.8, className: "np-landmass-glow", interactive: false },
+          "snow-drift": { color: "#d4efff", fillColor: "#ffffff", fillOpacity: 0.96, weight: 1.0, interactive: false }
         };
         cap.features.forEach(f => {
           const latLngs = f.geometry.coordinates[0].map(([lon, lat]) => [lat, lon]);
-          L.polygon(latLngs, tierStyles[f.properties.tier] || tierStyles.outer).addTo(lfState.iceCapGroup);
+          L.polygon(latLngs, tierStyles[f.properties.tier] || tierStyles["ice-floe"]).addTo(lfState.iceCapGroup);
         });
 
         // Clean "North Pole" label directly on the landmass (remains in place after takeoff)
@@ -7503,29 +7607,29 @@
         // Gift Markers Group
         lfState.giftGroup = L.layerGroup().addTo(lfState.map);
 
-        // North Pole Pole Icon (offset on landmass so Santa sits cleanly at center until takeoff)
+        // North Pole Base Emblem (Centered Directly on the Floating Arctic Sea Ice Shelf)
         const npBase = getNorthPoleBaseLngLat();
         const npIcon = L.divIcon({
           className: "",
-          iconSize: [74, 74],
-          iconAnchor: [37, 37],
-          html: `<div class="north-pole-pin"><div class="north-pole-sign-frame"><img src="${NORTH_POLE_ICON_URL}" alt="North Pole Home Base" /></div></div>`
+          iconSize: [54, 54],
+          iconAnchor: [27, 27],
+          html: `<div class="north-pole-pin"><div class="north-pole-sign-frame"><img src="${NORTH_POLE_ICON_URL}" alt="North Pole Sea Ice Base" /></div></div>`
         });
         lfState.northPoleMarker = L.marker([npBase[1], npBase[0]], { icon: npIcon })
-          .bindPopup(getNorthPolePopupHtml(), { maxWidth: 290, autoPanPaddingTopLeft: [16, 155], autoPanPaddingBottomRight: [16, 136] })
+          .bindPopup(getNorthPolePopupHtml(), { maxWidth: 290, autoPanPaddingTopLeft: [16, 110], autoPanPaddingBottomRight: [16, 118] })
           .addTo(lfState.map);
 
-        // Santa Live Marker (Positioned directly on the North Pole until takeoff)
+        // Santa Live Marker (Pin Tip Anchored Dead-Center on the North Pole Emblem & Sea Ice Shelf Until Takeoff)
         const santaPos = state.currentLngLat || getSantaStagingLngLat();
         const santaIcon = L.divIcon({
           className: "",
-          iconSize: [68, 80],
-          iconAnchor: [34, 78],
+          iconSize: [60, 70],
+          iconAnchor: [30, 68],
           html: `<div class="santa-pin"><div class="santa-pin-square"><div class="santa-pin-circle"><img src="${SANTA_HEAD_ICON_URL}" alt="Santa Claus Live Position" /></div></div><div class="santa-pin-triangle"></div></div>`
         });
         lfState.santaMarker = L.marker([santaPos[1], santaPos[0]], { icon: santaIcon, zIndexOffset: 500 })
-          .bindTooltip(getSantaMarkerTooltipText("preflight"), { direction: "top", offset: [0, -76] })
-          .bindPopup(getSantaStatusPopupHtml("preflight"), { maxWidth: 280, autoPanPaddingTopLeft: [16, 155], autoPanPaddingBottomRight: [16, 136] })
+          .bindTooltip(getSantaMarkerTooltipText("preflight"), { direction: "top", offset: [0, -68] })
+          .bindPopup(getSantaStatusPopupHtml("preflight"), { maxWidth: 280, autoPanPaddingTopLeft: [16, 110], autoPanPaddingBottomRight: [16, 118] })
           .addTo(lfState.map);
         lastSantaPopupPhaseKey = "";
 
@@ -7634,13 +7738,33 @@
         ctx.stroke();
       }
 
-      // North Pole 90°N Ice Cap
+      // Floating Arctic Sea Ice Shelf at 90°N (Faceted Ice Floe — Pure Sea Ice Over Ocean)
       const npP = project(0, 90);
       if (npP.visible) {
-        ctx.fillStyle = "rgba(235, 248, 255, 0.88)";
-        ctx.beginPath();
-        ctx.arc(npP.x, npP.y, Math.max(12, radius * 0.12), 0, Math.PI * 2);
-        ctx.fill();
+        const shelfR = Math.max(14, radius * 0.115);
+        const drawFacetedFloe = (rBase, fill, stroke, lineW) => {
+          ctx.beginPath();
+          const pts = 12;
+          for (let i = 0; i <= pts; i++) {
+            const a = (i / pts) * Math.PI * 2;
+            const r = rBase * (1 + 0.14 * Math.sin(a * 3 + 0.4) + 0.08 * Math.cos(a * 5));
+            const px = npP.x + Math.cos(a) * r;
+            const py = npP.y + Math.sin(a) * r * 0.72;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+          if (stroke) {
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = lineW;
+            ctx.stroke();
+          }
+        };
+        drawFacetedFloe(shelfR * 1.15, "rgba(103, 200, 255, 0.34)", null, 0);
+        drawFacetedFloe(shelfR, "rgba(226, 245, 255, 0.92)", "rgba(136, 212, 255, 0.95)", 1.5);
+        drawFacetedFloe(shelfR * 0.62, "rgba(255, 255, 255, 0.96)", null, 0);
       }
 
       // Major Route Towns
@@ -7656,19 +7780,21 @@
         });
       }
 
-      // Santa Live Marker
-      const [sLon, sLat] = state.currentLngLat || [22, 83.4];
+      // Santa Live Marker (Anchored directly at North Pole [0, 89.9] until takeoff)
+      const [sLon, sLat] = (state.flightState.phase === "preflight" || state.flightState.phase === "complete")
+        ? SANTA_STAGING_3D_LNGLAT
+        : (state.currentLngLat || SANTA_STAGING_3D_LNGLAT);
       const sp = project(sLon, sLat);
       if (sp.visible) {
         ctx.fillStyle = "#146c43";
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.arc(sp.x, sp.y, 25, 0, Math.PI * 2);
+        ctx.arc(sp.x, sp.y - 16, 22, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
         if (canvasSantaIconImg.complete && canvasSantaIconImg.naturalWidth > 0) {
-          ctx.drawImage(canvasSantaIconImg, sp.x - 22, sp.y - 22, 44, 44);
+          ctx.drawImage(canvasSantaIconImg, sp.x - 19, sp.y - 35, 38, 38);
         }
       }
 
@@ -9971,6 +10097,7 @@
       renderLiveHeaderAndDock();
       syncSantaMarkerStatusUi(phase, activeCountryStop.name, activeCountryStop.country);
       maybeRefreshJourneySnapshotFromFlight(clamped);
+      syncAndroidLiveUpdate(phase, s1, s2, gifts, clamped);
 
       // Smooth damped 60fps camera follow on the active map/globe
       if (state.followSanta && !state.cameraFlying) {
@@ -10104,7 +10231,8 @@
       const btn = document.getElementById("musicBtn");
       const icon = document.getElementById("musicIcon");
       const label = document.getElementById("musicTrackLabel");
-      if (!btn || !icon || !label) return;
+      const settingsBtn = document.getElementById("settingsMusicBtn");
+      if (!btn || !icon) return;
 
       if (state.musicPlaying && TRACK_PLAYLIST.length > 0 && currentTrackIndex >= 0) {
         const track = TRACK_PLAYLIST[currentTrackIndex];
@@ -10114,14 +10242,16 @@
         btn.setAttribute("aria-label", `Pause Soundtrack: ${nowPlayingText}`);
         btn.title = `Now Playing (Shuffle): ${nowPlayingText} (Click to mute)`;
         icon.innerHTML = SPEAKER_ON_SVG;
-        label.textContent = nowPlayingText;
+        if (label) label.textContent = nowPlayingText;
+        if (settingsBtn) settingsBtn.textContent = "Pause Soundtrack";
       } else {
         btn.classList.remove("active");
         btn.setAttribute("aria-pressed", "false");
         btn.setAttribute("aria-label", "Toggle Background Soundtrack: Audio Off");
         btn.title = "Audio Off \u2014 Click to play shuffled soundtrack";
         icon.innerHTML = SPEAKER_OFF_SVG;
-        label.textContent = "Audio Off";
+        if (label) label.textContent = "Audio Off";
+        if (settingsBtn) settingsBtn.textContent = "Play Shuffled Soundtrack";
       }
     }
 
@@ -10306,8 +10436,8 @@
         return;
       }
       closeDrawer();
-      document.getElementById("layersPopover").classList.remove("open");
-      document.getElementById("layersBtn").classList.remove("active");
+      document.getElementById("layersPopover")?.classList.remove("open");
+      document.getElementById("layersBtn")?.classList.remove("active");
       document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
       if (id === "northPoleModal") renderNorthPoleLive();
       if (id === "screeningRoomModal") renderScreeningRoom();
@@ -10457,8 +10587,12 @@
     document.getElementById("drawerCloseBtn").addEventListener("click", closeDrawer);
     document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
     document.getElementById("musicBtn").addEventListener("click", toggleMusic);
-    document.getElementById("settingsQuickBtn").addEventListener("click", () => openModal("settingsModal"));
-    document.getElementById("weatherChip").addEventListener("click", () => openModal("weatherModal"));
+    document.getElementById("settingsMusicBtn")?.addEventListener("click", toggleMusic);
+    document.getElementById("settingsQuickBtn").addEventListener("click", () => {
+      syncLiveUpdatesUiFromNative();
+      openModal("settingsModal");
+    });
+    document.getElementById("weatherChip")?.addEventListener("click", () => openModal("weatherModal"));
 
     document.getElementById("themeDarkBtn").addEventListener("click", () => applyTheme("dark"));
     document.getElementById("themeGreenBtn").addEventListener("click", () => applyTheme("muted-green"));
@@ -10512,9 +10646,11 @@
       renderSeasonTimelineAndParade();
     });
 
-    document.getElementById("layersBtn").addEventListener("click", () => {
-      const isOpen = document.getElementById("layersPopover").classList.toggle("open");
-      document.getElementById("layersBtn").classList.toggle("active", isOpen);
+    document.getElementById("layersBtn")?.addEventListener("click", () => {
+      const pop = document.getElementById("layersPopover");
+      if (!pop) return;
+      const isOpen = pop.classList.toggle("open");
+      document.getElementById("layersBtn")?.classList.toggle("active", isOpen);
     });
 
     document.querySelectorAll(".style-opt").forEach(btn => {
@@ -10602,7 +10738,7 @@
        - Taiwan CWA (opendata.cwa.gov.tw — Authorization key required)
        - India IMD (mausam.imd.gov.in — registration/CORS restricted)
        ========================================================================= */
-    const PRIVACY_BADGE_TEXT = "Location stored on-device only \u2014 generalized to county/region.";
+    const PRIVACY_BADGE_TEXT = "On-device only \u2014 strictly for local time zone & general area weather alerts.";
 
     const KEY_REQUIRED_AGENCIES = {
       GB: "UK Met Office (API key required — routed via MeteoAlarm & MET Norway/Open-Meteo)",
@@ -11850,6 +11986,13 @@
           const exactDateTime = formatExactDateTime(obsDate, wxJson.timezone || state.prefs.timeZone);
           const wmo = getWmoInfo(cur.weather_code ?? 0);
 
+          if (wxJson.timezone && wxJson.timezone !== state.prefs.timeZone) {
+            state.prefs.timeZone = wxJson.timezone;
+            saveLocalPrefs();
+            try { populateRegionAndSchedule(); } catch (_) {}
+            try { updateCountdownAndBedtime(); } catch (_) {}
+          }
+
           wx = {
             tempF: Math.round(cur.temperature_2m ?? 32),
             tempC: Math.round(((cur.temperature_2m ?? 32) - 32) * 5 / 9),
@@ -12183,6 +12326,9 @@
       const alerts = Array.isArray(bundle.alerts) ? bundle.alerts : [];
       const hasSevere = alerts.some(a => /extreme|severe/i.test(a.severity || ""));
       const hasAny = alerts.length > 0;
+
+      const settingsDot = document.getElementById("settingsAlertDot");
+      if (settingsDot) settingsDot.classList.toggle("visible", hasAny);
 
       if (hasSevere) {
         card.classList.add("sev-severe");
@@ -12568,7 +12714,126 @@
       }
     });
 
-    document.getElementById("zoomInBtn").addEventListener("click", () => {
+    /* =========================================================================
+       ANDROID LIVE UPDATES BRIDGE (GOOGLE MAPS–STYLE STATUS PILL & CARD)
+       ========================================================================= */
+    let lastLiveUpdatePushMs = 0;
+    let lastLiveUpdateKey = "";
+
+    function syncLiveUpdatesUiFromNative(overrideEnabled, overridePromoted) {
+      const toggleBtn = document.getElementById("liveUpdatesToggleBtn");
+      const statusText = document.getElementById("liveUpdatesStatusText");
+      const sysBtn = document.getElementById("liveUpdatesSysSettingsBtn");
+      if (!toggleBtn || !statusText) return;
+
+      const bridge = window.AndroidLiveUpdates;
+      if (!bridge || typeof bridge.isSupported !== "function" || !bridge.isSupported()) {
+        toggleBtn.disabled = true;
+        toggleBtn.textContent = "Android Device Required";
+        statusText.textContent = "Live Updates runs natively on Android devices (Pixel / Android 10+).";
+        if (sysBtn) sysBtn.style.display = "none";
+        return;
+      }
+
+      const enabled = typeof overrideEnabled === "boolean" ? overrideEnabled : Boolean(bridge.isEnabled());
+      const promoted = typeof overridePromoted === "boolean" ? overridePromoted : Boolean(bridge.canPostPromoted());
+
+      toggleBtn.disabled = false;
+      toggleBtn.classList.toggle("active", enabled);
+      toggleBtn.textContent = enabled ? "Stop Live Updates" : "Enable Live Updates";
+
+      if (enabled) {
+        statusText.textContent = promoted
+          ? "Active: Pinned Live Update status pill & lock-screen tracker"
+          : "Active: Ongoing status bar & lock-screen tracker card";
+      } else {
+        statusText.textContent = "Off: Tap Enable to keep Santa pinned while the app is closed";
+      }
+
+      if (sysBtn) {
+        sysBtn.style.display = (enabled && !promoted) ? "inline-flex" : "none";
+      }
+    }
+
+    window.onAndroidLiveUpdatesStateChanged = function(enabled, promoted) {
+      syncLiveUpdatesUiFromNative(Boolean(enabled), Boolean(promoted));
+    };
+
+    window.focusSantaFromLiveUpdate = function() {
+      try {
+        closeDrawer();
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+        syncDocumentScrollMode();
+        state.followSanta = true;
+        updateFollowUI();
+        const target = (state.flightState.phase === "preflight" || state.flightState.phase === "complete")
+          ? getSantaStagingLngLat()
+          : (state.currentLngLat || getSantaStagingLngLat());
+        flyCameraSmooth(target, 3.6, 750);
+      } catch (_) {}
+    };
+
+    function formatGiftsCompact(n) {
+      const val = Number(n) || 0;
+      if (val >= 1e9) return `${(val / 1e9).toFixed(2)}B`;
+      if (val >= 1e6) return `${(val / 1e6).toFixed(1)}M`;
+      if (val >= 1e3) return `${(val / 1e3).toFixed(0)}K`;
+      return String(Math.round(val));
+    }
+
+    function syncAndroidLiveUpdate(phase, s1, s2, gifts, clampedProgress) {
+      const bridge = window.AndroidLiveUpdates;
+      if (!bridge || typeof bridge.syncLiveSnapshot !== "function" || !bridge.isEnabled()) return;
+      const now = Date.now();
+      const dest = (phase === "preflight")
+        ? "North Pole Sea Ice Base"
+        : (phase === "complete")
+          ? "Back at North Pole"
+          : (s2 && s2.name ? s2.name : (s1 && s1.name ? s1.name : "En Route"));
+      const key = `${phase}|${dest}|${Math.round(clampedProgress * 200)}`;
+      if (key === lastLiveUpdateKey && (now - lastLiveUpdatePushMs) < 3500) return;
+      lastLiveUpdateKey = key;
+      lastLiveUpdatePushMs = now;
+
+      const pct = Math.round(clampedProgress * 100);
+      const chipText = phase === "preflight"
+        ? "At Pole"
+        : phase === "complete"
+          ? "Done"
+          : `${pct}%`;
+      const subtitle = phase === "preflight"
+        ? "Stationed at 90°N sea ice base · Liftoff Dec 24"
+        : phase === "complete"
+          ? `${formatGiftsCompact(gifts)} gifts delivered worldwide`
+          : `Next: ${dest} · ${formatGiftsCompact(gifts)} gifts delivered`;
+
+      try {
+        bridge.syncLiveSnapshot(phase, dest, subtitle, chipText, Math.round(clampedProgress * 1000));
+      } catch (_) {}
+    }
+
+    document.getElementById("liveUpdatesToggleBtn")?.addEventListener("click", () => {
+      const bridge = window.AndroidLiveUpdates;
+      if (!bridge || typeof bridge.setEnabled !== "function") return;
+      const next = !Boolean(bridge.isEnabled());
+      try { bridge.setEnabled(next); } catch (_) {}
+      setTimeout(() => {
+        syncLiveUpdatesUiFromNative();
+        if (next && state.flightState) {
+          lastLiveUpdateKey = "";
+          const p = state.testFlightMode ? state.testProgress : getLiveMissionProgress(Date.now());
+          syncAndroidLiveUpdate(state.flightState.phase, state.flightState.fromStop, state.flightState.toStop, state.flightState.gifts || 0, p);
+        }
+      }, 350);
+    });
+
+    document.getElementById("liveUpdatesSysSettingsBtn")?.addEventListener("click", () => {
+      try { window.AndroidLiveUpdates?.openNotificationSettings(); } catch (_) {}
+    });
+
+    syncLiveUpdatesUiFromNative();
+
+    document.getElementById("zoomInBtn")?.addEventListener("click", () => {
       try {
         if (mapEngine.kind === "maplibre" && map) {
           if (map.getZoom() < map.getMaxZoom()) map.zoomIn({ duration: 250 });
@@ -12580,7 +12845,7 @@
         }
       } catch (_) {}
     });
-    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+    document.getElementById("zoomOutBtn")?.addEventListener("click", () => {
       try {
         if (mapEngine.kind === "maplibre" && map) {
           map.zoomOut({ duration: 250 });
