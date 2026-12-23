@@ -4248,7 +4248,7 @@
             <div class="pop-heading">Map Overlays</div>
             <label class="check-row"><span>Day / Night Shadow</span><input id="chkTerminator" type="checkbox" checked /></label>
             <label class="check-row"><span>Animated Weather Radar</span><input id="chkRadar" type="checkbox" /></label>
-            <label class="check-row"><span>Live ISS Orbit</span><input id="chkIss" type="checkbox" /></label>
+            <label class="check-row"><span>Live ISS Orbit</span><input id="chkIss" type="checkbox" checked /></label>
             <label class="check-row"><span>Route Forecast Pins</span><input id="chkTownPins" type="checkbox" /></label>
             <label class="check-row"><span>Local Area Circle</span><input id="chkCountyOverlay" type="checkbox" /></label>
             <label class="check-row"><span>Edge Snowfall</span><input id="chkSnow" type="checkbox" checked /></label>
@@ -6797,7 +6797,7 @@
       showTerminator: true,
       showRadar: false,
       radarPlaying: true,
-      showIss: false,
+      showIss: true,
       showTownPins: false,
       showCountyOverlay: false,
       followSanta: false,
@@ -7618,7 +7618,10 @@
         try { map.setPadding(SAFE_VIEW_PADDING); } catch (_) {}
 
         map.on("style.load", () => {
-          try { attachCustomMapLayers(); } catch (_) {}
+          try {
+            attachCustomMapLayers();
+            if (state.showIss && state.issState) renderIssOnMap(state.issState);
+          } catch (_) {}
         });
 
         map.on("click", "route-towns-layer", e => {
@@ -8131,8 +8134,8 @@
         const p = state.testFlightMode ? state.testProgress : getLiveMissionProgress(Date.now());
         updateFlightPosition(p);
         if (state.showIss) {
-          if (state.issState) renderIssOnMap(state.issState);
-          else pollIssPosition();
+          renderIssOnMap(state.issState || computeIssFallbackPosition(Date.now()));
+          pollIssPosition();
         }
         if (state.showRadar && state.radarFrames.length) {
           mountRadarLayersOnMap();
