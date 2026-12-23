@@ -1169,7 +1169,10 @@
       bottom: calc(var(--safe-bottom) + 12px);
       z-index: 310;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
       pointer-events: none;
     }
 
@@ -2929,6 +2932,179 @@
       color: #0b2b46;
       text-shadow: none;
     }
+
+    /* =========================================================================
+       COLLAPSIBLE MATERIAL 3 EXPRESSIVE REGIONAL WEATHER ALERT CARD
+       ========================================================================= */
+    .regional-alert-card {
+      pointer-events: auto;
+      width: min(100%, 560px);
+      border-radius: 22px;
+      background: rgba(20, 26, 22, 0.90);
+      border: 1px solid var(--md-outline-variant);
+      box-shadow: var(--elev-2);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--md-on-surface);
+      overflow: hidden;
+      transition: border-color 0.25s var(--ease-out), background 0.25s var(--ease-out);
+    }
+
+    [data-theme="light"] .regional-alert-card {
+      background: rgba(248, 252, 249, 0.94);
+    }
+
+    .regional-alert-card.sev-extreme,
+    .regional-alert-card.sev-severe {
+      border-color: rgba(255, 114, 114, 0.62);
+    }
+
+    .regional-alert-card.sev-moderate {
+      border-color: rgba(255, 209, 102, 0.56);
+    }
+
+    .regional-alert-card.sev-clear {
+      border-color: rgba(139, 228, 181, 0.34);
+    }
+
+    .regional-alert-summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 48px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .regional-alert-summary::-webkit-details-marker { display: none; }
+
+    .regional-alert-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .regional-alert-region {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+
+    .regional-alert-chevron {
+      font-size: 14px;
+      color: var(--md-on-surface-variant);
+      transition: transform 0.22s var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .regional-alert-card[open] .regional-alert-chevron {
+      transform: rotate(180deg);
+    }
+
+    .regional-alert-body {
+      padding: 0 14px 12px;
+      max-height: 38vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    [data-theme="light"] .regional-alert-body {
+      border-top-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .regional-alert-item {
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: var(--md-container-high);
+      border: 1px solid var(--md-outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .regional-alert-meta {
+      font-size: 11.5px;
+      color: var(--md-on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .regional-alert-note {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .regional-alert-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .regional-alert-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .privacy-ondevice-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--r-pill);
+      background: rgba(139, 228, 181, 0.14);
+      border: 1px solid rgba(139, 228, 181, 0.36);
+      color: var(--md-on-surface);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .alert-collapse-details {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .alert-collapse-summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 48px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .alert-collapse-summary::-webkit-details-marker { display: none; }
+
+    .alert-collapse-inner {
+      padding: 0 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
@@ -3053,8 +3229,19 @@
     </div>
   </div>
 
-  <!-- Floating Bottom Telemetry Dock (Clean & Kid-Friendly — Test Flight tucked in Settings) -->
+  <!-- Floating Bottom Telemetry Dock + Collapsible Material 3 Expressive Regional Alert Card -->
   <div class="bottom-dock-wrap">
+    <details id="regionalAlertCard" class="regional-alert-card sev-clear" aria-label="Regional Weather Alerts">
+      <summary class="regional-alert-summary">
+        <div class="regional-alert-summary-left">
+          <span id="regAlertRegionName" class="regional-alert-region">Regional Weather Alerts</span>
+          <span id="regAlertSevBadge" class="alert-sev-badge sev-clear">Set Region</span>
+        </div>
+        <span class="regional-alert-chevron" aria-hidden="true">&#9662;</span>
+      </summary>
+      <div id="regionalAlertCardBody" class="regional-alert-body"></div>
+    </details>
+
     <section class="telemetry-dock" aria-label="Live Sleigh Telemetry Dock">
       <div class="dock-top-row">
         <div class="dock-metrics-pair">
@@ -3611,7 +3798,7 @@
           &bull; If you optionally tap <em>Use Approximate Location</em> (with <code>enableHighAccuracy: false</code>) or enter a town/ZIP/region manually, coordinates are immediately rounded on your device to <strong>1 decimal place</strong> before any public weather or alert lookup.<br/>
           &bull; Street addresses and exact town pins are never stored, sent, or rendered—only a broad county/regional shaded overlay.<br/><br/>
           <strong>Public Keyless Feeds Only:</strong><br/>
-          &bull; Open-Meteo weather, official keyless NOAA/NWS (US), Environment Canada (ECCC), and MeteoAlarm (EU/UK) public alerts.<br/>
+          &bull; Official keyless national public weather feeds: US NWS (<code>api.weather.gov</code>), Canada ECCC GeoMet (<code>api.weather.gc.ca</code>), Mexico SMN, Europe 35+ countries via MeteoAlarm, SMHI, DWD, FMI, GeoSphere Austria &amp; MeteoSwiss OGD, Australia BOM, NZ MetService, Japan JMA Bosai, Singapore NEA, Hong Kong HKO, and T&uuml;rkiye MGM &mdash; backed globally by Open-Meteo and MET Norway (<code>api.met.no</code>).<br/>
           &bull; Theme, rounded county area, cached weather, and Journey Update snapshots remain strictly in browser <code>localStorage</code> and can be wiped anytime with <em>Clear Saved Location</em>.
         </div>
       </div>
@@ -3636,7 +3823,7 @@
         <!-- TAB 1: PRIVACY-FIRST COUNTY LOCATION, WEATHER & MULTI-COUNTRY ALERTS -->
         <div id="ljPaneAlerts" class="list-stack">
           <div class="county-privacy-note">
-            <strong>Privacy Guarantee:</strong> Your exact location is never saved or shared. Coordinates are rounded locally to a ~7-mile grid and shown at the county/regional level solely to check local weather and public alerts.
+            <strong>Privacy Guarantee:</strong> Location stored on-device only &mdash; generalized to county/region. Exact addresses and raw GPS coordinates are never saved or sent to any tracking backend.
           </div>
 
           <div class="tonal-card">
@@ -3684,7 +3871,7 @@
             <div class="section-eyebrow">Official Weather Alerts &amp; Ground Impact</div>
             <div id="countyAlertsContainer" class="list-stack">
               <div class="tonal-card" style="font-size:13px;color:var(--md-on-surface-variant);">
-                Set your county/region above to check official keyless government alerts (NOAA/NWS in the US, Environment Canada, MeteoAlarm in Europe/UK, or Open-Meteo weather advisories worldwide).
+                Set your county/region above to check keyless official public weather feeds (US NWS, Canada ECCC, Mexico SMN, Europe MeteoAlarm/SMHI/DWD/FMI/GeoSphere/MeteoSwiss, Oceania BOM/MetService, Asia JMA/NEA/HKO/MGM) with global Open-Meteo &amp; MET Norway fallbacks.
               </div>
             </div>
           </div>
@@ -10401,17 +10588,71 @@
     });
 
     /* =========================================================================
-       PRIVACY-FIRST COUNTY LOCATION, MULTI-COUNTRY KEYLESS ALERTS & JOURNEY UPDATE
+       PRIVACY-FIRST ON-DEVICE GLOBAL WEATHER & REGIONAL ALERT SYSTEM
+       =========================================================================
+       AGENCIES THAT REQUIRE API KEYS / REGISTRATION (INTENTIONALLY NOT CALLED
+       WITHOUT A KEY — routed cleanly to MeteoAlarm and/or MET Norway + Open-Meteo):
+       - UK Met Office (datahub.metoffice.gov.uk — API key/OAuth required)
+       - Météo-France (portail-api.meteofrance.fr — OAuth token required)
+       - Netherlands KNMI (api.dataplatform.knmi.nl — API key required)
+       - Denmark DMI (dmigw.govcloud.dk — API key required)
+       - Spain AEMET (opendata.aemet.es — API key required)
+       - Brazil INMET (apitempo.inmet.gov.br — token/CORS restricted)
+       - South Korea KMA (apis.data.go.kr — serviceKey required)
+       - Taiwan CWA (opendata.cwa.gov.tw — Authorization key required)
+       - India IMD (mausam.imd.gov.in — registration/CORS restricted)
        ========================================================================= */
-    const METEOALARM_COUNTRY_SLUGS = {
-      AT: "austria", BE: "belgium", BG: "bulgaria", CH: "switzerland", CY: "cyprus",
-      CZ: "czechia", DE: "germany", DK: "denmark", EE: "estonia", ES: "spain",
-      FI: "finland", FR: "france", GB: "united-kingdom", UK: "united-kingdom",
-      GR: "greece", HR: "croatia", HU: "hungary", IE: "ireland", IS: "iceland",
-      IT: "italy", LT: "lithuania", LU: "luxembourg", LV: "latvia", MT: "malta",
-      NL: "netherlands", NO: "norway", PL: "poland", PT: "portugal", RO: "romania",
-      RS: "serbia", SE: "sweden", SI: "slovenia", SK: "slovakia"
+    const PRIVACY_BADGE_TEXT = "Location stored on-device only \u2014 generalized to county/region.";
+
+    const KEY_REQUIRED_AGENCIES = {
+      GB: "UK Met Office (API key required — routed via MeteoAlarm & MET Norway/Open-Meteo)",
+      UK: "UK Met Office (API key required — routed via MeteoAlarm & MET Norway/Open-Meteo)",
+      FR: "Météo-France (OAuth key required — routed via MeteoAlarm & MET Norway/Open-Meteo)",
+      NL: "KNMI (API key required — routed via MeteoAlarm & MET Norway/Open-Meteo)",
+      DK: "DMI (API key required — routed via MeteoAlarm & MET Norway/Open-Meteo)",
+      ES: "AEMET (API key required — routed via MeteoAlarm & MET Norway/Open-Meteo)",
+      BR: "Brazil INMET (key/CORS restricted — routed via MET Norway & Open-Meteo)",
+      KR: "South Korea KMA (serviceKey required — routed via MET Norway & Open-Meteo)",
+      TW: "Taiwan CWA (API key required — routed via MET Norway & Open-Meteo)",
+      IN: "India IMD (key/CORS restricted — routed via MET Norway & Open-Meteo)"
     };
+
+    const US_STATE_TO_ABBR = {
+      "alabama": "AL", "alaska": "AK", "arizona": "AZ", "arkansas": "AR", "california": "CA",
+      "colorado": "CO", "connecticut": "CT", "delaware": "DE", "district of columbia": "DC",
+      "florida": "FL", "georgia": "GA", "hawaii": "HI", "idaho": "ID", "illinois": "IL",
+      "indiana": "IN", "iowa": "IA", "kansas": "KS", "kentucky": "KY", "louisiana": "LA",
+      "maine": "ME", "maryland": "MD", "massachusetts": "MA", "michigan": "MI", "minnesota": "MN",
+      "mississippi": "MS", "missouri": "MO", "montana": "MT", "nebraska": "NE", "nevada": "NV",
+      "new hampshire": "NH", "new jersey": "NJ", "new mexico": "NM", "new york": "NY",
+      "north carolina": "NC", "north dakota": "ND", "ohio": "OH", "oklahoma": "OK", "oregon": "OR",
+      "pennsylvania": "PA", "puerto rico": "PR", "rhode island": "RI", "south carolina": "SC",
+      "south dakota": "SD", "tennessee": "TN", "texas": "TX", "utah": "UT", "vermont": "VT",
+      "virginia": "VA", "washington": "WA", "west virginia": "WV", "wisconsin": "WI", "wyoming": "WY"
+    };
+
+    // Europe (35+ nations covered by keyless MeteoAlarm RSS/CAP feeds)
+    const METEOALARM_COUNTRY_SLUGS = {
+      AT: "austria", BA: "bosnia-herzegovina", BE: "belgium", BG: "bulgaria", CH: "switzerland",
+      CY: "cyprus", CZ: "czechia", DE: "germany", DK: "denmark", EE: "estonia", ES: "spain",
+      FI: "finland", FR: "france", GB: "united-kingdom", UK: "united-kingdom", GR: "greece",
+      HR: "croatia", HU: "hungary", IE: "ireland", IL: "israel", IS: "iceland", IT: "italy",
+      LT: "lithuania", LU: "luxembourg", LV: "latvia", MD: "moldova", ME: "montenegro",
+      MK: "republic-of-north-macedonia", MT: "malta", NL: "netherlands", NO: "norway",
+      PL: "poland", PT: "portugal", RO: "romania", RS: "serbia", SE: "sweden",
+      SI: "slovenia", SK: "slovakia"
+    };
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 6500) {
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+      try {
+        const res = await fetch(url, ctrl ? { ...options, signal: ctrl.signal } : options);
+        return res;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
 
     function escapeHtmlSafe(str) {
       return String(str == null ? "" : str)
@@ -10544,16 +10785,30 @@
       syncCountyOverlayOnMap();
     }
 
-    function buildCountyOnlyLabel(address, fallbackAdmin = "", fallbackCountry = "") {
+    function buildCountyOnlyLabel(address, fallbackAdmin = "", fallbackCountry = "", countryCode = "") {
       const a = address || {};
-      // Strictly select broad county/district/province/region — NEVER street, postcode, or exact town
-      const countyRaw = a.county || a.state_district || a.district || a.region || a.province || a.municipality || "";
-      const stateRaw = a.state || a.region || a.province || fallbackAdmin || "";
+      // Strictly select broad county/municipality/district/state/province — NEVER street, postcode, or exact address
+      const countyRaw = a.county || a.state_district || a.district || a.municipality || a.region || a.province || "";
+      const stateRaw = a.state || a.province || a.region || fallbackAdmin || "";
       const countryRaw = a.country || fallbackCountry || "";
+      const cc = String(countryCode || a.country_code || "").toUpperCase();
+      const stateAbbr = cc === "US"
+        ? (US_STATE_TO_ABBR[String(stateRaw).trim().toLowerCase()] || (stateRaw.length === 2 ? stateRaw.toUpperCase() : ""))
+        : "";
 
       const primaryPart = countyRaw
         ? countyRaw
         : (stateRaw ? `${stateRaw} Region` : (countryRaw ? `${countryRaw} Region` : "Broad Regional Area"));
+
+      if (cc === "US" && stateAbbr) {
+        return {
+          countyShort: primaryPart,
+          countyLabel: primaryPart.toLowerCase().includes(stateAbbr.toLowerCase()) ? primaryPart : `${primaryPart}, ${stateAbbr}`,
+          adminRegion: stateRaw || stateAbbr,
+          stateCode: stateAbbr,
+          countryName: countryRaw || "United States"
+        };
+      }
 
       const parts = [primaryPart];
       if (stateRaw && !primaryPart.toLowerCase().includes(stateRaw.toLowerCase())) {
@@ -10566,6 +10821,7 @@
         countyShort: primaryPart,
         countyLabel: parts.slice(0, 3).join(", "),
         adminRegion: stateRaw,
+        stateCode: stateAbbr,
         countryName: countryRaw || "Region"
       };
     }
@@ -10580,18 +10836,19 @@
         countyShort: `Grid ${lat.toFixed(1)}°, ${lon.toFixed(1)}°`,
         countyLabel: `Regional Grid (${lat.toFixed(1)}°, ${lon.toFixed(1)}°)`,
         adminRegion: "",
+        stateCode: "",
         countryName: "Global"
       };
 
       // 1. Keyless Nominatim county-level reverse lookup (zoom=8 requests county/admin level only)
       try {
         const nomUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat.toFixed(1)}&lon=${lon.toFixed(1)}&zoom=8&addressdetails=1`;
-        const res = await fetch(nomUrl, { headers: { "Accept": "application/json" } });
+        const res = await fetchWithTimeout(nomUrl, { headers: { "Accept": "application/json" } }, 5500);
         if (res.ok) {
           const data = await res.json();
           const addr = data.address || {};
           countryCode = String(addr.country_code || "").toUpperCase();
-          labelInfo = buildCountyOnlyLabel(addr, "", addr.country || "");
+          labelInfo = buildCountyOnlyLabel(addr, "", addr.country || "", countryCode);
         }
       } catch (_) {}
 
@@ -10599,7 +10856,7 @@
       if (!countryCode) {
         try {
           const bdcUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat.toFixed(1)}&longitude=${lon.toFixed(1)}&localityLanguage=en`;
-          const res = await fetch(bdcUrl);
+          const res = await fetchWithTimeout(bdcUrl, {}, 5500);
           if (res.ok) {
             const b = await res.json();
             countryCode = String(b.countryCode || "").toUpperCase();
@@ -10612,33 +10869,35 @@
                 country: b.countryName || ""
               },
               b.principalSubdivision || "",
-              b.countryName || ""
+              b.countryName || "",
+              countryCode
             );
           }
         } catch (_) {}
       }
 
-      // 3. For US rounded points, verify official NOAA/NWS county zone name when needed
-      if (countryCode === "US" && !/county|parish|borough|district/i.test(labelInfo.countyShort)) {
+      // 3. For US rounded points, verify official NOAA/NWS county zone & 2-letter state code
+      if (countryCode === "US" && (!/county|parish|borough|district/i.test(labelInfo.countyShort) || !labelInfo.stateCode)) {
         try {
-          const ptsRes = await fetch(`https://api.weather.gov/points/${lat.toFixed(1)},${lon.toFixed(1)}`, {
+          const ptsRes = await fetchWithTimeout(`https://api.weather.gov/points/${lat.toFixed(1)},${lon.toFixed(1)}`, {
             headers: { "Accept": "application/geo+json" }
-          });
+          }, 5500);
           if (ptsRes.ok) {
             const ptsJson = await ptsRes.json();
             const countyUrl = ptsJson && ptsJson.properties ? ptsJson.properties.county : "";
             const stateAbbr = ptsJson && ptsJson.properties && ptsJson.properties.relativeLocation && ptsJson.properties.relativeLocation.properties
               ? ptsJson.properties.relativeLocation.properties.state
-              : "";
+              : labelInfo.stateCode;
+            if (stateAbbr) labelInfo.stateCode = stateAbbr;
             if (countyUrl) {
-              const cRes = await fetch(countyUrl, { headers: { "Accept": "application/geo+json" } });
+              const cRes = await fetchWithTimeout(countyUrl, { headers: { "Accept": "application/geo+json" } }, 5500);
               if (cRes.ok) {
                 const cJson = await cRes.json();
                 const cName = cJson && cJson.properties ? cJson.properties.name : "";
                 if (cName) {
                   const formattedCounty = /county|parish|borough|city/i.test(cName) ? cName : `${cName} County`;
                   labelInfo.countyShort = formattedCounty;
-                  labelInfo.countyLabel = stateAbbr ? `${formattedCounty}, ${stateAbbr}, United States` : `${formattedCounty}, United States`;
+                  labelInfo.countyLabel = stateAbbr ? `${formattedCounty}, ${stateAbbr}` : `${formattedCounty}, US`;
                 }
               }
             }
@@ -10652,6 +10911,7 @@
         countyShort: labelInfo.countyShort,
         countyLabel: labelInfo.countyLabel,
         adminRegion: labelInfo.adminRegion,
+        stateCode: labelInfo.stateCode || "",
         countryName: labelInfo.countryName,
         countryCode: countryCode || "INTL",
         source: sourceTag,
@@ -10832,124 +11092,279 @@
         ? (cleanInstruction.length > 220 ? cleanInstruction.slice(0, 217) + "…" : cleanInstruction)
         : "";
 
+      let viewingNote = "Sky viewing should stay fair between passing clouds.";
+      if (/blizzard|heavy snow|winter storm|snow squall/i.test(evLow)) {
+        viewingNote = "Blowing snow will limit outdoor sky viewing — best to watch Santa's approach from a cozy window!";
+      } else if (/fog|visibility|smoke|haze/i.test(evLow)) {
+        viewingNote = "Low mist/fog may hide the sleigh overhead, though Rudolph's red glow cuts right through!";
+      } else if (/flood|heavy rain|thunderstorm|lightning/i.test(evLow)) {
+        viewingNote = "Storm clouds and rain will obscure local viewing; stay dry indoors as Santa flies above the deck.";
+      } else if (/wind|gale|storm/i.test(evLow)) {
+        viewingNote = "Breezy skies may clear cloud cover quickly, giving brisk rooftop viewing — bundle up against gusts.";
+      } else if (/cold|freeze|frost|wind chill/i.test(evLow)) {
+        viewingNote = "Frigid air often brings crystal-clear stargazing, but keep any sky-watching brief and bundled up.";
+      }
+
       const countyDisplay = loc ? loc.countyLabel : "your region";
       const datedSleighSentence =
-        `As of ${exactDateTimeStr}, ${agency} has issued a ${ev} for ${countyDisplay}. Expect ${groundImpact}. On the flight path: ${sleighNote}.`;
+        `As of ${exactDateTimeStr}, ${agency} has issued a ${ev} for ${countyDisplay}. Expect ${groundImpact}. Santa's route & viewing: ${sleighNote}. ${viewingNote}`;
 
       return {
         groundImpact,
         shortGuidance,
         sleighNote,
+        viewingNote,
         datedSleighSentence,
         severity: sev
       };
     }
 
-    function deriveOpenMeteoThresholdAlerts(wx, loc, sourceLabel) {
-      if (!wx) return [];
-      const alerts = [];
-      const code = Number(wx.weatherCode || 0);
-      const tempF = Number(wx.tempF);
-      const feelsF = Number(wx.apparentTempF);
-      const windMph = Number(wx.windMph || 0);
-      const gustMph = Number(wx.windGustsMph || windMph);
-      const snowIn = Number(wx.snowfallIn || 0);
-      const precipIn = Number(wx.precipIn || 0);
-      const windowLabel = `Active reading at ${wx.exactDateTime}`;
+    function normalizeAlertRecord(raw, loc, fallbackSourceAttr) {
+      const effectiveDate = raw.effectiveDate || (raw.effectiveRaw ? formatExactDateTime(raw.effectiveRaw, state.prefs.timeZone) : "Active now");
+      const expiresDate = raw.expiresDate || (raw.expiresRaw ? formatExactDateTime(raw.expiresRaw, state.prefs.timeZone) : "Until further notice");
+      const areaDesc = (raw.areaDesc && String(raw.areaDesc).trim())
+        ? String(raw.areaDesc).trim().slice(0, 140)
+        : (loc ? `${loc.countyLabel}${loc.adminRegion && !loc.countyLabel.includes(loc.adminRegion) ? ` & ${loc.adminRegion}` : ""}` : "Regional Area");
+      return {
+        event: raw.event || "Weather Advisory",
+        severity: raw.severity || "Moderate",
+        areaDesc,
+        effectiveDate,
+        expiresDate,
+        timeWindow: raw.timeWindow || `${effectiveDate} \u2013 ${expiresDate}`,
+        agency: raw.agency || "Official Weather Service",
+        sourceTag: raw.sourceTag || fallbackSourceAttr,
+        sourceAttribution: raw.sourceAttribution || fallbackSourceAttr,
+        description: raw.description || "",
+        instruction: raw.instruction || ""
+      };
+    }
 
-      if (code === 75 || code === 86 || (snowIn >= 0.2 && windMph >= 22)) {
-        alerts.push({
-          event: "Blizzard / Heavy Snow Advisory",
-          severity: "Severe",
-          agency: sourceLabel,
-          sourceTag: "Open-Meteo Threshold Advisory",
-          timeWindow: windowLabel,
-          description: `Heavy snowfall (${snowIn.toFixed(2)} in/hr) with winds ${windMph} mph (gusts ${gustMph} mph).`,
-          instruction: "Allow extra stopping distance on snowy roads and watch for blowing drifts."
-        });
-      } else if ([56, 57, 66, 67].includes(code)) {
-        alerts.push({
-          event: "Freezing Rain & Ice Advisory",
-          severity: "Severe",
-          agency: sourceLabel,
-          sourceTag: "Open-Meteo Threshold Advisory",
-          timeWindow: windowLabel,
-          description: `Freezing precipitation detected at ${tempF}°F with slick surface ice potential.`,
-          instruction: "Watch for black ice on bridges, driveways, and untreated walkways."
-        });
-      } else if (code >= 95) {
-        alerts.push({
-          event: "Severe Thunderstorm Advisory",
-          severity: "Severe",
-          agency: sourceLabel,
-          sourceTag: "Open-Meteo Threshold Advisory",
-          timeWindow: windowLabel,
-          description: `Active thunderstorm cells detected (WMO ${code}) with gusts up to ${gustMph} mph.`,
-          instruction: "Stay indoors away from exposed areas until storm cells pass."
-        });
+    function parseXmlRssOrCapAlerts(xmlText, loc, agencyLabel, sourceAttribution) {
+      const parsed = [];
+      try {
+        const doc = new DOMParser().parseFromString(xmlText, "application/xml");
+        if (doc.querySelector("parsererror")) return [];
+        const needle = (loc.adminRegion || loc.countyShort || "").toLowerCase().split(/[,\s]+/)[0] || "";
+
+        // Handle Atom / CAP entries or RSS items
+        const items = Array.from(doc.querySelectorAll("item, entry"));
+        for (const item of items) {
+          const title = (item.querySelector("title")?.textContent || "").trim();
+          const desc = (item.querySelector("description, summary")?.textContent || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+          const area = (item.querySelector("areaDesc")?.textContent || "").trim();
+          if (!title || /no warnings|all clear/i.test(title)) continue;
+          const haystack = `${title} ${desc} ${area}`.toLowerCase();
+          if (needle && needle.length > 2 && items.length > 4 && !haystack.includes(needle)) continue;
+          const pubRaw = (item.querySelector("effective, onset, pubDate, published, updated")?.textContent || "").trim();
+          const expRaw = (item.querySelector("expires")?.textContent || "").trim();
+          const sevText = (item.querySelector("severity")?.textContent || "").trim() ||
+            (/red|extreme|emergency|hurricane|tornado|blizzard/i.test(title) ? "Extreme"
+              : (/orange|warning|severe|storm|gale/i.test(title) ? "Severe" : "Moderate"));
+          parsed.push(normalizeAlertRecord({
+            event: title.slice(0, 120),
+            severity: sevText,
+            areaDesc: area || loc.countyLabel,
+            effectiveRaw: pubRaw,
+            expiresRaw: expRaw,
+            agency: agencyLabel,
+            sourceTag: sourceAttribution,
+            sourceAttribution,
+            description: desc.slice(0, 260),
+            instruction: ""
+          }, loc, sourceAttribution));
+          if (parsed.length >= 5) break;
+        }
+      } catch (_) {}
+      return parsed;
+    }
+
+    // Global keyless fallback #2: MET Norway Locationforecast 2.0 (api.met.no)
+    async function fetchMetNorwayCurrent(latStr, lonStr) {
+      try {
+        const url = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${latStr}&lon=${lonStr}`;
+        const res = await fetchWithTimeout(url, { headers: { "Accept": "application/json" } }, 6000);
+        if (!res.ok) return null;
+        const json = await res.json();
+        const first = json && json.properties && Array.isArray(json.properties.timeseries)
+          ? json.properties.timeseries[0]
+          : null;
+        if (!first || !first.data || !first.data.instant) return null;
+        const det = first.data.instant.details || {};
+        const next1h = first.data.next_1_hours || first.data.next_6_hours || {};
+        const symbol = (next1h.summary && next1h.summary.symbol_code) ? String(next1h.summary.symbol_code) : "";
+        const tempC = Number.isFinite(det.air_temperature) ? det.air_temperature : null;
+        const windMs = Number.isFinite(det.wind_speed) ? det.wind_speed : null;
+        const precipMm = next1h.details && Number.isFinite(next1h.details.precipitation_amount)
+          ? next1h.details.precipitation_amount
+          : 0;
+        return {
+          time: first.time || new Date().toISOString(),
+          tempC,
+          tempF: tempC !== null ? Math.round((tempC * 9 / 5) + 32) : null,
+          windMph: windMs !== null ? Math.round(windMs * 2.23694) : null,
+          windDirDeg: Number.isFinite(det.wind_from_direction) ? Math.round(det.wind_from_direction) : 270,
+          precipIn: Number((precipMm / 25.4).toFixed(2)),
+          symbol
+        };
+      } catch (err) {
+        console.warn("[NorthMesh Alerts] MET Norway fallback check skipped:", err);
+        return null;
+      }
+    }
+
+    function deriveGlobalFallbackAlerts(wx, loc, sourceAttribution, metNo = null) {
+      if (!wx && !metNo) return [];
+      const alerts = [];
+      const code = Number(wx ? wx.weatherCode : 0);
+      const tempF = Number(wx ? wx.tempF : (metNo ? metNo.tempF : 32));
+      const feelsF = Number(wx ? wx.apparentTempF : tempF);
+      const windMph = Math.max(Number(wx ? wx.windMph : 0), Number(metNo && metNo.windMph ? metNo.windMph : 0));
+      const gustMph = Number(wx ? wx.windGustsMph : windMph);
+      const snowIn = Number(wx ? wx.snowfallIn : 0);
+      const precipIn = Math.max(Number(wx ? wx.precipIn : 0), Number(metNo && metNo.precipIn ? metNo.precipIn : 0));
+      const metSymbol = String(metNo && metNo.symbol ? metNo.symbol : "");
+      const obsLabel = wx ? wx.exactDateTime : formatExactDateTime(metNo.time, state.prefs.timeZone);
+      const expEst = formatExactDateTime(new Date(Date.now() + 3 * 3600 * 1000), state.prefs.timeZone);
+      const agencyShort = metNo ? "MET Norway + Open-Meteo" : "Open-Meteo Fallback";
+
+      const pushFallback = (event, severity, description, instruction) => {
+        alerts.push(normalizeAlertRecord({
+          event,
+          severity,
+          areaDesc: loc ? loc.countyLabel : "Regional Area",
+          effectiveDate: obsLabel,
+          expiresDate: `${expEst} (est.)`,
+          agency: agencyShort,
+          sourceTag: sourceAttribution,
+          sourceAttribution,
+          description,
+          instruction
+        }, loc, sourceAttribution));
+      };
+
+      if (code === 75 || code === 86 || /heavysnow/.test(metSymbol) || (snowIn >= 0.2 && windMph >= 22)) {
+        pushFallback(
+          "Blizzard / Heavy Snow Advisory",
+          "Severe",
+          `Heavy snowfall (${snowIn.toFixed(2)} in/hr) with winds ${windMph} mph (gusts ${gustMph} mph).`,
+          "Allow extra stopping distance on snowy roads and watch for blowing drifts."
+        );
+      } else if ([56, 57, 66, 67].includes(code) || /sleet/.test(metSymbol)) {
+        pushFallback(
+          "Freezing Rain & Ice Advisory",
+          "Severe",
+          `Freezing precipitation detected at ${tempF}°F with slick surface ice potential.`,
+          "Watch for black ice on bridges, driveways, and untreated walkways."
+        );
+      } else if (code >= 95 || /thunder/.test(metSymbol)) {
+        pushFallback(
+          "Severe Thunderstorm Advisory",
+          "Severe",
+          `Active thunderstorm cells detected (WMO ${code}) with gusts up to ${gustMph} mph.`,
+          "Stay indoors away from exposed areas until storm cells pass."
+        );
       }
 
       if (windMph >= 25 || gustMph >= 38) {
-        alerts.push({
-          event: "High Wind Advisory",
-          severity: gustMph >= 50 ? "Severe" : "Moderate",
-          agency: sourceLabel,
-          sourceTag: "Open-Meteo Threshold Advisory",
-          timeWindow: windowLabel,
-          description: `Sustained winds ${windMph} mph with gusts reaching ${gustMph} mph from the ${wx.windDirCardinal}.`,
-          instruction: "Secure loose outdoor holiday decorations and use caution in high-profile vehicles."
-        });
+        pushFallback(
+          "High Wind Advisory",
+          gustMph >= 50 ? "Severe" : "Moderate",
+          `Sustained winds ${windMph} mph with gusts reaching ${gustMph} mph from the ${wx ? wx.windDirCardinal : "region"}.`,
+          "Secure loose outdoor holiday decorations and use caution in high-profile vehicles."
+        );
       }
 
-      if (code === 45 || code === 48) {
-        alerts.push({
-          event: "Dense Fog Visibility Advisory",
-          severity: "Moderate",
-          agency: sourceLabel,
-          sourceTag: "Open-Meteo Threshold Advisory",
-          timeWindow: windowLabel,
-          description: `Dense fog or rime fog conditions detected (WMO ${code}).`,
-          instruction: "Use low-beam headlights and leave extra space while driving."
-        });
+      if (code === 45 || code === 48 || /fog/.test(metSymbol)) {
+        pushFallback(
+          "Dense Fog Visibility Advisory",
+          "Moderate",
+          `Dense fog or rime fog conditions detected (WMO ${code}).`,
+          "Use low-beam headlights and leave extra space while driving."
+        );
       }
 
       if (tempF <= 5 || feelsF <= -5) {
-        alerts.push({
-          event: "Extreme Cold / Wind Chill Advisory",
-          severity: feelsF <= -20 ? "Severe" : "Moderate",
-          agency: sourceLabel,
-          sourceTag: "Open-Meteo Threshold Advisory",
-          timeWindow: windowLabel,
-          description: `Air temperature ${tempF}°F (feels like ${feelsF}°F) with ${windMph} mph wind.`,
-          instruction: "Bundle up in warm insulated layers and limit prolonged outdoor exposure."
-        });
+        pushFallback(
+          "Extreme Cold / Wind Chill Advisory",
+          feelsF <= -20 ? "Severe" : "Moderate",
+          `Air temperature ${tempF}°F (feels like ${feelsF}°F) with ${windMph} mph wind.`,
+          "Bundle up in warm insulated layers and limit prolonged outdoor exposure."
+        );
       }
 
-      if (!alerts.length && ([71, 73, 85].includes(code) || snowIn >= 0.04)) {
-        alerts.push({
-          event: "Winter Snowfall Advisory",
-          severity: "Moderate",
-          agency: sourceLabel,
-          sourceTag: "Open-Meteo Threshold Advisory",
-          timeWindow: windowLabel,
-          description: `Active snowfall detected (${snowIn.toFixed(2)} in/hr) at ${tempF}°F.`,
-          instruction: "Expect snow-dusted streets and slower evening travel."
-        });
+      if (!alerts.length && ([71, 73, 85].includes(code) || /snow/.test(metSymbol) || snowIn >= 0.04)) {
+        pushFallback(
+          "Winter Snowfall Advisory",
+          "Moderate",
+          `Active snowfall detected (${snowIn.toFixed(2)} in/hr) at ${tempF}°F.`,
+          "Expect snow-dusted streets and slower evening travel."
+        );
       }
 
-      if (!alerts.length && (code === 65 || code === 82 || precipIn >= 0.35)) {
-        alerts.push({
-          event: "Heavy Rain Advisory",
-          severity: "Moderate",
-          agency: sourceLabel,
-          sourceTag: "Open-Meteo Threshold Advisory",
-          timeWindow: windowLabel,
-          description: `Heavy rain rate (${precipIn.toFixed(2)} in/hr) recorded across the region.`,
-          instruction: "Watch for pooled water on roads and reduced visibility in downpours."
-        });
+      if (!alerts.length && (code === 65 || code === 82 || /heavyrain/.test(metSymbol) || precipIn >= 0.35)) {
+        pushFallback(
+          "Heavy Rain Advisory",
+          "Moderate",
+          `Heavy rain rate (${precipIn.toFixed(2)} in/hr) recorded across the region.`,
+          "Watch for pooled water on roads and reduced visibility in downpours."
+        );
       }
 
       return alerts;
+    }
+
+    async function fetchMeteoAlarmAlerts(loc, slug) {
+      const sourceAttr = "Source: MeteoAlarm (feeds.meteoalarm.org)";
+      const regionNeedle = (loc.adminRegion || loc.countyShort || "").toLowerCase().split(/[,\s]+/)[0] || "";
+      // Primary: MeteoAlarm JSON CAP API
+      try {
+        const res = await fetchWithTimeout(`https://feeds.meteoalarm.org/api/v1/warnings/feeds-${slug}`, {
+          headers: { "Accept": "application/json" }
+        }, 6000);
+        if (res.ok) {
+          const json = await res.json();
+          const warnings = Array.isArray(json.warnings) ? json.warnings : [];
+          const matched = [];
+          for (const w of warnings) {
+            const infoArr = w && w.alert && Array.isArray(w.alert.info) ? w.alert.info : [];
+            const info = infoArr.find(i => /^en/i.test(i.language || "")) || infoArr[0];
+            if (!info) continue;
+            const areaNames = Array.isArray(info.area) ? info.area.map(a => String(a.areaDesc || "")).join(", ") : "";
+            if (regionNeedle && regionNeedle.length > 2 && areaNames && !areaNames.toLowerCase().includes(regionNeedle)) {
+              continue;
+            }
+            matched.push(normalizeAlertRecord({
+              event: info.event || "MeteoAlarm Weather Warning",
+              severity: info.severity || "Moderate",
+              areaDesc: areaNames || loc.countyLabel,
+              effectiveRaw: info.onset || info.effective,
+              expiresRaw: info.expires,
+              agency: info.senderName || `MeteoAlarm (${loc.countryName})`,
+              sourceTag: sourceAttr,
+              sourceAttribution: sourceAttr,
+              description: info.headline || info.description || "",
+              instruction: info.instruction || ""
+            }, loc, sourceAttr));
+            if (matched.length >= 5) break;
+          }
+          return { agencyChecked: sourceAttr, usedFallback: false, alerts: matched };
+        }
+      } catch (_) {}
+
+      // Secondary: MeteoAlarm RSS XML feed
+      try {
+        const rssRes = await fetchWithTimeout(`https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-rss-${slug}`, {}, 5500);
+        if (rssRes.ok) {
+          const xmlText = await rssRes.text();
+          return {
+            agencyChecked: sourceAttr,
+            usedFallback: false,
+            alerts: parseXmlRssOrCapAlerts(xmlText, loc, `MeteoAlarm (${loc.countryName})`, sourceAttr)
+          };
+        }
+      } catch (_) {}
+      return null;
     }
 
     async function fetchOfficialCountryAlerts(loc, wx) {
@@ -10957,135 +11372,450 @@
       const latStr = loc.lat.toFixed(1);
       const lonStr = loc.lon.toFixed(1);
 
-      // 1. UNITED STATES — Official Keyless National Weather Service (NWS / NOAA)
+      // 1. UNITED STATES — Keyless National Weather Service (api.weather.gov GeoJSON by point & state)
       if (cc === "US") {
+        const sourceAttr = "Source: NWS (api.weather.gov)";
         try {
-          const url = `https://api.weather.gov/alerts/active?point=${latStr},${lonStr}`;
-          const res = await fetch(url, { headers: { "Accept": "application/geo+json" } });
+          const res = await fetchWithTimeout(`https://api.weather.gov/alerts/active?point=${latStr},${lonStr}`, {
+            headers: { "Accept": "application/geo+json" }
+          }, 6500);
           if (!res.ok) throw new Error("NWS HTTP " + res.status);
           const json = await res.json();
-          const features = Array.isArray(json.features) ? json.features : [];
+          let features = Array.isArray(json.features) ? json.features : [];
+
+          // If point query has 0 active alerts and we know the 2-letter state, check state-level alerts for surrounding zone context
+          if (!features.length && loc.stateCode) {
+            try {
+              const stRes = await fetchWithTimeout(`https://api.weather.gov/alerts/active?area=${encodeURIComponent(loc.stateCode)}`, {
+                headers: { "Accept": "application/geo+json" }
+              }, 5500);
+              if (stRes.ok) {
+                const stJson = await stRes.json();
+                const stFeat = Array.isArray(stJson.features) ? stJson.features : [];
+                const countyNeedle = (loc.countyShort || "").toLowerCase().replace(/\s+county$/, "");
+                const localMatches = stFeat.filter(f => {
+                  const area = String(f && f.properties && f.properties.areaDesc || "").toLowerCase();
+                  return countyNeedle && area.includes(countyNeedle);
+                });
+                features = localMatches.length ? localMatches : stFeat.slice(0, 2);
+              }
+            } catch (_) {}
+          }
+
           const parsed = features.slice(0, 6).map(f => {
             const p = f.properties || {};
-            const startStr = p.onset || p.effective ? formatExactDateTime(p.onset || p.effective, state.prefs.timeZone) : "Active now";
-            const endStr = p.expires || p.ends ? formatExactDateTime(p.expires || p.ends, state.prefs.timeZone) : "Until further notice";
-            return {
+            return normalizeAlertRecord({
               event: p.event || "Weather Alert",
               severity: p.severity || "Moderate",
+              areaDesc: p.areaDesc || loc.countyLabel,
+              effectiveRaw: p.onset || p.effective,
+              expiresRaw: p.expires || p.ends,
               agency: p.senderName || "National Weather Service (NOAA)",
-              sourceTag: "Official NWS / NOAA Feed",
-              timeWindow: `${startStr} – ${endStr}`,
+              sourceTag: sourceAttr,
+              sourceAttribution: sourceAttr,
               description: p.headline || p.description || "",
               instruction: p.instruction || ""
-            };
+            }, loc, sourceAttr);
           });
-          return {
-            agencyChecked: "National Weather Service (NOAA / api.weather.gov)",
-            usedFallback: false,
-            alerts: parsed
-          };
+          return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
         } catch (err) {
-          console.warn("[NorthMesh Alerts] NWS query failed; using Open-Meteo threshold fallback:", err);
-          return {
-            agencyChecked: "Open-Meteo Threshold Advisory (NWS temporarily unreachable)",
-            usedFallback: true,
-            alerts: deriveOpenMeteoThresholdAlerts(wx, loc, "Open-Meteo Advisory Engine")
-          };
+          console.warn("[NorthMesh Alerts] NWS query failed; using MET Norway + Open-Meteo fallback:", err);
         }
       }
 
-      // 2. CANADA — Official Keyless Environment & Climate Change Canada (ECCC GeoMet API)
+      // 2. CANADA — Keyless ECCC GeoMet / MSC Datamart (api.weather.gc.ca OGC GeoJSON & CAP alerts)
       if (cc === "CA") {
+        const sourceAttr = "Source: ECCC GeoMet (api.weather.gc.ca)";
         try {
-          const d = 0.35;
+          const d = 0.4;
           const bbox = `${(loc.lon - d).toFixed(2)},${(loc.lat - d).toFixed(2)},${(loc.lon + d).toFixed(2)},${(loc.lat + d).toFixed(2)}`;
-          const url = `https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=${bbox}&limit=8`;
-          const res = await fetch(url, { headers: { "Accept": "application/json" } });
+          const res = await fetchWithTimeout(`https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=${bbox}&limit=8`, {
+            headers: { "Accept": "application/json" }
+          }, 6500);
           if (!res.ok) throw new Error("ECCC HTTP " + res.status);
           const json = await res.json();
           const features = Array.isArray(json.features) ? json.features : [];
           const parsed = features.slice(0, 5).map(f => {
             const p = f.properties || {};
             const title = p.alert_name_en || p.event_en || p.headline_en || p.alert_type || "ECCC Weather Alert";
-            const startStr = p.effective_datetime ? formatExactDateTime(p.effective_datetime, state.prefs.timeZone) : "Active now";
-            const endStr = p.expiry_datetime ? formatExactDateTime(p.expiry_datetime, state.prefs.timeZone) : "Until updated";
-            return {
+            return normalizeAlertRecord({
               event: title,
               severity: /warning|emergency/i.test(title) ? "Severe" : "Moderate",
-              agency: "Environment and Climate Change Canada (ECCC)",
-              sourceTag: "Official ECCC Public Feed",
-              timeWindow: `${startStr} – ${endStr}`,
+              areaDesc: p.area_en || p.zone_name_en || loc.countyLabel,
+              effectiveRaw: p.effective_datetime || p.publication_datetime,
+              expiresRaw: p.expiry_datetime,
+              agency: "Environment & Climate Change Canada (ECCC)",
+              sourceTag: sourceAttr,
+              sourceAttribution: sourceAttr,
               description: p.alert_text_en || p.description_en || "",
               instruction: ""
-            };
+            }, loc, sourceAttr);
           });
-          return {
-            agencyChecked: "Environment and Climate Change Canada (ECCC GeoMet)",
-            usedFallback: false,
-            alerts: parsed
-          };
+          return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
         } catch (err) {
-          console.warn("[NorthMesh Alerts] ECCC feed unavailable from browser; falling back to Open-Meteo thresholds:", err);
-          return {
-            agencyChecked: "Open-Meteo Threshold Advisory (ECCC public feed unavailable in browser)",
-            usedFallback: true,
-            alerts: deriveOpenMeteoThresholdAlerts(wx, loc, "Open-Meteo Advisory (Canada)")
-          };
+          console.warn("[NorthMesh Alerts] ECCC feed unavailable from browser; falling back:", err);
         }
       }
 
-      // 3. EUROPEAN UNION & UNITED KINGDOM — Official Keyless MeteoAlarm CAP Public Feeds
-      if (METEOALARM_COUNTRY_SLUGS[cc]) {
-        const slug = METEOALARM_COUNTRY_SLUGS[cc];
+      // 3. MEXICO — Keyless SMN Open Data (smn.conagua.gob.mx)
+      if (cc === "MX") {
+        const sourceAttr = "Source: SMN Open Data (smn.conagua.gob.mx)";
         try {
-          const url = `https://feeds.meteoalarm.org/api/v1/warnings/feeds-${slug}`;
-          const res = await fetch(url, { headers: { "Accept": "application/json" } });
-          if (!res.ok) throw new Error("MeteoAlarm HTTP " + res.status);
-          const json = await res.json();
-          const warnings = Array.isArray(json.warnings) ? json.warnings : [];
-          const regionNeedle = (loc.adminRegion || loc.countyShort || "").toLowerCase();
-          const matched = [];
-          for (const w of warnings) {
-            const infoArr = w && w.alert && Array.isArray(w.alert.info) ? w.alert.info : [];
-            const info = infoArr.find(i => /^en/i.test(i.language || "")) || infoArr[0];
-            if (!info) continue;
-            const areaNames = Array.isArray(info.area) ? info.area.map(a => String(a.areaDesc || "")).join(", ") : "";
-            if (regionNeedle && areaNames && !areaNames.toLowerCase().includes(regionNeedle.split(" ")[0])) {
-              continue;
-            }
-            const startStr = info.onset || info.effective ? formatExactDateTime(info.onset || info.effective, state.prefs.timeZone) : "Active now";
-            const endStr = info.expires ? formatExactDateTime(info.expires, state.prefs.timeZone) : "Until updated";
-            matched.push({
-              event: info.event || "MeteoAlarm Weather Warning",
-              severity: info.severity || "Moderate",
-              agency: info.senderName || `MeteoAlarm (${loc.countryName})`,
-              sourceTag: "Official MeteoAlarm CAP Feed",
-              timeWindow: `${startStr} – ${endStr}`,
-              description: info.headline || info.description || "",
-              instruction: info.instruction || ""
-            });
-            if (matched.length >= 4) break;
+          const res = await fetchWithTimeout("https://smn.conagua.gob.mx/webservices/?method=1", {
+            headers: { "Accept": "application/json" }
+          }, 5500);
+          if (res.ok) {
+            const json = await res.json();
+            const list = Array.isArray(json) ? json : [];
+            const needle = (loc.adminRegion || loc.countyShort || "").toLowerCase();
+            const matched = list.filter(item => {
+              const st = String(item.nes || item.nmun || "").toLowerCase();
+              const desc = String(item.desciel || "").toLowerCase();
+              return (!needle || st.includes(needle.split(" ")[0])) && /tormenta|lluvia fuerte|viento|helada|nieve/i.test(desc);
+            }).slice(0, 4).map(item => normalizeAlertRecord({
+              event: item.desciel || "SMN Weather Advisory",
+              severity: /tormenta|fuerte/i.test(item.desciel || "") ? "Severe" : "Moderate",
+              areaDesc: [item.nmun, item.nes].filter(Boolean).join(", ") || loc.countyLabel,
+              effectiveRaw: item.dloc || Date.now(),
+              agency: "SMN México (CONAGUA)",
+              sourceTag: sourceAttr,
+              sourceAttribution: sourceAttr,
+              description: `Probabilidad de precipitación: ${item.probprec || "--"}%, Viento: ${item.velvien || "--"} km/h.`,
+              instruction: ""
+            }, loc, sourceAttr));
+            return { agencyChecked: sourceAttr, usedFallback: false, alerts: matched };
           }
-          return {
-            agencyChecked: `MeteoAlarm / EUMETNET Public CAP Feed (${loc.countryName})`,
-            usedFallback: false,
-            alerts: matched
-          };
         } catch (err) {
-          console.warn("[NorthMesh Alerts] MeteoAlarm CAP feed blocked/unavailable; falling back to Open-Meteo thresholds:", err);
-          return {
-            agencyChecked: `Open-Meteo Threshold Advisory (MeteoAlarm CAP feed unavailable in browser for ${loc.countryName})`,
-            usedFallback: true,
-            alerts: deriveOpenMeteoThresholdAlerts(wx, loc, `Open-Meteo Advisory (${loc.countryName})`)
-          };
+          console.warn("[NorthMesh Alerts] SMN Mexico CORS/feed unavailable; falling back:", err);
         }
       }
 
-      // 4. OTHER COUNTRIES — Graceful Keyless Open-Meteo Threshold Advisory Derivation
+      // 4. EUROPE — National Keyless Open Data Feeds (Sweden SMHI, Germany DWD, Finland FMI, Austria GeoSphere, Switzerland MeteoSwiss)
+      if (cc === "SE") {
+        const sourceAttr = "Source: SMHI Open Data (opendata.smhi.se)";
+        try {
+          const res = await fetchWithTimeout("https://opendata-download-warnings.smhi.se/ibww/api/version/1/warning.json", {}, 5500);
+          if (res.ok) {
+            const arr = await res.json();
+            const parsed = (Array.isArray(arr) ? arr : []).slice(0, 5).map(w => {
+              const area = Array.isArray(w.warningAreas) && w.warningAreas[0] ? w.warningAreas[0] : {};
+              const level = area.warningLevel && area.warningLevel.en ? area.warningLevel.en : "Moderate";
+              return normalizeAlertRecord({
+                event: (w.event && w.event.en) || (area.eventDescription && area.eventDescription.en) || "SMHI Weather Warning",
+                severity: /red/i.test(level) ? "Extreme" : (/orange/i.test(level) ? "Severe" : "Moderate"),
+                areaDesc: (area.areaName && area.areaName.en) || loc.countyLabel,
+                effectiveRaw: area.approximateStart || area.published,
+                expiresRaw: area.approximateEnd,
+                agency: "Swedish Meteorological and Hydrological Institute (SMHI)",
+                sourceTag: sourceAttr,
+                sourceAttribution: sourceAttr,
+                description: (area.descriptions && area.descriptions[0] && area.descriptions[0].text && area.descriptions[0].text.en) || "",
+                instruction: ""
+              }, loc, sourceAttr);
+            });
+            return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
+          }
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] SMHI feed failed; falling back to MeteoAlarm:", err);
+        }
+      }
+
+      if (cc === "DE") {
+        const sourceAttr = "Source: DWD Open Data (opendata.dwd.de)";
+        try {
+          const res = await fetchWithTimeout("https://opendata.dwd.de/weather/alerts/json/warnings.json", {}, 5500);
+          if (res.ok) {
+            const txt = await res.text();
+            const cleanJson = txt.replace(/^warnWetter\.loadWarnings\(/, "").replace(/\);\s*$/, "");
+            const data = JSON.parse(cleanJson);
+            const needle = (loc.adminRegion || loc.countyShort || "").toLowerCase().split(" ")[0] || "";
+            const parsed = [];
+            Object.values((data && data.warnings) || {}).forEach(list => {
+              if (!Array.isArray(list)) return;
+              for (const w of list) {
+                const reg = String(w.regionName || w.state || "");
+                if (needle && reg && !reg.toLowerCase().includes(needle)) continue;
+                parsed.push(normalizeAlertRecord({
+                  event: w.headline || w.event || "DWD Weather Warning",
+                  severity: Number(w.level) >= 4 ? "Extreme" : (Number(w.level) >= 3 ? "Severe" : "Moderate"),
+                  areaDesc: reg || loc.countyLabel,
+                  effectiveRaw: w.start,
+                  expiresRaw: w.end,
+                  agency: "Deutscher Wetterdienst (DWD)",
+                  sourceTag: sourceAttr,
+                  sourceAttribution: sourceAttr,
+                  description: w.description || "",
+                  instruction: w.instruction || ""
+                }, loc, sourceAttr));
+              }
+            });
+            return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed.slice(0, 5) };
+          }
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] DWD Open Data CORS/unavailable; falling back to MeteoAlarm:", err);
+        }
+      }
+
+      if (cc === "FI") {
+        const sourceAttr = "Source: FMI Open Data (opendata.fmi.fi)";
+        try {
+          const res = await fetchWithTimeout("https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi::alerts::cap::atom", {}, 5500);
+          if (res.ok) {
+            const xml = await res.text();
+            return {
+              agencyChecked: sourceAttr,
+              usedFallback: false,
+              alerts: parseXmlRssOrCapAlerts(xml, loc, "Finnish Meteorological Institute (FMI)", sourceAttr)
+            };
+          }
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] FMI Open Data unavailable; falling back to MeteoAlarm:", err);
+        }
+      }
+
+      if (cc === "AT") {
+        const sourceAttr = "Source: GeoSphere Austria (dataset.api.hub.geosphere.at)";
+        try {
+          const res = await fetchWithTimeout(`https://warnungen.zamg.at/wsapp/api/getWarningsForCoords?lon=${lonStr}&lat=${latStr}&lang=en`, {}, 5500);
+          if (res.ok) {
+            const json = await res.json();
+            const warnings = (json && json.properties && Array.isArray(json.properties.warnings)) ? json.properties.warnings : [];
+            const parsed = warnings.slice(0, 5).map(w => {
+              const p = w.properties || w;
+              return normalizeAlertRecord({
+                event: p.text || p.rawinfo?.wtype || "GeoSphere Austria Warning",
+                severity: Number(p.rawinfo?.wlevel) >= 3 ? "Severe" : "Moderate",
+                areaDesc: (json.properties && json.properties.location && json.properties.location.properties && json.properties.location.properties.name) || loc.countyLabel,
+                effectiveRaw: p.rawinfo?.start ? Number(p.rawinfo.start) * 1000 : Date.now(),
+                expiresRaw: p.rawinfo?.end ? Number(p.rawinfo.end) * 1000 : null,
+                agency: "GeoSphere Austria",
+                sourceTag: sourceAttr,
+                sourceAttribution: sourceAttr,
+                description: p.auswirkungen || p.text || "",
+                instruction: p.empfehlungen || ""
+              }, loc, sourceAttr);
+            });
+            return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
+          }
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] GeoSphere Austria feed unavailable; falling back to MeteoAlarm:", err);
+        }
+      }
+
+      if (cc === "CH") {
+        const sourceAttr = "Source: MeteoSwiss Open Government Data";
+        try {
+          const res = await fetchWithTimeout("https://data.geo.admin.ch/ch.meteoschweiz.warnungen-gemeinden/ch.meteoschweiz.warnungen-gemeinden_en.json", {}, 5500);
+          if (res.ok) {
+            const json = await res.json();
+            const feats = Array.isArray(json.features) ? json.features : [];
+            const needle = (loc.adminRegion || loc.countyShort || "").toLowerCase().split(" ")[0] || "";
+            const parsed = feats.filter(f => {
+              const p = f.properties || {};
+              const name = String(p.name || p.canton || "").toLowerCase();
+              return !needle || name.includes(needle);
+            }).slice(0, 5).map(f => {
+              const p = f.properties || {};
+              return normalizeAlertRecord({
+                event: p.event || p.headline || "MeteoSwiss Weather Warning",
+                severity: Number(p.warn_level) >= 4 ? "Extreme" : (Number(p.warn_level) >= 3 ? "Severe" : "Moderate"),
+                areaDesc: p.name || loc.countyLabel,
+                effectiveRaw: p.valid_from,
+                expiresRaw: p.valid_to,
+                agency: "MeteoSwiss (Swiss Federal OGD)",
+                sourceTag: sourceAttr,
+                sourceAttribution: sourceAttr,
+                description: p.description || "",
+                instruction: p.instruction || ""
+              }, loc, sourceAttr);
+            });
+            return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
+          }
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] MeteoSwiss OGD unavailable; falling back to MeteoAlarm:", err);
+        }
+      }
+
+      // 5. EUROPE (35+ countries) — Keyless MeteoAlarm RSS / CAP Warnings (also handles GB, FR, NL, DK, ES without keys)
+      if (METEOALARM_COUNTRY_SLUGS[cc]) {
+        const maRes = await fetchMeteoAlarmAlerts(loc, METEOALARM_COUNTRY_SLUGS[cc]);
+        if (maRes) return maRes;
+      }
+
+      // 6. OCEANIA — Australia BOM public state XML/RSS feeds
+      if (cc === "AU") {
+        const sourceAttr = "Source: Australia BOM (bom.gov.au)";
+        const stLow = (loc.adminRegion || "").toLowerCase();
+        const stateFeed = /queensland|qld/.test(stLow) ? "IDZ00056.warnings_qld.xml"
+          : (/victoria|vic/.test(stLow) ? "IDZ00059.warnings_vic.xml"
+            : (/western|wa/.test(stLow) ? "IDZ00060.warnings_wa.xml"
+              : (/south australia|sa/.test(stLow) ? "IDZ00057.warnings_sa.xml"
+                : (/tasmania|tas/.test(stLow) ? "IDZ00058.warnings_tas.xml"
+                  : (/northern territory|nt/.test(stLow) ? "IDZ00055.warnings_nt.xml" : "IDZ00054.warnings_nsw.xml")))));
+        try {
+          const res = await fetchWithTimeout(`https://www.bom.gov.au/fwo/${stateFeed}`, {}, 5500);
+          if (res.ok) {
+            const xml = await res.text();
+            return {
+              agencyChecked: sourceAttr,
+              usedFallback: false,
+              alerts: parseXmlRssOrCapAlerts(xml, loc, "Bureau of Meteorology (BOM Australia)", sourceAttr)
+            };
+          }
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] Australia BOM CORS/feed unavailable; falling back:", err);
+        }
+      }
+
+      // 7. OCEANIA — New Zealand MetService CAP XML/RSS feed
+      if (cc === "NZ") {
+        const sourceAttr = "Source: NZ MetService CAP Feed";
+        try {
+          const res = await fetchWithTimeout("https://alerts.metservice.com/cap/rss", {}, 5500);
+          if (res.ok) {
+            const xml = await res.text();
+            return {
+              agencyChecked: sourceAttr,
+              usedFallback: false,
+              alerts: parseXmlRssOrCapAlerts(xml, loc, "MetService New Zealand", sourceAttr)
+            };
+          }
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] NZ MetService CAP unavailable; falling back:", err);
+        }
+      }
+
+      // 8. ASIA — Japan JMA Bosai JSON feeds (www.jma.go.jp/bosai)
+      if (cc === "JP") {
+        const sourceAttr = "Source: Japan JMA Bosai (jma.go.jp)";
+        try {
+          const res = await fetchWithTimeout("https://www.jma.go.jp/bosai/warning/data/warning/map.json", {}, 6000);
+          if (res.ok) {
+            const arr = await res.json();
+            const parsed = [];
+            for (const entry of (Array.isArray(arr) ? arr : [])) {
+              const areaTypes = Array.isArray(entry.areaTypes) ? entry.areaTypes : [];
+              for (const at of areaTypes) {
+                for (const area of (at.areas || [])) {
+                  const activeWarns = (area.warnings || []).filter(w => w.status === "発表" || w.status === "継続");
+                  if (!activeWarns.length) continue;
+                  parsed.push(normalizeAlertRecord({
+                    event: `JMA Weather Warning (Code ${activeWarns[0].code || "Active"})`,
+                    severity: "Moderate",
+                    areaDesc: area.name || loc.countyLabel,
+                    effectiveRaw: entry.reportDatetime || Date.now(),
+                    agency: "Japan Meteorological Agency (JMA Bosai)",
+                    sourceTag: sourceAttr,
+                    sourceAttribution: sourceAttr,
+                    description: `${activeWarns.length} active JMA warning bulletin(s) reported.`,
+                    instruction: ""
+                  }, loc, sourceAttr));
+                  if (parsed.length >= 4) break;
+                }
+                if (parsed.length >= 4) break;
+              }
+              if (parsed.length >= 4) break;
+            }
+            return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
+          }
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] JMA Bosai feed unavailable; falling back:", err);
+        }
+      }
+
+      // 9. ASIA — Singapore NEA (data.gov.sg)
+      if (cc === "SG") {
+        const sourceAttr = "Source: Singapore NEA (data.gov.sg)";
+        try {
+          const res = await fetchWithTimeout("https://api.data.gov.sg/v1/environment/2-hour-weather-forecast", {}, 5500);
+          if (res.ok) {
+            const json = await res.json();
+            const item = json && Array.isArray(json.items) ? json.items[0] : null;
+            const forecasts = item && Array.isArray(item.forecasts) ? item.forecasts : [];
+            const severe = forecasts.filter(f => /thundery|heavy|windy|hazy/i.test(f.forecast || "")).slice(0, 4);
+            const parsed = severe.map(f => normalizeAlertRecord({
+              event: `NEA Advisory: ${f.forecast}`,
+              severity: /heavy|thunder/i.test(f.forecast || "") ? "Severe" : "Moderate",
+              areaDesc: `${f.area}, Singapore`,
+              effectiveRaw: item.valid_period && item.valid_period.start,
+              expiresRaw: item.valid_period && item.valid_period.end,
+              agency: "National Environment Agency (Singapore NEA)",
+              sourceTag: sourceAttr,
+              sourceAttribution: sourceAttr,
+              description: `2-hour NEA regional outlook for ${f.area}: ${f.forecast}.`,
+              instruction: ""
+            }, loc, sourceAttr));
+            return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
+          }
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] Singapore NEA unavailable; falling back:", err);
+        }
+      }
+
+      // 10. ASIA — Hong Kong HKO (data.weather.gov.hk — keyless & CORS-friendly)
+      if (cc === "HK") {
+        const sourceAttr = "Source: Hong Kong HKO (data.weather.gov.hk)";
+        try {
+          const res = await fetchWithTimeout("https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=en", {}, 5500);
+          if (res.ok) {
+            const json = await res.json();
+            const parsed = Object.values(json || {}).filter(w => w && w.name).slice(0, 5).map(w => normalizeAlertRecord({
+              event: w.type ? `${w.name} (${w.type})` : w.name,
+              severity: /red|black|no\. 8|no\. 9|no\. 10|storm/i.test(`${w.name} ${w.type || ""}`) ? "Severe" : "Moderate",
+              areaDesc: "Hong Kong SAR",
+              effectiveRaw: w.issueTime || w.updateTime,
+              agency: "Hong Kong Observatory (HKO)",
+              sourceTag: sourceAttr,
+              sourceAttribution: sourceAttr,
+              description: `Status: ${w.actionCode || "In Force"}.`,
+              instruction: ""
+            }, loc, sourceAttr));
+            return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
+          }
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] Hong Kong HKO unavailable; falling back:", err);
+        }
+      }
+
+      // 11. ASIA — Türkiye MGM web services (servis.mgm.gov.tr)
+      if (cc === "TR") {
+        const sourceAttr = "Source: Türkiye MGM (servis.mgm.gov.tr)";
+        try {
+          const res = await fetchWithTimeout("https://servis.mgm.gov.tr/web/uyarilar", {}, 5500);
+          if (res.ok) {
+            const arr = await res.json();
+            const parsed = (Array.isArray(arr) ? arr : []).slice(0, 4).map(u => normalizeAlertRecord({
+              event: u.baslik || "MGM Weather Warning",
+              severity: /kırmızı|turuncu/i.test(String(u.renk || "")) ? "Severe" : "Moderate",
+              areaDesc: u.bolge || loc.countyLabel,
+              effectiveRaw: u.baslamaZamani,
+              expiresRaw: u.bitisZamani,
+              agency: "Turkish State Meteorological Service (MGM)",
+              sourceTag: sourceAttr,
+              sourceAttribution: sourceAttr,
+              description: u.aciklama || "",
+              instruction: ""
+            }, loc, sourceAttr));
+            return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
+          }
+        } catch (err) {
+          console.warn("[NorthMesh Alerts] Türkiye MGM CORS/unavailable; falling back:", err);
+        }
+      }
+
+      // 12. GLOBAL FALLBACK — MET Norway (api.met.no Locationforecast 2.0) + Open-Meteo Threshold Engine
+      const metNo = await fetchMetNorwayCurrent(latStr, lonStr);
+      const fallbackAttr = metNo
+        ? "Source: MET Norway (api.met.no) + Open-Meteo fallback"
+        : "Source: Open-Meteo fallback";
+      if (KEY_REQUIRED_AGENCIES[cc]) {
+        console.info(`[NorthMesh Alerts] ${KEY_REQUIRED_AGENCIES[cc]}`);
+      }
       return {
-        agencyChecked: `Open-Meteo Threshold Advisory (${loc.countryName || "International"} — direct government CORS feed unavailable)`,
+        agencyChecked: fallbackAttr,
         usedFallback: true,
-        alerts: deriveOpenMeteoThresholdAlerts(wx, loc, `Open-Meteo Advisory (${loc.countryName || "Regional"})`)
+        metNo,
+        alerts: deriveGlobalFallbackAlerts(wx, loc, fallbackAttr, metNo)
       };
     }
 
@@ -11096,49 +11826,79 @@
       const cached = state.countyWeatherBundle;
       const CACHE_TTL = 7 * 60 * 1000;
       if (!forceRefresh && cached && cached.lat === loc.lat && cached.lon === loc.lon && (Date.now() - cached.fetchedAt) < CACHE_TTL) {
+        renderRegionalAlertCard();
         return;
       }
 
       state.countyFetchInFlight = true;
       const statusEl = document.getElementById("countyLocationStatus");
-      if (statusEl) statusEl.textContent = `Fetching live Open-Meteo weather & official alerts for ${loc.countyLabel}...`;
+      if (statusEl) statusEl.textContent = `Fetching live weather & keyless official alerts for ${loc.countyLabel}...`;
 
       try {
         // Strictly send ONLY the 1-decimal rounded coordinates (~7-mile grid)
         const latStr = loc.lat.toFixed(1);
         const lonStr = loc.lon.toFixed(1);
-        const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latStr}&longitude=${lonStr}&current=temperature_2m,apparent_temperature,precipitation,rain,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto`;
-        const wxRes = await fetch(wxUrl);
-        if (!wxRes.ok) throw new Error("Open-Meteo HTTP " + wxRes.status);
-        const wxJson = await wxRes.json();
-        const cur = wxJson.current || {};
-        const obsDate = cur.time ? new Date(cur.time) : new Date();
-        const exactDateTime = formatExactDateTime(obsDate, wxJson.timezone || state.prefs.timeZone);
-        const wmo = getWmoInfo(cur.weather_code ?? 0);
+        let wx = null;
 
-        const wx = {
-          tempF: Math.round(cur.temperature_2m ?? 32),
-          tempC: Math.round(((cur.temperature_2m ?? 32) - 32) * 5 / 9),
-          apparentTempF: Math.round(cur.apparent_temperature ?? cur.temperature_2m ?? 32),
-          windMph: Math.round(cur.wind_speed_10m ?? 6),
-          windKmh: Math.round((cur.wind_speed_10m ?? 6) * 1.60934),
-          windGustsMph: Math.round(cur.wind_gusts_10m ?? cur.wind_speed_10m ?? 8),
-          windDirDeg: Math.round(cur.wind_direction_10m ?? 270),
-          windDirCardinal: windDegreesToCardinal(cur.wind_direction_10m ?? 270),
-          precipIn: Number(cur.precipitation ?? 0),
-          snowfallIn: Number(cur.snowfall ?? 0),
-          weatherCode: Number(cur.weather_code ?? 0),
-          conditionLabel: wmo.label || wmo.short || "Clear",
-          observationTimeRaw: cur.time || new Date().toISOString(),
-          exactDateTime,
-          timeZone: wxJson.timezone || state.prefs.timeZone
-        };
+        try {
+          const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latStr}&longitude=${lonStr}&current=temperature_2m,apparent_temperature,precipitation,rain,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto`;
+          const wxRes = await fetchWithTimeout(wxUrl, {}, 6500);
+          if (!wxRes.ok) throw new Error("Open-Meteo HTTP " + wxRes.status);
+          const wxJson = await wxRes.json();
+          const cur = wxJson.current || {};
+          const obsDate = cur.time ? new Date(cur.time) : new Date();
+          const exactDateTime = formatExactDateTime(obsDate, wxJson.timezone || state.prefs.timeZone);
+          const wmo = getWmoInfo(cur.weather_code ?? 0);
+
+          wx = {
+            tempF: Math.round(cur.temperature_2m ?? 32),
+            tempC: Math.round(((cur.temperature_2m ?? 32) - 32) * 5 / 9),
+            apparentTempF: Math.round(cur.apparent_temperature ?? cur.temperature_2m ?? 32),
+            windMph: Math.round(cur.wind_speed_10m ?? 6),
+            windKmh: Math.round((cur.wind_speed_10m ?? 6) * 1.60934),
+            windGustsMph: Math.round(cur.wind_gusts_10m ?? cur.wind_speed_10m ?? 8),
+            windDirDeg: Math.round(cur.wind_direction_10m ?? 270),
+            windDirCardinal: windDegreesToCardinal(cur.wind_direction_10m ?? 270),
+            precipIn: Number(cur.precipitation ?? 0),
+            snowfallIn: Number(cur.snowfall ?? 0),
+            weatherCode: Number(cur.weather_code ?? 0),
+            conditionLabel: wmo.label || wmo.short || "Clear",
+            observationTimeRaw: cur.time || new Date().toISOString(),
+            exactDateTime,
+            timeZone: wxJson.timezone || state.prefs.timeZone,
+            wxSource: "Open-Meteo"
+          };
+        } catch (omErr) {
+          // If Open-Meteo is unreachable, fall back directly to MET Norway Locationforecast 2.0
+          console.warn("[NorthMesh County] Open-Meteo unreachable; trying MET Norway Locationforecast 2.0:", omErr);
+          const metNo = await fetchMetNorwayCurrent(latStr, lonStr);
+          if (!metNo) throw omErr;
+          const exactDateTime = formatExactDateTime(metNo.time, state.prefs.timeZone);
+          wx = {
+            tempF: metNo.tempF ?? 32,
+            tempC: Math.round(metNo.tempC ?? 0),
+            apparentTempF: metNo.tempF ?? 32,
+            windMph: metNo.windMph ?? 6,
+            windKmh: Math.round((metNo.windMph ?? 6) * 1.60934),
+            windGustsMph: Math.round((metNo.windMph ?? 6) * 1.25),
+            windDirDeg: metNo.windDirDeg ?? 270,
+            windDirCardinal: windDegreesToCardinal(metNo.windDirDeg ?? 270),
+            precipIn: metNo.precipIn ?? 0,
+            snowfallIn: /snow/.test(metNo.symbol) ? metNo.precipIn : 0,
+            weatherCode: /snow/.test(metNo.symbol) ? 71 : (/rain/.test(metNo.symbol) ? 61 : (/fog/.test(metNo.symbol) ? 45 : 0)),
+            conditionLabel: (metNo.symbol || "clear").replace(/_/g, " "),
+            observationTimeRaw: metNo.time,
+            exactDateTime,
+            timeZone: state.prefs.timeZone,
+            wxSource: "MET Norway (api.met.no)"
+          };
+        }
 
         const alertResult = await fetchOfficialCountryAlerts(loc, wx);
         const enrichedAlerts = alertResult.alerts.map(a => ({
           ...a,
           plain: buildPlainEnglishAlertDetails(
-            a.event, a.severity, a.description, a.instruction, a.agency, loc, wx, exactDateTime
+            a.event, a.severity, a.description, a.instruction, a.agency, loc, wx, wx.exactDateTime
           )
         }));
 
@@ -11161,6 +11921,7 @@
       } finally {
         state.countyFetchInFlight = false;
         renderLocalJourneyModal();
+        renderRegionalAlertCard();
       }
     }
 
@@ -11371,6 +12132,119 @@
         statusEl.textContent = "Saved county location, cached weather, and Journey Update data cleared from this device.";
       }
       renderLocalJourneyModal();
+      renderRegionalAlertCard();
+    }
+
+    function renderRegionalAlertCard() {
+      const card = document.getElementById("regionalAlertCard");
+      const regionEl = document.getElementById("regAlertRegionName");
+      const badgeEl = document.getElementById("regAlertSevBadge");
+      const bodyEl = document.getElementById("regionalAlertCardBody");
+      if (!card || !regionEl || !badgeEl || !bodyEl) return;
+
+      const loc = state.countyLocation;
+      const bundle = state.countyWeatherBundle;
+
+      card.classList.remove("sev-extreme", "sev-severe", "sev-moderate", "sev-clear");
+
+      if (!loc) {
+        card.classList.add("sev-clear");
+        regionEl.textContent = "Regional Weather Alerts";
+        badgeEl.className = "alert-sev-badge sev-clear";
+        badgeEl.textContent = "Set Region";
+        bodyEl.innerHTML = `
+          <div style="padding-top:10px;font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.45;">
+            Check active keyless public weather alerts for your general county or region (NWS, ECCC, SMN, MeteoAlarm, BOM, JMA, HKO &amp; global Open-Meteo/MET Norway fallbacks).
+          </div>
+          <div class="regional-alert-footer">
+            <div class="regional-alert-actions">
+              <button class="m3-primary-btn" type="button" style="min-height:48px;flex:1;" onclick="window.openLocalJourneyModal('alerts')">Set County / Region</button>
+            </div>
+            <div class="privacy-ondevice-badge">&#128274; ${escapeHtmlSafe(PRIVACY_BADGE_TEXT)}</div>
+          </div>`;
+        return;
+      }
+
+      regionEl.textContent = loc.countyLabel;
+
+      if (!bundle || !bundle.weather) {
+        card.classList.add("sev-clear");
+        badgeEl.className = "alert-sev-badge sev-clear";
+        badgeEl.textContent = state.countyFetchInFlight ? "Checking..." : "Loading";
+        bodyEl.innerHTML = `
+          <div style="padding-top:10px;font-size:12.5px;color:var(--md-on-surface-variant);">
+            Checking keyless regional weather feeds for <strong>${escapeHtmlSafe(loc.countyLabel)}</strong>...
+          </div>
+          <div class="privacy-ondevice-badge">&#128274; ${escapeHtmlSafe(PRIVACY_BADGE_TEXT)}</div>`;
+        return;
+      }
+
+      const wx = bundle.weather;
+      const alerts = Array.isArray(bundle.alerts) ? bundle.alerts : [];
+      const hasSevere = alerts.some(a => /extreme|severe/i.test(a.severity || ""));
+      const hasAny = alerts.length > 0;
+
+      if (hasSevere) {
+        card.classList.add("sev-severe");
+        badgeEl.className = "alert-sev-badge sev-severe";
+        badgeEl.textContent = `${alerts.length} Active Alert${alerts.length > 1 ? "s" : ""}`;
+      } else if (hasAny) {
+        card.classList.add("sev-moderate");
+        badgeEl.className = "alert-sev-badge sev-moderate";
+        badgeEl.textContent = `${alerts.length} Advisory`;
+      } else {
+        card.classList.add("sev-clear");
+        badgeEl.className = "alert-sev-badge sev-clear";
+        badgeEl.textContent = `All Clear \u2022 ${wx.tempF}\u00b0F`;
+      }
+
+      const alertsHtml = hasAny
+        ? alerts.slice(0, 3).map(a => {
+            const sevLow = String(a.severity || "moderate").toLowerCase();
+            const sevBadge = /extreme|severe/.test(sevLow) ? "sev-severe" : "sev-moderate";
+            const p = a.plain || buildPlainEnglishAlertDetails(a.event, a.severity, a.description, a.instruction, a.agency, loc, wx, wx.exactDateTime);
+            return `
+              <div class="regional-alert-item">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong>${escapeHtmlSafe(a.event)}</strong>
+                  <span class="alert-sev-badge ${sevBadge}">${escapeHtmlSafe(a.severity || "Advisory")}</span>
+                </div>
+                <div class="regional-alert-meta">
+                  <span><strong>Affected Area:</strong> ${escapeHtmlSafe(a.areaDesc || loc.countyLabel)}</span>
+                  <span><strong>Effective:</strong> ${escapeHtmlSafe(a.effectiveDate || "Active now")} &bull; <strong>Expires:</strong> ${escapeHtmlSafe(a.expiresDate || "Until updated")}</span>
+                  <span><strong>${escapeHtmlSafe(a.sourceAttribution || bundle.agencyChecked)}</strong></span>
+                </div>
+                <div class="regional-alert-note">
+                  <strong>Santa&rsquo;s Route &amp; Viewing:</strong> ${escapeHtmlSafe(p.sleighNote)}. ${escapeHtmlSafe(p.viewingNote || "")}
+                </div>
+              </div>`;
+          }).join("")
+        : `
+          <div class="regional-alert-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>All Clear &mdash; No Active Warnings</strong>
+              <span class="alert-sev-badge sev-clear">${wx.tempF}&deg;F (${wx.tempC}&deg;C)</span>
+            </div>
+            <div class="regional-alert-meta">
+              <span><strong>Region:</strong> ${escapeHtmlSafe(loc.countyLabel)} &bull; ${escapeHtmlSafe(wx.conditionLabel)} &bull; Wind ${wx.windMph} mph ${escapeHtmlSafe(wx.windDirCardinal)}</span>
+              <span><strong>${escapeHtmlSafe(bundle.agencyChecked)}</strong> &bull; Observed ${escapeHtmlSafe(wx.exactDateTime)}</span>
+            </div>
+            <div class="regional-alert-note">
+              <strong>Santa&rsquo;s Route &amp; Viewing:</strong> Calm corridor ahead for sleigh landings and clear local sky watching.
+            </div>
+          </div>`;
+
+      bodyEl.innerHTML = `
+        <div style="padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+          ${alertsHtml}
+        </div>
+        <div class="regional-alert-footer">
+          <div class="regional-alert-actions">
+            <button class="m3-tonal-btn" type="button" style="min-height:48px;flex:1;" onclick="window.openLocalJourneyModal('alerts')">Manage Region &amp; Full Alerts</button>
+            <button class="m3-tonal-btn" type="button" style="min-height:48px;" onclick="fetchCountyWeatherAndAlerts(true)">Refresh</button>
+          </div>
+          <div class="privacy-ondevice-badge">&#128274; ${escapeHtmlSafe(PRIVACY_BADGE_TEXT)}</div>
+        </div>`;
     }
 
     function renderAlertsPane() {
@@ -11388,16 +12262,18 @@
         if (refreshBtn) refreshBtn.style.display = "none";
         wxCard.style.display = "none";
         alertsBox.innerHTML = `
-          <div class="tonal-card" style="font-size:13px;color:var(--md-on-surface-variant);">
-            Set your county/region above to check keyless Open-Meteo weather and official public alerts (NOAA/NWS in the US, Environment Canada, MeteoAlarm in Europe/UK, or Open-Meteo weather advisories worldwide).
+          <div class="tonal-card" style="font-size:13px;color:var(--md-on-surface-variant);display:flex;flex-direction:column;gap:10px;">
+            <div>Set your county/region above to check keyless official public weather feeds (US NWS, Canada ECCC, Mexico SMN, Europe 35+ MeteoAlarm/SMHI/DWD/FMI/GeoSphere/MeteoSwiss, Oceania BOM/MetService, Asia JMA/NEA/HKO/MGM) with global Open-Meteo &amp; MET Norway fallbacks.</div>
+            <div class="privacy-ondevice-badge">&#128274; ${escapeHtmlSafe(PRIVACY_BADGE_TEXT)}</div>
           </div>`;
+        renderRegionalAlertCard();
         return;
       }
 
       savedBar.style.display = "flex";
       if (refreshBtn) refreshBtn.style.display = "inline-flex";
       if (statusEl && !state.countyFetchInFlight) {
-        statusEl.innerHTML = `<strong>Active County Area:</strong> ${escapeHtmlSafe(loc.countyLabel)} &bull; Rounded grid: <code>${loc.lat.toFixed(1)}°, ${loc.lon.toFixed(1)}°</code> (~7-mile / 11 km privacy radius)`;
+        statusEl.innerHTML = `<strong>Generalized Region:</strong> ${escapeHtmlSafe(loc.countyLabel)} &bull; Rounded grid: <code>${loc.lat.toFixed(1)}°, ${loc.lon.toFixed(1)}°</code> (~7-mile / 11 km privacy radius)`;
       }
 
       if (bundle && bundle.weather) {
@@ -11407,13 +12283,13 @@
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
             <div>
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.88;">
-                County Weather &bull; ${escapeHtmlSafe(loc.countyLabel)}
+                Regional Weather &bull; ${escapeHtmlSafe(loc.countyLabel)}
               </div>
               <div style="font-size:28px;font-weight:900;font-family:var(--mono);letter-spacing:-0.03em;margin-top:4px;">
                 ${wx.tempF}&deg;F <span style="font-size:16px;font-weight:700;opacity:0.82;">(${wx.tempC}&deg;C) &bull; ${escapeHtmlSafe(wx.conditionLabel)}</span>
               </div>
             </div>
-            <span class="pill-tag secondary">~7-mi Grid</span>
+            <span class="pill-tag secondary">${escapeHtmlSafe(wx.wxSource || "Open-Meteo")}</span>
           </div>
           <div style="font-size:12px;font-weight:700;margin-top:6px;opacity:0.92;">
             Observed: ${escapeHtmlSafe(wx.exactDateTime)}
@@ -11435,52 +12311,68 @@
 
         if (bundle.alerts && bundle.alerts.length > 0) {
           alertsBox.innerHTML = `
-            <div style="font-size:11.5px;color:var(--md-on-surface-variant);margin-bottom:4px;">
-              Alert source: <strong>${escapeHtmlSafe(bundle.agencyChecked)}</strong>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+              <div style="font-size:11.5px;color:var(--md-on-surface-variant);">
+                <strong>${escapeHtmlSafe(bundle.agencyChecked)}</strong>
+              </div>
+              <div class="privacy-ondevice-badge">&#128274; ${escapeHtmlSafe(PRIVACY_BADGE_TEXT)}</div>
             </div>` +
-            bundle.alerts.map(a => {
+            bundle.alerts.map((a, idx) => {
               const sevLow = String(a.severity || "moderate").toLowerCase();
               const sevCardClass = /extreme|severe/.test(sevLow) ? "severity-severe" : "severity-moderate";
               const sevBadgeClass = /extreme|severe/.test(sevLow) ? "sev-severe" : "sev-moderate";
               const p = a.plain || buildPlainEnglishAlertDetails(a.event, a.severity, a.description, a.instruction, a.agency, loc, wx, wx.exactDateTime);
               return `
-                <div class="alert-breakdown-card ${sevCardClass}">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <div style="font-size:16px;font-weight:800;letter-spacing:-0.015em;">${escapeHtmlSafe(a.event)}</div>
+                <details class="alert-breakdown-card alert-collapse-details ${sevCardClass}" ${idx === 0 ? "open" : ""}>
+                  <summary class="alert-collapse-summary">
+                    <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                      <div style="font-size:15.5px;font-weight:800;letter-spacing:-0.015em;">${escapeHtmlSafe(a.event)}</div>
+                      <div style="font-size:11.5px;color:var(--md-on-surface-variant);">${escapeHtmlSafe(a.areaDesc || loc.countyLabel)}</div>
+                    </div>
                     <span class="alert-sev-badge ${sevBadgeClass}">${escapeHtmlSafe(a.severity || "Advisory")}</span>
+                  </summary>
+                  <div class="alert-collapse-inner">
+                    <div style="font-size:12px;color:var(--md-on-surface-variant);line-height:1.5;">
+                      <strong>${escapeHtmlSafe(a.sourceAttribution || bundle.agencyChecked)}</strong><br/>
+                      <strong>Affected Area:</strong> ${escapeHtmlSafe(a.areaDesc || loc.countyLabel)}<br/>
+                      <strong>Effective:</strong> ${escapeHtmlSafe(a.effectiveDate || "Active now")} &bull; <strong>Expires:</strong> ${escapeHtmlSafe(a.expiresDate || "Until updated")}
+                    </div>
+                    <div class="alert-section-block">
+                      <strong>What It Means on the Ground:</strong><br/>
+                      Expect ${escapeHtmlSafe(p.groundImpact)}.${p.shortGuidance ? `<div style="margin-top:6px;opacity:0.9;"><strong>Agency Tip:</strong> ${escapeHtmlSafe(p.shortGuidance)}</div>` : ""}
+                    </div>
+                    <div class="alert-sleigh-quote">
+                      <strong>Santa&rsquo;s Route &amp; Local Viewing:</strong> ${escapeHtmlSafe(p.datedSleighSentence)}
+                    </div>
                   </div>
-                  <div style="font-size:12px;color:var(--md-on-surface-variant);">
-                    <strong>${escapeHtmlSafe(a.agency)}</strong> &bull; ${escapeHtmlSafe(a.sourceTag)}<br/>
-                    <strong>Active Window:</strong> ${escapeHtmlSafe(a.timeWindow)}
-                  </div>
-                  <div class="alert-section-block">
-                    <strong>What It Is &amp; How It Affects You:</strong><br/>
-                    Expect ${escapeHtmlSafe(p.groundImpact)}.${p.shortGuidance ? `<div style="margin-top:6px;opacity:0.9;"><strong>Agency Tip:</strong> ${escapeHtmlSafe(p.shortGuidance)}</div>` : ""}
-                  </div>
-                  <div class="alert-sleigh-quote">
-                    ${escapeHtmlSafe(p.datedSleighSentence)}
-                  </div>
-                </div>`;
+                </details>`;
             }).join("");
         } else {
           alertsBox.innerHTML = `
-            <div class="alert-breakdown-card severity-clear">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <div style="font-size:15.5px;font-weight:800;">All Clear &mdash; No Active Weather Alerts</div>
+            <details class="alert-breakdown-card alert-collapse-details severity-clear" open>
+              <summary class="alert-collapse-summary">
+                <div style="display:flex;flex-direction:column;gap:2px;">
+                  <div style="font-size:15.5px;font-weight:800;">All Clear &mdash; No Active Weather Alerts</div>
+                  <div style="font-size:11.5px;color:var(--md-on-surface-variant);">${escapeHtmlSafe(loc.countyLabel)}</div>
+                </div>
                 <span class="alert-sev-badge sev-clear">Clear Corridor</span>
+              </summary>
+              <div class="alert-collapse-inner">
+                <div style="font-size:12px;color:var(--md-on-surface-variant);">
+                  <strong>${escapeHtmlSafe(bundle.agencyChecked)}</strong> &bull; Observed ${escapeHtmlSafe(wx.exactDateTime)}
+                </div>
+                <div class="alert-sleigh-quote">
+                  As of ${escapeHtmlSafe(wx.exactDateTime)}, no active weather alerts are in effect for ${escapeHtmlSafe(loc.countyLabel)} (${wx.tempF}&deg;F, ${escapeHtmlSafe(wx.conditionLabel)}, ${wx.windMph} mph ${escapeHtmlSafe(wx.windDirCardinal)}). Santa&rsquo;s route &amp; local viewing: clear skies and smooth sleigh cruise ahead!
+                </div>
+                <div class="privacy-ondevice-badge">&#128274; ${escapeHtmlSafe(PRIVACY_BADGE_TEXT)}</div>
               </div>
-              <div style="font-size:12px;color:var(--md-on-surface-variant);">
-                Checked: <strong>${escapeHtmlSafe(bundle.agencyChecked)}</strong> &bull; Observed ${escapeHtmlSafe(wx.exactDateTime)}
-              </div>
-              <div class="alert-sleigh-quote">
-                As of ${escapeHtmlSafe(wx.exactDateTime)}, no active weather alerts are in effect for ${escapeHtmlSafe(loc.countyLabel)} (${wx.tempF}&deg;F, ${escapeHtmlSafe(wx.conditionLabel)}, ${wx.windMph} mph ${escapeHtmlSafe(wx.windDirCardinal)}). On the flight path: clear skies and smooth sleigh cruise ahead!
-              </div>
-            </div>`;
+            </details>`;
         }
       } else {
         wxCard.style.display = "none";
-        alertsBox.innerHTML = `<div class="tonal-card" style="font-size:13px;">Loading live county weather &amp; official alerts for ${escapeHtmlSafe(loc.countyLabel)}...</div>`;
+        alertsBox.innerHTML = `<div class="tonal-card" style="font-size:13px;">Loading live regional weather &amp; keyless official alerts for ${escapeHtmlSafe(loc.countyLabel)}...</div>`;
       }
+      renderRegionalAlertCard();
     }
 
     function renderJourneyUpdatePane() {
@@ -11779,6 +12671,7 @@
     }, 9500);
 
     try { updateDrawerCountyBadges(); } catch (_) {}
+    try { renderRegionalAlertCard(); } catch (_) {}
     try { if (state.countyLocation) fetchCountyWeatherAndAlerts(false); } catch (_) {}
     try { updateFlightPosition(getLiveMissionProgress(Date.now())); } catch (_) {}
     requestAnimationFrame(tickLoop);
