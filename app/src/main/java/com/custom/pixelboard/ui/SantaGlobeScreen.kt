@@ -103,12 +103,12 @@ private const val LOCAL_GLOBE_BASE_URL =
 private const val ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS =
     "android.settings.APP_NOTIFICATION_PROMOTION_SETTINGS"
 
-private val M3EDarkSurface = Color(0xFF121316)
-private val M3EDarkContainer = Color(0xFF1C1F24)
-private val M3EDarkPrimary = Color(0xFF8BE4B5)
-private val M3EDarkOnPrimary = Color(0xFF003820)
-private val M3EDarkOnSurface = Color(0xFFE4E6EC)
-private val M3EDarkOnSurfaceVariant = Color(0xFFB8BEC8)
+private val M3EDarkSurface = Color(0xFF111B27)
+private val M3EDarkContainer = Color(0xFF1C2C3D)
+private val M3EDarkPrimary = Color(0xFF6DD58C)
+private val M3EDarkOnPrimary = Color(0xFF06381B)
+private val M3EDarkOnSurface = Color(0xFFEEF4FA)
+private val M3EDarkOnSurfaceVariant = Color(0xFFADC0D4)
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -251,7 +251,7 @@ fun SantaGlobeScreen(
 
     val activeGlobeUrl = buildString {
         append(LOCAL_GLOBE_BASE_URL)
-        append("?v=12&st=").append(safeTopDp)
+        append("?v=13&st=").append(safeTopDp)
         append("&sb=").append(safeBottomDp)
         append("&sl=").append(safeLeftDp)
         append("&sr=").append(safeRightDp)
@@ -368,7 +368,7 @@ fun SantaGlobeScreen(
                             ViewGroup.LayoutParams.MATCH_PARENT,
                             ViewGroup.LayoutParams.MATCH_PARENT
                         )
-                        setBackgroundColor(AndroidColor.parseColor("#121316"))
+                        setBackgroundColor(AndroidColor.parseColor("#111B27"))
                         isVerticalScrollBarEnabled = true
                         isHorizontalScrollBarEnabled = false
                         overScrollMode = WebView.OVER_SCROLL_IF_CONTENT_SCROLLS
