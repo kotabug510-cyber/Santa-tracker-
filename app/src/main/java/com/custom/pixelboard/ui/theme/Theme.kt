@@ -16,31 +16,31 @@ import androidx.compose.ui.unit.sp
 import com.custom.pixelboard.R
 
 /**
- * Material 3 Expressive dark palette for NorthMesh Santa Tracker:
- * tonal slate containers, luminous pine primary, festive berry secondary,
- * warm sleigh-gold tertiary, paired with playful rounded Fredoka display
- * typography and clean Plus Jakarta Sans body text.
+ * Material 3 Expressive festive natural dark palette for NorthMesh Santa Tracker:
+ * deep midnight-spruce / winter-navy tonal containers (avoiding flat pitch-black),
+ * soft eye-friendly pine primary, muted berry secondary, and gentle hearth-gold
+ * tertiary paired with Roboto Flex variable editorial typography.
  */
 object ExpressiveColors {
-    val Surface = Color(0xFF121316)
-    val ContainerLow = Color(0xFF17191D)
-    val Container = Color(0xFF1C1F24)
-    val ContainerHigh = Color(0xFF262A31)
-    val Primary = Color(0xFF8BE4B5)
-    val OnPrimary = Color(0xFF003820)
-    val PrimaryContainer = Color(0xFF0B5234)
-    val OnPrimaryContainer = Color(0xFFB5F8D2)
-    val Secondary = Color(0xFFFFB3AE)
-    val OnSecondary = Color(0xFF680008)
-    val SecondaryContainer = Color(0xFF7D1B20)
+    val Surface = Color(0xFF0F171B)
+    val ContainerLow = Color(0xFF151F24)
+    val Container = Color(0xFF1A262C)
+    val ContainerHigh = Color(0xFF223037)
+    val Primary = Color(0xFF89D9B0)
+    val OnPrimary = Color(0xFF033822)
+    val PrimaryContainer = Color(0xFF144B34)
+    val OnPrimaryContainer = Color(0xFFC2F5D8)
+    val Secondary = Color(0xFFEBB0AD)
+    val OnSecondary = Color(0xFF56191D)
+    val SecondaryContainer = Color(0xFF6B262B)
     val OnSecondaryContainer = Color(0xFFFFDAD7)
-    val Tertiary = Color(0xFFFFD166)
-    val OnTertiary = Color(0xFF412D00)
-    val TertiaryContainer = Color(0xFF5E4200)
-    val OnTertiaryContainer = Color(0xFFFFE6A8)
-    val OnSurface = Color(0xFFE6E8EC)
-    val OnSurfaceVariant = Color(0xFFB8BEC8)
-    val Outline = Color(0xFF474D57)
+    val Tertiary = Color(0xFFE8C276)
+    val OnTertiary = Color(0xFF3D2C06)
+    val TertiaryContainer = Color(0xFF543F12)
+    val OnTertiaryContainer = Color(0xFFFFE7B3)
+    val OnSurface = Color(0xFFE6ECEF)
+    val OnSurfaceVariant = Color(0xFFAFC0C8)
+    val Outline = Color(0xFF42545E)
 }
 
 /** Semantic color tokens preserved for native dispatch map/telemetry components. */
@@ -55,13 +55,20 @@ object DispatchColors {
     val ForestAccentTint = ExpressiveColors.PrimaryContainer
     val AdvisoryAmber = ExpressiveColors.Tertiary
     val AdvisoryAmberBg = ExpressiveColors.TertiaryContainer
-    val MapLand = Color(0xFF1D262B)
-    val MapCoastline = Color(0xFF3A4952)
-    val MapGraticule = Color(0xFF232B30)
-    val RemainingRoute = Color(0xFF5A6572)
+    val MapLand = Color(0xFF1A2830)
+    val MapCoastline = Color(0xFF3A525E)
+    val MapGraticule = Color(0xFF1F2D35)
+    val RemainingRoute = Color(0xFF566B77)
 }
 
 val JetBrainsMono: FontFamily = FontFamily.Monospace
+
+val RobotoFlex = FontFamily(
+    Font(R.font.roboto_flex, FontWeight.Normal),
+    Font(R.font.roboto_flex, FontWeight.Medium),
+    Font(R.font.roboto_flex, FontWeight.SemiBold),
+    Font(R.font.roboto_flex, FontWeight.Bold)
+)
 
 val FredokaDisplay = FontFamily(
     Font(R.font.fredoka, FontWeight.Medium),
@@ -100,64 +107,64 @@ private val SantaExpressiveDarkScheme = darkColorScheme(
 
 val SantaExpressiveTypography = Typography(
     displaySmall = TextStyle(
-        fontFamily = FredokaDisplay,
+        fontFamily = RobotoFlex,
         fontWeight = FontWeight.Bold,
         fontSize = 30.sp,
         lineHeight = 36.sp,
-        letterSpacing = (-0.4).sp
+        letterSpacing = (-0.5).sp
     ),
     headlineMedium = TextStyle(
-        fontFamily = FredokaDisplay,
+        fontFamily = RobotoFlex,
         fontWeight = FontWeight.Bold,
         fontSize = 24.sp,
         lineHeight = 30.sp,
-        letterSpacing = (-0.3).sp
+        letterSpacing = (-0.35).sp
     ),
     headlineSmall = TextStyle(
-        fontFamily = FredokaDisplay,
+        fontFamily = RobotoFlex,
         fontWeight = FontWeight.SemiBold,
         fontSize = 20.sp,
         lineHeight = 26.sp,
         letterSpacing = (-0.2).sp
     ),
     titleLarge = TextStyle(
-        fontFamily = FredokaDisplay,
+        fontFamily = RobotoFlex,
         fontWeight = FontWeight.SemiBold,
         fontSize = 20.sp,
         lineHeight = 26.sp
     ),
     titleMedium = TextStyle(
-        fontFamily = PlusJakartaSans,
+        fontFamily = RobotoFlex,
         fontWeight = FontWeight.SemiBold,
         fontSize = 15.sp,
         lineHeight = 20.sp
     ),
     titleSmall = TextStyle(
-        fontFamily = PlusJakartaSans,
+        fontFamily = RobotoFlex,
         fontWeight = FontWeight.SemiBold,
         fontSize = 13.sp,
         lineHeight = 18.sp
     ),
     bodyLarge = TextStyle(
-        fontFamily = PlusJakartaSans,
+        fontFamily = RobotoFlex,
         fontWeight = FontWeight.Normal,
         fontSize = 15.sp,
         lineHeight = 22.sp
     ),
     bodyMedium = TextStyle(
-        fontFamily = PlusJakartaSans,
+        fontFamily = RobotoFlex,
         fontWeight = FontWeight.Normal,
         fontSize = 13.5.sp,
         lineHeight = 19.sp
     ),
     bodySmall = TextStyle(
-        fontFamily = PlusJakartaSans,
+        fontFamily = RobotoFlex,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         lineHeight = 16.sp
     ),
     labelLarge = TextStyle(
-        fontFamily = PlusJakartaSans,
+        fontFamily = RobotoFlex,
         fontWeight = FontWeight.SemiBold,
         fontSize = 13.sp,
         lineHeight = 18.sp

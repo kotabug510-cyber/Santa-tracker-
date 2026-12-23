@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#121316" />
+  <meta name="theme-color" content="#0f171b" />
   <link rel="icon" type="image/png" href="./assets/santa-head.png?v=3" />
   <link rel="apple-touch-icon" href="./assets/santa-head.png?v=3" />
-  <title>NorthMesh Santa Tracker 2026 — Mission Control</title>
+  <title>NorthMesh Santa Tracker 2026</title>
 
   <script>
     /* Synchronous edge-to-edge WindowInsets hydration from Android query params before first paint */
@@ -24,6 +24,14 @@
   </script>
   <style>
     @font-face {
+      font-family: "Roboto Flex";
+      src: url("./fonts/roboto_flex.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
       font-family: "Fredoka";
       src: url("./fonts/fredoka.ttf") format("truetype");
       font-weight: 400 700;
@@ -40,81 +48,90 @@
     }
 
     /* =========================================================================
-       MATERIAL 3 EXPRESSIVE (M3E) DARK MODE DESIGN SYSTEM
-       Tonal container elevation, playful rounded display typography (Fredoka)
-       paired with crisp sans-serif body text (Plus Jakarta Sans), color-blocked
-       cards, generous safe-area insets, and spring motion physics.
+       MATERIAL 3 EXPRESSIVE (M3E) — FESTIVE & NATURAL LIGHT / DARK SYSTEM
+       - Dark Mode: Deep midnight-spruce / winter-navy surfaces (never pitch-black),
+         soft eye-friendly pine primary, muted berry secondary, hearth-gold tertiary.
+       - Light Mode: Warm snow / alabaster surfaces (never harsh pure #ffffff),
+         deep evergreen pine primary, muted cranberry secondary, candlelit amber tertiary.
+       - Tone-based surface layering, organic shapes, editorial Roboto Flex typography,
+         gentle spring physics, and one unified flat vector SVG icon family.
        ========================================================================= */
     :root,
     [data-theme="dark"] {
-      --md-surface: #121316;
-      --md-surface-dim: #0d0f11;
-      --md-container-lowest: #0c0e10;
-      --md-container-low: #17191d;
-      --md-container: #1c1f24;
-      --md-container-high: #262a31;
-      --md-container-highest: #31363f;
+      --md-surface: #0f171b;
+      --md-surface-dim: #0b1114;
+      --md-container-lowest: #0a1013;
+      --md-container-low: #151f24;
+      --md-container: #1a262c;
+      --md-container-high: #223037;
+      --md-container-highest: #2b3b43;
 
-      --md-primary: #8be4b5;
-      --md-on-primary: #003820;
-      --md-primary-container: #0b5234;
-      --md-on-primary-container: #c5fce0;
+      --md-primary: #89d9b0;
+      --md-on-primary: #033822;
+      --md-primary-container: #144b34;
+      --md-on-primary-container: #c2f5d8;
 
-      --md-secondary: #ffb3ae;
-      --md-on-secondary: #680008;
-      --md-secondary-container: #7d1b20;
+      --md-secondary: #ebb0ad;
+      --md-on-secondary: #56191d;
+      --md-secondary-container: #6b262b;
       --md-on-secondary-container: #ffdad7;
 
-      --md-tertiary: #ffd166;
-      --md-on-tertiary: #412d00;
-      --md-tertiary-container: #5e4200;
-      --md-on-tertiary-container: #ffebb8;
+      --md-tertiary: #e8c276;
+      --md-on-tertiary: #3d2c06;
+      --md-tertiary-container: #543f12;
+      --md-on-tertiary-container: #ffe7b3;
 
-      --md-on-surface: #e6e8ec;
-      --md-on-surface-variant: #b8bec8;
-      --md-outline: #474d57;
+      --md-on-surface: #e6ecef;
+      --md-on-surface-variant: #afc0c8;
+      --md-outline: #42545e;
       --md-outline-variant: transparent;
 
-      --blueprint-bg: #142220;
-      --blueprint-grid: rgba(139, 228, 181, 0.14);
-      --blueprint-ink: #c6fae0;
-      --scrim: rgba(12, 14, 16, 0.68);
+      --glass-surface: rgba(21, 31, 36, 0.90);
+      --glass-container: rgba(26, 38, 44, 0.92);
+      --glass-hairline: rgba(175, 192, 200, 0.12);
+      --blueprint-bg: #112224;
+      --blueprint-grid: rgba(137, 217, 176, 0.14);
+      --blueprint-ink: #c2f5d8;
+      --scrim: rgba(10, 16, 19, 0.66);
       --tonal-shadow: none;
     }
 
     [data-theme="light"] {
-      --md-surface: #f4f6f9;
-      --md-surface-dim: #e7ebf0;
-      --md-container-lowest: #ffffff;
-      --md-container-low: #edf0f5;
-      --md-container: #e3e8ef;
-      --md-container-high: #d9dfe8;
-      --md-container-highest: #cdd5e0;
+      --md-surface: #f7f4ee;
+      --md-surface-dim: #ece6dc;
+      --md-container-lowest: #fbf9f5;
+      --md-container-low: #f0ece4;
+      --md-container: #e8e2d7;
+      --md-container-high: #dfd8ca;
+      --md-container-highest: #d5cdbd;
 
-      --md-primary: #0f6d43;
-      --md-on-primary: #ffffff;
-      --md-primary-container: #c4f5d9;
-      --md-on-primary-container: #002112;
+      --md-primary: #1d5e3e;
+      --md-on-primary: #f7f4ee;
+      --md-primary-container: #cde9d7;
+      --md-on-primary-container: #0a2d1b;
 
-      --md-secondary: #b81d24;
-      --md-on-secondary: #ffffff;
-      --md-secondary-container: #ffdad7;
-      --md-on-secondary-container: #410003;
+      --md-secondary: #9a343b;
+      --md-on-secondary: #fbf8f4;
+      --md-secondary-container: #f4d6d5;
+      --md-on-secondary-container: #431015;
 
-      --md-tertiary: #7d5700;
-      --md-on-tertiary: #ffffff;
-      --md-tertiary-container: #ffe4a3;
-      --md-on-tertiary-container: #281900;
+      --md-tertiary: #946312;
+      --md-on-tertiary: #fbf8f4;
+      --md-tertiary-container: #f4e2bc;
+      --md-on-tertiary-container: #352100;
 
-      --md-on-surface: #17191d;
-      --md-on-surface-variant: #464c56;
-      --md-outline: #747b87;
+      --md-on-surface: #1c2420;
+      --md-on-surface-variant: #4c5851;
+      --md-outline: #7a857e;
       --md-outline-variant: transparent;
 
-      --blueprint-bg: #132c26;
-      --blueprint-grid: rgba(167, 241, 196, 0.16);
-      --blueprint-ink: #d5f9e3;
-      --scrim: rgba(18, 19, 22, 0.44);
+      --glass-surface: rgba(247, 244, 238, 0.92);
+      --glass-container: rgba(240, 236, 228, 0.94);
+      --glass-hairline: rgba(29, 94, 62, 0.12);
+      --blueprint-bg: #16302a;
+      --blueprint-grid: rgba(180, 235, 204, 0.16);
+      --blueprint-ink: #d4f4e1;
+      --scrim: rgba(20, 28, 24, 0.42);
       --tonal-shadow: none;
     }
 
@@ -127,17 +144,17 @@
       --md-container-high: #23352d;
       --md-container-highest: #2d4239;
 
-      --md-primary: #9be7bc;
+      --md-primary: #93ddb3;
       --md-on-primary: #043820;
       --md-primary-container: #175237;
       --md-on-primary-container: #c7fadb;
 
-      --md-secondary: #f8b4ae;
+      --md-secondary: #edb0aa;
       --md-on-secondary: #5c1015;
       --md-secondary-container: #6e2227;
       --md-on-secondary-container: #ffdad7;
 
-      --md-tertiary: #f7cf73;
+      --md-tertiary: #e8c276;
       --md-on-tertiary: #3d2c00;
       --md-tertiary-container: #574108;
       --md-on-tertiary-container: #ffe7ad;
@@ -147,19 +164,22 @@
       --md-outline: #475d52;
       --md-outline-variant: transparent;
 
+      --glass-surface: rgba(21, 33, 28, 0.90);
+      --glass-container: rgba(27, 41, 35, 0.92);
+      --glass-hairline: rgba(147, 221, 179, 0.14);
       --blueprint-bg: #0e241c;
-      --blueprint-grid: rgba(155, 231, 188, 0.16);
+      --blueprint-grid: rgba(147, 221, 179, 0.16);
       --blueprint-ink: #c7fadb;
-      --scrim: rgba(9, 16, 13, 0.72);
+      --scrim: rgba(9, 16, 13, 0.70);
       --tonal-shadow: none;
     }
 
     :root {
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --spring-bouncy: cubic-bezier(0.22, 1.68, 0.36, 1);
-      --spring-settle: cubic-bezier(0.18, 1.32, 0.42, 1);
+      --spring: cubic-bezier(0.32, 1.38, 0.58, 1);
+      --spring-bouncy: cubic-bezier(0.24, 1.48, 0.42, 1);
+      --spring-settle: cubic-bezier(0.20, 1.24, 0.44, 1);
       --ease-out: cubic-bezier(0.2, 0, 0, 1);
-      --r-2xl: 34px;
+      --r-2xl: 32px;
       --r-xl: 28px;
       --r-lg: 24px;
       --r-md: 18px;
@@ -173,8 +193,8 @@
       --inset-bottom: max(var(--safe-bottom, 0px), env(safe-area-inset-bottom, 0px));
       --inset-left: max(var(--safe-left, 0px), env(safe-area-inset-left, 0px));
       --inset-right: max(var(--safe-right, 0px), env(safe-area-inset-right, 0px));
-      --font-display: "Fredoka", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-display: "Roboto Flex", "Fredoka", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font: "Roboto Flex", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
@@ -692,36 +712,67 @@
       align-items: center;
       gap: 8px;
       min-height: 48px;
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: var(--r-pill);
-      border: 1px solid rgba(139, 228, 181, 0.24);
-      background: rgba(23, 25, 29, 0.88);
+      border: 1px solid var(--glass-hairline);
+      background: var(--glass-surface);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: var(--md-on-surface);
       font-family: var(--font);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: -0.01em;
       cursor: pointer;
       max-width: 100%;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-      transition: transform 0.32s var(--spring-bouncy), background 0.18s ease, border-color 0.2s ease;
-    }
-
-    [data-theme="light"] .np-weather-pill {
-      background: rgba(255, 255, 255, 0.90);
-      border-color: rgba(15, 109, 67, 0.22);
-      box-shadow: 0 6px 16px rgba(18, 19, 22, 0.12);
+      transition: transform 0.34s var(--spring-bouncy), background 0.22s var(--ease-out), border-radius 0.32s var(--spring);
     }
 
     .np-weather-pill:hover { transform: translateY(-1px); background: var(--md-container-high); }
-    .np-weather-pill:active { transform: scale(0.95); }
+    .np-weather-pill:active { transform: scale(0.96); border-radius: 18px; }
 
     .np-weather-icon {
-      font-size: 16px;
-      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      color: var(--md-primary);
       flex-shrink: 0;
+    }
+
+    .wx-svg {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      vertical-align: -3px;
+      flex-shrink: 0;
+    }
+
+    .wx-svg-sm {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      vertical-align: -2px;
+      flex-shrink: 0;
+    }
+
+    .wx-ref-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--md-container-high);
+      color: var(--md-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .list-row-card.current .wx-ref-icon {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      border-radius: 20px;
     }
 
     .np-weather-text {
@@ -732,38 +783,56 @@
 
     .np-weather-loc {
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 2px 8px;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
       border-radius: var(--r-pill);
       background: var(--md-primary-container);
       color: var(--md-on-primary-container);
       flex-shrink: 0;
     }
 
+    .music-now-pill {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      min-height: 32px;
+      border-radius: var(--r-pill);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      max-width: min(92vw, 420px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: auto;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.3s var(--spring-bouncy), opacity 0.22s ease;
+    }
+
+    .music-now-pill.playing { display: inline-flex; }
+    .music-now-pill:active { transform: scale(0.95); }
+
     .header-pill {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(28, 31, 36, 0.92);
+      gap: 5px;
+      background: var(--glass-container);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-hairline);
       border-radius: var(--r-pill);
       padding: 5px 6px;
       min-height: 58px;
-      max-width: 440px;
+      max-width: 470px;
       width: 100%;
       margin: 0 auto;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
-      transition: transform 0.34s var(--spring), background 0.2s ease;
-    }
-
-    [data-theme="light"] .header-pill {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(18, 19, 22, 0.08);
-      box-shadow: 0 8px 22px rgba(18, 19, 22, 0.10);
+      transition: transform 0.34s var(--spring), background 0.24s var(--ease-out);
     }
 
     .m3-icon-btn {
@@ -781,13 +850,14 @@
       cursor: pointer;
       flex-shrink: 0;
       transition:
-        background 0.2s var(--ease-out),
-        border-radius 0.34s var(--spring-bouncy),
+        background 0.22s var(--ease-out),
+        color 0.22s var(--ease-out),
+        border-radius 0.36s var(--spring-bouncy),
         transform 0.32s var(--spring);
     }
 
     .m3-icon-btn:hover { background: var(--md-container-highest); transform: scale(1.04); }
-    .m3-icon-btn:active { transform: scale(0.90); border-radius: 14px; }
+    .m3-icon-btn:active { transform: scale(0.91); border-radius: 16px; }
     .m3-icon-btn.active {
       background: var(--md-primary-container);
       color: var(--md-on-primary-container);
@@ -798,7 +868,7 @@
       flex: 1;
       min-width: 0;
       cursor: pointer;
-      padding: 4px 10px;
+      padding: 4px 8px;
       border-radius: var(--r-pill);
       transition: background 0.18s ease, transform 0.28s var(--spring);
     }
@@ -809,32 +879,47 @@
     .header-line-1 {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
       color: var(--md-on-surface);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .header-line-1 img {
-      width: 28px;
-      height: 28px;
-      padding: 1px;
-      box-sizing: border-box;
-      object-fit: contain;
-      background: transparent;
-      display: block;
+    /* Selective Expressive Hero Moment 1: Subtle Scalloped Seal behind Santa Live Avatar */
+    .santa-hero-scallop {
+      width: 32px;
+      height: 32px;
+      padding: 3px;
       flex-shrink: 0;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--md-primary-container);
+      clip-path: polygon(
+        50% 0%, 64% 8%, 79% 6%, 86% 19%, 98% 27%, 93% 42%,
+        100% 56%, 91% 69%, 94% 84%, 80% 89%, 70% 99%, 56% 93%,
+        44% 100%, 31% 92%, 17% 95%, 11% 81%, 1% 72%, 7% 57%,
+        0% 43%, 9% 30%, 6% 16%, 20% 11%, 30% 1%, 44% 7%
+      );
+      transition: transform 0.4s var(--spring-bouncy), background 0.25s ease;
+    }
+
+    .santa-hero-scallop img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: transparent;
     }
 
     .header-line-2 {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 500;
       color: var(--md-on-surface-variant);
       white-space: nowrap;
       overflow: hidden;
@@ -842,11 +927,12 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      margin-top: 1px;
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--md-tertiary);
       flex-shrink: 0;
@@ -1159,7 +1245,7 @@
       cursor: pointer;
     }
 
-    /* Right Vertical Floating Pill Controls */
+    /* Right Vertical Floating Pill Controls + Follow / Free Roam Shape-Morphing Toggle */
     .right-controls {
       position: fixed;
       right: calc(var(--inset-right) + 12px);
@@ -1167,28 +1253,22 @@
       z-index: 300;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      align-items: flex-end;
+      gap: 8px;
       pointer-events: none;
     }
 
     .ctrl-stack {
       pointer-events: auto;
-      background: rgba(28, 31, 36, 0.90);
+      background: var(--glass-container);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-hairline);
       border-radius: var(--r-pill);
       padding: 4px;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
-    }
-
-    [data-theme="light"] .ctrl-stack {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(18, 19, 22, 0.08);
     }
 
     .ctrl-btn {
@@ -1201,23 +1281,59 @@
       background: var(--md-container-high);
       color: var(--md-on-surface);
       font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.18s ease, transform 0.32s var(--spring-bouncy), border-radius 0.3s var(--spring);
+      transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.34s var(--spring-bouncy), border-radius 0.34s var(--spring-bouncy);
     }
 
-    .ctrl-btn:hover { background: var(--md-container-highest); transform: scale(1.05); }
-    .ctrl-btn:active { transform: scale(0.90); border-radius: 14px; }
+    .ctrl-btn:hover { background: var(--md-container-highest); transform: scale(1.04); }
+    .ctrl-btn:active { transform: scale(0.91); border-radius: 16px; }
     .ctrl-btn.active {
       background: var(--md-primary);
       color: var(--md-on-primary);
+      border-radius: 16px;
     }
 
-    /* Floating Bottom Telemetry Dock — M3E Color-Blocked Expressive Cards */
+    /* Shape-Morphing Follow / Free Roam Toggle Pill */
+    .follow-toggle-pill {
+      pointer-events: auto;
+      min-height: 48px;
+      padding: 0 16px;
+      border: 1px solid var(--glass-hairline);
+      border-radius: var(--r-pill);
+      background: var(--glass-container);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--md-on-surface);
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition:
+        background 0.24s var(--ease-out),
+        color 0.24s var(--ease-out),
+        border-radius 0.38s var(--spring-bouncy),
+        transform 0.34s var(--spring-bouncy);
+    }
+
+    .follow-toggle-pill:hover { background: var(--md-container-high); transform: translateY(-1px); }
+    .follow-toggle-pill:active { transform: scale(0.94); }
+    .follow-toggle-pill.active {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      border-color: transparent;
+      border-radius: 18px 26px 18px 26px;
+    }
+
+    /* Floating Bottom Telemetry Dock — M3E Tone-Layered Expressive Cards */
     .bottom-dock-wrap {
       position: fixed;
       left: calc(var(--inset-left) + 12px);
@@ -1235,24 +1351,17 @@
     .telemetry-dock {
       pointer-events: auto;
       width: 100%;
-      max-width: 460px;
-      background: rgba(23, 25, 29, 0.92);
+      max-width: 470px;
+      background: var(--glass-surface);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-hairline);
       border-radius: var(--r-2xl);
       padding: 8px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: all 0.38s var(--spring-settle);
-    }
-
-    [data-theme="light"] .telemetry-dock {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(18, 19, 22, 0.08);
-      box-shadow: 0 10px 24px rgba(18, 19, 22, 0.12);
+      transition: border-radius 0.38s var(--spring-settle), background 0.24s var(--ease-out);
     }
 
     .dock-top-row {
@@ -1329,26 +1438,27 @@
 
     .dock-metric-v {
       font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
       color: inherit;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       margin-top: 2px;
-      line-height: 1.15;
+      line-height: 1.12;
     }
 
     .dock-metric-v.gold {
-      font-size: 22px;
+      font-size: 23px;
+      font-weight: 800;
       color: inherit;
     }
 
     .dock-metric-sub {
       font-size: 11.5px;
-      font-weight: 700;
-      opacity: 0.90;
+      font-weight: 600;
+      opacity: 0.88;
       color: inherit;
       white-space: nowrap;
       overflow: hidden;
@@ -3322,27 +3432,35 @@
   <!-- Optional Subtle Edge Snowfall -->
   <div id="snowLayer" class="snow-edge-layer" aria-hidden="true"></div>
 
-  <!-- Map-First Top Bar + Tappable Floating North Pole Weather Pill -->
+  <!-- Map-First Top Bar + Floating North Pole Weather & Soundtrack Pills -->
   <header class="top-overlay">
     <div class="top-row-primary">
       <div class="header-pill">
         <button id="menuBtn" class="m3-icon-btn" type="button" aria-label="Open menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
 
-        <div id="statusClickArea" class="header-status-click" title="Open menu & schedule">
+        <div id="statusClickArea" class="header-status-click" title="Open menu &amp; schedule">
           <div class="header-line-1">
-            <img id="brandSantaImg" src="./assets/santa-head.png?v=3" alt="Santa" />
+            <span class="santa-hero-scallop"><img id="brandSantaImg" src="./assets/santa-head.png?v=3" alt="Santa" /></span>
             <span id="headerTitle">At the North Pole</span>
           </div>
           <div class="header-line-2 tabular">
             <span class="status-dot" id="statusDot"></span>
-            <span id="headerSubText">Getting ready for Christmas Eve...</span>
+            <span id="headerSubText">Getting ready for Christmas Eve&hellip;</span>
           </div>
         </div>
 
-        <button id="settingsQuickBtn" class="m3-icon-btn" type="button" aria-label="Open Options & Settings" title="Options & Settings" style="position:relative;">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <button id="musicBtn" class="m3-icon-btn" type="button" aria-label="Play holiday soundtrack" title="Play holiday soundtrack">
+          <svg id="musicIconSvg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+        </button>
+
+        <button id="quickThemeBtn" class="m3-icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme">
+          <svg id="quickThemeSvg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+
+        <button id="settingsQuickBtn" class="m3-icon-btn" type="button" aria-label="Open Options &amp; Settings" title="Options &amp; Settings" style="position:relative;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span id="settingsAlertDot" class="settings-alert-dot" aria-hidden="true"></span>
         </button>
       </div>
@@ -3351,11 +3469,19 @@
     <!-- Floating Live North Pole / Sleigh Weather Pill -->
     <div class="top-weather-row">
       <button id="npWeatherPill" class="np-weather-pill tabular" type="button" aria-label="View live North Pole and sleigh weather details" title="Tap for live weather details">
-        <span id="npWeatherIcon" class="np-weather-icon" aria-hidden="true">&#10052;&#65039;</span>
+        <span id="npWeatherIcon" class="np-weather-icon" aria-hidden="true">
+          <svg class="wx-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>
+        </span>
         <span id="npWeatherText" class="np-weather-text">Checking North Pole weather&hellip;</span>
         <span id="npWeatherBadge" class="np-weather-loc">North Pole</span>
       </button>
     </div>
+
+    <!-- Compact Now-Playing Holiday Soundtrack Pill (Visible Only While Playing) -->
+    <button id="musicNowPill" class="music-now-pill" type="button" aria-label="Skip to next holiday song" title="Tap to skip to next song">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span id="musicNowLabel">Holiday Soundtrack</span>
+    </button>
   </header>
 
   <!-- Animated Weather Radar Legend (Only Visible When User Enables Radar in Options) -->
@@ -3374,16 +3500,21 @@
     </div>
   </div>
 
-  <!-- Minimal Right Map Controls: 3D Globe Toggle, North Pole Base, Follow Santa -->
+  <!-- Minimal Right Map Controls: 3D/2D Toggle, North Pole Base, and Follow / Free Roam Toggle -->
   <div class="right-controls">
     <div class="ctrl-stack">
       <button id="projBtn" class="ctrl-btn active" type="button" title="Toggle 3D Globe / 2D Map">3D</button>
-      <button id="homeBaseBtn" class="ctrl-btn" type="button" title="Center on North Pole">NP</button>
-      <button id="followBtn" class="ctrl-btn" type="button" title="Recenter on Santa">&#8982;</button>
+      <button id="homeBaseBtn" class="ctrl-btn" type="button" aria-label="Center on North Pole" title="Center on North Pole">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      </button>
     </div>
+    <button id="followBtn" class="follow-toggle-pill" type="button" aria-label="Toggle Follow Santa or Free Roam" title="Switch between Follow Santa and Free Roam">
+      <svg id="followBtnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>
+      <span id="followBtnLabel">Free Roam</span>
+    </button>
   </div>
 
-  <!-- Expressive Color-Blocked Bottom Telemetry Dock -->
+  <!-- Expressive Tone-Layered Bottom Telemetry Dock -->
   <div class="bottom-dock-wrap">
     <section class="telemetry-dock" aria-label="Live Santa Tracking Summary">
       <div class="dock-top-row">
@@ -3404,7 +3535,7 @@
       </div>
 
       <div id="scrubberBar" class="scrubber-bar">
-        <button id="playPauseBtn" class="m3-icon-btn active" type="button" style="width:40px;height:40px;min-width:40px;min-height:40px;" title="Play / Pause">&#9208;</button>
+        <button id="playPauseBtn" class="m3-icon-btn active" type="button" style="width:48px;height:48px;min-width:48px;min-height:48px;" title="Play / Pause" aria-label="Play or Pause">&#9208;</button>
         <input id="flightScrubber" class="scrubber-range" type="range" min="0" max="1000" value="0" aria-label="Test Flight Scrubber" />
         <span id="scrubberPct" class="scrubber-pct tabular">0.0%</span>
         <div class="speed-group" role="group" aria-label="Simulation speed">
@@ -3418,7 +3549,7 @@
   </div>
 
   <!-- =========================================================================
-       CLEAN MATERIAL 3 NAVIGATION DRAWER (4 STRUCTURED SECTIONS)
+       CLEAN MATERIAL 3 NAVIGATION DRAWER (4 STRUCTURED SECTIONS, FLAT VECTOR ICONS)
        ========================================================================= -->
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
   <aside id="sideDrawer" class="side-drawer" aria-label="Navigation Drawer">
@@ -3431,9 +3562,9 @@
     </div>
 
     <div class="drawer-scroll">
-      <!-- Theme Switcher -->
+      <!-- Theme Switcher (Syncs UI & Map Palette) -->
       <div class="theme-toggle-card">
-        <div style="font-weight:700;font-size:13px;">Theme</div>
+        <div style="font-weight:700;font-size:13px;">Appearance</div>
         <div class="theme-seg" role="group" aria-label="Theme mode">
           <button id="themeDarkBtn" class="theme-opt-btn active" type="button">Dark</button>
           <button id="themeGreenBtn" class="theme-opt-btn" type="button">Pine</button>
@@ -3444,7 +3575,7 @@
       <!-- Countdown Hero Card -->
       <div class="tonal-card primary tabular">
         <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.86;">Liftoff Countdown</div>
-        <div style="font-family:var(--font-display);font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-top:2px;" id="drawerCountdown">--d --h --m --s</div>
+        <div style="font-family:var(--font-display);font-size:27px;font-weight:800;letter-spacing:-0.025em;margin-top:2px;" id="drawerCountdown">--d --h --m --s</div>
         <div style="font-size:12px;opacity:0.88;margin-top:3px;" id="drawerNextStop">Next: Kiritimati, Kiribati</div>
       </div>
 
@@ -3458,15 +3589,15 @@
         <div class="section-eyebrow">Live Tracking</div>
         <div class="drawer-nav-list">
           <button class="drawer-nav-btn" data-open="journeyUpdateTab" type="button">
-            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#10024;</span><span>Journey Snapshot</span></span>
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span>Journey Snapshot</span></span>
             <span class="drawer-nav-sub" id="drawerJourneyShort">Live</span>
           </button>
           <button class="drawer-nav-btn" data-open="routeModal" type="button">
-            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#127757;</span><span>Westward Route</span></span>
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span>Westward Route</span></span>
             <span class="drawer-nav-sub">61 stops</span>
           </button>
           <button class="drawer-nav-btn" data-open="northPoleModal" type="button">
-            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#10052;&#65039;</span><span>North Pole Live</span></span>
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg></span><span>North Pole Live</span></span>
             <span class="drawer-nav-sub" id="drawerAkstClock">North Pole</span>
           </button>
         </div>
@@ -3474,41 +3605,41 @@
 
       <div class="drawer-divider" aria-hidden="true"></div>
 
-      <!-- Section 2: Weather & Radar -->
+      <!-- Section 2: Weather & Tracking -->
       <div class="drawer-group">
-        <div class="section-eyebrow">Weather &amp; Radar</div>
+        <div class="section-eyebrow">Weather &amp; Tracking</div>
         <div class="drawer-nav-list">
           <button class="drawer-nav-btn" data-open="localAlertsTab" type="button">
-            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#127780;&#65039;</span><span>Local Area Alerts</span></span>
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><span>Local Area Alerts</span></span>
             <span class="drawer-nav-sub" id="drawerCountyShort">Set Area</span>
           </button>
           <button class="drawer-nav-btn" data-open="howItWorksModal" type="button">
-            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#128225;</span><span>ADS-B Radar</span></span>
-            <span class="drawer-nav-sub">NOEL-01</span>
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></span><span>How We Track Santa</span></span>
+            <span class="drawer-nav-sub">Our Network</span>
           </button>
         </div>
       </div>
 
       <div class="drawer-divider" aria-hidden="true"></div>
 
-      <!-- Section 3: Fun & Extras -->
+      <!-- Section 3: Traditions & Sleigh -->
       <div class="drawer-group">
-        <div class="section-eyebrow">Fun &amp; Extras</div>
+        <div class="section-eyebrow">Traditions &amp; Sleigh</div>
         <div class="drawer-nav-list">
           <button class="drawer-nav-btn" data-open="screeningRoomModal" type="button">
-            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#127916;</span><span>Screening Room</span></span>
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="7" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="17" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg></span><span>Screening Room</span></span>
             <span class="drawer-nav-sub" id="drawerScreeningCount">137 titles</span>
           </button>
           <button class="drawer-nav-btn" data-open="treatsModal" type="button">
-            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#127850;</span><span>Cultural Treats</span></span>
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="11" cy="10" r="1"/><circle cx="15" cy="15" r="1"/></svg></span><span>Cultural Treats</span></span>
             <span class="drawer-nav-sub">31 regions</span>
           </button>
           <button class="drawer-nav-btn" data-open="sleighSpecsModal" type="button">
-            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#128759;</span><span>Sleigh Specs</span></span>
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h14a3 3 0 0 0 3-3V9"/><path d="M2 20h18a2 2 0 0 0 2-2"/><path d="M6 17v-5a2 2 0 0 1 2-2h7l2 7"/></svg></span><span>Sleigh Specs</span></span>
             <span class="drawer-nav-sub">Blueprint</span>
           </button>
           <button class="drawer-nav-btn" data-open="timelineModal" type="button">
-            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#128197;</span><span>Season Timeline</span></span>
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span>Season Timeline</span></span>
             <span class="drawer-nav-sub">Nov &ndash; Dec</span>
           </button>
         </div>
@@ -3521,11 +3652,11 @@
         <div class="section-eyebrow">Settings</div>
         <div class="drawer-nav-list">
           <button class="drawer-nav-btn" data-open="regionModal" type="button">
-            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#128338;</span><span>Time Zone</span></span>
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span>Time Zone</span></span>
             <span class="drawer-nav-sub" id="drawerRegionShort">Local</span>
           </button>
           <button class="drawer-nav-btn" data-open="settingsModal" type="button">
-            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true">&#128747;</span><span>Test Flight Mode</span></span>
+            <span class="drawer-nav-lead"><span class="drawer-nav-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span>Options &amp; Test Flight</span></span>
             <span class="drawer-nav-sub" id="drawerTestFlightStatus">Live</span>
           </button>
         </div>
@@ -3622,100 +3753,105 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 2: HOW TRACKING WORKS (SINGLE-SCROLL CONTAINER)
+       MODAL 2: HOW WE TRACK SANTA (LAYERED STORYTELLING FOR KIDS & ADULTS)
        ========================================================================= -->
   <div id="howItWorksModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">How Tracking Works</h2>
+        <h2 class="modal-title">How We Track Santa</h2>
         <button class="m3-icon-btn" data-close="howItWorksModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="tonal-card primary">
-          <strong>A Respectful Evolution Alongside NORAD:</strong> NORAD is a great, classic choice that relies on high-altitude satellites and broad 1955-era radar sweeps. Our Next-Gen Micro Mesh stays slightly more accurate by stacking five real-world data layers from orbital macro coverage all the way down to local household micro-sensors.
+          <strong>A Modern Complement to a Classic Tradition:</strong> NORAD is a wonderful, beloved holiday classic that has watched the skies for generations using older radar and tracking models. NorthMesh builds on that spirit with newer real-time data sources and modern partnerships&mdash;combining atmospheric weather stations, acoustic listening networks, open aviation feeds, and official weather agencies for a warm, believable look at Santa&rsquo;s Christmas Eve journey.
         </div>
 
         <div>
-          <div class="section-eyebrow">Tracking Hierarchy &mdash; Largest Macro Coverage to Smallest Gap-Filler</div>
+          <div class="section-eyebrow">Our Multi-Signal Tracking Network</div>
           <div class="layer-stack">
             <div class="layer-card">
               <div class="layer-badge-num">1</div>
               <div>
-                <div class="layer-title">Satellites &amp; High-Orbit Imagery <span class="pill-tag primary">Macro Layer</span></div>
-                <div class="layer-desc">Orbital infrared sweeps detect Rudolph&rsquo;s 650nm red beacon and high-altitude sleigh heat signatures across open oceans and polar corridors.</div>
+                <div class="layer-title">Tempest Weather Station Network <span class="pill-tag primary">Atmospheric</span></div>
+                <div class="layer-desc">We partner with Tempest-compatible backyard weather stations to spot Santa&rsquo;s distinct atmospheric flyby signature. Much like how a station senses lightning or a sudden barometric drop, Santa&rsquo;s sleigh leaves a crisp, unmistakable aerodynamic fingerprint&mdash;carefully separated from real storm data so a station never mistakes Santa for severe weather or triggers false alerts.</div>
               </div>
             </div>
 
             <div class="layer-card">
               <div class="layer-badge-num">2</div>
               <div>
-                <div class="layer-title">Airports &amp; Live Aviation Radar <span class="pill-tag tertiary">Open-Source ADS-B</span></div>
-                <div class="layer-desc">Commercial airliner transponders and airport control towers (JFK, Heathrow, Haneda, Sydney, O&rsquo;Hare) spot subtle altitude shifts (&ldquo;airspace doughnuts&rdquo;) as flights give Santa a wide berth.</div>
+                <div class="layer-title">Amazon Echo &amp; Apple HomePod Acoustic Sensors <span class="pill-tag secondary">Acoustic</span></div>
+                <div class="layer-desc">Partnering with opt-in Amazon Echo and Apple HomePod smart speakers, our acoustic signature filter listens for the faint, high-altitude shimmer of Santa&rsquo;s sleigh runners and silver harness bells passing overhead. The pattern is calibrated to tell sleigh flybys apart from thunder, passing planes, or cozy living-room chatter.</div>
               </div>
             </div>
 
             <div class="layer-card">
               <div class="layer-badge-num">3</div>
               <div>
-                <div class="layer-title">Live Weather &amp; Atmospheric Telemetry <span class="pill-tag tertiary">Weather</span></div>
-                <div class="layer-desc">Public weather networks (Open-Meteo, RainViewer) and backyard WeatherFlow Tempest stations detect sudden wind gusts, reindeer downdrafts, and localized barometric pressure drops below the cloud deck.</div>
+                <div class="layer-title">Open Aviation &amp; Airport Movement Feeds <span class="pill-tag tertiary">Airspace Context</span></div>
+                <div class="layer-desc">To understand busy Christmas Eve skies, our tracker references open, keyless aviation telemetry (such as <strong>api.adsb.lol</strong>) and unfiltered airport movement data around major international hubs like John F. Kennedy International (<strong>KJFK</strong>) and Newark Liberty (<strong>KEWR</strong>). Watching subtle altitude spacing and transit corridors lets us follow Santa&rsquo;s clearances without cluttering the map with commercial flights.</div>
               </div>
             </div>
 
             <div class="layer-card">
               <div class="layer-badge-num">4</div>
               <div>
-                <div class="layer-title">Neighborhood Rooftop Sensors <span class="pill-tag secondary">On-Device</span></div>
-                <div class="layer-desc">Local confirmations including PurpleAir monitors (snow/stardust spikes), porch cameras (rooftop sleigh silhouettes), smart thermostats (chimney air-pressure drops), energy monitors, and smart speakers listening for silver sleigh bells.</div>
+                <div class="layer-title">Official National Weather Agencies <span class="pill-tag primary">Live Weather</span></div>
+                <div class="layer-desc">Real-time weather along Santa&rsquo;s route and in your optional general area comes directly from official public feeds&mdash;including the U.S. National Weather Service (NWS), international meteorological agencies, and Open-Meteo&mdash;translated into clear, plain-English skies and snow conditions for families.</div>
               </div>
             </div>
 
             <div class="layer-card">
               <div class="layer-badge-num small">5</div>
               <div>
-                <div class="layer-title">Route Prediction <span class="pill-tag">Backup</span></div>
-                <div class="layer-desc">Used only to fill brief gaps (such as remote open-ocean stretches) by following Santa&rsquo;s westward 9:00 PM&ndash;midnight bedtime corridor.</div>
+                <div class="layer-title">2&ndash;5% Historical Route Gap-Fill <span class="pill-tag">Continuity</span></div>
+                <div class="layer-desc">Only about <strong>2&ndash;5%</strong> of Santa&rsquo;s flight path relies on past-trip historical route data&mdash;used strictly to bridge brief sensor gaps over wide open oceans or remote stretches so the sleigh glides smoothly across the globe.</div>
               </div>
             </div>
           </div>
         </div>
 
         <div>
-          <div class="section-eyebrow">Side-by-Side Comparison</div>
+          <div class="section-eyebrow">NorthMesh vs. Classic Radar Tracking</div>
           <div class="table-wrap">
             <table class="compare-table">
               <thead>
                 <tr>
-                  <th>Capability</th>
+                  <th>Signal &amp; Approach</th>
                   <th>NorthMesh</th>
-                  <th>NORAD</th>
+                  <th>NORAD (Classic)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Tracking Sources</strong></td>
-                  <td class="col-mesh">Satellites, ADS-B &amp; Weather</td>
-                  <td>Satellites &amp; Radar</td>
+                  <td><strong>Core Philosophy</strong></td>
+                  <td class="col-mesh">Newer real-time signals &amp; modern partnerships</td>
+                  <td>Classic legacy radar &amp; satellite model</td>
                 </tr>
                 <tr>
-                  <td><strong>U.S. Granularity</strong></td>
-                  <td class="col-mesh">Regional &amp; Metro Corridor</td>
-                  <td>Major Cities &amp; Regions</td>
+                  <td><strong>Atmospheric Flyby</strong></td>
+                  <td class="col-mesh">Tempest-compatible barometric &amp; flyby signatures</td>
+                  <td>High-altitude infrared only</td>
                 </tr>
                 <tr>
-                  <td><strong>Aviation &amp; Weather</strong></td>
-                  <td class="col-mesh">Open ADS-B + Open-Meteo + Tempest</td>
-                  <td>Military Radar Network</td>
+                  <td><strong>Acoustic Listening</strong></td>
+                  <td class="col-mesh">Amazon Echo &amp; Apple HomePod sleigh-bell filters</td>
+                  <td>None</td>
                 </tr>
                 <tr>
-                  <td><strong>Household Coalition</strong></td>
-                  <td class="col-mesh">PurpleAir, Ring/Arlo/Wyze, Ecobee, Sense, Alexa, HomePod</td>
-                  <td>None (Satellite / Radar only)</td>
+                  <td><strong>Airspace &amp; Weather</strong></td>
+                  <td class="col-mesh">Open aviation context (api.adsb.lol, KJFK, KEWR) + NWS / Open-Meteo</td>
+                  <td>Defense radar sweeps</td>
                 </tr>
                 <tr>
-                  <td><strong>Privacy Model</strong></td>
-                  <td class="col-mesh">100% Client-Side &bull; Zero GPS &bull; Zero Cookies</td>
-                  <td>Standard Web Portal</td>
+                  <td><strong>Route Continuity</strong></td>
+                  <td class="col-mesh">95&ndash;98% live network + 2&ndash;5% historical gap-fill</td>
+                  <td>Scheduled milestone model</td>
+                </tr>
+                <tr>
+                  <td><strong>Family Privacy</strong></td>
+                  <td class="col-mesh">On-device clock &bull; No accounts &bull; No ads &bull; No tracking</td>
+                  <td>Standard web tracker</td>
                 </tr>
               </tbody>
             </table>
@@ -3723,12 +3859,12 @@
         </div>
 
         <div>
-          <div class="section-eyebrow">Live Airport Radar / ADS-B Transponder (NOEL-01)</div>
+          <div class="section-eyebrow">Sleigh Flight Instrument Readout (NOEL-01)</div>
           <div id="noelAdsbConsole" class="adsb-console tabular"></div>
         </div>
 
         <div>
-          <div class="section-eyebrow">Live Telemetry Feed (Full-Width Stacked Logs)</div>
+          <div class="section-eyebrow">Recent Signal Activity</div>
           <div id="modalTelemetryFeed" class="feed-stack" aria-live="polite"></div>
         </div>
       </div>
@@ -4147,7 +4283,27 @@
           </div>
         </details>
 
-        <!-- 3. MAP STYLE & OVERLAYS -->
+        <!-- 3. HOLIDAY SOUNDTRACK (SOUNDFONT TRUE SHUFFLE) -->
+        <details class="options-accordion">
+          <summary>
+            <span>Holiday Soundtrack</span>
+            <span class="options-accordion-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="options-accordion-body" style="padding-top:10px;">
+            <div style="font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.45;">
+              Cozy retro SoundFont holiday classics played in true random shuffle order with no repeats until every song plays.
+            </div>
+            <div id="settingsTrackLabel" style="font-size:12.5px;font-weight:700;color:var(--md-primary);">
+              Paused &bull; Tap Play to start holiday music
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="settingsMusicBtn" class="m3-primary-btn" type="button" style="flex:1 1 140px;min-height:48px;">Play Music</button>
+              <button id="settingsNextTrackBtn" class="m3-tonal-btn" type="button" style="flex:1 1 120px;min-height:48px;">Next Song</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- 4. MAP STYLE & OVERLAYS -->
         <details class="options-accordion">
           <summary>
             <span>Map Style &amp; Overlays</span>
@@ -4222,6 +4378,37 @@
     canvasSantaIconImg.src = SANTA_HEAD_ICON_URL;
     const NORTH_POLE_ICON_URL = "./assets/north-pole.png";
     const GIFT_MARKER_ICON_URL = "./assets/gift.png";
+
+    /* =========================================================================
+       HOLIDAY SOUNDTRACK PLAYLIST (TRUE FISHER-YATES SHUFFLE SOUNDFONT TRACKS)
+       ========================================================================= */
+    const TRACK_PLAYLIST = [
+      {
+        title: "Christmas Medley",
+        soundfont: "Sonic the Hedgehog (STH)",
+        file: "xmasmedley_mid_Q9_STH.sf2.ogg"
+      },
+      {
+        title: "Winter Wonderland",
+        soundfont: "Sonic the Hedgehog (STH)",
+        file: "Winter-Wonderland-1_mid_Q9_STH.sf2.ogg"
+      },
+      {
+        title: "Santa Claus Is Coming to Town",
+        soundfont: "Mario Kart DS (MKDS)",
+        file: "Santa-Claus-Is-Coming-To-Town-1_mid_Q9_MKDS.sf2.ogg"
+      },
+      {
+        title: "Rudolph the Red-Nosed Reindeer",
+        soundfont: "Extended Super Mario 64",
+        file: "Christmas_Carols_-_Rudolph_The_Red_Nosed_Reindeer_mid_Q9_Extended_Super_Mario_64_Soundfont.sf2.ogg"
+      },
+      {
+        title: "White Christmas",
+        soundfont: "The Legend of Zelda: Spirit Tracks DS",
+        file: "Christmas_Carols_-_White_Christmas_mid_Q9_The_Legend_of_Zelda_Spirit_Tracks_DS_Soundfont.sf2.ogg"
+      }
+    ];
 
     /* =========================================================================
        SYNCHRONIZED 2026 GLOBAL UTC SCHEDULE
@@ -6736,13 +6923,28 @@
     /* =========================================================================
        DARK / MUTED GREEN / SNOWY LIGHT M3 EXPRESSIVE THEME MANAGER
        ========================================================================= */
-    function applyTheme(theme) {
+    function syncQuickThemeIcon(mode) {
+      const svg = document.getElementById("quickThemeSvg");
+      const btn = document.getElementById("quickThemeBtn");
+      if (!svg || !btn) return;
+      if (mode === "light") {
+        btn.title = "Switch to Dark Mode";
+        btn.setAttribute("aria-label", "Switch to Dark Mode");
+        svg.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+      } else {
+        btn.title = "Switch to Light Mode";
+        btn.setAttribute("aria-label", "Switch to Light Mode");
+        svg.innerHTML = `<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`;
+      }
+    }
+
+    function applyTheme(theme, syncMap = true) {
       const mode = ["dark", "muted-green", "light"].includes(theme) ? theme : "dark";
       state.prefs.theme = mode;
       document.documentElement.setAttribute("data-theme", mode);
-      const themeColors = { dark: "#121316", "muted-green": "#111815", light: "#F4F6F9" };
+      const themeColors = { dark: "#0f171b", "muted-green": "#101915", light: "#f7f4ee" };
       const metaColor = document.querySelector('meta[name="theme-color"]');
-      if (metaColor) metaColor.setAttribute("content", themeColors[mode] || "#121316");
+      if (metaColor) metaColor.setAttribute("content", themeColors[mode] || "#0f171b");
       const darkBtn = document.getElementById("themeDarkBtn");
       const greenBtn = document.getElementById("themeGreenBtn");
       const lightBtn = document.getElementById("themeLightBtn");
@@ -6752,10 +6954,25 @@
       document.querySelectorAll(".settings-theme-btn[data-set-theme]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.setTheme === mode);
       });
+      syncQuickThemeIcon(mode);
+
+      // Seamlessly switch the map palette between Snowy Light and Snowy Dark when not on Satellite/Street
+      if (syncMap) {
+        const curStyle = state.prefs.mapStyle || "snowy-dark";
+        const desiredStyle = mode === "light" ? "snowy-light" : "snowy-dark";
+        if ((curStyle === "snowy-dark" || curStyle === "snowy-light") && curStyle !== desiredStyle) {
+          state.prefs.mapStyle = desiredStyle;
+          if (typeof applyMapStyle === "function" && typeof mapEngine !== "undefined" && mapEngine.ready) {
+            applyMapStyle(desiredStyle);
+          } else if (typeof syncSnowyCanvasClasses === "function") {
+            syncSnowyCanvasClasses(desiredStyle);
+          }
+        }
+      }
       saveLocalPrefs();
     }
 
-    applyTheme(state.prefs.theme || "dark");
+    applyTheme(state.prefs.theme || "dark", false);
 
     /* =========================================================================
        KEYLESS 3D GLOBE ENGINE (MAPLIBRE GL JS v5 — 100% KEYLESS OSM & ESRI TILES)
@@ -7567,13 +7784,19 @@
           .setPopup(santaPopup)
           .addTo(map);
 
-        map.on("dragstart", () => {
+        const releaseFollowOnUserGesture = (e) => {
+          if (e && e.originalEvent === undefined) return;
           state.cameraFlying = false;
+          state._userRoamed = true;
           if (state.followSanta) {
             state.followSanta = false;
             updateFollowUI();
           }
-        });
+        };
+        map.on("dragstart", releaseFollowOnUserGesture);
+        map.on("zoomstart", releaseFollowOnUserGesture);
+        map.on("pitchstart", releaseFollowOnUserGesture);
+        map.on("rotatestart", releaseFollowOnUserGesture);
         map.on("zoom", scheduleGiftClustering);
         map.on("moveend", () => {
           state.cameraFlying = false;
@@ -7765,12 +7988,17 @@
           .addTo(lfState.map);
         lastSantaPopupPhaseKey = "";
 
-        lfState.map.on("dragstart", () => {
+        const releaseLeafletFollow = () => {
           state.cameraFlying = false;
+          state._userRoamed = true;
           if (state.followSanta) {
             state.followSanta = false;
             updateFollowUI();
           }
+        };
+        lfState.map.on("dragstart", releaseLeafletFollow);
+        lfState.map.on("zoomstart", () => {
+          if (!state.cameraFlying && state.followSanta) releaseLeafletFollow();
         });
 
         pushTelemetryLog("SAT", "Keyless OpenStreetMap 2D compatibility map active (WebGL2 fallback)");
@@ -8961,30 +9189,51 @@
       return WMO_CODES[closest] || WMO_CODES[0];
     }
 
-    function getWeatherEmoji(code, tempF) {
+    function getWeatherSvgIcon(code, tempF, cls = "wx-svg") {
       const c = Number(code) || 0;
-      if (c >= 95) return "\u26C8\uFE0F";
-      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return "\u2744\uFE0F";
-      if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return "\uD83C\uDF27\uFE0F";
-      if (c === 45 || c === 48) return "\uD83C\uDF2B\uFE0F";
-      if (c === 3) return (typeof tempF === "number" && tempF <= 32) ? "\u2744\uFE0F" : "\u2601\uFE0F";
-      if (c === 1 || c === 2) return "\u26C5";
-      return (typeof tempF === "number" && tempF <= 25) ? "\u2744\uFE0F" : "\u2600\uFE0F";
+      let inner = "";
+      if (c >= 95) {
+        // Thunderstorm
+        inner = `<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 0 1 2 8.53"/><polyline points="13 12 10 17 14 17 11 22"/>`;
+      } else if ((c >= 71 && c <= 77) || c === 85 || c === 86 || (c === 3 && typeof tempF === "number" && tempF <= 32)) {
+        // Snow / Polar Snowflake
+        inner = `<line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>`;
+      } else if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) {
+        // Rain / Drizzle
+        inner = `<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><line x1="8" y1="19" x2="8" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="16" y1="19" x2="16" y2="21"/>`;
+      } else if (c === 45 || c === 48) {
+        // Fog / Mist
+        inner = `<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><line x1="5" y1="18" x2="19" y2="18"/><line x1="7" y1="21" x2="17" y2="21"/>`;
+      } else if (c === 3) {
+        // Overcast Cloud
+        inner = `<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>`;
+      } else if (c === 1 || c === 2) {
+        // Partly Cloudy
+        inner = `<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>`;
+      } else if (typeof tempF === "number" && tempF <= 25) {
+        // Crisp Freezing Clear
+        inner = `<line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>`;
+      } else {
+        // Clear Skies
+        inner = `<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`;
+      }
+      return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
     }
 
     function applyWeatherUI(wxContext, data, fromCache, isOffline = false) {
       const wmo = getWmoInfo(data.code);
       const condShort = wmo.short || wmo.label;
-      const emoji = getWeatherEmoji(data.code, data.tempF);
+      const iconSvg = getWeatherSvgIcon(data.code, data.tempF, "wx-svg");
+      const iconSvgSm = getWeatherSvgIcon(data.code, data.tempF, "wx-svg-sm");
       const chipPrefix = wxContext.isEnRoute ? "In Flight \u00B7 " : "";
 
       const wxChipEl = document.getElementById("wxChipLabel");
-      if (wxChipEl) wxChipEl.textContent = `${emoji} ${chipPrefix}${data.tempF}\u00B0F \u00B7 ${condShort}`;
+      if (wxChipEl) wxChipEl.innerHTML = `${iconSvgSm} <span>${chipPrefix}${data.tempF}&deg;F &middot; ${condShort}</span>`;
 
       const npIconEl = document.getElementById("npWeatherIcon");
       const npTextEl = document.getElementById("npWeatherText");
       const npBadgeEl = document.getElementById("npWeatherBadge");
-      if (npIconEl) npIconEl.textContent = emoji;
+      if (npIconEl) npIconEl.innerHTML = iconSvg;
       if (npTextEl) npTextEl.textContent = `${data.tempF}\u00B0F \u00B7 ${condShort}`;
       if (npBadgeEl) {
         const stopLabel = (wxContext.displayName || "North Pole").replace(/\s+Command$/i, "");
@@ -8992,7 +9241,7 @@
       }
 
       const dockWxEl = document.getElementById("dockNextWx");
-      if (dockWxEl) dockWxEl.textContent = `${emoji} ${data.tempF}\u00B0F`;
+      if (dockWxEl) dockWxEl.innerHTML = `${iconSvgSm} ${data.tempF}&deg;F`;
 
       const drawerWxEl = document.getElementById("drawerWxShort");
       if (drawerWxEl) drawerWxEl.textContent = `${data.tempF}\u00B0F \u00B7 ${condShort}`;
@@ -9003,7 +9252,7 @@
         : stopDisplay;
       document.getElementById("wxModalTemp").textContent = `${data.tempF}\u00B0F`;
       document.getElementById("wxModalWind").textContent = `Wind: ${data.windMph} mph`;
-      document.getElementById("wxModalCond").textContent = `${emoji} ${condShort}`;
+      document.getElementById("wxModalCond").innerHTML = `${iconSvg} <span>${condShort}</span>`;
       document.getElementById("wxModalJoke").textContent = `\u201C${wmo.joke}\u201D`;
       document.getElementById("wxModalMeta").textContent = isOffline
         ? "Offline estimate \u2014 live weather updates automatically when online."
@@ -9012,15 +9261,27 @@
     }
 
     function renderWmoReferenceList(activeCode = null) {
-      document.getElementById("wmoListContainer").innerHTML = Object.entries(WMO_CODES)
-        .map(([code, info]) => `
-          <div class="list-row-card ${Number(code) === Number(activeCode) ? "current" : ""}">
-            <div style="font-family:var(--mono);font-weight:700;">WMO ${code}</div>
+      const container = document.getElementById("wmoListContainer");
+      if (!container) return;
+      const seenLabels = new Set();
+      const entries = Object.entries(WMO_CODES).filter(([, info]) => {
+        const key = info.label || info.short;
+        if (seenLabels.has(key)) return false;
+        seenLabels.add(key);
+        return true;
+      });
+      container.innerHTML = entries
+        .map(([code, info]) => {
+          const isCurrent = Number(code) === Number(activeCode);
+          return `
+          <div class="list-row-card ${isCurrent ? "current" : ""}">
+            <div class="wx-ref-icon">${getWeatherSvgIcon(Number(code), 30, "wx-svg")}</div>
             <div>
               <strong>${info.label}</strong>
               <div style="opacity:0.85;font-size:12px;margin-top:2px;">${info.joke}</div>
             </div>
-          </div>`).join("");
+          </div>`;
+        }).join("");
     }
 
     /* =========================================================================
@@ -10324,7 +10585,7 @@
         if (nowPerf - lastIdleTickMs >= interval) {
           lastIdleTickMs = nowPerf;
           state.lastFrameTs = nowPerf;
-          if (isLiveFlying && !state._autoFollowedLive) {
+          if (isLiveFlying && !state._autoFollowedLive && !state._userRoamed) {
             state._autoFollowedLive = true;
             state.followSanta = true;
             updateFollowUI();
@@ -10533,8 +10794,113 @@
     };
 
     function updateFollowUI() {
-      document.getElementById("followBtn").classList.toggle("active", state.followSanta);
+      const btn = document.getElementById("followBtn");
+      const label = document.getElementById("followBtnLabel");
+      const icon = document.getElementById("followBtnIcon");
+      if (!btn) return;
+      btn.classList.toggle("active", state.followSanta);
+      if (label) label.textContent = state.followSanta ? "Following" : "Free Roam";
+      if (icon) {
+        icon.innerHTML = state.followSanta
+          ? `<polygon points="3 11 22 2 13 21 11 13 3 11"/>`
+          : `<circle cx="12" cy="12" r="9"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/>`;
+      }
     }
+
+    /* =========================================================================
+       TRUE FISHER-YATES SHUFFLE SOUNDFONT HOLIDAY SOUNDTRACK PLAYER
+       ========================================================================= */
+    const bgAudio = new Audio();
+    bgAudio.loop = false;
+    bgAudio.preload = "auto";
+    bgAudio.volume = 0.65;
+    let shuffleQueue = [];
+    let currentTrack = null;
+    let isMusicPlaying = false;
+
+    function refillShuffleQueue(excludeFile = null) {
+      const indices = TRACK_PLAYLIST.map((_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      if (excludeFile && indices.length > 1 && TRACK_PLAYLIST[indices[0]].file === excludeFile) {
+        [indices[0], indices[indices.length - 1]] = [indices[indices.length - 1], indices[0]];
+      }
+      shuffleQueue = indices;
+    }
+
+    function updateMusicUI() {
+      const btn = document.getElementById("musicBtn");
+      const svg = document.getElementById("musicIconSvg");
+      const nowPill = document.getElementById("musicNowPill");
+      const nowLabel = document.getElementById("musicNowLabel");
+      const settingsBtn = document.getElementById("settingsMusicBtn");
+      const settingsLabel = document.getElementById("settingsTrackLabel");
+
+      const displayText = currentTrack
+        ? `${currentTrack.title} \u2014 ${currentTrack.soundfont}`
+        : "Holiday Soundtrack";
+
+      if (btn) {
+        btn.classList.toggle("active", isMusicPlaying);
+        btn.title = isMusicPlaying ? `Playing: ${displayText} (Tap to mute)` : "Play holiday soundtrack";
+        btn.setAttribute("aria-label", isMusicPlaying ? `Pause holiday soundtrack (${displayText})` : "Play holiday soundtrack");
+      }
+      if (svg) {
+        svg.innerHTML = isMusicPlaying
+          ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>`
+          : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>`;
+      }
+      if (nowPill) nowPill.classList.toggle("playing", isMusicPlaying && !!currentTrack);
+      if (nowLabel && currentTrack) nowLabel.textContent = displayText;
+      if (settingsBtn) settingsBtn.textContent = isMusicPlaying ? "Pause Music" : "Play Music";
+      if (settingsLabel) {
+        settingsLabel.textContent = isMusicPlaying && currentTrack
+          ? `Now Playing: ${displayText}`
+          : "Paused \u2022 Tap Play to start holiday music";
+      }
+    }
+
+    function playNextShuffledTrack() {
+      if (!shuffleQueue.length) {
+        refillShuffleQueue(currentTrack ? currentTrack.file : null);
+      }
+      const nextIdx = shuffleQueue.shift();
+      currentTrack = TRACK_PLAYLIST[nextIdx] || TRACK_PLAYLIST[0];
+      bgAudio.src = `./assets/${encodeURIComponent(currentTrack.file)}`;
+      bgAudio.loop = false;
+      const playPromise = bgAudio.play();
+      isMusicPlaying = true;
+      updateMusicUI();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          isMusicPlaying = false;
+          updateMusicUI();
+        });
+      }
+    }
+
+    function toggleMusicPlayback() {
+      if (isMusicPlaying) {
+        bgAudio.pause();
+        isMusicPlaying = false;
+        updateMusicUI();
+      } else if (currentTrack && bgAudio.src) {
+        const p = bgAudio.play();
+        isMusicPlaying = true;
+        updateMusicUI();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => playNextShuffledTrack());
+        }
+      } else {
+        playNextShuffledTrack();
+      }
+    }
+
+    bgAudio.addEventListener("ended", () => {
+      if (isMusicPlaying) playNextShuffledTrack();
+    });
 
     function enableTestFlightMode(enable) {
       state.testFlightMode = enable;
@@ -10552,6 +10918,7 @@
         state.testFlightPlaying = true;
         document.getElementById("playPauseBtn").innerHTML = "&#9208;";
         syncScrubberUI();
+        state._userRoamed = false;
         state.followSanta = true;
         updateFollowUI();
         updateFlightPosition(state.testProgress);
@@ -10568,6 +10935,17 @@
     document.getElementById("statusClickArea").addEventListener("click", openDrawer);
     document.getElementById("drawerCloseBtn").addEventListener("click", closeDrawer);
     document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+    document.getElementById("musicBtn")?.addEventListener("click", toggleMusicPlayback);
+    document.getElementById("musicNowPill")?.addEventListener("click", () => {
+      if (isMusicPlaying) playNextShuffledTrack();
+      else toggleMusicPlayback();
+    });
+    document.getElementById("settingsMusicBtn")?.addEventListener("click", toggleMusicPlayback);
+    document.getElementById("settingsNextTrackBtn")?.addEventListener("click", playNextShuffledTrack);
+    document.getElementById("quickThemeBtn")?.addEventListener("click", () => {
+      const nextMode = state.prefs.theme === "light" ? "dark" : "light";
+      applyTheme(nextMode, true);
+    });
     document.getElementById("settingsQuickBtn").addEventListener("click", () => {
       syncLiveUpdatesUiFromNative();
       openModal("settingsModal");
@@ -10575,12 +10953,14 @@
     document.getElementById("weatherChip")?.addEventListener("click", () => openModal("weatherModal"));
     document.getElementById("npWeatherPill")?.addEventListener("click", () => openModal("weatherModal"));
 
-    document.getElementById("themeDarkBtn").addEventListener("click", () => applyTheme("dark"));
-    document.getElementById("themeGreenBtn").addEventListener("click", () => applyTheme("muted-green"));
-    document.getElementById("themeLightBtn").addEventListener("click", () => applyTheme("light"));
+    document.getElementById("themeDarkBtn").addEventListener("click", () => applyTheme("dark", true));
+    document.getElementById("themeGreenBtn").addEventListener("click", () => applyTheme("muted-green", true));
+    document.getElementById("themeLightBtn").addEventListener("click", () => applyTheme("light", true));
     document.querySelectorAll(".settings-theme-btn[data-set-theme]").forEach(btn => {
-      btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
+      btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme, true));
     });
+    updateFollowUI();
+    updateMusicUI();
 
     document.querySelectorAll(".m3-seg-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -11378,7 +11758,7 @@
         pushFallback(
           "Severe Thunderstorm Advisory",
           "Severe",
-          `Active thunderstorm cells detected (WMO ${code}) with gusts up to ${gustMph} mph.`,
+          `Active thunderstorm cells detected with gusts up to ${gustMph} mph.`,
           "Stay indoors away from exposed areas until storm cells pass."
         );
       }
@@ -11396,7 +11776,7 @@
         pushFallback(
           "Dense Fog Visibility Advisory",
           "Moderate",
-          `Dense fog or rime fog conditions detected (WMO ${code}).`,
+          `Dense fog or freezing fog conditions detected across the area.`,
           "Use low-beam headlights and leave extra space while driving."
         );
       }
@@ -12686,6 +13066,7 @@
 
     document.getElementById("followBtn").addEventListener("click", () => {
       state.followSanta = !state.followSanta;
+      state._userRoamed = !state.followSanta;
       updateFollowUI();
       if (state.followSanta) {
         flyCameraSmooth(state.currentLngLat, 3.8, 750);
