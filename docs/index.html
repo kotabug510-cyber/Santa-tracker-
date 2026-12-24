@@ -2326,10 +2326,10 @@
       background: var(--scrim);
       align-items: flex-start;
       justify-content: center;
-      padding-left: calc(var(--inset-left) + 12px);
-      padding-right: calc(var(--inset-right) + 12px);
-      padding-top: calc(var(--inset-top) + 16px);
-      padding-bottom: calc(var(--inset-bottom) + 28px);
+      padding-left: calc(max(var(--inset-left), env(safe-area-inset-left, 0px)) + 12px);
+      padding-right: calc(max(var(--inset-right), env(safe-area-inset-right, 0px)) + 12px);
+      padding-top: calc(max(var(--inset-top), env(safe-area-inset-top, 0px)) + 16px);
+      padding-bottom: calc(max(var(--inset-bottom), env(safe-area-inset-bottom, 0px)) + 28px);
     }
 
     .modal-backdrop.open { display: flex; pointer-events: auto; }
@@ -2341,7 +2341,7 @@
       max-height: none;
       background: var(--md-surface);
       border: 1px solid var(--glass-hairline);
-      box-shadow: var(--elev-lg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), var(--elev-lg);
       border-radius: 32px;
       overflow: visible;
       animation: pop-spring 0.32s var(--spring-bouncy);
@@ -2356,14 +2356,18 @@
       background: transparent;
     }
 
+    .modal-header .m3-icon-btn {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.24), var(--elev-sm);
+    }
+
     .modal-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 700;
+      font-size: 22px;
+      font-weight: 800;
       letter-spacing: -0.025em;
       color: var(--md-on-surface);
-      line-height: 1.15;
+      line-height: 1.18;
     }
 
     .modal-body {
@@ -2382,19 +2386,20 @@
     .modal-footer-btn {
       width: 100%;
       min-height: 48px;
-      border: none;
+      border: 1px solid var(--md-outline-variant);
       border-radius: var(--r-pill);
-      background: var(--md-container-high);
+      background: linear-gradient(180deg, var(--md-container-high) 0%, var(--md-container) 100%);
       color: var(--md-on-surface);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.26), var(--elev-sm);
       font-family: var(--font);
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: background 0.18s ease, transform 0.25s var(--spring);
+      transition: background 0.18s ease, filter 0.18s ease, transform 0.26s var(--spring-bouncy);
     }
 
-    .modal-footer-btn:hover { background: var(--md-container-highest); }
-    .modal-footer-btn:active { transform: scale(0.97); }
+    .modal-footer-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .modal-footer-btn:active { transform: translateY(1px) scale(0.97); }
 
     /* 5-Layer Tracking Hierarchy */
     .layer-stack {
@@ -3148,6 +3153,68 @@
     /* =========================================================================
        SEASON TIMELINE (NOV 1 - DEC 24) & SPECIAL EVENT VERIFICATION
        ========================================================================= */
+    .timeline-hero-card {
+      padding: 18px 20px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, #d42426 0%, #981518 100%);
+      color: #fafafa;
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -2px 0 #70080a, var(--elev-md);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timeline-hero-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(250, 250, 250, 0.88);
+    }
+
+    .timeline-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 215, 0, 0.20);
+      border: 1px solid rgba(255, 215, 0, 0.48);
+      color: #ffd700;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .timeline-hero-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      color: #fafafa;
+    }
+
+    .timeline-hero-date {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffe380;
+    }
+
+    .timeline-hero-desc {
+      font-size: 13px;
+      line-height: 1.48;
+      color: rgba(250, 250, 250, 0.92);
+    }
+
     .timeline-list {
       display: flex;
       flex-direction: column;
@@ -3155,19 +3222,30 @@
     }
 
     .timeline-item {
-      padding: 15px 18px;
-      border-radius: 24px;
-      background: var(--md-container);
-      border: none;
+      padding: 14px 17px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, var(--md-container-high) 0%, var(--md-container) 100%);
+      border: 1px solid var(--md-outline-variant);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.22), var(--elev-sm);
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .timeline-item.in-progress {
-      background: var(--md-primary-container);
-      color: var(--md-on-primary-container);
-      border-radius: 28px 14px 28px 28px;
+    [data-theme="light"] .timeline-item {
+      background: linear-gradient(180deg, #ffffff 0%, #eef5f1 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 0 rgba(27, 77, 62, 0.08), var(--elev-sm);
+    }
+
+    .timeline-item.next-up {
+      border-color: rgba(255, 215, 0, 0.34);
+      background: linear-gradient(180deg, rgba(35, 95, 77, 0.96) 0%, rgba(23, 66, 53, 0.98) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -2px 0 rgba(0, 0, 0, 0.28), var(--elev-md);
+    }
+
+    [data-theme="light"] .timeline-item.next-up {
+      background: linear-gradient(180deg, #fffdf4 0%, #f7f0d8 100%);
+      border-color: rgba(138, 98, 0, 0.26);
     }
 
     .timeline-head {
@@ -3180,13 +3258,19 @@
 
     .timeline-date {
       font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--md-primary);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--md-tertiary);
     }
 
-    .timeline-item.in-progress .timeline-date { color: var(--md-on-primary-container); }
+    .timeline-item.next-up .timeline-date {
+      color: var(--holiday-gold);
+    }
+
+    [data-theme="light"] .timeline-item.next-up .timeline-date {
+      color: #8a6200;
+    }
 
     /* =========================================================================
        SLEIGH SPECS BLUEPRINT CARD (ASYMMETRIC M3E FRAMING)
@@ -4786,50 +4870,28 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 4: 2026 SEASON TIMELINE (NOV 1 - DEC 24) + MACY'S PARADE VERIFIER
+       MODAL 4: DYNAMIC SEASON TIMELINE (NOV 1 - DEC 24, LOCAL CALENDAR ENGINE)
        ========================================================================= -->
   <div id="timelineModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">2026 Season Timeline (Nov 1 &ndash; Dec 24)</h2>
+        <h2 class="modal-title" id="timelineModalTitle">Season Timeline (Nov 1 &ndash; Dec 24)</h2>
         <button class="m3-icon-btn" data-close="timelineModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
-        <!-- Special Event Verification & Date-Swapping Module -->
-        <div class="tonal-card" id="specialEventCard">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <strong style="font-size:14px;">Special Appearance Verification: Macy&rsquo;s Thanksgiving Day Parade</strong>
-            <span class="pill-tag primary" id="paradeStatusPill">Confirmed</span>
-          </div>
-          <p style="margin:6px 0 10px;font-size:12.5px;color:var(--md-on-surface-variant);" id="paradeSummaryText"></p>
+        <!-- Pinned Current Preparation Hero Card -->
+        <div id="timelineCurrentPrepHero" class="timeline-hero-card" aria-live="polite"></div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <div class="field">
-              <label for="paradeSimStatus">Verification Status (Data Hook Test)</label>
-              <select id="paradeSimStatus" class="m3-select" style="min-height:38px;padding:6px 10px;font-size:12.5px;">
-                <option value="Confirmed">Confirmed (Nov 26, 2026)</option>
-                <option value="Awaiting Confirmation">Awaiting Confirmation</option>
-                <option value="Preparing">Preparing</option>
-                <option value="Traveling">Traveling</option>
-                <option value="In Attendance">In Attendance</option>
-                <option value="Postponed">Postponed (Full Date Swap &rarr; Nov 27)</option>
-                <option value="Rescheduled">Rescheduled (Full Date Swap &rarr; Nov 28)</option>
-                <option value="Canceled">Canceled (Revert, No Swap)</option>
-                <option value="Verification Unavailable">Verification Unavailable (Keep Unchanged)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Schedule Integrity Engine</label>
-              <div style="padding:8px 10px;border-radius:12px;background:var(--md-container-low);font-size:11.5px;color:var(--md-on-surface-variant);" id="paradeSwapAudit">
-                Original Nov 26 schedule active.
-              </div>
-            </div>
-          </div>
+        <!-- Completed Operations -->
+        <div id="timelineCompletedSection">
+          <div class="section-eyebrow" id="timelineCompletedEyebrow">Completed Operations</div>
+          <div id="seasonTimelineCompletedList" class="timeline-list"></div>
         </div>
 
-        <div>
-          <div class="section-eyebrow">2026 Chronological Operations Log</div>
-          <div id="seasonTimelineList" class="timeline-list"></div>
+        <!-- Single Concise Next Up Card -->
+        <div id="timelineNextUpSection">
+          <div class="section-eyebrow">Next Up</div>
+          <div id="seasonTimelineNextUp"></div>
         </div>
       </div>
     </div>
@@ -7458,78 +7520,66 @@
     }
 
     /* =========================================================================
-       2026 SEASON TIMELINE (NOV 1 - DEC 24) + SPECIAL EVENT VERIFICATION ENGINE
+       DYNAMIC LOCAL SEASON CALENDAR ENGINE (NOV 1 - DEC 24, ZERO EXTERNAL APIS)
+       Computes floating holidays (e.g. U.S. Thanksgiving = 4th Thursday of Nov)
+       and shifts surrounding milestones cleanly for any year using local clock.
        ========================================================================= */
-    const BASE_SEASON_TIMELINE = [
-      { id: "nov1",   start: "2026-11-01", end: "2026-11-01", label: "Nov 1",      title: "Christmas Season Begins at the North Pole", desc: "6:00 AM elf arrival, 8:00 AM opening ceremony, and 9:00 AM Santa's seasonal kickoff address." },
-      { id: "nov2",   start: "2026-11-02", end: "2026-11-05", label: "Nov 2–5",    title: "Workshop Organization & Prep", desc: "Elves organize production areas, tune conveyors, and ready materials." },
-      { id: "nov6",   start: "2026-11-06", end: "2026-11-10", label: "Nov 6–10",   title: "Toy Designs & Prototype Testing", desc: "Toy blueprints, safety standards, and prototype testing finalized." },
-      { id: "nov11",  start: "2026-11-11", end: "2026-11-15", label: "Nov 11–15",  title: "Toy Manufacturing Begins", desc: "Nov 11 marks the official first full production day across all benches." },
-      { id: "nov16",  start: "2026-11-16", end: "2026-11-20", label: "Nov 16–20",  title: "Full-Scale Toy Production", desc: "All North Pole divisions running peak output around the clock." },
-      { id: "nov21",  start: "2026-11-21", end: "2026-11-25", label: "Nov 21–25",  title: "Quality Control & Nov 25 Review", desc: "Thorough toy inspections, durability checks, and Nov 25 progress meeting." },
-      { id: "nov26",  start: "2026-11-26", end: "2026-11-30", label: "Nov 26–30",  title: "Increased Production & Thanksgiving Shift", desc: "High-output shift on Nov 26 (Macy's Parade appearance window) and Nov 30 milestone review." },
-      { id: "dec1",   start: "2026-12-01", end: "2026-12-05", label: "Dec 1–5",    title: "Gift Wrapping & Naughty/Nice Review", desc: "Gift wrapping launches Dec 1; comprehensive Naughty & Nice List review on Dec 5." },
-      { id: "dec6",   start: "2026-12-06", end: "2026-12-10", label: "Dec 6–10",   title: "Wrapping, Labeling & Regional Sorting", desc: "Millions of packages tagged by continent, country, and regional time zones." },
-      { id: "dec11",  start: "2026-12-11", end: "2026-12-15", label: "Dec 11–15",  title: "Final Toy Push & Dec 15 Wrapping Deadline", desc: "Final manufacturing sprint culminating in the Dec 15 main gift-wrapping deadline." },
-      { id: "dec16",  start: "2026-12-16", end: "2026-12-19", label: "Dec 16–19",  title: "Delivery Batches & Inventory Reconciliation", desc: "Regional sleigh sacks organized, final list review completed, and gift counts audited." },
-      { id: "dec20",  start: "2026-12-20", end: "2026-12-20", label: "Dec 20",     title: "Final Production Review & Delivery Prep", desc: "Final production sign-off, gift inventory reconciliation, and regional loading bay prep." },
-      { id: "dec21",  start: "2026-12-21", end: "2026-12-21", label: "Dec 21",     title: "Final Regional Sorting & Missing-Gift Resolution", desc: "Last-minute letter additions matched and missing-gift checks resolved." },
-      { id: "dec22",  start: "2026-12-22", end: "2026-12-22", label: "Dec 22",     title: "Sleigh Maintenance & Reindeer Fitness", desc: "Runner waxing, Mark-XII avionics calibration, and reindeer final health & flight checks." },
-      { id: "dec23",  start: "2026-12-23", end: "2026-12-23", label: "Dec 23",     title: "Loading Bay Staging & 8:00 PM Bedtime", desc: "Presents moved to loading areas, final westward route locked, Santa lights-out at 8:15 PM AKST." },
-      { id: "dec24",  start: "2026-12-24", end: "2026-12-24", label: "Dec 24",     title: "Christmas Eve Departure Day", desc: "5:00 AM wake-up, final inspections, reindeer harnessing, and synchronized 10:00 UTC (5:00 AM EST) liftoff." }
-    ];
+    function toLocalIsoDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
 
-    /**
-     * SpecialEventVerifier — Data-driven special appearance hook (e.g., Macy's Parade)
-     * Enforces:
-     * 1. Postponed/Rescheduled with confirmed newDate -> Full Date Swap between originalDate & newDate
-     * 2. Canceled -> Remove parade itinerary, revert to regular day schedule, NO date swap
-     * 3. Verification Unavailable -> Keep existing schedule completely unchanged (never invent dates/status)
-     */
-    const SpecialEventVerifier = {
-      VALID_STATUSES: [
-        "Awaiting Confirmation", "Confirmed", "Preparing", "Traveling",
-        "In Attendance", "Postponed", "Rescheduled", "Canceled", "Verification Unavailable"
-      ],
-      baseSchedules: {
-        "2026-11-26": { label: "Thanksgiving Day & Macy's Parade Appearance", isParade: true },
-        "2026-11-27": { label: "Black Friday Peak Toy Manufacturing Shift", isParade: false },
-        "2026-11-28": { label: "Saturday Quality Inspection & Wrapping Prep", isParade: false }
-      },
-      evaluate(eventRecord) {
-        const originalDate = eventRecord.originalDate || "2026-11-26";
-        const status = this.VALID_STATUSES.includes(eventRecord.status)
-          ? eventRecord.status
-          : "Verification Unavailable";
+    function getNthWeekdayOfMonth(year, monthIndex0, weekday0Sun, nth) {
+      const firstOfMonth = new Date(year, monthIndex0, 1);
+      const firstDow = firstOfMonth.getDay();
+      const offset = (weekday0Sun - firstDow + 7) % 7;
+      return 1 + offset + (nth - 1) * 7;
+    }
 
-        // Deep copy base schedules cleanly
-        const resolvedSchedules = JSON.parse(JSON.stringify(this.baseSchedules));
-        let auditNote = `Original ${originalDate} parade schedule active.`;
-        let summary = `Status: ${status}. Scheduled appearance on ${originalDate} during the Thanksgiving shift.`;
+    function buildDynamicSeasonTimeline(year) {
+      const y = Number(year) || new Date().getFullYear();
+      const iso = (month1, day) => `${y}-${String(month1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
-        if (status === "Verification Unavailable") {
-          auditNote = "Offline / verification unavailable — existing schedule preserved unchanged (no invented status or date).";
-          summary = "Live verification endpoint unavailable. Retaining baseline schedule with zero modifications.";
-        } else if (status === "Canceled") {
-          // Remove parade itinerary and revert to regular day schedule with NO date swap
-          resolvedSchedules[originalDate] = {
-            label: "Regular North Pole Workshop Production Day (Parade Removed)",
-            isParade: false
-          };
-          auditNote = `Parade removed on ${originalDate}; reverted to regular workshop schedule with NO date swap.`;
-          summary = "Appearance officially canceled. Santa remains at the North Pole workshop on regular schedule.";
-        } else if ((status === "Postponed" || status === "Rescheduled") && eventRecord.newDate && resolvedSchedules[eventRecord.newDate]) {
-          // FULL DATE SWAP: originalDate and newDate exchange their entire day's schedules
-          const temp = resolvedSchedules[originalDate];
-          resolvedSchedules[originalDate] = resolvedSchedules[eventRecord.newDate];
-          resolvedSchedules[eventRecord.newDate] = temp;
-          auditNote = `FULL DATE SWAP executed: ${originalDate} ↔ ${eventRecord.newDate}. Zero activities lost or duplicated.`;
-          summary = `Officially ${status.toLowerCase()} to ${eventRecord.newDate}. Entire daily schedules swapped between ${originalDate} (${resolvedSchedules[originalDate].label}) and ${eventRecord.newDate} (${resolvedSchedules[eventRecord.newDate].label}).`;
-        }
+      // U.S. Thanksgiving = 4th Thursday of November (always falls Nov 22–28)
+      const thanksgivingDay = getNthWeekdayOfMonth(y, 10, 4, 4);
+      const preThanksgivingEnd = thanksgivingDay - 1;
+      const blackFridayDay = thanksgivingDay + 1;
 
-        return { status, originalDate, newDate: eventRecord.newDate || null, resolvedSchedules, auditNote, summary };
-      }
-    };
+      return [
+        { id: "nov1",   start: iso(11, 1),  end: iso(11, 1),  label: "Nov 1",      title: "Christmas Season Begins at the North Pole", desc: "6:00 AM elf arrival, 8:00 AM opening ceremony, and 9:00 AM Santa's seasonal kickoff address." },
+        { id: "nov2",   start: iso(11, 2),  end: iso(11, 5),  label: "Nov 2–5",    title: "Workshop Organization & Prep", desc: "Elves organize production areas, tune conveyors, and ready materials." },
+        { id: "nov6",   start: iso(11, 6),  end: iso(11, 10), label: "Nov 6–10",   title: "Toy Designs & Prototype Testing", desc: "Toy blueprints, safety standards, and prototype testing finalized." },
+        { id: "nov11",  start: iso(11, 11), end: iso(11, 15), label: "Nov 11–15",  title: "Toy Manufacturing Begins", desc: "Official first full production week across every North Pole workshop bench." },
+        { id: "nov16",  start: iso(11, 16), end: iso(11, 20), label: "Nov 16–20",  title: "Full-Scale Toy Production", desc: "All North Pole divisions running peak output around the clock." },
+        {
+          id: "pre_thanksgiving",
+          start: iso(11, 21),
+          end: iso(11, preThanksgivingEnd),
+          label: preThanksgivingEnd === 21 ? "Nov 21" : `Nov 21–${preThanksgivingEnd}`,
+          title: "Quality Control & Pre-Thanksgiving Review",
+          desc: `Thorough toy inspections, durability checks, and workshop progress review through Nov ${preThanksgivingEnd}.`
+        },
+        {
+          id: "thanksgiving_shift",
+          start: iso(11, thanksgivingDay),
+          end: iso(11, 30),
+          label: `Nov ${thanksgivingDay}–30`,
+          title: "Thanksgiving Shift & Peak Production",
+          desc: `Thanksgiving holiday celebration (Nov ${thanksgivingDay}), Black Friday high-output shift (Nov ${blackFridayDay}), and Nov 30 milestone review.`
+        },
+        { id: "dec1",   start: iso(12, 1),  end: iso(12, 5),  label: "Dec 1–5",    title: "Gift Wrapping & Naughty/Nice Review", desc: "Gift wrapping launches Dec 1; comprehensive Naughty & Nice List review on Dec 5." },
+        { id: "dec6",   start: iso(12, 6),  end: iso(12, 10), label: "Dec 6–10",   title: "Wrapping, Labeling & Regional Sorting", desc: "Millions of packages tagged by continent, country, and regional time zones." },
+        { id: "dec11",  start: iso(12, 11), end: iso(12, 15), label: "Dec 11–15",  title: "Final Toy Push & Dec 15 Wrapping Deadline", desc: "Final manufacturing sprint culminating in the Dec 15 main gift-wrapping deadline." },
+        { id: "dec16",  start: iso(12, 16), end: iso(12, 19), label: "Dec 16–19",  title: "Delivery Batches & Inventory Reconciliation", desc: "Regional sleigh sacks organized, final list review completed, and gift counts audited." },
+        { id: "dec20",  start: iso(12, 20), end: iso(12, 20), label: "Dec 20",     title: "Final Production Review & Delivery Prep", desc: "Final production sign-off, gift inventory reconciliation, and regional loading bay prep." },
+        { id: "dec21",  start: iso(12, 21), end: iso(12, 21), label: "Dec 21",     title: "Final Regional Sorting & Missing-Gift Resolution", desc: "Last-minute letter additions matched and missing-gift checks resolved." },
+        { id: "dec22",  start: iso(12, 22), end: iso(12, 22), label: "Dec 22",     title: "Sleigh Maintenance & Reindeer Fitness", desc: "Runner waxing, Mark-XII avionics calibration, and reindeer final health & flight checks." },
+        { id: "dec23",  start: iso(12, 23), end: iso(12, 23), label: "Dec 23",     title: "Loading Bay Staging & 8:00 PM Bedtime", desc: "Presents moved to loading areas, final westward route locked, Santa lights-out at 8:15 PM AKST." },
+        { id: "dec24",  start: iso(12, 24), end: iso(12, 24), label: "Dec 24",     title: "Christmas Eve Departure Day", desc: "5:00 AM wake-up, final inspections, reindeer harnessing, and synchronized 10:00 UTC (5:00 AM EST) liftoff." }
+      ];
+    }
 
     /* =========================================================================
        CULTURAL TREATS DATABASE ("WHAT SANTA GETS HERE")
@@ -11151,60 +11201,115 @@
     }
 
     /* =========================================================================
-       2026 SEASON TIMELINE & MACY'S PARADE VERIFICATION RENDERER
+       DYNAMIC SEASON TIMELINE RENDERER (LOCAL DEVICE CLOCK, ZERO MANUAL HOOKS)
        ========================================================================= */
     function renderSeasonTimelineAndParade() {
-      const akst = getNorthPoleAkstParts(new Date());
-      const todayKey = akst.dateKey;
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const todayKey = toLocalIsoDateKey(now);
+      const milestones = buildDynamicSeasonTimeline(currentYear);
 
-      const selectedStatus = state.prefs.paradeStatus || "Confirmed";
-      const newDate = selectedStatus === "Postponed" ? "2026-11-27"
-        : (selectedStatus === "Rescheduled" ? "2026-11-28" : null);
+      const titleEl = document.getElementById("timelineModalTitle");
+      if (titleEl) {
+        titleEl.textContent = `${currentYear} Season Timeline (Nov 1 \u2013 Dec 24)`;
+      }
 
-      const verification = SpecialEventVerifier.evaluate({
-        eventName: "Macy's Thanksgiving Day Parade",
-        originalDate: "2026-11-26",
-        status: selectedStatus,
-        newDate
+      const completed = [];
+      let inProgressItem = null;
+      const upcoming = [];
+
+      milestones.forEach(item => {
+        if (todayKey > item.end) {
+          completed.push({ ...item, status: "Completed" });
+        } else if (todayKey >= item.start && todayKey <= item.end) {
+          inProgressItem = { ...item, status: "In Progress" };
+        } else {
+          upcoming.push({ ...item, status: "Upcoming" });
+        }
       });
 
-      document.getElementById("paradeSimStatus").value = verification.status;
-      document.getElementById("paradeStatusPill").textContent = verification.status;
-      document.getElementById("paradeSummaryText").textContent = verification.summary;
-      document.getElementById("paradeSwapAudit").textContent = verification.auditNote;
-
-      const listEl = document.getElementById("seasonTimelineList");
-      listEl.innerHTML = BASE_SEASON_TIMELINE.map(item => {
-        let statusLabel = "Upcoming";
-        let pillCls = "";
-        let itemCls = "";
-        if (todayKey > item.end) {
-          statusLabel = "Completed";
-          pillCls = "primary";
-        } else if (todayKey >= item.start && todayKey <= item.end) {
-          statusLabel = "In Progress";
-          pillCls = "tertiary";
-          itemCls = "in-progress";
-        }
-
-        let desc = item.desc;
-        if (item.id === "nov26") {
-          const s26 = verification.resolvedSchedules["2026-11-26"].label;
-          const s27 = verification.resolvedSchedules["2026-11-27"].label;
-          const s28 = verification.resolvedSchedules["2026-11-28"].label;
-          desc = `Nov 26: ${s26} • Nov 27: ${s27} • Nov 28: ${s28} • Nov 30 milestone review.`;
-        }
-
-        return `
-          <div class="timeline-item ${itemCls}">
-            <div class="timeline-head">
-              <span class="timeline-date">${item.label}</span>
-              <span class="pill-tag ${pillCls}">${statusLabel}</span>
+      // 1. Pinned Current Preparation Hero Card at top
+      const heroEl = document.getElementById("timelineCurrentPrepHero");
+      if (heroEl) {
+        if (inProgressItem) {
+          heroEl.innerHTML = `
+            <div class="timeline-hero-eyebrow">
+              <span>Current Preparation</span>
+              <span class="timeline-hero-badge">&#9679; In Progress</span>
             </div>
-            <div style="font-weight:700;font-size:14px;">${item.title}</div>
-            <div style="font-size:12.5px;color:var(--md-on-surface-variant);">${desc}</div>
-          </div>`;
-      }).join("");
+            <div class="timeline-hero-date">${inProgressItem.label}, ${currentYear}</div>
+            <div class="timeline-hero-title">${inProgressItem.title}</div>
+            <div class="timeline-hero-desc">${inProgressItem.desc}</div>`;
+        } else if (upcoming.length > 0) {
+          heroEl.innerHTML = `
+            <div class="timeline-hero-eyebrow">
+              <span>Current Preparation</span>
+              <span class="timeline-hero-badge">Pre-Season</span>
+            </div>
+            <div class="timeline-hero-date">Countdown to Nov 1, ${currentYear}</div>
+            <div class="timeline-hero-title">North Pole Workshop Standby</div>
+            <div class="timeline-hero-desc">Santa&rsquo;s elves are drafting ${currentYear} toy blueprints and calibrating orbital relays ahead of the Nov 1 opening ceremony.</div>`;
+        } else {
+          heroEl.innerHTML = `
+            <div class="timeline-hero-eyebrow">
+              <span>Current Preparation</span>
+              <span class="timeline-hero-badge">&#10003; Mission Complete</span>
+            </div>
+            <div class="timeline-hero-date">Dec 25 &ndash; 31, ${currentYear}</div>
+            <div class="timeline-hero-title">${currentYear} Deliveries Complete</div>
+            <div class="timeline-hero-desc">Santa and the reindeer are resting back at the North Pole after completing every Christmas Eve stop. Merry Christmas!</div>`;
+        }
+      }
+
+      // 2. Completed Operations (excluding active milestone so nothing duplicates)
+      const compSec = document.getElementById("timelineCompletedSection");
+      const compEyebrow = document.getElementById("timelineCompletedEyebrow");
+      const compListEl = document.getElementById("seasonTimelineCompletedList");
+      if (compSec && compListEl) {
+        if (completed.length > 0) {
+          compSec.style.display = "block";
+          if (compEyebrow) compEyebrow.textContent = `Completed Operations (${completed.length})`;
+          compListEl.innerHTML = completed.map(item => `
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="timeline-date">${item.label}</span>
+                <span class="pill-tag primary">Completed</span>
+              </div>
+              <div style="font-weight:700;font-size:14px;">${item.title}</div>
+              <div style="font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.45;">${item.desc}</div>
+            </div>`).join("");
+        } else {
+          compSec.style.display = "none";
+          compListEl.innerHTML = "";
+        }
+      }
+
+      // 3. Single Concise Next Up Card
+      const nextSec = document.getElementById("timelineNextUpSection");
+      const nextEl = document.getElementById("seasonTimelineNextUp");
+      if (nextSec && nextEl) {
+        const nextItem = upcoming[0] || null;
+        if (nextItem) {
+          nextSec.style.display = "block";
+          const moreCount = upcoming.length - 1;
+          const moreNote = moreCount > 0
+            ? `<div style="margin-top:6px;font-size:11.5px;font-weight:600;color:var(--md-on-surface-variant);">+${moreCount} more scheduled milestone${moreCount > 1 ? "s" : ""} leading to Dec 24 Liftoff</div>`
+            : "";
+          nextEl.innerHTML = `
+            <div class="timeline-item next-up">
+              <div class="timeline-head">
+                <span class="timeline-date">${nextItem.label}, ${currentYear}</span>
+                <span class="pill-tag secondary">Upcoming</span>
+              </div>
+              <div style="font-weight:800;font-size:14.5px;">${nextItem.title}</div>
+              <div style="font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.45;">${nextItem.desc}</div>
+              ${moreNote}
+            </div>`;
+        } else {
+          nextSec.style.display = "none";
+          nextEl.innerHTML = "";
+        }
+      }
     }
 
     /* =========================================================================
@@ -12019,12 +12124,6 @@
         btn.classList.add("active");
         renderScreeningRoom();
       });
-    });
-
-    document.getElementById("paradeSimStatus").addEventListener("change", e => {
-      state.prefs.paradeStatus = e.target.value;
-      saveLocalPrefs();
-      renderSeasonTimelineAndParade();
     });
 
     document.getElementById("layersBtn")?.addEventListener("click", () => {
