@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <filter id="blur" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="0" dy="3" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE066"/><stop offset="100%" stop-color="#FFA500"/>
+    </linearGradient>
+    <linearGradient id="sunsetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD166"/><stop offset="55%" stop-color="#FF7B54"/><stop offset="100%" stop-color="#D42426"/>
+    </linearGradient>
+    <linearGradient id="moonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5C2"/><stop offset="100%" stop-color="#FFD700"/>
+    </linearGradient>
+    <linearGradient id="cloudLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#CFE4FA"/>
+    </linearGradient>
+    <linearGradient id="cloudDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#91B4D8"/><stop offset="100%" stop-color="#577599"/>
+    </linearGradient>
+  </defs>
+  
+  <g filter="url(#blur)"><g class="star-1"><polygon points="45,14 46.2,17 49.4,17.2 46.9,19.2 47.7,22.3 45,20.5 42.3,22.3 43.1,19.2 40.6,17.2 43.8,17" fill="#FFD700"/></g>
+<g class="star-2"><polygon points="18,16 18.8,18.2 21.1,18.4 19.3,19.8 19.9,22 18,20.7 16.1,22 16.7,19.8 14.9,18.4 17.2,18.2" fill="#FFF2A6"/></g><g class="moon-bob" transform="translate(16 15) scale(1.15)">
+  <path d="M16.5 4.2A11 11 0 1 0 27.8 18.5a8.6 8.6 0 1 1-11.3-14.3z" fill="url(#moonGrad)" stroke="#F4C430" stroke-width="1.2" stroke-linejoin="round"/>
+</g></g>
+</svg>

@@ -700,6 +700,15 @@
       background: #ff5b5e;
       box-shadow: 0 0 7px rgba(255, 91, 94, 0.8);
     }
+    .micro-pin.is-passed {
+      opacity: 0.34;
+      transform: scale(0.92);
+    }
+    .micro-pin.is-upcoming {
+      opacity: 1;
+      border-color: rgba(255, 215, 0, 0.72);
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.28);
+    }
     .micro-pin-label {
       max-width: 118px;
       overflow: hidden;
@@ -2172,6 +2181,219 @@
     .dock-iss-inline.visible {
       display: inline-flex;
     }
+
+    /* Three-Tier Passing Over Next Strip & Global/U.S. Coverage Counters */
+    .dock-passing-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: rgba(10, 26, 20, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 10.5px;
+      color: rgba(234, 246, 240, 0.86);
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+    }
+    .dock-passing-strip::-webkit-scrollbar { display: none; }
+    [data-theme="light"] .dock-passing-strip {
+      background: rgba(234, 243, 238, 0.86);
+      border-color: rgba(27, 77, 62, 0.14);
+      color: #1c4437;
+    }
+    .pass-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .pass-chip.passed {
+      opacity: 0.62;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .pass-chip.now {
+      background: rgba(255, 215, 0, 0.22);
+      border: 1px solid rgba(255, 215, 0, 0.48);
+      color: #ffd700;
+    }
+    [data-theme="light"] .pass-chip.now {
+      background: rgba(212, 36, 38, 0.12);
+      border-color: rgba(212, 36, 38, 0.34);
+      color: #b81e21;
+    }
+    .pass-chip.next {
+      background: rgba(27, 77, 62, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #eaf6f0;
+    }
+    [data-theme="light"] .pass-chip.next {
+      background: #ffffff;
+      border-color: rgba(27, 77, 62, 0.22);
+      color: #143328;
+    }
+    .pass-arrow { opacity: 0.45; font-size: 10px; }
+
+    .dock-coverage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: rgba(234, 246, 240, 0.85);
+    }
+    [data-theme="light"] .dock-coverage-row { color: #204a3c; }
+    .dock-cov-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .dock-cov-pill strong { color: #ffd700; font-weight: 800; }
+    [data-theme="light"] .dock-cov-pill strong { color: #b81e21; }
+
+    /* Dual Animated / Static Local Weather Icon Styles */
+    .wx-asset-img {
+      width: 24px;
+      height: 24px;
+      display: block;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .wx-asset-img.sm {
+      width: 18px;
+      height: 18px;
+    }
+    .wx-asset-img.hero {
+      width: 64px;
+      height: 64px;
+    }
+    .wx-modal-hero-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .wx-modal-hero-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      background: rgba(11, 30, 23, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .setup-wx-style-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .setup-wx-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding: 12px 10px;
+      min-height: 104px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(18, 48, 38, 0.72);
+      color: #fafafa;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+    }
+    [data-theme="light"] .setup-wx-card {
+      background: #f2f8f5;
+      border-color: rgba(27, 77, 62, 0.18);
+      color: #143328;
+    }
+    .setup-wx-card.active {
+      border-color: #ffd700;
+      background: rgba(212, 36, 38, 0.22);
+      box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.24);
+    }
+    [data-theme="light"] .setup-wx-card.active {
+      border-color: #d42426;
+      background: rgba(212, 36, 38, 0.10);
+    }
+    .setup-wx-card-title { font-size: 12.5px; font-weight: 800; }
+    .setup-wx-card-sub { font-size: 10.5px; opacity: 0.82; line-height: 1.3; }
+
+    .settings-wx-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      min-height: 52px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      cursor: pointer;
+    }
+    [data-theme="light"] .settings-wx-toggle-row {
+      background: #f0f6f3;
+      border-color: rgba(27, 77, 62, 0.14);
+    }
+    .settings-wx-preview-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .settings-wx-preview-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: rgba(11, 30, 23, 0.52);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .home-county-pickers {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 8px;
+    }
+    .home-county-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .home-stat-tile {
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(11, 30, 23, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      text-align: center;
+    }
+    .home-stat-k {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.82;
+    }
+    .home-stat-v {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: #ffd700;
+    }
+    [data-theme="light"] .home-stat-tile {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    [data-theme="light"] .home-stat-v { color: #fff8dc; }
 
     .dock-house-eta-btn {
       width: 100%;
@@ -4872,7 +5094,10 @@
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
                 <span id="dockLocK">Heading For</span>
               </span>
-              <span class="dock-next-wx tabular" id="dockLocalTimePill">--:-- UTC</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;">
+                <span class="dock-next-wx tabular" id="dockNextWx" aria-label="Weather at Santa's stop"></span>
+                <span class="dock-next-wx tabular" id="dockLocalTimePill">--:-- UTC</span>
+              </span>
             </div>
             <div class="dock-metric-v" id="dockLocVal">At the North Pole</div>
             <div class="dock-metric-sub tabular">
@@ -4891,10 +5116,15 @@
           </span>
           <span id="dockIssBadge" class="dock-iss-inline">&#10022; Passing the ISS!</span>
         </div>
+        <div class="dock-passing-strip" id="dockPassingStrip" aria-label="Passing over next landmarks" style="display:none;"></div>
+        <div class="dock-coverage-row tabular" id="dockCoverageRow">
+          <span class="dock-cov-pill">Countries <strong id="covCountriesVal">0 / 195</strong></span>
+          <span class="dock-cov-pill">U.S. Counties <strong id="covCountiesVal">0 / 3,144</strong></span>
+        </div>
         <button id="dockHouseEtaBtn" class="dock-house-eta-btn tabular" type="button" onclick="openModal('homeEtaModal')" aria-label="Time until Santa reaches your house">
           <span class="dock-house-eta-lead">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            <span id="dockHouseEtaText" class="dock-house-eta-text">Your House ETA: Tap to set your home city (local only)</span>
+            <span id="dockHouseEtaText" class="dock-house-eta-text">Your House / County ETA: Tap to pick your county or city</span>
           </span>
           <span id="dockHouseEtaAction" class="dock-house-eta-action">Set Home</span>
         </button>
@@ -5352,7 +5582,16 @@
       </div>
       <div class="modal-body">
         <div class="tonal-card primary">
-          <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;" id="wxModalStop">North Pole</div>
+          <div class="wx-modal-hero-row">
+            <div class="wx-modal-hero-badge" id="wxModalHeroIcon" aria-hidden="true">
+              <img class="wx-asset-img hero" src="./assets/weather/animated/snow.svg" alt="Weather icon" />
+            </div>
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;" id="wxModalStop">North Pole</div>
+              <div style="font-size:24px;font-weight:900;margin-top:2px;" id="wxModalHeroCond">Checking conditions&hellip;</div>
+              <div style="font-size:11.5px;opacity:0.84;margin-top:2px;" id="wxModalStyleNote">Animated local weather icons active</div>
+            </div>
+          </div>
           <div class="santa-wx-clean-grid">
             <div class="santa-wx-clean-tile">
               <div class="santa-wx-clean-k">Temperature</div>
@@ -5600,11 +5839,12 @@
                 class="m3-text-input"
                 type="text"
                 autocomplete="off"
-                placeholder="County, ZIP, or town (e.g., 12401, Toronto, London)..."
-                aria-label="Enter town, ZIP code, county, or region"
+                placeholder="U.S. county, ZIP, or town (e.g., Cook County, IL, 12401, London)..."
+                aria-label="Enter town, ZIP code, U.S. county, or region"
               />
               <button id="manualRegionSubmitBtn" class="m3-tonal-btn" type="submit">Set Area</button>
             </form>
+            <div id="manualRegionSuggestions" class="home-city-suggest-list" aria-label="Matching offline U.S. counties"></div>
 
             <div id="countyLocationStatus" style="font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.45;">
               No area saved yet. Tap above or type a county or ZIP code to check local alerts immediately.
@@ -5687,6 +5927,19 @@
             <label class="check-row"><span>Route Forecast Pins</span><input id="chkTownPins" type="checkbox" /></label>
             <label class="check-row"><span>Local Area Circle</span><input id="chkCountyOverlay" type="checkbox" /></label>
             <label class="check-row"><span>Edge Snowfall</span><input id="chkSnow" type="checkbox" checked /></label>
+            <div class="pop-heading" style="margin-top:8px;">Weather Icons</div>
+            <label class="settings-wx-toggle-row" for="chkAnimatedWeather">
+              <span class="settings-wx-preview-wrap">
+                <span class="settings-wx-preview-box">
+                  <img id="settingsWxPreviewImg" class="wx-asset-img" src="./assets/weather/animated/snow.svg" alt="Weather icon preview" />
+                </span>
+                <span>
+                  <span style="display:block;font-size:13px;font-weight:800;">Animated Weather Icons</span>
+                  <span id="settingsWxPreviewLabel" style="display:block;font-size:11px;opacity:0.78;">Animated: moving clouds, rain &amp; drifting snow</span>
+                </span>
+              </span>
+              <input id="chkAnimatedWeather" type="checkbox" checked />
+            </label>
           </div>
         </details>
 
@@ -5709,12 +5962,12 @@
                 <button class="speed-btn" data-speed="60" type="button">60x</button>
               </div>
             </div>
-            <div class="section-eyebrow" style="margin-top:4px;">Quick Jump Corridors (Dec 24 EST)</div>
+            <div class="section-eyebrow" style="margin-top:4px;">Quick Jump Corridors (Dec 24–25 UTC Master Clock)</div>
             <div class="corridor-jump-grid">
-              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('au_adelaide')">08:42 Adelaide &rarr; Darwin</button>
-              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('jp_iwo_jima')">09:03 Japan &rarr; Korea &rarr; China</button>
-              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('gb_edinburgh')">10:49 UK, Ireland &amp; ISS</button>
-              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('ca_st_johns')">11:22 Canada (NST) &amp; USA</button>
+              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('au_sydney')">12:00Z Sydney &rarr; Outback</button>
+              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('vn_hanoi')">16:00Z Hanoi &rarr; Chiang Mai</button>
+              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('gb_london')">23:00Z Europe, UK &amp; ISS</button>
+              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('us_nyc')">04:00Z USA &amp; 3,144 Counties</button>
             </div>
           </div>
         </details>
@@ -5800,6 +6053,22 @@
           <input id="setupChkLocalWeather" type="checkbox" checked />
         </label>
 
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="section-eyebrow" style="margin:0;">Choose Weather Icon Style</div>
+          <div class="setup-wx-style-grid" role="radiogroup" aria-label="Choose weather icon animation style">
+            <button id="setupWxAnimatedBtn" class="setup-wx-card active" type="button" aria-pressed="true">
+              <img class="wx-asset-img" style="width:40px;height:40px;" src="./assets/weather/animated/snow.svg" alt="Animated snow icon preview" />
+              <span class="setup-wx-card-title">Animated Weather</span>
+              <span class="setup-wx-card-sub">Moving clouds, falling rain &amp; drifting snow</span>
+            </button>
+            <button id="setupWxStaticBtn" class="setup-wx-card" type="button" aria-pressed="false">
+              <img class="wx-asset-img" style="width:40px;height:40px;" src="./assets/weather/static/snow.svg" alt="Static snow icon preview" />
+              <span class="setup-wx-card-title">Not Animated (Static)</span>
+              <span class="setup-wx-card-sub">Calm still icons &amp; lighter battery use</span>
+            </button>
+          </div>
+        </div>
+
         <div class="setup-actions">
           <button id="setupEnableAllBtn" class="m3-primary-btn" type="button">Turn On &amp; Start Tracking</button>
           <button id="setupSkipBtn" class="m3-tonal-btn" type="button">Maybe Later</button>
@@ -5824,26 +6093,49 @@
       <div class="modal-body">
         <div id="homeEtaHeroCard" class="timeline-hero-card">
           <div class="timeline-hero-eyebrow">Local On-Device Arrival Calculator</div>
-          <div id="homeEtaHeroMsg" class="timeline-hero-title">Set your home city below to see exactly when Santa reaches your area.</div>
-          <div id="homeEtaHeroMeta" class="timeline-hero-desc">Uses local Haversine distance to the nearest NORAD route checkpoint &mdash; never sent to any server.</div>
+          <div id="homeEtaHeroMsg" class="timeline-hero-title">Pick your U.S. county or city below to see exactly when Santa reaches your area.</div>
+          <div id="homeEtaHeroMeta" class="timeline-hero-desc">Uses local Haversine distance to all 3,144 U.S. county centroids &amp; global stops &mdash; never sent to any server.</div>
+          <div id="homeCountyStatsGrid" class="home-county-stats-grid" style="display:none;">
+            <div class="home-stat-tile">
+              <div class="home-stat-k">Population</div>
+              <div class="home-stat-v tabular" id="homeStatPop">--</div>
+            </div>
+            <div class="home-stat-tile">
+              <div class="home-stat-k">Owner Homes</div>
+              <div class="home-stat-v tabular" id="homeStatHomes">--</div>
+            </div>
+            <div class="home-stat-tile">
+              <div class="home-stat-k">National Rank</div>
+              <div class="home-stat-v tabular" id="homeStatRank">--</div>
+            </div>
+          </div>
         </div>
 
         <div class="tonal-card" style="display:flex;flex-direction:column;gap:10px;">
-          <div class="section-eyebrow" style="margin:0;">Enter Home City or Coordinates (Zero APIs)</div>
+          <div class="section-eyebrow" style="margin:0;">Pick U.S. State &amp; County (3,144 Offline)</div>
+          <div class="home-county-pickers">
+            <select id="homeStateSelect" class="m3-text-input" style="min-height:48px;" aria-label="Select U.S. State">
+              <option value="">Select State…</option>
+            </select>
+            <select id="homeCountySelect" class="m3-text-input" style="min-height:48px;" aria-label="Select U.S. County" disabled>
+              <option value="">Select County…</option>
+            </select>
+          </div>
+          <div class="section-eyebrow" style="margin:4px 0 0;">Or Search Any City, County, or Coordinates (Zero APIs)</div>
           <form id="homeEtaForm" class="county-manual-form">
             <input
               id="homeEtaInput"
               class="m3-text-input"
               type="text"
               autocomplete="off"
-              placeholder="City name (e.g., Toronto, London, New York, Sydney) or lat, lng..."
-              aria-label="Enter your home city or coordinates"
+              placeholder="City or U.S. county (e.g., Cook County, IL, Toronto, Sydney) or lat, lng..."
+              aria-label="Enter your home city, U.S. county, or coordinates"
             />
             <button id="homeEtaSaveBtn" class="m3-primary-btn" type="submit" style="min-height:48px;">Save</button>
           </form>
-          <div id="homeCitySuggestions" class="home-city-suggest-list" aria-label="Matching local cities"></div>
+          <div id="homeCitySuggestions" class="home-city-suggest-list" aria-label="Matching local cities and U.S. counties"></div>
           <div id="homeEtaInputStatus" style="font-size:12px;color:var(--md-on-surface-variant);line-height:1.45;">
-            Instant offline city search built right into S.O.A.R. &mdash; zero external calls.
+            Instant offline city &amp; 3,144 U.S. county search built right into S.O.A.R. &mdash; zero external calls.
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="homeEtaGpsBtn" class="m3-tonal-btn" type="button" style="flex:1 1 200px;min-height:48px;">
@@ -5924,22 +6216,104 @@
     ];
 
     /* =========================================================================
-       SYNCHRONIZED 2026 NORAD-CALIBRATED GLOBAL TIMELINE (EST / UTC-5 -> UTC)
-       Strictly driven by local device clock — zero external APIs or scraping.
+       TIME-PER-DISTANCE SPEED & DRIFT-PROOF COUNTDOWN CONSTANTS (SECTION 9)
+       Core Defaults: 6.39 km/s (~23,000 km/h), ~6,273 s (~1 hr 44 min) / equatorial lap
        ========================================================================= */
+    const DEFAULT_KM_PER_SEC = 6.39;
+    const DEFAULT_SEC_PER_KM = 1 / DEFAULT_KM_PER_SEC; // ≈ 0.1565 s/km (15.65 s / 100 km, 2.61 min / 1,000 km)
+    const EQUATORIAL_CIRCUMFERENCE_KM = 40075;
+    const EQUATORIAL_LAP_TARGET_SEC = Math.round(EQUATORIAL_CIRCUMFERENCE_KM * DEFAULT_SEC_PER_KM); // ~6,272–6,273 s (~1 hr 44 min)
+
+    const LEG_SPEED_PROFILE = {
+      LONG_OCEAN_OUTLIER_SEC_PER_KM: 0.089, // Guam -> Kimbe (11.28 km/s)
+      PNG_KIMBE_SEC_PER_KM:          0.164, // Regional PNG hop (Kimbe -> Port Moresby, ~6.10 km/s)
+      PNG_PORT_MORESBY_SEC_PER_KM:   0.171, // Regional PNG hop (Port Moresby, ~5.85 km/s)
+      STANDARD_GLOBAL_SEC_PER_KM:    DEFAULT_SEC_PER_KM, // 0.1565 s/km (6.39 km/s)
+      MID_RANGE_SEC_PER_KM:          0.218, // Mid-range excl. Guam leg (4.58 km/s)
+      ISLAND_CROSSING_SEC_PER_KM:    0.237, // Naha -> Jeju (4.22 km/s)
+      SHORT_DOMESTIC_JEJU_SEC_PER_KM:   0.240, // Jeju -> Busan (4.17 km/s)
+      SHORT_DOMESTIC_BUSAN_SEC_PER_KM:  0.244, // Busan -> Daegu (4.10 km/s)
+      SHORT_DOMESTIC_DAEGU_SEC_PER_KM:  0.247, // Daegu -> Daejeon (4.05 km/s)
+      KOREA_CORRIDOR_AVG_SEC_PER_KM:    0.267, // Korea corridor average (3.75 km/s)
+      DENSE_SHORT_HOP_SEC_PER_KM:       0.343  // Daejeon -> Seoul (2.92 km/s)
+    };
+
+    const LEG_SPEED_OVERRIDES = {
+      "gu_hagatna->pg_kimbe":    LEG_SPEED_PROFILE.LONG_OCEAN_OUTLIER_SEC_PER_KM,
+      "pw_koror->gu_hagatna":    LEG_SPEED_PROFILE.LONG_OCEAN_OUTLIER_SEC_PER_KM,
+      "gu_hagatna->mp_saipan":   LEG_SPEED_PROFILE.LONG_OCEAN_OUTLIER_SEC_PER_KM,
+      "pg_kimbe->pg_port_moresby": LEG_SPEED_PROFILE.PNG_KIMBE_SEC_PER_KM,
+      "pg_port_moresby->au_cairns": LEG_SPEED_PROFILE.PNG_PORT_MORESBY_SEC_PER_KM,
+      "jp_fukuoka->jp_nagasaki": LEG_SPEED_PROFILE.MID_RANGE_SEC_PER_KM,
+      "jp_nagasaki->jp_kagoshima": LEG_SPEED_PROFILE.MID_RANGE_SEC_PER_KM,
+      "jp_kagoshima->jp_amami":  LEG_SPEED_PROFILE.MID_RANGE_SEC_PER_KM,
+      "jp_amami->jp_naha":       LEG_SPEED_PROFILE.MID_RANGE_SEC_PER_KM,
+      "jp_naha->jp_kerama_islands": LEG_SPEED_PROFILE.ISLAND_CROSSING_SEC_PER_KM,
+      "jp_kerama_islands->kr_jeju": LEG_SPEED_PROFILE.ISLAND_CROSSING_SEC_PER_KM,
+      "jp_naha->kr_jeju":        LEG_SPEED_PROFILE.ISLAND_CROSSING_SEC_PER_KM,
+      "kr_jeju->kr_busan":       LEG_SPEED_PROFILE.SHORT_DOMESTIC_JEJU_SEC_PER_KM,
+      "kr_busan->kr_daegu":      LEG_SPEED_PROFILE.SHORT_DOMESTIC_BUSAN_SEC_PER_KM,
+      "kr_daegu->kr_daejeon":    LEG_SPEED_PROFILE.SHORT_DOMESTIC_DAEGU_SEC_PER_KM,
+      "kr_daejeon->kr_seoul":    LEG_SPEED_PROFILE.DENSE_SHORT_HOP_SEC_PER_KM,
+      "kr_seoul->kr_incheon":    LEG_SPEED_PROFILE.KOREA_CORRIDOR_AVG_SEC_PER_KM
+    };
+
+    function getLegSecPerKm(fromStop, toStop) {
+      if (fromStop && Number.isFinite(fromStop.secPerKm) && fromStop.secPerKm > 0) {
+        return fromStop.secPerKm;
+      }
+      const key = fromStop && toStop ? `${fromStop.id}->${toStop.id}` : "";
+      if (key && Number.isFinite(LEG_SPEED_OVERRIDES[key]) && LEG_SPEED_OVERRIDES[key] > 0) {
+        return LEG_SPEED_OVERRIDES[key];
+      }
+      return DEFAULT_SEC_PER_KM;
+    }
+
+    function computeLegArrivalEpochMs(legStartEpochMs, distanceKm, secPerKm = DEFAULT_SEC_PER_KM) {
+      const safeDist = Math.max(0, Number(distanceKm) || 0);
+      const safeSpk = (Number.isFinite(secPerKm) && secPerKm > 0) ? secPerKm : DEFAULT_SEC_PER_KM;
+      return legStartEpochMs + Math.round(safeDist * safeSpk * 1000);
+    }
+
     const SOAR_CONFIG = {
       speedMultiplier: 1.0, // Default 1.0 for live real-time device clock; adjust for demos
-      liveOriginRealMs: Date.now()
+      liveOriginRealMs: Date.now(),
+      defaultKmPerSec: DEFAULT_KM_PER_SEC,
+      defaultSecPerKm: DEFAULT_SEC_PER_KM,
+      equatorialLapTargetSec: EQUATORIAL_LAP_TARGET_SEC
     };
     window.SOAR_CONFIG = SOAR_CONFIG;
 
     function parseEstTimeToUtcMs(estTimeStr) {
-      const parts = String(estTimeStr || "06:30:00").split(":").map(Number);
-      const h = Number.isFinite(parts[0]) ? parts[0] : 6;
-      const m = Number.isFinite(parts[1]) ? parts[1] : 30;
+      const parts = String(estTimeStr || "04:00:00").split(":").map(Number);
+      const h = Number.isFinite(parts[0]) ? parts[0] : 4;
+      const m = Number.isFinite(parts[1]) ? parts[1] : 0;
       const s = Number.isFinite(parts[2]) ? parts[2] : 0;
       // EST is UTC-5 on Dec 24, 2026 => UTC = EST + 5 hours
       return Date.UTC(2026, 11, 24, h + 5, m, s);
+    }
+
+    // Master Clock Rule: Launch Dec 24, 2026 at 04:00 AM EST (09:00 UTC) -> UTC+14 Kiritimati reads 11:00 PM local.
+    // Moves westward strictly at 4 minutes per degree of longitude (15°/hr, 240,000 ms/deg).
+    const LONGITUDE_MS_PER_DEG = 4 * 60 * 1000; // 4 minutes per degree westward
+    const LIFTOFF_UTC_MS = Date.UTC(2026, 11, 24, 9, 0, 0); // Dec 24, 2026 04:00:00 EST (09:00:00 UTC)
+
+    function parseUtcMissionTime(utcTimeStr) {
+      const raw = String(utcTimeStr || "09:00:00").trim();
+      const dayOffset = raw.startsWith("+1 ") ? 1 : 0;
+      const timePart = dayOffset ? raw.slice(3).trim() : raw;
+      const parts = timePart.split(":").map(Number);
+      const h = Number.isFinite(parts[0]) ? parts[0] : 9;
+      const m = Number.isFinite(parts[1]) ? parts[1] : 0;
+      const s = Number.isFinite(parts[2]) ? parts[2] : 0;
+      return Date.UTC(2026, 11, 24 + dayOffset, h, m, s);
+    }
+
+    function computeLongitudeMasterEpochMs(lng, isEastOfDateLine = false) {
+      // UTC+14 (+210° effective) => 09:00Z Dec 24; every 15° west adds +1 hour (4 min/deg)
+      const effectiveLng = isEastOfDateLine && lng < 0 ? lng + 360 : lng;
+      const degWestFromUtc14 = Math.max(0, 210 - effectiveLng);
+      return LIFTOFF_UTC_MS + Math.round(degWestFromUtc14 * LONGITUDE_MS_PER_DEG);
     }
 
     function getEffectiveClockMs(realNowMs = Date.now()) {
@@ -5948,15 +6322,14 @@
       return SOAR_CONFIG.liveOriginRealMs + (realNowMs - SOAR_CONFIG.liveOriginRealMs) * mult;
     }
 
-    const LIFTOFF_UTC_MS = parseEstTimeToUtcMs("06:30:00"); // Dec 24, 2026 06:30:00 EST (11:30:00 UTC)
-    const TOUCHDOWN_UTC_MS = parseEstTimeToUtcMs("12:28:00"); // Dec 24, 2026 12:28:00 EST (17:28:00 UTC)
+    let TOUCHDOWN_UTC_MS = Date.UTC(2026, 11, 25, 9, 30, 0); // Dec 25, 2026 09:30:00 UTC (~24.5h global sweep)
     const SCHEDULE_UTC = {
-      PREFLIGHT: parseEstTimeToUtcMs("05:00:00"), // Dec 24, 2026 05:00:00 EST (10:00:00 UTC)
-      LIFTOFF:   LIFTOFF_UTC_MS,                  // Dec 24, 2026 06:30:00 EST (11:30:00 UTC)
-      OPERATORS: parseEstTimeToUtcMs("06:00:00"), // Dec 24, 2026 06:00:00 EST (11:00:00 UTC)
-      TOUCHDOWN: TOUCHDOWN_UTC_MS                 // Dec 24, 2026 12:28:00 EST (17:28:00 UTC)
+      PREFLIGHT: Date.UTC(2026, 11, 24, 8, 0, 0),  // Dec 24, 2026 03:00:00 EST (08:00:00 UTC)
+      LIFTOFF:   LIFTOFF_UTC_MS,                   // Dec 24, 2026 04:00:00 EST (09:00:00 UTC)
+      OPERATORS: Date.UTC(2026, 11, 24, 8, 30, 0), // Dec 24, 2026 03:30:00 EST (08:30:00 UTC)
+      TOUCHDOWN: TOUCHDOWN_UTC_MS                  // Updated once when ROUTE_LEGS are precomputed
     };
-    const MISSION_DURATION_MS = SCHEDULE_UTC.TOUCHDOWN - SCHEDULE_UTC.LIFTOFF;
+    let MISSION_DURATION_MS = SCHEDULE_UTC.TOUCHDOWN - SCHEDULE_UTC.LIFTOFF;
 
     /* =========================================================================
        DAILY FOOD SHUFFLER DATABASE (ALL 9 CATEGORIES)
@@ -8222,168 +8595,133 @@
     const SANTA_STAGING_LNGLAT      = [...SANTA_STAGING_3D_LNGLAT];
 
     /* =========================================================================
-       COMPLETE 126-ENTRY NORAD-CALIBRATED TIMELINE (DEC 24, 2026 — EST / UTC-5)
-       125 Sleigh Stops (major + micro) + 1 Orbital Entry (iss_station)
+       MASTER LONGITUDE-DRIVEN 24-HOUR TIMELINE (DEC 24 09:00Z -> DEC 25 09:30Z)
+       Launch: 4:00 AM EST (09:00 UTC) — 4 minutes per degree westward (~11 PM local)
+       Weighted 8.15B gift distribution + 195-country progression + micro landmarks
        ========================================================================= */
+    const TOTAL_GLOBAL_GIFTS = 8150000000;
+    const TOTAL_GLOBAL_COUNTRIES = 195;
+
     const NORAD_TIMELINE_RAW = [
-      // --- LAUNCH & EARLY PACIFIC / OCEANIA (06:30:00 - 08:15:00 EST) ---
-      { id: "north_pole_start", name: "North Pole Command", lat: 89.90, lng: 0.00, estTime: "06:30:00", ianaTz: "America/Anchorage", type: "major", gifts: 0, country: "North Pole", region: "Arctic Launchpad", sensor: "SAT-IR" },
-      { id: "ki_kiritimati", name: "Kiritimati, Kiribati", lat: 1.87, lng: -157.40, estTime: "06:42:00", ianaTz: "Pacific/Kiritimati", type: "major", gifts: 14500000, country: "Kiribati", region: "Line Islands", sensor: "SAT-IR" },
-      { id: "ws_apia", name: "Apia, Samoa", lat: -13.83, lng: -171.76, estTime: "06:51:00", ianaTz: "Pacific/Apia", type: "micro", gifts: 42000000, country: "Samoa", region: "Upolu Island", sensor: "WX-TEMPEST" },
-      { id: "to_nukualofa", name: "Nuku'alofa, Tonga", lat: -21.14, lng: -175.20, estTime: "06:58:00", ianaTz: "Pacific/Tongatapu", type: "micro", gifts: 69000000, country: "Tonga", region: "Tongatapu", sensor: "SAT-IR" },
-      { id: "fj_suva", name: "Suva, Fiji", lat: -18.14, lng: 178.44, estTime: "07:06:00", ianaTz: "Pacific/Fiji", type: "major", gifts: 112000000, country: "Fiji", region: "Viti Levu", sensor: "ADS-B" },
-      { id: "nz_auckland", name: "Auckland, New Zealand", lat: -36.85, lng: 174.76, estTime: "07:18:00", ianaTz: "Pacific/Auckland", type: "major", gifts: 185000000, country: "New Zealand", region: "North Island", sensor: "ADS-B" },
-      { id: "nz_wellington", name: "Wellington, New Zealand", lat: -41.29, lng: 174.78, estTime: "07:26:00", ianaTz: "Pacific/Auckland", type: "micro", gifts: 234000000, country: "New Zealand", region: "Cook Strait", sensor: "IOT-MESH" },
-      { id: "nz_christchurch", name: "Christchurch, New Zealand", lat: -43.53, lng: 172.64, estTime: "07:33:00", ianaTz: "Pacific/Auckland", type: "micro", gifts: 278000000, country: "New Zealand", region: "Canterbury", sensor: "WX-TEMPEST" },
-      { id: "nc_noumea", name: "Noumea, New Caledonia", lat: -22.27, lng: 166.46, estTime: "07:45:00", ianaTz: "Pacific/Noumea", type: "micro", gifts: 342000000, country: "New Caledonia", region: "Coral Sea Rim", sensor: "SAT-IR" },
-      { id: "pg_port_moresby", name: "Port Moresby, PNG", lat: -9.44, lng: 147.18, estTime: "07:56:00", ianaTz: "Pacific/Port_Moresby", type: "major", gifts: 418000000, country: "Papua New Guinea", region: "Papuan Gulf", sensor: "SAT-IR" },
-      { id: "au_cairns", name: "Cairns, Australia", lat: -16.92, lng: 145.77, estTime: "08:03:00", ianaTz: "Australia/Brisbane", type: "micro", gifts: 472000000, country: "Australia", region: "Far North Queensland", sensor: "WX-TEMPEST" },
-      { id: "au_brisbane", name: "Brisbane, Australia", lat: -27.47, lng: 153.03, estTime: "08:11:00", ianaTz: "Australia/Brisbane", type: "major", gifts: 545000000, country: "Australia", region: "Southeast Queensland", sensor: "ADS-B" },
+      // --- PACIFIC & OCEANIA (09:00Z – 12:59Z Dec 24) ---
+      { id: "north_pole_start", name: "North Pole Command", lat: 89.90, lng: 0.00, utcTime: "09:00:00", ianaTz: "America/Anchorage", type: "major", popWeight: 0, countriesCum: 0, country: "North Pole", region: "Arctic Launchpad", sensor: "SAT-IR" },
+      { id: "ki_kiritimati", name: "Kiritimati, Kiribati", lat: 1.87, lng: -157.40, utcTime: "09:08:00", ianaTz: "Pacific/Kiritimati", type: "major", popWeight: 8, countriesCum: 1, country: "Kiribati", region: "Line Islands (UTC+14)", sensor: "SAT-IR" },
+      { id: "ws_apia", name: "Apia, Samoa", lat: -13.83, lng: -171.76, utcTime: "09:42:00", ianaTz: "Pacific/Apia", type: "major", popWeight: 12, countriesCum: 3, country: "Samoa", region: "Upolu Island", sensor: "WX-TEMPEST" },
+      { id: "to_nukualofa", name: "Nuku'alofa, Tonga", lat: -21.14, lng: -175.20, utcTime: "10:02:00", ianaTz: "Pacific/Tongatapu", type: "major", popWeight: 10, countriesCum: 5, country: "Tonga", region: "Tongatapu", sensor: "SAT-IR" },
+      { id: "fj_suva", name: "Suva, Fiji", lat: -18.14, lng: 178.44, utcTime: "10:28:00", ianaTz: "Pacific/Fiji", type: "major", popWeight: 18, countriesCum: 8, country: "Fiji", region: "Viti Levu", sensor: "ADS-B" },
+      { id: "nz_auckland", name: "Auckland, New Zealand", lat: -36.85, lng: 174.76, utcTime: "10:56:00", ianaTz: "Pacific/Auckland", type: "major", popWeight: 42, countriesCum: 10, country: "New Zealand", region: "North Island", sensor: "ADS-B" },
+      { id: "nz_wellington", name: "Wellington, New Zealand", lat: -41.29, lng: 174.78, utcTime: "11:10:00", ianaTz: "Pacific/Auckland", type: "micro", popWeight: 18, countriesCum: 10, country: "New Zealand", region: "Cook Strait", sensor: "IOT-MESH" },
+      { id: "nz_christchurch", name: "Christchurch, New Zealand", lat: -43.53, lng: 172.64, utcTime: "11:22:00", ianaTz: "Pacific/Auckland", type: "micro", popWeight: 16, countriesCum: 11, country: "New Zealand", region: "Canterbury", sensor: "WX-TEMPEST" },
+      { id: "nc_noumea", name: "Noumea, New Caledonia", lat: -22.27, lng: 166.46, utcTime: "11:44:00", ianaTz: "Pacific/Noumea", type: "micro", popWeight: 14, countriesCum: 14, country: "New Caledonia", region: "Coral Sea Rim", sensor: "SAT-IR" },
+      { id: "au_sydney", name: "Sydney, Australia", lat: -33.87, lng: 151.21, utcTime: "12:05:00", ianaTz: "Australia/Sydney", type: "major", popWeight: 85, countriesCum: 15, country: "Australia", region: "New South Wales", sensor: "ADS-B" },
+      { id: "au_wollongong", name: "Wollongong, Australia", lat: -34.42, lng: 150.89, utcTime: "12:12:00", ianaTz: "Australia/Sydney", type: "micro", popWeight: 12, countriesCum: 15, country: "Australia", region: "Illawarra", sensor: "IOT-MESH" },
+      { id: "au_canberra", name: "Canberra, Australia", lat: -35.28, lng: 149.13, utcTime: "12:20:00", ianaTz: "Australia/Sydney", type: "major", popWeight: 26, countriesCum: 15, country: "Australia", region: "Australian Capital Territory", sensor: "ADS-B" },
+      { id: "au_hobart", name: "Hobart, Tasmania", lat: -42.88, lng: 147.33, utcTime: "12:34:00", ianaTz: "Australia/Hobart", type: "micro", popWeight: 16, countriesCum: 15, country: "Australia", region: "Tasmania", sensor: "SAT-IR" },
+      { id: "au_melbourne", name: "Melbourne, Australia", lat: -37.81, lng: 144.96, utcTime: "12:48:00", ianaTz: "Australia/Melbourne", type: "major", popWeight: 78, countriesCum: 16, country: "Australia", region: "Victoria", sensor: "ADS-B" },
 
-      // --- 76 LOGGED NORAD CHECKPOINTS: AUSTRALIA -> OUTBACK -> DARWIN -> JAPAN -> KOREA -> CHINA -> PHILIPPINES (08:17:00 - 09:31:10 EST) ---
-      { id: "au_gold_coast", name: "Gold Coast, Australia", lat: -28.02, lng: 153.40, estTime: "08:17:00", ianaTz: "Australia/Brisbane", type: "micro", gifts: 620000000, country: "Australia", region: "Queensland Coast", sensor: "IOT-MESH" },
-      { id: "au_byron_bay", name: "Byron Bay, Australia", lat: -28.64, lng: 153.61, estTime: "08:18:05", ianaTz: "Australia/Sydney", type: "micro", gifts: 626370000, country: "Australia", region: "Northern Rivers", sensor: "WX-TEMPEST" },
-      { id: "au_coffs_harbour", name: "Coffs Harbour, Australia", lat: -30.30, lng: 153.11, estTime: "08:19:15", ianaTz: "Australia/Sydney", type: "micro", gifts: 633230000, country: "Australia", region: "Mid North Coast", sensor: "IOT-MESH" },
-      { id: "au_port_macquarie", name: "Port Macquarie, Australia", lat: -31.43, lng: 152.91, estTime: "08:20:20", ianaTz: "Australia/Sydney", type: "micro", gifts: 639600000, country: "Australia", region: "New South Wales", sensor: "WX-TEMPEST" },
-      { id: "au_newcastle", name: "Newcastle, Australia", lat: -32.93, lng: 151.78, estTime: "08:21:30", ianaTz: "Australia/Sydney", type: "micro", gifts: 646460000, country: "Australia", region: "Hunter Region", sensor: "ADS-B" },
-      { id: "au_sydney", name: "Sydney, Australia", lat: -33.87, lng: 151.21, estTime: "08:22:45", ianaTz: "Australia/Sydney", type: "major", gifts: 653810000, country: "Australia", region: "New South Wales", sensor: "ADS-B" },
-      { id: "au_wollongong", name: "Wollongong, Australia", lat: -34.42, lng: 150.89, estTime: "08:23:50", ianaTz: "Australia/Sydney", type: "micro", gifts: 660180000, country: "Australia", region: "Illawarra", sensor: "IOT-MESH" },
-      { id: "au_canberra", name: "Canberra, Australia", lat: -35.28, lng: 149.13, estTime: "08:25:05", ianaTz: "Australia/Sydney", type: "major", gifts: 667530000, country: "Australia", region: "Australian Capital Territory", sensor: "ADS-B" },
-      { id: "au_wagga_wagga", name: "Wagga Wagga, Australia", lat: -35.11, lng: 147.37, estTime: "08:26:10", ianaTz: "Australia/Sydney", type: "micro", gifts: 673900000, country: "Australia", region: "Riverina", sensor: "WX-TEMPEST" },
-      { id: "au_albury", name: "Albury-Wodonga, Australia", lat: -36.07, lng: 146.91, estTime: "08:27:15", ianaTz: "Australia/Melbourne", type: "micro", gifts: 680270000, country: "Australia", region: "Murray Valley", sensor: "IOT-MESH" },
-      { id: "au_hobart", name: "Hobart, Tasmania", lat: -42.88, lng: 147.33, estTime: "08:28:40", ianaTz: "Australia/Hobart", type: "major", gifts: 688600000, country: "Australia", region: "Tasmania", sensor: "SAT-IR" },
-      { id: "au_launceston", name: "Launceston, Tasmania", lat: -41.44, lng: 147.14, estTime: "08:29:45", ianaTz: "Australia/Hobart", type: "micro", gifts: 694970000, country: "Australia", region: "Northern Tasmania", sensor: "WX-TEMPEST" },
-      { id: "au_melbourne", name: "Melbourne, Australia", lat: -37.81, lng: 144.96, estTime: "08:31:10", ianaTz: "Australia/Melbourne", type: "major", gifts: 703300000, country: "Australia", region: "Victoria", sensor: "ADS-B" },
-      { id: "au_geelong", name: "Geelong, Australia", lat: -38.15, lng: 144.36, estTime: "08:32:10", ianaTz: "Australia/Melbourne", type: "micro", gifts: 709180000, country: "Australia", region: "Port Phillip", sensor: "IOT-MESH" },
-      { id: "au_ballarat", name: "Ballarat, Australia", lat: -37.56, lng: 143.85, estTime: "08:33:15", ianaTz: "Australia/Melbourne", type: "micro", gifts: 715550000, country: "Australia", region: "Central Highlands", sensor: "WX-TEMPEST" },
-      { id: "au_bendigo", name: "Bendigo, Australia", lat: -36.76, lng: 144.28, estTime: "08:34:20", ianaTz: "Australia/Melbourne", type: "micro", gifts: 721920000, country: "Australia", region: "Loddon Valley", sensor: "IOT-MESH" },
-      { id: "au_mildura", name: "Mildura, Australia", lat: -34.21, lng: 142.12, estTime: "08:35:30", ianaTz: "Australia/Melbourne", type: "micro", gifts: 728780000, country: "Australia", region: "Sunraysia", sensor: "WX-TEMPEST" },
-      { id: "au_mount_gambier", name: "Mount Gambier, Australia", lat: -37.83, lng: 140.78, estTime: "08:36:45", ianaTz: "Australia/Adelaide", type: "micro", gifts: 736130000, country: "Australia", region: "Limestone Coast", sensor: "IOT-MESH" },
-      { id: "au_murray_bridge", name: "Murray Bridge, Australia", lat: -35.12, lng: 139.27, estTime: "08:38:05", ianaTz: "Australia/Adelaide", type: "micro", gifts: 743970000, country: "Australia", region: "Murraylands", sensor: "WX-TEMPEST" },
-      { id: "au_victor_harbor", name: "Victor Harbor, Australia", lat: -35.55, lng: 138.62, estTime: "08:39:15", ianaTz: "Australia/Adelaide", type: "micro", gifts: 750830000, country: "Australia", region: "Fleurieu Peninsula", sensor: "IOT-MESH" },
-      { id: "au_barossa", name: "Barossa Valley, Australia", lat: -34.53, lng: 138.96, estTime: "08:40:40", ianaTz: "Australia/Adelaide", type: "micro", gifts: 759160000, country: "Australia", region: "South Australia", sensor: "WX-TEMPEST" },
-      { id: "au_adelaide", name: "Adelaide, Australia", lat: -34.93, lng: 138.60, estTime: "08:42:00", ianaTz: "Australia/Adelaide", type: "major", gifts: 767000000, country: "Australia", region: "South Australia", sensor: "ADS-B" },
-      { id: "au_port_augusta", name: "Port Augusta, Australia", lat: -32.49, lng: 137.76, estTime: "08:43:20", ianaTz: "Australia/Adelaide", type: "micro", gifts: 774840000, country: "Australia", region: "Spencer Gulf", sensor: "SAT-IR" },
-      { id: "au_whyalla", name: "Whyalla, Australia", lat: -33.03, lng: 137.56, estTime: "08:44:25", ianaTz: "Australia/Adelaide", type: "micro", gifts: 781210000, country: "Australia", region: "Eyre Peninsula", sensor: "IOT-MESH" },
-      { id: "au_woomera", name: "Woomera, Australia", lat: -31.20, lng: 136.82, estTime: "08:45:35", ianaTz: "Australia/Adelaide", type: "micro", gifts: 788070000, country: "Australia", region: "South Australian Outback", sensor: "SAT-IR" },
-      { id: "au_coober_pedy", name: "Coober Pedy, Australia", lat: -29.01, lng: 134.75, estTime: "08:46:50", ianaTz: "Australia/Adelaide", type: "micro", gifts: 795420000, country: "Australia", region: "South Australian Outback", sensor: "SAT-IR" },
-      { id: "au_uluru", name: "Uluru / Yulara, Australia", lat: -25.34, lng: 131.04, estTime: "08:48:15", ianaTz: "Australia/Darwin", type: "micro", gifts: 803750000, country: "Australia", region: "Red Centre", sensor: "SAT-IR" },
-      { id: "au_alice_springs", name: "Alice Springs, Australia", lat: -23.70, lng: 133.88, estTime: "08:49:35", ianaTz: "Australia/Darwin", type: "major", gifts: 811590000, country: "Australia", region: "Northern Territory", sensor: "WX-TEMPEST" },
-      { id: "au_tennant_creek", name: "Tennant Creek, Australia", lat: -19.65, lng: 134.19, estTime: "08:50:55", ianaTz: "Australia/Darwin", type: "micro", gifts: 819430000, country: "Australia", region: "Barkly Tableland", sensor: "SAT-IR" },
-      { id: "au_katherine", name: "Katherine, Australia", lat: -14.47, lng: 132.26, estTime: "08:52:15", ianaTz: "Australia/Darwin", type: "micro", gifts: 827270000, country: "Australia", region: "Top End", sensor: "WX-TEMPEST" },
-      { id: "au_kakadu", name: "Jabiru / Kakadu, Australia", lat: -12.67, lng: 132.84, estTime: "08:53:20", ianaTz: "Australia/Darwin", type: "micro", gifts: 833640000, country: "Australia", region: "Arnhem Escarpment", sensor: "SAT-IR" },
-      { id: "au_darwin", name: "Darwin, Australia", lat: -12.46, lng: 130.84, estTime: "08:54:40", ianaTz: "Australia/Darwin", type: "major", gifts: 841480000, country: "Australia", region: "Northern Territory", sensor: "ADS-B" },
-      { id: "au_tiwi_islands", name: "Tiwi Islands, Australia", lat: -11.61, lng: 130.65, estTime: "08:55:40", ianaTz: "Australia/Darwin", type: "micro", gifts: 847360000, country: "Australia", region: "Timor Sea Approach", sensor: "SAT-IR" },
-      { id: "tl_dili", name: "Dili, Timor-Leste", lat: -8.56, lng: 125.57, estTime: "08:56:55", ianaTz: "Asia/Dili", type: "micro", gifts: 854710000, country: "Timor-Leste", region: "Timor Sea", sensor: "SAT-IR" },
-      { id: "id_ambon", name: "Ambon, Maluku", lat: -3.70, lng: 128.18, estTime: "08:58:15", ianaTz: "Asia/Jayapura", type: "micro", gifts: 862550000, country: "Indonesia", region: "Banda Sea", sensor: "SAT-IR" },
-      { id: "pw_koror", name: "Koror, Palau", lat: 7.34, lng: 134.48, estTime: "08:59:45", ianaTz: "Pacific/Palau", type: "micro", gifts: 871370000, country: "Palau", region: "Philippine Sea", sensor: "SAT-IR" },
-      { id: "gu_hagatna", name: "Hagatna, Guam", lat: 13.47, lng: 144.75, estTime: "09:01:05", ianaTz: "Pacific/Guam", type: "micro", gifts: 879210000, country: "Guam", region: "Mariana Islands", sensor: "ADS-B" },
-      { id: "mp_saipan", name: "Saipan, Northern Marianas", lat: 15.18, lng: 145.75, estTime: "09:02:05", ianaTz: "Pacific/Saipan", type: "micro", gifts: 885090000, country: "Northern Mariana Islands", region: "Western Pacific", sensor: "SAT-IR" },
-      { id: "jp_iwo_jima", name: "Iwo Jima, Japan", lat: 24.78, lng: 141.32, estTime: "09:03:00", ianaTz: "Asia/Tokyo", type: "major", gifts: 890480000, country: "Japan", region: "Volcano Islands", sensor: "SAT-IR" },
-      { id: "jp_chichijima", name: "Chichijima, Ogasawara", lat: 27.09, lng: 142.20, estTime: "09:04:05", ianaTz: "Asia/Tokyo", type: "micro", gifts: 896850000, country: "Japan", region: "Bonin Islands", sensor: "SAT-IR" },
-      { id: "jp_hachijojima", name: "Hachijojima, Japan", lat: 33.11, lng: 139.79, estTime: "09:05:15", ianaTz: "Asia/Tokyo", type: "micro", gifts: 903710000, country: "Japan", region: "Izu Islands", sensor: "WX-TEMPEST" },
-      { id: "jp_sapporo", name: "Sapporo, Japan", lat: 43.06, lng: 141.35, estTime: "09:06:35", ianaTz: "Asia/Tokyo", type: "major", gifts: 911550000, country: "Japan", region: "Hokkaido", sensor: "ADS-B" },
-      { id: "jp_aomori", name: "Aomori, Japan", lat: 40.82, lng: 140.74, estTime: "09:07:30", ianaTz: "Asia/Tokyo", type: "micro", gifts: 916940000, country: "Japan", region: "Tohoku", sensor: "IOT-MESH" },
-      { id: "jp_sendai", name: "Sendai, Japan", lat: 38.27, lng: 140.87, estTime: "09:08:30", ianaTz: "Asia/Tokyo", type: "micro", gifts: 922820000, country: "Japan", region: "Miyagi", sensor: "WX-TEMPEST" },
-      { id: "jp_tokyo", name: "Tokyo, Japan", lat: 35.68, lng: 139.76, estTime: "09:09:45", ianaTz: "Asia/Tokyo", type: "major", gifts: 930170000, country: "Japan", region: "Kanto Region", sensor: "ADS-B" },
-      { id: "jp_yokohama", name: "Yokohama, Japan", lat: 35.44, lng: 139.64, estTime: "09:10:35", ianaTz: "Asia/Tokyo", type: "micro", gifts: 935070000, country: "Japan", region: "Tokyo Bay", sensor: "IOT-MESH" },
-      { id: "jp_mount_fuji", name: "Mount Fuji Corridor, Japan", lat: 35.36, lng: 138.73, estTime: "09:11:25", ianaTz: "Asia/Tokyo", type: "micro", gifts: 939970000, country: "Japan", region: "Shizuoka / Yamanashi", sensor: "SAT-IR" },
-      { id: "jp_nagoya", name: "Nagoya, Japan", lat: 35.18, lng: 136.91, estTime: "09:12:20", ianaTz: "Asia/Tokyo", type: "micro", gifts: 945360000, country: "Japan", region: "Chubu", sensor: "ADS-B" },
-      { id: "jp_kyoto", name: "Kyoto, Japan", lat: 35.01, lng: 135.77, estTime: "09:13:15", ianaTz: "Asia/Tokyo", type: "micro", gifts: 950750000, country: "Japan", region: "Kansai", sensor: "IOT-MESH" },
-      { id: "jp_osaka", name: "Osaka, Japan", lat: 34.69, lng: 135.50, estTime: "09:14:15", ianaTz: "Asia/Tokyo", type: "major", gifts: 956630000, country: "Japan", region: "Kansai", sensor: "ADS-B" },
-      { id: "jp_kobe", name: "Kobe, Japan", lat: 34.69, lng: 135.20, estTime: "09:15:00", ianaTz: "Asia/Tokyo", type: "micro", gifts: 961040000, country: "Japan", region: "Hyogo", sensor: "IOT-MESH" },
-      { id: "jp_hiroshima", name: "Hiroshima, Japan", lat: 34.39, lng: 132.46, estTime: "09:16:00", ianaTz: "Asia/Tokyo", type: "micro", gifts: 966920000, country: "Japan", region: "Chugoku", sensor: "WX-TEMPEST" },
-      { id: "jp_fukuoka", name: "Fukuoka, Japan", lat: 33.59, lng: 130.40, estTime: "09:17:00", ianaTz: "Asia/Tokyo", type: "major", gifts: 972800000, country: "Japan", region: "Kyushu", sensor: "ADS-B" },
-      { id: "jp_nagasaki", name: "Nagasaki, Japan", lat: 32.75, lng: 129.88, estTime: "09:17:55", ianaTz: "Asia/Tokyo", type: "micro", gifts: 978190000, country: "Japan", region: "Western Kyushu", sensor: "IOT-MESH" },
-      { id: "jp_kagoshima", name: "Kagoshima, Japan", lat: 31.60, lng: 130.56, estTime: "09:18:50", ianaTz: "Asia/Tokyo", type: "micro", gifts: 983580000, country: "Japan", region: "Southern Kyushu", sensor: "WX-TEMPEST" },
-      { id: "jp_amami", name: "Amami Oshima, Japan", lat: 28.38, lng: 129.49, estTime: "09:19:35", ianaTz: "Asia/Tokyo", type: "micro", gifts: 987990000, country: "Japan", region: "Ryukyu Arc", sensor: "SAT-IR" },
-      { id: "jp_naha", name: "Naha, Okinawa", lat: 26.21, lng: 127.68, estTime: "09:20:09", ianaTz: "Asia/Tokyo", type: "major", gifts: 991322000, country: "Japan", region: "Okinawa Prefecture", sensor: "ADS-B" },
-      { id: "jp_kerama_islands", name: "Kerama Islands, Japan", lat: 26.20, lng: 127.30, estTime: "09:20:09", ianaTz: "Asia/Tokyo", type: "micro", gifts: 991371000, country: "Japan", region: "East China Sea", sensor: "SAT-IR" },
-      { id: "kr_jeju", name: "Jeju City, South Korea", lat: 33.50, lng: 126.53, estTime: "09:21:10", ianaTz: "Asia/Seoul", type: "micro", gifts: 997349000, country: "South Korea", region: "Jeju Island", sensor: "WX-TEMPEST" },
-      { id: "kr_busan", name: "Busan, South Korea", lat: 35.18, lng: 129.08, estTime: "09:21:55", ianaTz: "Asia/Seoul", type: "micro", gifts: 1001759000, country: "South Korea", region: "Yeongnam", sensor: "ADS-B" },
-      { id: "kr_daegu", name: "Daegu, South Korea", lat: 35.87, lng: 128.60, estTime: "09:22:35", ianaTz: "Asia/Seoul", type: "micro", gifts: 1005679000, country: "South Korea", region: "Gyeongsang", sensor: "IOT-MESH" },
-      { id: "kr_daejeon", name: "Daejeon, South Korea", lat: 36.35, lng: 127.38, estTime: "09:23:15", ianaTz: "Asia/Seoul", type: "micro", gifts: 1009599000, country: "South Korea", region: "Chungcheong", sensor: "IOT-MESH" },
-      { id: "kr_seoul", name: "Seoul, South Korea", lat: 37.57, lng: 126.98, estTime: "09:24:05", ianaTz: "Asia/Seoul", type: "major", gifts: 1014499000, country: "South Korea", region: "Seoul Capital Area", sensor: "ADS-B" },
-      { id: "kr_incheon", name: "Incheon, South Korea", lat: 37.46, lng: 126.71, estTime: "09:24:45", ianaTz: "Asia/Seoul", type: "micro", gifts: 1018419000, country: "South Korea", region: "Yellow Sea Coast", sensor: "ADS-B" },
-      { id: "cn_dalian", name: "Dalian, China", lat: 38.91, lng: 121.61, estTime: "09:25:25", ianaTz: "Asia/Shanghai", type: "micro", gifts: 1022339000, country: "China", region: "Liaodong Peninsula", sensor: "SAT-IR" },
-      { id: "cn_beijing", name: "Beijing, China", lat: 39.90, lng: 116.41, estTime: "09:26:15", ianaTz: "Asia/Shanghai", type: "major", gifts: 1027239000, country: "China", region: "North China Plain", sensor: "SAT-IR" },
-      { id: "cn_tianjin", name: "Tianjin, China", lat: 39.08, lng: 117.20, estTime: "09:26:50", ianaTz: "Asia/Shanghai", type: "micro", gifts: 1030669000, country: "China", region: "Bohai Rim", sensor: "IOT-MESH" },
-      { id: "cn_qingdao", name: "Qingdao, China", lat: 36.07, lng: 120.38, estTime: "09:27:30", ianaTz: "Asia/Shanghai", type: "micro", gifts: 1034589000, country: "China", region: "Shandong", sensor: "WX-TEMPEST" },
-      { id: "cn_nanjing", name: "Nanjing, China", lat: 32.06, lng: 118.80, estTime: "09:28:05", ianaTz: "Asia/Shanghai", type: "micro", gifts: 1038019000, country: "China", region: "Jiangsu", sensor: "IOT-MESH" },
-      { id: "cn_shanghai", name: "Shanghai, China", lat: 31.23, lng: 121.47, estTime: "09:28:45", ianaTz: "Asia/Shanghai", type: "major", gifts: 1041939000, country: "China", region: "Yangtze Delta", sensor: "ADS-B" },
-      { id: "cn_hangzhou", name: "Hangzhou, China", lat: 30.27, lng: 120.15, estTime: "09:29:15", ianaTz: "Asia/Shanghai", type: "micro", gifts: 1044879000, country: "China", region: "Zhejiang", sensor: "IOT-MESH" },
-      { id: "cn_fuzhou", name: "Fuzhou, China", lat: 26.07, lng: 119.30, estTime: "09:29:45", ianaTz: "Asia/Shanghai", type: "micro", gifts: 1047819000, country: "China", region: "Fujian", sensor: "WX-TEMPEST" },
-      { id: "tw_taipei", name: "Taipei, Taiwan", lat: 25.03, lng: 121.57, estTime: "09:30:10", ianaTz: "Asia/Taipei", type: "major", gifts: 1050269000, country: "Taiwan", region: "Northern Taiwan", sensor: "ADS-B" },
-      { id: "hk_hong_kong", name: "Hong Kong", lat: 22.32, lng: 114.17, estTime: "09:30:35", ianaTz: "Asia/Hong_Kong", type: "major", gifts: 1052719000, country: "Hong Kong", region: "Pearl River Delta", sensor: "ADS-B" },
-      { id: "ph_baguio", name: "Baguio, Philippines", lat: 16.40, lng: 120.60, estTime: "09:30:55", ianaTz: "Asia/Manila", type: "micro", gifts: 1054679000, country: "Philippines", region: "Northern Luzon", sensor: "WX-TEMPEST" },
-      { id: "ph_manila", name: "Manila, Philippines", lat: 14.60, lng: 120.98, estTime: "09:31:10", ianaTz: "Asia/Manila", type: "major", gifts: 1056149000, country: "Philippines", region: "Metro Manila", sensor: "ADS-B" },
+      // --- AUSTRALIA, PNG, GUAM & EAST ASIA (13:00Z – 15:59Z Dec 24) ---
+      { id: "au_brisbane", name: "Brisbane, Australia", lat: -27.47, lng: 153.03, utcTime: "13:02:00", ianaTz: "Australia/Brisbane", type: "major", popWeight: 48, countriesCum: 16, country: "Australia", region: "Southeast Queensland", sensor: "ADS-B" },
+      { id: "au_cairns", name: "Cairns, Australia", lat: -16.92, lng: 145.77, utcTime: "13:12:00", ianaTz: "Australia/Brisbane", type: "micro", popWeight: 14, countriesCum: 16, country: "Australia", region: "Far North Queensland", sensor: "WX-TEMPEST" },
+      { id: "pg_kimbe", name: "Kimbe, PNG", lat: -5.55, lng: 150.14, utcTime: "13:20:00", ianaTz: "Pacific/Port_Moresby", type: "micro", popWeight: 14, countriesCum: 18, country: "Papua New Guinea", region: "West New Britain", sensor: "SAT-IR", secPerKm: 0.164 },
+      { id: "pg_port_moresby", name: "Port Moresby, PNG", lat: -9.44, lng: 147.18, utcTime: "13:28:00", ianaTz: "Pacific/Port_Moresby", type: "major", popWeight: 30, countriesCum: 19, country: "Papua New Guinea", region: "Papuan Gulf", sensor: "SAT-IR", secPerKm: 0.171 },
+      { id: "au_adelaide", name: "Adelaide, Australia", lat: -34.93, lng: 138.60, utcTime: "13:38:00", ianaTz: "Australia/Adelaide", type: "major", popWeight: 32, countriesCum: 19, country: "Australia", region: "South Australia", sensor: "ADS-B" },
+      { id: "au_oodnadatta", name: "Oodnadatta, Outback", lat: -27.55, lng: 135.45, utcTime: "13:44:00", ianaTz: "Australia/Adelaide", type: "micro", popWeight: 4, countriesCum: 19, country: "Australia", region: "South Australian Outback", sensor: "SAT-IR" },
+      { id: "au_alice_springs", name: "Alice Springs, Australia", lat: -23.70, lng: 133.88, utcTime: "13:50:00", ianaTz: "Australia/Darwin", type: "micro", popWeight: 8, countriesCum: 19, country: "Australia", region: "Red Centre", sensor: "WX-TEMPEST" },
+      { id: "au_tea_tree", name: "Tea Tree, Outback", lat: -22.13, lng: 133.42, utcTime: "13:54:00", ianaTz: "Australia/Darwin", type: "micro", popWeight: 3, countriesCum: 19, country: "Australia", region: "Northern Territory Outback", sensor: "SAT-IR" },
+      { id: "au_darwin", name: "Darwin, Australia", lat: -12.46, lng: 130.84, utcTime: "14:00:00", ianaTz: "Australia/Darwin", type: "micro", popWeight: 12, countriesCum: 20, country: "Australia", region: "Northern Territory", sensor: "ADS-B" },
+      { id: "gu_hagatna", name: "Hagatna, Guam", lat: 13.47, lng: 144.75, utcTime: "14:08:00", ianaTz: "Pacific/Guam", type: "major", popWeight: 16, countriesCum: 23, country: "Guam", region: "Mariana Islands", sensor: "ADS-B", secPerKm: 0.089 },
+      { id: "jp_iwo_jima", name: "Iwo Jima, Japan", lat: 24.78, lng: 141.32, utcTime: "14:15:00", ianaTz: "Asia/Tokyo", type: "micro", popWeight: 8, countriesCum: 24, country: "Japan", region: "Volcano Islands", sensor: "SAT-IR" },
+      { id: "jp_sapporo", name: "Sapporo, Japan", lat: 43.06, lng: 141.35, utcTime: "14:21:00", ianaTz: "Asia/Tokyo", type: "micro", popWeight: 35, countriesCum: 24, country: "Japan", region: "Hokkaido", sensor: "ADS-B" },
+      { id: "jp_tokyo", name: "Tokyo, Japan", lat: 35.68, lng: 139.76, utcTime: "14:28:00", ianaTz: "Asia/Tokyo", type: "major", popWeight: 210, countriesCum: 25, country: "Japan", region: "Kanto Region", sensor: "ADS-B" },
+      { id: "jp_mount_fuji", name: "Mount Fuji Corridor, Japan", lat: 35.36, lng: 138.73, utcTime: "14:32:00", ianaTz: "Asia/Tokyo", type: "micro", popWeight: 22, countriesCum: 25, country: "Japan", region: "Shizuoka / Yamanashi", sensor: "SAT-IR" },
+      { id: "jp_osaka", name: "Osaka, Japan", lat: 34.69, lng: 135.50, utcTime: "14:37:00", ianaTz: "Asia/Tokyo", type: "major", popWeight: 115, countriesCum: 25, country: "Japan", region: "Kansai", sensor: "ADS-B" },
+      { id: "jp_fukuoka", name: "Fukuoka, Japan", lat: 33.59, lng: 130.40, utcTime: "14:42:00", ianaTz: "Asia/Tokyo", type: "micro", popWeight: 42, countriesCum: 25, country: "Japan", region: "Kyushu", sensor: "ADS-B", secPerKm: 0.218 },
+      { id: "jp_naha", name: "Naha, Okinawa", lat: 26.21, lng: 127.68, utcTime: "14:46:00", ianaTz: "Asia/Tokyo", type: "micro", popWeight: 20, countriesCum: 25, country: "Japan", region: "Okinawa Prefecture", sensor: "ADS-B", secPerKm: 0.237 },
+      { id: "kr_jeju", name: "Jeju City, South Korea", lat: 33.50, lng: 126.53, utcTime: "14:50:00", ianaTz: "Asia/Seoul", type: "micro", popWeight: 18, countriesCum: 26, country: "South Korea", region: "Jeju Island", sensor: "WX-TEMPEST", secPerKm: 0.240 },
+      { id: "kr_busan", name: "Busan, South Korea", lat: 35.18, lng: 129.08, utcTime: "14:53:00", ianaTz: "Asia/Seoul", type: "micro", popWeight: 46, countriesCum: 26, country: "South Korea", region: "Yeongnam", sensor: "ADS-B", secPerKm: 0.244 },
+      { id: "kr_daejeon", name: "Daejeon, South Korea", lat: 36.35, lng: 127.38, utcTime: "14:56:00", ianaTz: "Asia/Seoul", type: "micro", popWeight: 28, countriesCum: 26, country: "South Korea", region: "Chungcheong", sensor: "IOT-MESH", secPerKm: 0.343 },
+      { id: "kr_seoul", name: "Seoul, South Korea", lat: 37.57, lng: 126.98, utcTime: "15:00:00", ianaTz: "Asia/Seoul", type: "major", popWeight: 165, countriesCum: 26, country: "South Korea", region: "Seoul Capital Area", sensor: "ADS-B", secPerKm: 0.267 },
+      { id: "kp_pyongyang", name: "Pyongyang, North Korea", lat: 39.04, lng: 125.76, utcTime: "15:05:00", ianaTz: "Asia/Pyongyang", type: "major", popWeight: 38, countriesCum: 27, country: "North Korea", region: "Taedong Corridor", sensor: "SAT-IR" },
+      { id: "cn_beijing", name: "Beijing, China", lat: 39.90, lng: 116.41, utcTime: "15:14:00", ianaTz: "Asia/Shanghai", type: "major", popWeight: 340, countriesCum: 29, country: "China", region: "North China Plain", sensor: "SAT-IR" },
+      { id: "cn_shanghai", name: "Shanghai, China", lat: 31.23, lng: 121.47, utcTime: "15:23:00", ianaTz: "Asia/Shanghai", type: "major", popWeight: 390, countriesCum: 29, country: "China", region: "Yangtze Delta", sensor: "ADS-B" },
+      { id: "tw_taipei", name: "Taipei, Taiwan", lat: 25.03, lng: 121.57, utcTime: "15:30:00", ianaTz: "Asia/Taipei", type: "major", popWeight: 95, countriesCum: 30, country: "Taiwan", region: "Northern Taiwan", sensor: "ADS-B" },
+      { id: "hk_hong_kong", name: "Hong Kong", lat: 22.32, lng: 114.17, utcTime: "15:35:00", ianaTz: "Asia/Hong_Kong", type: "micro", popWeight: 85, countriesCum: 31, country: "Hong Kong", region: "Pearl River Delta", sensor: "ADS-B" },
+      { id: "ph_manila", name: "Manila, Philippines", lat: 14.60, lng: 120.98, utcTime: "15:42:00", ianaTz: "Asia/Manila", type: "major", popWeight: 195, countriesCum: 32, country: "Philippines", region: "Metro Manila", sensor: "ADS-B" },
+      { id: "sg_singapore", name: "Singapore", lat: 1.35, lng: 103.82, utcTime: "15:50:00", ianaTz: "Asia/Singapore", type: "major", popWeight: 90, countriesCum: 35, country: "Singapore", region: "Marina Bay Corridor", sensor: "ADS-B" },
+      { id: "au_perth", name: "Perth, Australia", lat: -31.95, lng: 115.86, utcTime: "15:57:00", ianaTz: "Australia/Perth", type: "major", popWeight: 44, countriesCum: 36, country: "Australia", region: "Western Australia", sensor: "SAT-IR" },
 
-      // --- SOUTHEAST ASIA, SOUTH ASIA, MIDDLE EAST, AFRICA & EUROPE (09:35:00 - 10:48:00 EST) ---
-      { id: "ph_cebu", name: "Cebu City, Philippines", lat: 10.32, lng: 123.89, estTime: "09:35:00", ianaTz: "Asia/Manila", type: "micro", gifts: 1120000000, country: "Philippines", region: "Central Visayas", sensor: "WX-TEMPEST" },
-      { id: "vn_ho_chi_minh", name: "Ho Chi Minh City, Vietnam", lat: 10.82, lng: 106.63, estTime: "09:40:00", ianaTz: "Asia/Ho_Chi_Minh", type: "major", gifts: 1195000000, country: "Vietnam", region: "Southern Vietnam", sensor: "ADS-B" },
-      { id: "th_bangkok", name: "Bangkok, Thailand", lat: 13.76, lng: 100.50, estTime: "09:45:00", ianaTz: "Asia/Bangkok", type: "major", gifts: 1259530005, country: "Thailand", region: "Chao Phraya Basin", sensor: "ADS-B" },
-      { id: "my_kuala_lumpur", name: "Kuala Lumpur, Malaysia", lat: 3.14, lng: 101.69, estTime: "09:48:00", ianaTz: "Asia/Kuala_Lumpur", type: "micro", gifts: 1318000000, country: "Malaysia", region: "Malay Peninsula", sensor: "IOT-MESH" },
-      { id: "sg_singapore", name: "Singapore", lat: 1.35, lng: 103.82, estTime: "09:51:00", ianaTz: "Asia/Singapore", type: "major", gifts: 1384000000, country: "Singapore", region: "Marina Bay Corridor", sensor: "ADS-B" },
-      { id: "id_jakarta", name: "Jakarta, Indonesia", lat: -6.21, lng: 106.85, estTime: "09:55:00", ianaTz: "Asia/Jakarta", type: "major", gifts: 1490000000, country: "Indonesia", region: "Java Sea", sensor: "ADS-B" },
-      { id: "au_perth", name: "Perth, Australia", lat: -31.95, lng: 115.86, estTime: "10:00:00", ianaTz: "Australia/Perth", type: "major", gifts: 1585000000, country: "Australia", region: "Western Australia", sensor: "SAT-IR" },
-      { id: "in_bengaluru", name: "Bengaluru, India", lat: 12.97, lng: 77.59, estTime: "10:06:00", ianaTz: "Asia/Kolkata", type: "major", gifts: 1790000000, country: "India", region: "Deccan Plateau", sensor: "ADS-B" },
-      { id: "in_mumbai", name: "Mumbai, India", lat: 19.08, lng: 72.88, estTime: "10:10:00", ianaTz: "Asia/Kolkata", type: "major", gifts: 1985000000, country: "India", region: "Konkan Coast", sensor: "ADS-B" },
-      { id: "in_new_delhi", name: "New Delhi, India", lat: 28.61, lng: 77.21, estTime: "10:14:00", ianaTz: "Asia/Kolkata", type: "major", gifts: 2195000000, country: "India", region: "Northern India", sensor: "SAT-IR" },
-      { id: "ae_dubai", name: "Dubai, UAE", lat: 25.20, lng: 55.27, estTime: "10:19:00", ianaTz: "Asia/Dubai", type: "major", gifts: 2380000000, country: "UAE", region: "Arabian Gulf", sensor: "ADS-B" },
-      { id: "ps_bethlehem", name: "Bethlehem & Jerusalem", lat: 31.71, lng: 35.20, estTime: "10:24:00", ianaTz: "Asia/Jerusalem", type: "major", gifts: 2590000000, country: "Holy Land", region: "Historic Corridor", sensor: "SAT-IR" },
-      { id: "eg_cairo", name: "Cairo, Egypt", lat: 30.04, lng: 31.24, estTime: "10:27:00", ianaTz: "Africa/Cairo", type: "major", gifts: 2740000000, country: "Egypt", region: "Nile Delta", sensor: "SAT-IR" },
-      { id: "za_johannesburg", name: "Johannesburg, South Africa", lat: -26.20, lng: 28.05, estTime: "10:31:00", ianaTz: "Africa/Johannesburg", type: "major", gifts: 2945000000, country: "South Africa", region: "Gauteng", sensor: "ADS-B" },
-      { id: "gr_athens", name: "Athens, Greece", lat: 37.98, lng: 23.73, estTime: "10:35:00", ianaTz: "Europe/Athens", type: "micro", gifts: 3120000000, country: "Greece", region: "Attica", sensor: "ADS-B" },
-      { id: "fi_rovaniemi", name: "Rovaniemi & Helsinki, Finland", lat: 66.50, lng: 25.73, estTime: "10:38:00", ianaTz: "Europe/Helsinki", type: "major", gifts: 3260000000, country: "Finland", region: "Arctic Circle / Lapland", sensor: "WX-TEMPEST" },
-      { id: "se_stockholm", name: "Stockholm, Sweden", lat: 59.33, lng: 18.07, estTime: "10:40:00", ianaTz: "Europe/Stockholm", type: "micro", gifts: 3390000000, country: "Sweden", region: "Svealand", sensor: "IOT-MESH" },
-      { id: "de_berlin", name: "Berlin, Germany", lat: 52.52, lng: 13.40, estTime: "10:42:00", ianaTz: "Europe/Berlin", type: "major", gifts: 3560000000, country: "Germany", region: "Brandenburg Corridor", sensor: "ADS-B" },
-      { id: "it_rome", name: "Rome, Italy", lat: 41.90, lng: 12.50, estTime: "10:44:00", ianaTz: "Europe/Rome", type: "major", gifts: 3720000000, country: "Italy", region: "Lazio", sensor: "ADS-B" },
-      { id: "nl_amsterdam", name: "Amsterdam, Netherlands", lat: 52.37, lng: 4.90, estTime: "10:45:30", ianaTz: "Europe/Amsterdam", type: "micro", gifts: 3840000000, country: "Netherlands", region: "North Holland", sensor: "IOT-MESH" },
-      { id: "fr_paris", name: "Paris, France", lat: 48.86, lng: 2.35, estTime: "10:47:00", ianaTz: "Europe/Paris", type: "major", gifts: 4010000000, country: "France", region: "Ile-de-France", sensor: "ADS-B" },
-      { id: "es_madrid", name: "Madrid, Spain", lat: 40.42, lng: -3.70, estTime: "10:48:00", ianaTz: "Europe/Madrid", type: "micro", gifts: 4140000000, country: "Spain", region: "Iberian Peninsula", sensor: "WX-TEMPEST" },
+      // --- SOUTHEAST, SOUTH & CENTRAL ASIA (16:00Z – 19:59Z Dec 24) ---
+      { id: "vn_hanoi", name: "Hanoi, Vietnam", lat: 21.03, lng: 105.85, utcTime: "16:06:00", ianaTz: "Asia/Ho_Chi_Minh", type: "major", popWeight: 125, countriesCum: 38, country: "Vietnam", region: "Red River Delta", sensor: "ADS-B" },
+      { id: "vn_dong_anh", name: "Đông Anh, Vietnam", lat: 21.14, lng: 105.85, utcTime: "16:09:00", ianaTz: "Asia/Ho_Chi_Minh", type: "micro", popWeight: 14, countriesCum: 38, country: "Vietnam", region: "Northern Hanoi Corridor", sensor: "IOT-MESH" },
+      { id: "vn_soc_son", name: "Sóc Sơn, Vietnam", lat: 21.26, lng: 105.85, utcTime: "16:12:00", ianaTz: "Asia/Ho_Chi_Minh", type: "micro", popWeight: 12, countriesCum: 38, country: "Vietnam", region: "Noi Bai Highlands", sensor: "WX-TEMPEST" },
+      { id: "vn_ha_dong", name: "Hà Đông, Vietnam", lat: 20.97, lng: 105.78, utcTime: "16:15:00", ianaTz: "Asia/Ho_Chi_Minh", type: "micro", popWeight: 16, countriesCum: 38, country: "Vietnam", region: "Southwest Hanoi", sensor: "IOT-MESH" },
+      { id: "vn_luong_son", name: "Lương Sơn, Vietnam", lat: 20.88, lng: 105.51, utcTime: "16:19:00", ianaTz: "Asia/Ho_Chi_Minh", type: "micro", popWeight: 10, countriesCum: 39, country: "Vietnam", region: "Hoa Binh Foothills", sensor: "SAT-IR" },
+      { id: "th_chiang_mai", name: "Chiang Mai, Thailand", lat: 18.79, lng: 98.98, utcTime: "16:28:00", ianaTz: "Asia/Bangkok", type: "major", popWeight: 48, countriesCum: 41, country: "Thailand", region: "Northern Thailand", sensor: "WX-TEMPEST" },
+      { id: "th_bangkok", name: "Bangkok, Thailand", lat: 13.76, lng: 100.50, utcTime: "16:40:00", ianaTz: "Asia/Bangkok", type: "major", popWeight: 135, countriesCum: 43, country: "Thailand", region: "Chao Phraya Basin", sensor: "ADS-B" },
+      { id: "id_jakarta", name: "Jakarta, Indonesia", lat: -6.21, lng: 106.85, utcTime: "16:54:00", ianaTz: "Asia/Jakarta", type: "major", popWeight: 240, countriesCum: 46, country: "Indonesia", region: "Java Sea", sensor: "ADS-B" },
+      { id: "bd_dhaka", name: "Dhaka, Bangladesh", lat: 23.81, lng: 90.41, utcTime: "17:12:00", ianaTz: "Asia/Dhaka", type: "major", popWeight: 225, countriesCum: 51, country: "Bangladesh", region: "Bengal Delta", sensor: "SAT-IR" },
+      { id: "in_bengaluru", name: "Bengaluru, India", lat: 12.97, lng: 77.59, utcTime: "17:28:00", ianaTz: "Asia/Kolkata", type: "major", popWeight: 260, countriesCum: 55, country: "India", region: "Deccan Plateau", sensor: "ADS-B" },
+      { id: "in_mumbai", name: "Mumbai, India", lat: 19.08, lng: 72.88, utcTime: "17:40:00", ianaTz: "Asia/Kolkata", type: "major", popWeight: 320, countriesCum: 55, country: "India", region: "Konkan Coast", sensor: "ADS-B" },
+      { id: "in_new_delhi", name: "New Delhi, India", lat: 28.61, lng: 77.21, utcTime: "17:54:00", ianaTz: "Asia/Kolkata", type: "major", popWeight: 350, countriesCum: 58, country: "India", region: "Northern India", sensor: "SAT-IR" },
+      { id: "pk_karachi", name: "Karachi, Pakistan", lat: 24.86, lng: 67.01, utcTime: "18:18:00", ianaTz: "Asia/Karachi", type: "major", popWeight: 195, countriesCum: 62, country: "Pakistan", region: "Indus Delta", sensor: "ADS-B" },
+      { id: "uz_tashkent", name: "Tashkent, Uzbekistan", lat: 41.30, lng: 69.24, utcTime: "18:42:00", ianaTz: "Asia/Tashkent", type: "major", popWeight: 95, countriesCum: 69, country: "Uzbekistan", region: "Central Asia", sensor: "SAT-IR" },
+      { id: "ae_dubai", name: "Dubai, UAE", lat: 25.20, lng: 55.27, utcTime: "19:06:00", ianaTz: "Asia/Dubai", type: "major", popWeight: 115, countriesCum: 76, country: "UAE", region: "Arabian Gulf", sensor: "ADS-B" },
+      { id: "ir_tehran", name: "Tehran, Iran", lat: 35.69, lng: 51.39, utcTime: "19:30:00", ianaTz: "Asia/Tehran", type: "major", popWeight: 145, countriesCum: 80, country: "Iran", region: "Alborz Corridor (UTC+3:30)", sensor: "SAT-IR" },
 
-      // --- EXPANDED UK, IRELAND, NORTH ATLANTIC & ISS ORBITAL PASS (10:49:00 - 11:20:00 EST) ---
-      { id: "gb_edinburgh", name: "Edinburgh, Scotland", lat: 55.95, lng: -3.19, estTime: "10:49:00", ianaTz: "Europe/London", type: "major", gifts: 4250000000, country: "United Kingdom", region: "Scotland", sensor: "ADS-B" },
-      { id: "gb_glasgow", name: "Glasgow, Scotland", lat: 55.86, lng: -4.25, estTime: "10:50:30", ianaTz: "Europe/London", type: "micro", gifts: 4310000000, country: "United Kingdom", region: "Clyde Valley", sensor: "IOT-MESH" },
-      { id: "gb_belfast", name: "Belfast, Northern Ireland", lat: 54.60, lng: -5.93, estTime: "10:52:00", ianaTz: "Europe/London", type: "micro", gifts: 4370000000, country: "United Kingdom", region: "Northern Ireland", sensor: "WX-TEMPEST" },
-      { id: "gb_manchester", name: "Manchester, England", lat: 53.48, lng: -2.24, estTime: "10:53:30", ianaTz: "Europe/London", type: "micro", gifts: 4445000000, country: "United Kingdom", region: "North West England", sensor: "ADS-B" },
-      { id: "gb_cardiff", name: "Cardiff, Wales", lat: 51.48, lng: -3.18, estTime: "10:55:00", ianaTz: "Europe/London", type: "micro", gifts: 4510000000, country: "United Kingdom", region: "South Wales", sensor: "IOT-MESH" },
-      { id: "gb_london", name: "London, United Kingdom", lat: 51.51, lng: -0.13, estTime: "10:57:00", ianaTz: "Europe/London", type: "major", gifts: 4650000000, country: "United Kingdom", region: "Greater London", sensor: "ADS-B" },
-      { id: "ie_dublin", name: "Dublin, Ireland", lat: 53.35, lng: -6.26, estTime: "10:59:30", ianaTz: "Europe/Dublin", type: "major", gifts: 4760000000, country: "Ireland", region: "Leinster", sensor: "ADS-B" },
-      { id: "ie_cork", name: "Cork, Ireland", lat: 51.90, lng: -8.47, estTime: "11:01:00", ianaTz: "Europe/Dublin", type: "micro", gifts: 4820000000, country: "Ireland", region: "Munster", sensor: "WX-TEMPEST" },
-      { id: "ie_galway", name: "Galway, Ireland", lat: 53.27, lng: -9.05, estTime: "11:02:30", ianaTz: "Europe/Dublin", type: "micro", gifts: 4875000000, country: "Ireland", region: "Connacht", sensor: "IOT-MESH" },
-      { id: "iss_station", name: "International Space Station (ISS)", lat: 51.64, lng: -20.00, estTime: "11:05:00", ianaTz: "Etc/UTC", type: "orbital", gifts: 0, country: "Low Earth Orbit", region: "51.6° Inclined Orbit (~420 km)", sensor: "SAT-IR" },
-      { id: "is_reykjavik", name: "Reykjavik, Iceland", lat: 64.15, lng: -21.94, estTime: "11:06:00", ianaTz: "Atlantic/Reykjavik", type: "major", gifts: 4960000000, country: "Iceland", region: "North Atlantic Corridor", sensor: "SAT-IR" },
-      { id: "br_rio", name: "Rio de Janeiro, Brazil", lat: -22.91, lng: -43.17, estTime: "11:12:00", ianaTz: "America/Sao_Paulo", type: "major", gifts: 5260000000, country: "Brazil", region: "Southeast Brazil", sensor: "SAT-IR" },
-      { id: "ar_buenos_aires", name: "Buenos Aires, Argentina", lat: -34.60, lng: -58.38, estTime: "11:16:00", ianaTz: "America/Argentina/Buenos_Aires", type: "major", gifts: 5490000000, country: "Argentina", region: "Rio de la Plata", sensor: "ADS-B" },
-      { id: "cl_santiago", name: "Santiago, Chile", lat: -33.45, lng: -70.67, estTime: "11:19:00", ianaTz: "America/Santiago", type: "micro", gifts: 5640000000, country: "Chile", region: "Andes Corridor", sensor: "WX-TEMPEST" },
+      // --- MIDDLE EAST, EUROPE & AFRICA (20:00Z – 23:59Z Dec 24) ---
+      { id: "ru_moscow", name: "Moscow, Russia", lat: 55.76, lng: 37.62, utcTime: "20:02:00", ianaTz: "Europe/Moscow", type: "major", popWeight: 165, countriesCum: 86, country: "Russia", region: "Eastern Europe", sensor: "SAT-IR" },
+      { id: "tr_istanbul", name: "Istanbul, Turkey", lat: 41.01, lng: 28.98, utcTime: "20:16:00", ianaTz: "Europe/Istanbul", type: "major", popWeight: 140, countriesCum: 91, country: "Turkey", region: "Bosphorus Strait", sensor: "ADS-B" },
+      { id: "sa_riyadh", name: "Riyadh, Saudi Arabia", lat: 24.71, lng: 46.68, utcTime: "20:30:00", ianaTz: "Asia/Riyadh", type: "major", popWeight: 95, countriesCum: 96, country: "Saudi Arabia", region: "Arabian Peninsula", sensor: "SAT-IR" },
+      { id: "ke_nairobi", name: "Nairobi, Kenya", lat: -1.29, lng: 36.82, utcTime: "20:48:00", ianaTz: "Africa/Nairobi", type: "major", popWeight: 135, countriesCum: 108, country: "Kenya", region: "East Africa", sensor: "WX-TEMPEST" },
+      { id: "eg_cairo", name: "Cairo, Egypt", lat: 30.04, lng: 31.24, utcTime: "21:08:00", ianaTz: "Africa/Cairo", type: "major", popWeight: 160, countriesCum: 116, country: "Egypt", region: "Nile Delta", sensor: "SAT-IR" },
+      { id: "gr_athens", name: "Athens, Greece", lat: 37.98, lng: 23.73, utcTime: "21:24:00", ianaTz: "Europe/Athens", type: "major", popWeight: 75, countriesCum: 122, country: "Greece", region: "Attica", sensor: "ADS-B" },
+      { id: "fi_rovaniemi", name: "Rovaniemi & Helsinki, Finland", lat: 66.50, lng: 25.73, utcTime: "21:38:00", ianaTz: "Europe/Helsinki", type: "micro", popWeight: 42, countriesCum: 126, country: "Finland", region: "Arctic Circle / Lapland", sensor: "WX-TEMPEST" },
+      { id: "de_berlin", name: "Berlin, Germany", lat: 52.52, lng: 13.40, utcTime: "21:58:00", ianaTz: "Europe/Berlin", type: "major", popWeight: 175, countriesCum: 135, country: "Germany", region: "Brandenburg Corridor", sensor: "ADS-B" },
+      { id: "it_rome", name: "Rome, Italy", lat: 41.90, lng: 12.50, utcTime: "22:10:00", ianaTz: "Europe/Rome", type: "major", popWeight: 135, countriesCum: 140, country: "Italy", region: "Lazio", sensor: "ADS-B" },
+      { id: "fr_paris", name: "Paris, France", lat: 48.86, lng: 2.35, utcTime: "22:24:00", ianaTz: "Europe/Paris", type: "major", popWeight: 185, countriesCum: 146, country: "France", region: "Ile-de-France", sensor: "ADS-B" },
+      { id: "es_madrid", name: "Madrid, Spain", lat: 40.42, lng: -3.70, utcTime: "22:36:00", ianaTz: "Europe/Madrid", type: "major", popWeight: 120, countriesCum: 150, country: "Spain", region: "Iberian Peninsula", sensor: "WX-TEMPEST" },
+      { id: "ng_lagos", name: "Lagos, Nigeria", lat: 6.52, lng: 3.38, utcTime: "22:50:00", ianaTz: "Africa/Lagos", type: "major", popWeight: 220, countriesCum: 162, country: "Nigeria", region: "West Africa", sensor: "SAT-IR" },
+      { id: "gb_edinburgh", name: "Edinburgh, Scotland", lat: 55.95, lng: -3.19, utcTime: "23:04:00", ianaTz: "Europe/London", type: "major", popWeight: 52, countriesCum: 163, country: "United Kingdom", region: "Scotland", sensor: "ADS-B" },
+      { id: "gb_manchester", name: "Manchester, England", lat: 53.48, lng: -2.24, utcTime: "23:10:00", ianaTz: "Europe/London", type: "micro", popWeight: 42, countriesCum: 163, country: "United Kingdom", region: "North West England", sensor: "ADS-B" },
+      { id: "gb_london", name: "London, United Kingdom", lat: 51.51, lng: -0.13, utcTime: "23:18:00", ianaTz: "Europe/London", type: "major", popWeight: 175, countriesCum: 164, country: "United Kingdom", region: "Greater London", sensor: "ADS-B" },
+      { id: "gb_belfast", name: "Belfast, Northern Ireland", lat: 54.60, lng: -5.93, utcTime: "23:25:00", ianaTz: "Europe/London", type: "micro", popWeight: 28, countriesCum: 164, country: "United Kingdom", region: "Northern Ireland", sensor: "WX-TEMPEST" },
+      { id: "ie_dublin", name: "Dublin, Ireland", lat: 53.35, lng: -6.26, utcTime: "23:32:00", ianaTz: "Europe/Dublin", type: "major", popWeight: 48, countriesCum: 165, country: "Ireland", region: "Leinster", sensor: "ADS-B" },
+      { id: "pt_lisbon", name: "Lisbon, Portugal", lat: 38.72, lng: -9.14, utcTime: "23:44:00", ianaTz: "Europe/Lisbon", type: "major", popWeight: 54, countriesCum: 167, country: "Portugal", region: "Iberian Atlantic", sensor: "ADS-B" },
+      { id: "iss_station", name: "International Space Station (ISS)", lat: 51.64, lng: -20.00, utcTime: "23:50:00", ianaTz: "Etc/UTC", type: "orbital", popWeight: 0, countriesCum: 167, country: "Low Earth Orbit", region: "51.6° Inclined Orbit (~420 km)", sensor: "SAT-IR" },
+      { id: "is_reykjavik", name: "Reykjavik, Iceland", lat: 64.15, lng: -21.94, utcTime: "23:55:00", ianaTz: "Atlantic/Reykjavik", type: "major", popWeight: 22, countriesCum: 169, country: "Iceland", region: "North Atlantic Corridor", sensor: "SAT-IR" },
 
-      // --- EXPANDED CANADA (NST UTC-3:30) & UNITED STATES (11:22:00 - 12:24:00 EST) ---
-      { id: "ca_st_johns", name: "St. John's, Newfoundland", lat: 47.56, lng: -52.71, estTime: "11:22:00", ianaTz: "America/St_Johns", type: "major", gifts: 5790000000, country: "Canada", region: "Newfoundland (NST)", sensor: "SAT-IR" },
-      { id: "ca_halifax", name: "Halifax, Nova Scotia", lat: 44.65, lng: -63.57, estTime: "11:25:00", ianaTz: "America/Halifax", type: "micro", gifts: 5910000000, country: "Canada", region: "Maritimes (AST)", sensor: "WX-TEMPEST" },
-      { id: "pr_san_juan", name: "San Juan, Puerto Rico", lat: 18.47, lng: -66.11, estTime: "11:28:00", ianaTz: "America/Puerto_Rico", type: "major", gifts: 6045000000, country: "Puerto Rico", region: "Caribbean Corridor", sensor: "ADS-B" },
-      { id: "ca_montreal", name: "Montreal, Quebec", lat: 45.50, lng: -73.57, estTime: "11:31:00", ianaTz: "America/Toronto", type: "micro", gifts: 6180000000, country: "Canada", region: "St. Lawrence Valley", sensor: "IOT-MESH" },
-      { id: "ca_ottawa", name: "Ottawa, Ontario", lat: 45.42, lng: -75.70, estTime: "11:33:00", ianaTz: "America/Toronto", type: "micro", gifts: 6260000000, country: "Canada", region: "National Capital Region", sensor: "ADS-B" },
-      { id: "ca_toronto", name: "Toronto, Ontario", lat: 43.65, lng: -79.38, estTime: "11:36:00", ianaTz: "America/Toronto", type: "major", gifts: 6410000000, country: "Canada", region: "Greater Toronto Area", sensor: "ADS-B" },
-      { id: "us_boston", name: "Boston, Massachusetts", lat: 42.36, lng: -71.06, estTime: "11:39:00", ianaTz: "America/New_York", type: "micro", gifts: 6535000000, country: "United States", region: "New England", sensor: "ADS-B" },
-      { id: "us_nyc", name: "New York City, NY", lat: 40.71, lng: -74.01, estTime: "11:42:00", ianaTz: "America/New_York", type: "major", gifts: 6720000000, country: "United States", region: "NYC Metro / JFK Corridor", sensor: "ADS-B" },
-      { id: "us_philadelphia", name: "Philadelphia, PA", lat: 39.95, lng: -75.16, estTime: "11:44:00", ianaTz: "America/New_York", type: "micro", gifts: 6810000000, country: "United States", region: "Mid-Atlantic", sensor: "IOT-MESH" },
-      { id: "us_washington_dc", name: "Washington, D.C.", lat: 38.90, lng: -77.04, estTime: "11:46:00", ianaTz: "America/New_York", type: "major", gifts: 6905000000, country: "United States", region: "National Capital Region", sensor: "ADS-B" },
-      { id: "us_atlanta", name: "Atlanta, Georgia", lat: 33.75, lng: -84.39, estTime: "11:49:00", ianaTz: "America/New_York", type: "micro", gifts: 7025000000, country: "United States", region: "Southeast U.S.", sensor: "ADS-B" },
-      { id: "us_miami", name: "Miami, Florida", lat: 25.76, lng: -80.19, estTime: "11:52:00", ianaTz: "America/New_York", type: "major", gifts: 7145000000, country: "United States", region: "South Florida", sensor: "WX-TEMPEST" },
-      { id: "us_chicago", name: "Chicago, Illinois", lat: 41.88, lng: -87.63, estTime: "11:56:00", ianaTz: "America/Chicago", type: "major", gifts: 7315000000, country: "United States", region: "Midwest / Great Lakes", sensor: "ADS-B" },
-      { id: "ca_winnipeg", name: "Winnipeg, Manitoba", lat: 49.90, lng: -97.14, estTime: "11:58:30", ianaTz: "America/Winnipeg", type: "micro", gifts: 7395000000, country: "Canada", region: "Canadian Prairies", sensor: "WX-TEMPEST" },
-      { id: "us_dallas", name: "Dallas & Houston, TX", lat: 32.78, lng: -96.80, estTime: "12:01:30", ianaTz: "America/Chicago", type: "major", gifts: 7520000000, country: "United States", region: "Texas Corridor", sensor: "ADS-B" },
-      { id: "ca_calgary", name: "Calgary, Alberta", lat: 51.05, lng: -114.07, estTime: "12:04:00", ianaTz: "America/Edmonton", type: "micro", gifts: 7605000000, country: "Canada", region: "Rocky Mountain Foothills", sensor: "WX-TEMPEST" },
-      { id: "us_denver", name: "Denver, Colorado", lat: 39.74, lng: -104.99, estTime: "12:06:30", ianaTz: "America/Denver", type: "major", gifts: 7690000000, country: "United States", region: "Front Range / NORAD Sector", sensor: "WX-TEMPEST" },
-      { id: "us_phoenix", name: "Phoenix, Arizona", lat: 33.45, lng: -112.07, estTime: "12:09:00", ianaTz: "America/Phoenix", type: "micro", gifts: 7770000000, country: "United States", region: "Desert Southwest", sensor: "ADS-B" },
-      { id: "ca_vancouver", name: "Vancouver, British Columbia", lat: 49.28, lng: -123.12, estTime: "12:11:30", ianaTz: "America/Vancouver", type: "micro", gifts: 7840000000, country: "Canada", region: "Pacific Coast Canada", sensor: "IOT-MESH" },
-      { id: "us_seattle", name: "Seattle, Washington", lat: 47.61, lng: -122.33, estTime: "12:13:00", ianaTz: "America/Los_Angeles", type: "major", gifts: 7905000000, country: "United States", region: "Pacific Northwest", sensor: "WX-TEMPEST" },
-      { id: "us_san_francisco", name: "San Francisco, CA", lat: 37.77, lng: -122.42, estTime: "12:15:30", ianaTz: "America/Los_Angeles", type: "micro", gifts: 7975000000, country: "United States", region: "Northern California", sensor: "IOT-MESH" },
-      { id: "us_los_angeles", name: "Los Angeles, CA", lat: 34.05, lng: -118.24, estTime: "12:18:00", ianaTz: "America/Los_Angeles", type: "major", gifts: 8045000000, country: "United States", region: "Southern California", sensor: "ADS-B" },
-      { id: "us_anchorage", name: "Anchorage, Alaska", lat: 61.22, lng: -149.90, estTime: "12:21:00", ianaTz: "America/Anchorage", type: "major", gifts: 8095000000, country: "United States", region: "Southcentral Alaska", sensor: "SAT-IR" },
-      { id: "us_honolulu", name: "Honolulu, Hawaii", lat: 21.31, lng: -157.86, estTime: "12:24:00", ianaTz: "Pacific/Honolulu", type: "major", gifts: 8135000000, country: "United States", region: "Oahu, Hawaii", sensor: "ADS-B" },
-      { id: "north_pole_return", name: "North Pole Command", lat: 89.90, lng: 0.00, estTime: "12:28:00", ianaTz: "America/Anchorage", type: "major", gifts: 8150000000, country: "North Pole", region: "Mission Complete — Safe Return", sensor: "SAT-IR" }
+      // --- ATLANTIC & SOUTH AMERICA (00:00Z – 03:59Z Dec 25) ---
+      { id: "pt_azores", name: "Ponta Delgada, Azores", lat: 37.74, lng: -25.67, utcTime: "+1 00:18:00", ianaTz: "Atlantic/Azores", type: "major", popWeight: 18, countriesCum: 171, country: "Portugal", region: "Azores Archipelago", sensor: "SAT-IR" },
+      { id: "br_rio", name: "Rio de Janeiro, Brazil", lat: -22.91, lng: -43.17, utcTime: "+1 01:36:00", ianaTz: "America/Sao_Paulo", type: "major", popWeight: 190, countriesCum: 174, country: "Brazil", region: "Southeast Brazil", sensor: "SAT-IR" },
+      { id: "br_sao_paulo", name: "São Paulo, Brazil", lat: -23.55, lng: -46.63, utcTime: "+1 01:58:00", ianaTz: "America/Sao_Paulo", type: "major", popWeight: 235, countriesCum: 175, country: "Brazil", region: "Greater São Paulo", sensor: "ADS-B" },
+      { id: "ar_buenos_aires", name: "Buenos Aires, Argentina", lat: -34.60, lng: -58.38, utcTime: "+1 02:26:00", ianaTz: "America/Argentina/Buenos_Aires", type: "major", popWeight: 155, countriesCum: 178, country: "Argentina", region: "Rio de la Plata", sensor: "ADS-B" },
+      { id: "ca_halifax", name: "Halifax, Nova Scotia", lat: 44.65, lng: -63.57, utcTime: "+1 03:04:00", ianaTz: "America/Halifax", type: "major", popWeight: 42, countriesCum: 180, country: "Canada", region: "Maritimes (AST)", sensor: "WX-TEMPEST" },
+      { id: "ca_st_johns", name: "St. John's, Newfoundland", lat: 47.56, lng: -52.71, utcTime: "+1 03:30:00", ianaTz: "America/St_Johns", type: "major", popWeight: 32, countriesCum: 181, country: "Canada", region: "Newfoundland (NST UTC-3:30)", sensor: "SAT-IR" },
+      { id: "ve_caracas", name: "Caracas, Venezuela", lat: 10.48, lng: -66.90, utcTime: "+1 03:42:00", ianaTz: "America/Caracas", type: "major", popWeight: 88, countriesCum: 185, country: "Venezuela", region: "Caribbean South America", sensor: "SAT-IR" },
+      { id: "bo_la_paz", name: "La Paz, Bolivia", lat: -16.50, lng: -68.15, utcTime: "+1 03:54:00", ianaTz: "America/La_Paz", type: "major", popWeight: 74, countriesCum: 188, country: "Bolivia", region: "Andes Altiplano", sensor: "WX-TEMPEST" },
+
+      // --- NORTH AMERICA (04:00Z – 08:59Z Dec 25) ---
+      { id: "ca_toronto", name: "Toronto, Ontario", lat: 43.65, lng: -79.38, utcTime: "+1 04:06:00", ianaTz: "America/Toronto", type: "major", popWeight: 130, countriesCum: 189, country: "Canada", region: "Greater Toronto Area", sensor: "ADS-B" },
+      { id: "us_boston", name: "Boston, Massachusetts", lat: 42.36, lng: -71.06, utcTime: "+1 04:14:00", ianaTz: "America/New_York", type: "micro", popWeight: 82, countriesCum: 190, country: "United States", region: "New England", sensor: "ADS-B" },
+      { id: "us_nyc", name: "New York City, NY", lat: 40.71, lng: -74.01, utcTime: "+1 04:22:00", ianaTz: "America/New_York", type: "major", popWeight: 265, countriesCum: 190, country: "United States", region: "NYC Metro / JFK Corridor", sensor: "ADS-B" },
+      { id: "us_washington_dc", name: "Washington, D.C.", lat: 38.90, lng: -77.04, utcTime: "+1 04:34:00", ianaTz: "America/New_York", type: "major", popWeight: 145, countriesCum: 190, country: "United States", region: "National Capital Region", sensor: "ADS-B" },
+      { id: "us_miami", name: "Miami, Florida", lat: 25.76, lng: -80.19, utcTime: "+1 04:48:00", ianaTz: "America/New_York", type: "major", popWeight: 155, countriesCum: 192, country: "United States", region: "South Florida", sensor: "WX-TEMPEST" },
+      { id: "us_chicago", name: "Chicago, Illinois", lat: 41.88, lng: -87.63, utcTime: "+1 05:06:00", ianaTz: "America/Chicago", type: "major", popWeight: 215, countriesCum: 192, country: "United States", region: "Midwest / Cook County", sensor: "ADS-B" },
+      { id: "us_dallas", name: "Dallas, Texas", lat: 32.78, lng: -96.80, utcTime: "+1 05:26:00", ianaTz: "America/Chicago", type: "major", popWeight: 195, countriesCum: 192, country: "United States", region: "Texas Corridor", sensor: "ADS-B" },
+      { id: "mx_mexico_city", name: "Mexico City, Mexico", lat: 19.43, lng: -99.13, utcTime: "+1 05:48:00", ianaTz: "America/Mexico_City", type: "major", popWeight: 245, countriesCum: 194, country: "Mexico", region: "Valley of Mexico", sensor: "ADS-B" },
+      { id: "us_denver", name: "Denver, Colorado", lat: 39.74, lng: -104.99, utcTime: "+1 06:08:00", ianaTz: "America/Denver", type: "major", popWeight: 105, countriesCum: 194, country: "United States", region: "Front Range", sensor: "WX-TEMPEST" },
+      { id: "us_colorado_springs", name: "Colorado Springs, CO", lat: 38.83, lng: -104.82, utcTime: "+1 06:16:00", ianaTz: "America/Denver", type: "major", popWeight: 62, countriesCum: 194, country: "United States", region: "NORAD / Cheyenne Mountain", sensor: "ADS-B" },
+      { id: "ca_calgary", name: "Calgary, Alberta", lat: 51.05, lng: -114.07, utcTime: "+1 06:36:00", ianaTz: "America/Edmonton", type: "major", popWeight: 68, countriesCum: 194, country: "Canada", region: "Rocky Mountain Foothills", sensor: "WX-TEMPEST" },
+      { id: "us_los_angeles", name: "Los Angeles, CA", lat: 34.05, lng: -118.24, utcTime: "+1 07:06:00", ianaTz: "America/Los_Angeles", type: "major", popWeight: 295, countriesCum: 194, country: "United States", region: "Los Angeles County, CA", sensor: "ADS-B" },
+      { id: "us_san_francisco", name: "San Francisco, CA", lat: 37.77, lng: -122.42, utcTime: "+1 07:22:00", ianaTz: "America/Los_Angeles", type: "micro", popWeight: 115, countriesCum: 194, country: "United States", region: "Bay Area", sensor: "IOT-MESH" },
+      { id: "us_seattle", name: "Seattle, Washington", lat: 47.61, lng: -122.33, utcTime: "+1 07:36:00", ianaTz: "America/Los_Angeles", type: "major", popWeight: 112, countriesCum: 194, country: "United States", region: "Pacific Northwest", sensor: "WX-TEMPEST" },
+      { id: "ca_vancouver", name: "Vancouver, British Columbia", lat: 49.28, lng: -123.12, utcTime: "+1 07:48:00", ianaTz: "America/Vancouver", type: "major", popWeight: 72, countriesCum: 194, country: "Canada", region: "Pacific Coast Canada", sensor: "IOT-MESH" },
+      { id: "us_anchorage", name: "Anchorage, Alaska", lat: 61.22, lng: -149.90, utcTime: "+1 08:26:00", ianaTz: "America/Anchorage", type: "major", popWeight: 48, countriesCum: 194, country: "United States", region: "Southcentral Alaska", sensor: "SAT-IR" },
+
+      // --- FINAL STRETCH (09:00Z ONWARD Dec 25) ---
+      { id: "us_honolulu", name: "Honolulu, Hawaii", lat: 21.31, lng: -157.86, utcTime: "+1 09:00:00", ianaTz: "Pacific/Honolulu", type: "major", popWeight: 66, countriesCum: 195, country: "United States", region: "Oahu, Hawaii", sensor: "ADS-B" },
+      { id: "pf_papeete", name: "Papeete, French Polynesia", lat: -17.55, lng: -149.57, utcTime: "+1 09:16:00", ianaTz: "Pacific/Tahiti", type: "major", popWeight: 26, countriesCum: 195, country: "French Polynesia", region: "Society Islands", sensor: "SAT-IR" },
+      { id: "north_pole_return", name: "North Pole Command", lat: 89.90, lng: 0.00, utcTime: "+1 09:30:00", ianaTz: "America/Anchorage", type: "major", popWeight: 14, countriesCum: 195, country: "North Pole", region: "Mission Complete — Safe Return", sensor: "SAT-IR" }
     ];
 
     const ISS_ORBITAL_SPEC = (() => {
@@ -8392,39 +8730,91 @@
         name: "International Space Station (ISS)",
         lat: 51.64,
         lng: -20.00,
-        estTime: "11:05:00",
+        utcTime: "23:50:00",
         ianaTz: "Etc/UTC",
         type: "orbital"
       };
       return {
         ...raw,
         lon: raw.lng,
-        anchorEpochMs: parseEstTimeToUtcMs(raw.estTime),
+        anchorEpochMs: parseUtcMissionTime(raw.utcTime),
         inclinationDeg: 51.64,
         orbitalPeriodSec: 5520 // ~92 minutes per orbit
       };
     })();
 
+    const ROUTE_LEGS = [];
     const ROUTE_STOPS = (() => {
       const sleighRaw = NORAD_TIMELINE_RAW.filter(item => item.type !== "orbital");
+      const totalWeight = sleighRaw.reduce((sum, s) => sum + Math.max(0, Number(s.popWeight) || 0), 0) || 1;
+      let runningWeight = 0;
       let lastEpochMs = -Infinity;
-      const normalized = sleighRaw.map((s) => {
-        let epochMs = parseEstTimeToUtcMs(s.estTime);
-        // Handle simultaneous timestamps (e.g. jp_naha & jp_kerama_islands at 09:20:09) monotonically
-        if (epochMs <= lastEpochMs) {
-          epochMs = lastEpochMs + 500;
-        }
+
+      const normalized = sleighRaw.map((s, i) => {
+        runningWeight += Math.max(0, Number(s.popWeight) || 0);
+        let epochMs = s.utcTime ? parseUtcMissionTime(s.utcTime) : computeLongitudeMasterEpochMs(s.lng, i <= 3);
+        if (epochMs <= lastEpochMs) epochMs = lastEpochMs + 1000;
         lastEpochMs = epochMs;
-        const progress = Math.max(0, Math.min(1, (epochMs - SCHEDULE_UTC.LIFTOFF) / MISSION_DURATION_MS));
+        const gifts = i === 0
+          ? 0
+          : (i === sleighRaw.length - 1 ? TOTAL_GLOBAL_GIFTS : Math.round((runningWeight / totalWeight) * TOTAL_GLOBAL_GIFTS));
         return {
           ...s,
           lon: s.lng,
           major: s.type === "major",
+          scheduledUtcTime: s.utcTime || "",
           epochMs,
-          progress
+          gifts,
+          countriesCum: Number(s.countriesCum) || 0,
+          progress: 0
         };
       });
-      // Precompute enclosing major hub indices for Two-Layer HUD & active-leg micro pins
+
+      // Precompute drift-proof per-leg arrivalEpochMs & effective secPerKm ONCE per leg
+      for (let i = 0; i < normalized.length - 1; i++) {
+        const s1 = normalized[i];
+        const s2 = normalized[i + 1];
+        const distanceKm = Math.max(0.5, haversineKm(s1.lat, s1.lon, s2.lat, s2.lon));
+        const legStartEpochMs = s1.epochMs;
+        const arrivalEpochMs = s2.epochMs;
+        const durationSec = Math.max(1, (arrivalEpochMs - legStartEpochMs) / 1000);
+        const secPerKm = durationSec / distanceKm;
+        const kmPerSec = distanceKm / durationSec;
+        const legObj = {
+          index: i,
+          fromId: s1.id,
+          toId: s2.id,
+          distanceKm,
+          secPerKm,
+          profileSecPerKm: getLegSecPerKm(s1, s2),
+          kmPerSec,
+          kmPerHour: kmPerSec * 3600,
+          legStartEpochMs,
+          arrivalEpochMs,
+          durationSec
+        };
+        ROUTE_LEGS.push(legObj);
+        s1.legMeta = legObj;
+        s1.legDistanceKm = distanceKm;
+        s1.legSecPerKm = secPerKm;
+        s1.legStartEpochMs = legStartEpochMs;
+        s1.arrivalEpochMs = arrivalEpochMs;
+      }
+
+      // Lock mission touchdown & total duration strictly to the 24.5h longitude master clock
+      TOUCHDOWN_UTC_MS = normalized[normalized.length - 1].epochMs;
+      SCHEDULE_UTC.TOUCHDOWN = TOUCHDOWN_UTC_MS;
+      MISSION_DURATION_MS = Math.max(1000, SCHEDULE_UTC.TOUCHDOWN - SCHEDULE_UTC.LIFTOFF);
+
+      for (let i = 0; i < normalized.length; i++) {
+        normalized[i].progress = Math.max(0, Math.min(1, (normalized[i].epochMs - SCHEDULE_UTC.LIFTOFF) / MISSION_DURATION_MS));
+      }
+
+      const reykjavikStop = normalized.find(st => st.id === "is_reykjavik");
+      if (reykjavikStop && ISS_ORBITAL_SPEC) {
+        ISS_ORBITAL_SPEC.anchorEpochMs = reykjavikStop.epochMs - 180000;
+      }
+
       let lastMaj = 0;
       for (let i = 0; i < normalized.length; i++) {
         if (normalized[i].major) lastMaj = i;
@@ -8439,7 +8829,6 @@
     })();
 
     const MISSION_DURATION_SEC = MISSION_DURATION_MS / 1000;
-    // Exact checkpoint timing — zero artificial dwell drift so every NORAD estTime hits on the dot
     const STOP_DWELL_SCHEDULE = ROUTE_STOPS.map((stop) => ({
       dwellSimSec: 0,
       dwellProgress: 0,
@@ -8447,8 +8836,51 @@
     }));
 
     /* =========================================================================
-       NATIVE INTL TIME ZONE & BEDTIME WINDOW ENGINE (ZERO EXTERNAL APIs)
+       NATIVE INTL + OPTIONAL TIMEAPI.IO COORDINATE TIME ZONE & BEDTIME ENGINE
        ========================================================================= */
+    const timeApiCache = {};
+    let lastTimeApiFetchKey = "";
+
+    function confirmTimeApiCoordinateAsync(lat, lon, stopKey) {
+      if (!navigator.onLine || !stopKey || timeApiCache[stopKey] || lastTimeApiFetchKey === stopKey) return;
+      if (Math.abs(lat) > 78) return; // Skip polar ocean
+      lastTimeApiFetchKey = stopKey;
+      const url = `https://timeapi.io/api/Time/current/coordinate?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}`;
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 3200) : null;
+      fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+        .then(r => r.ok ? r.json() : null)
+        .then(json => {
+          if (json && json.timeZone) {
+            timeApiCache[stopKey] = {
+              timeZone: json.timeZone,
+              dstActive: Boolean(json.dstActive),
+              confirmedAt: Date.now()
+            };
+          }
+        })
+        .catch(() => {})
+        .finally(() => { if (timer) clearTimeout(timer); });
+    }
+
+    function getStopLocalHour24(ianaTz, epochMs, fallbackLng = null) {
+      const tz = ianaTz || "Etc/UTC";
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: tz,
+          hour: "numeric",
+          hour12: false
+        }).formatToParts(new Date(epochMs));
+        const hp = parts.find(p => p.type === "hour");
+        if (hp) return Number(hp.value) === 24 ? 0 : Number(hp.value);
+      } catch (_) {}
+      if (Number.isFinite(fallbackLng)) {
+        const utcHr = new Date(epochMs).getUTCHours() + new Date(epochMs).getUTCMinutes() / 60;
+        return ((Math.floor(utcHr + fallbackLng / 15) % 24) + 24) % 24;
+      }
+      return new Date(epochMs).getUTCHours();
+    }
+
     function formatStopLocalTime(ianaTz, epochMs) {
       const tz = ianaTz || "Etc/UTC";
       try {
@@ -8470,30 +8902,18 @@
       }
     }
 
-    function getBedtimeWindowStatus(ianaTz, epochMs) {
-      const tz = ianaTz || "Etc/UTC";
-      let hour24 = 0;
-      try {
-        const parts = new Intl.DateTimeFormat("en-US", {
-          timeZone: tz,
-          hour: "numeric",
-          hour12: false
-        }).formatToParts(new Date(epochMs));
-        const hp = parts.find(p => p.type === "hour");
-        hour24 = hp ? (Number(hp.value) === 24 ? 0 : Number(hp.value)) : 0;
-      } catch (_) {
-        hour24 = new Date(epochMs).getUTCHours();
-      }
+    function getBedtimeWindowStatus(ianaTz, epochMs, fallbackLng = null) {
+      const hour24 = getStopLocalHour24(ianaTz, epochMs, fallbackLng);
       if (hour24 >= 21 && hour24 <= 23) {
-        return { label: "In Bedtime Window", inWindow: true, tone: "active" };
+        return { label: "Cleared to Deliver", inWindow: true, tone: "active", hour24 };
       }
       if (hour24 >= 19 && hour24 < 21) {
-        return { label: "Bedtime Soon", inWindow: false, tone: "soon" };
+        return { label: "Approaching Bedtime", inWindow: false, tone: "soon", hour24 };
       }
       if (hour24 >= 0 && hour24 < 5) {
-        return { label: "Past Midnight", inWindow: false, tone: "after" };
+        return { label: "Past Midnight", inWindow: false, tone: "after", hour24 };
       }
-      return { label: "Pre-Bedtime Prep", inWindow: false, tone: "prep" };
+      return { label: "Pre-Bedtime Prep", inWindow: false, tone: "prep", hour24 };
     }
 
     /* =========================================================================
@@ -8518,6 +8938,64 @@
       return "In International Airspace";
     }
 
+    function detectLiveUsCountyOverhead(lat, lon) {
+      if (!US_COUNTIES_INDEX || !US_COUNTIES_INDEX.length) return null;
+      const inConus = (lat >= 24.2 && lat <= 49.6 && lon >= -125.3 && lon <= -66.4);
+      const inAlaska = (lat >= 50.8 && lat <= 71.7 && (lon <= -129.4 || lon >= 172.0));
+      const inHawaii = (lat >= 18.7 && lat <= 22.5 && lon >= -160.7 && lon <= -154.4);
+      if (!inConus && !inAlaska && !inHawaii) return null;
+
+      const latBand = inAlaska ? 3.2 : 1.35;
+      const lonBand = inAlaska ? 5.0 : 1.85;
+      const maxDistKm = inAlaska ? 240 : 115;
+      let best = null;
+      let bestDistKm = Infinity;
+
+      for (let i = 0; i < US_COUNTIES_INDEX.length; i++) {
+        const c = US_COUNTIES_INDEX[i];
+        if (Math.abs(c.lat - lat) > latBand) continue;
+        let dLon = Math.abs(c.lng - lon);
+        if (dLon > 180) dLon = 360 - dLon;
+        if (dLon > lonBand) continue;
+        const d = haversineKm(lat, lon, c.lat, c.lng);
+        if (d < bestDistKm) {
+          bestDistKm = d;
+          best = c;
+        }
+      }
+      if (best && bestDistKm <= maxDistKm) {
+        return { county: best, distanceKm: bestDistKm };
+      }
+      return null;
+    }
+
+    function computeVisitedUsCountiesCount(simMs, lat, lon, phase) {
+      const total = US_COUNTIES_INDEX.length || 3144;
+      if (phase === "preflight") return 0;
+      if (phase === "complete") return total;
+      const US_SWEEP_START_MS = Date.UTC(2026, 11, 25, 2, 15, 0); // Approaching Maine / US East Coast
+      const US_SWEEP_END_MS = Date.UTC(2026, 11, 25, 8, 55, 0);   // Departing Hawaii & Alaska westward
+      if (simMs < US_SWEEP_START_MS) return 0;
+      if (simMs >= US_SWEEP_END_MS) return total;
+
+      // Longitude-anchored westward frontier across U.S. (-67° East Coast -> -168° AK/HI)
+      const sweepFrac = Math.max(0, Math.min(1, (simMs - US_SWEEP_START_MS) / (US_SWEEP_END_MS - US_SWEEP_START_MS)));
+      const masterFrontierLon = -66.8 - sweepFrac * 102.0;
+      const useLon = (lon <= -66.4 && lon >= -170 && lat >= 18 && lat <= 72)
+        ? Math.min(masterFrontierLon, lon + 1.2)
+        : masterFrontierLon;
+
+      if (!US_COUNTIES_INDEX.length) {
+        return Math.round(total * sweepFrac);
+      }
+      let visited = 0;
+      for (let i = 0; i < US_COUNTIES_INDEX.length; i++) {
+        const cLng = US_COUNTIES_INDEX[i].lng > 0 ? (US_COUNTIES_INDEX[i].lng - 360) : US_COUNTIES_INDEX[i].lng;
+        if (cLng >= useLon) visited++;
+      }
+      return Math.max(0, Math.min(total, visited));
+    }
+
     function resolveLiveFlyover(lat, lon, activeIdx, lastMajorIdx, nextMajorIdx) {
       const startScan = Math.max(0, Math.min(lastMajorIdx, activeIdx - 2));
       const endScan = Math.min(ROUTE_STOPS.length - 1, Math.max(nextMajorIdx, activeIdx + 2));
@@ -8532,18 +9010,31 @@
           bestMicro = st;
         }
       }
-      if (bestMicro && bestDistKm <= 150) {
+
+      const countyHit = detectLiveUsCountyOverhead(lat, lon);
+      if (bestMicro && bestDistKm <= 150 && (!countyHit || bestDistKm <= 65 || bestDistKm <= countyHit.distanceKm)) {
         return {
           text: bestMicro.name,
           microStop: bestMicro,
+          usCounty: countyHit ? countyHit.county : null,
           distanceKm: bestDistKm
         };
       }
+      if (countyHit) {
+        return {
+          text: `${countyHit.county.countyFull}, ${countyHit.county.stateId}`,
+          microStop: null,
+          usCounty: countyHit.county,
+          distanceKm: countyHit.distanceKm
+        };
+      }
+
       const fromStop = ROUTE_STOPS[activeIdx] || ROUTE_STOPS[0];
       const toStop = ROUTE_STOPS[Math.min(activeIdx + 1, ROUTE_STOPS.length - 1)] || fromStop;
       return {
         text: resolveRegionalCorridorLabel(lat, lon, fromStop, toStop),
         microStop: null,
+        usCounty: null,
         distanceKm: bestDistKm
       };
     }
@@ -8606,6 +9097,7 @@
             theme: validThemes.includes(parsed.theme) ? parsed.theme : "dark",
             timeZone: parsed.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || "America/New_York",
             snowEnabled: parsed.snowEnabled !== false,
+            animatedWeatherIcons: parsed.animatedWeatherIcons !== false,
             mapStyle,
             paradeStatus: parsed.paradeStatus || "Confirmed"
           };
@@ -8615,6 +9107,7 @@
         theme: "dark",
         timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "America/New_York",
         snowEnabled: true,
+        animatedWeatherIcons: true,
         mapStyle: "snowy-dark",
         paradeStatus: "Confirmed"
       };
@@ -10631,7 +11124,7 @@
       } catch (_) {}
     }
 
-    function syncActiveLegMicroPins(phase, lastMajorIdx, nextMajorIdx, activeMicroId) {
+    function syncActiveLegMicroPins(phase, lastMajorIdx, nextMajorIdx, activeMicroId, activeStopIdx = -1) {
       if (phase !== "enroute" && phase !== "dwelling") {
         if (state.activeMicroLegKey !== "") {
           state.activeMicroLegKey = "";
@@ -10640,6 +11133,13 @@
         }
         return;
       }
+
+      let curZoom = 3.2;
+      try {
+        if (mapEngine.kind === "maplibre" && map) curZoom = map.getZoom();
+        else if (mapEngine.kind === "leaflet" && lfState.map) curZoom = lfState.map.getZoom();
+      } catch (_) {}
+      const zoomFadeFactor = curZoom < 2.1 ? 0.36 : (curZoom < 3.1 ? 0.72 : 1.0);
 
       const legKey = `${mapEngine.kind}:${lastMajorIdx}:${nextMajorIdx}`;
       if (state.activeMicroLegKey !== legKey) {
@@ -10654,9 +11154,16 @@
 
         if (mapEngine.kind === "maplibre" && map && typeof window.maplibregl !== "undefined") {
           legMicros.forEach(({ stop, idx }) => {
+            const isAct = stop.id === activeMicroId;
+            const isPassed = activeStopIdx > idx && !isAct;
+            const isUpcoming = !isAct && activeStopIdx >= 0 && idx > activeStopIdx && idx <= activeStopIdx + 2;
             const el = document.createElement("div");
-            el.className = "micro-pin" + (stop.id === activeMicroId ? " is-active" : "");
+            el.className = "micro-pin" +
+              (isAct ? " is-active" : "") +
+              (isPassed ? " is-passed" : "") +
+              (isUpcoming ? " is-upcoming" : "");
             el.dataset.microId = stop.id;
+            el.style.opacity = isAct ? "1" : String(isPassed ? Math.min(0.28, zoomFadeFactor * 0.32) : zoomFadeFactor);
             const shortName = stop.name.split(",")[0];
             el.innerHTML = `<span class="micro-pin-dot"></span><span class="micro-pin-label">${shortName}</span>`;
             el.addEventListener("click", (e) => {
@@ -10666,29 +11173,41 @@
             const m = new window.maplibregl.Marker({ element: el, anchor: "center" })
               .setLngLat([stop.lon, stop.lat])
               .addTo(map);
-            activeMicroMarkers.push({ id: stop.id, marker: m, el });
+            activeMicroMarkers.push({ id: stop.id, stopIdx: idx, marker: m, el });
           });
         } else if (mapEngine.kind === "leaflet" && lfState.map && lfState.microGroup && typeof window.L !== "undefined") {
           legMicros.forEach(({ stop, idx }) => {
+            const isAct = stop.id === activeMicroId;
+            const isPassed = activeStopIdx > idx && !isAct;
+            const isUpcoming = !isAct && activeStopIdx >= 0 && idx > activeStopIdx && idx <= activeStopIdx + 2;
             const shortName = stop.name.split(",")[0];
             const icon = window.L.divIcon({
               className: "",
               iconSize: [110, 22],
               iconAnchor: [55, 11],
-              html: `<div class="micro-pin${stop.id === activeMicroId ? " is-active" : ""}" data-micro-id="${stop.id}"><span class="micro-pin-dot"></span><span class="micro-pin-label">${shortName}</span></div>`
+              html: `<div class="micro-pin${isAct ? " is-active" : ""}${isPassed ? " is-passed" : ""}${isUpcoming ? " is-upcoming" : ""}" data-micro-id="${stop.id}"><span class="micro-pin-dot"></span><span class="micro-pin-label">${shortName}</span></div>`
             });
             const m = window.L.marker([stop.lat, stop.lon], { icon, zIndexOffset: 240 })
               .on("click", () => openTownForecastPopup(idx))
               .addTo(lfState.microGroup);
-            activeMicroMarkers.push({ id: stop.id, marker: m, el: null });
+            activeMicroMarkers.push({ id: stop.id, stopIdx: idx, marker: m, el: null });
           });
         } else if (mapEngine.kind === "canvas") {
           renderCanvas3DGlobe();
         }
       } else {
-        // Lightweight active-dot highlight refresh without rebuilding markers
+        // Lightweight zoom-responsive + passed/upcoming state refresh without rebuilding markers
         activeMicroMarkers.forEach(entry => {
-          if (entry.el) entry.el.classList.toggle("is-active", entry.id === activeMicroId);
+          const isAct = entry.id === activeMicroId;
+          const isPassed = activeStopIdx > entry.stopIdx && !isAct;
+          const isUpcoming = !isAct && activeStopIdx >= 0 && entry.stopIdx > activeStopIdx && entry.stopIdx <= activeStopIdx + 2;
+          const targetEl = entry.el || (entry.marker && entry.marker.getElement ? entry.marker.getElement().querySelector(".micro-pin") : null);
+          if (targetEl) {
+            targetEl.classList.toggle("is-active", isAct);
+            targetEl.classList.toggle("is-passed", isPassed);
+            targetEl.classList.toggle("is-upcoming", isUpcoming);
+            targetEl.style.opacity = isAct ? "1" : String(isPassed ? Math.min(0.28, zoomFadeFactor * 0.32) : zoomFadeFactor);
+          }
         });
       }
     }
@@ -10964,15 +11483,27 @@
 
       /**
        * Generate an updated ADS-B Mode-S 1090ES telemetry frame for NOEL-01.
+       * Syncs ground speed directly with the active leg's time-per-distance secPerKm profile.
        * @returns {AdsbTransponderFrame}
        */
-      update(flightPhase, lat, lon, fromStop, toStop, flightT, isApproaching) {
+      update(flightPhase, lat, lon, fromStop, toStop, flightT, isApproaching, legTelemetry = null) {
         const nowMs = Date.now();
         let headingDeg = 270;
         let altitudeFt = 0;
         let groundSpeedKt = 0;
         let verticalRateFpm = 0;
         let phaseLabel = "STAGING";
+        const activeSecPerKm = (legTelemetry && Number.isFinite(legTelemetry.secPerKm) && legTelemetry.secPerKm > 0)
+          ? legTelemetry.secPerKm
+          : DEFAULT_SEC_PER_KM;
+        const legKmPerSec = 1 / activeSecPerKm;
+        const legCruiseKt = Math.round((legKmPerSec * 3600) / 1.852);
+        const distanceRemainingKm = (legTelemetry && Number.isFinite(legTelemetry.distanceRemainingKm))
+          ? legTelemetry.distanceRemainingKm
+          : 0;
+        const countdownSec = (legTelemetry && Number.isFinite(legTelemetry.countdownSec))
+          ? legTelemetry.countdownSec
+          : 0;
 
         if (flightPhase === "preflight") {
           phaseLabel = "STAGING";
@@ -10997,23 +11528,24 @@
           if (flightT < 0.14) {
             phaseLabel = "CLIMB";
             altitudeFt = Math.round(1800 + (flightT / 0.14) * 36200);
-            groundSpeedKt = Math.round(480 + (flightT / 0.14) * 1950);
+            groundSpeedKt = Math.round(legCruiseKt * (0.72 + (flightT / 0.14) * 0.28));
             verticalRateFpm = 6200;
           } else if (isApproaching || flightT > 0.85) {
             phaseLabel = "APPROACH";
             const rem = Math.max(0, (1 - flightT) / 0.15);
             altitudeFt = Math.round(900 + rem * 37100);
-            groundSpeedKt = Math.round(180 + rem * 2250);
+            groundSpeedKt = Math.round(legCruiseKt * (0.65 + rem * 0.35));
             verticalRateFpm = -5400;
           } else {
             phaseLabel = "CRUISE";
             altitudeFt = 38000 + Math.round(Math.sin(nowMs / 1800) * 450);
-            groundSpeedKt = 2480 + Math.round(Math.cos(nowMs / 1400) * 110);
+            groundSpeedKt = legCruiseKt;
             verticalRateFpm = Math.round(Math.sin(nowMs / 1800) * 180);
           }
         }
 
         const groundSpeedMph = Math.round(groundSpeedKt * 1.15078);
+        const groundSpeedKmS = flightPhase === "enroute" ? Number(legKmPerSec.toFixed(2)) : 0;
         const mach = Number((groundSpeedKt / 573).toFixed(2));
         const flightLevel = altitudeFt >= 18000 ? `FL${Math.round(altitudeFt / 100)}` : (altitudeFt <= 200 ? "GND" : `${altitudeFt.toLocaleString()} ft`);
         const signalDbm = -41 - Math.abs(Math.round(Math.sin(nowMs / 2400) * 7));
@@ -11029,6 +11561,10 @@
           flightLevel,
           groundSpeedKt,
           groundSpeedMph,
+          groundSpeedKmS,
+          secPerKm: activeSecPerKm,
+          distanceRemainingKm,
+          countdownSec,
           mach,
           headingDeg,
           headingCardinal: this.toCardinal(headingDeg),
@@ -11053,6 +11589,12 @@
         const vRateStr = f.verticalRateFpm > 0 ? `+${f.verticalRateFpm} fpm` : `${f.verticalRateFpm} fpm`;
         const latHem = f.lat >= 0 ? "N" : "S";
         const lonHem = f.lon >= 0 ? "E" : "W";
+        const speedDesc = f.groundSpeedKmS > 0
+          ? `${f.groundSpeedKmS.toFixed(2)} km/s (${f.groundSpeedMph.toLocaleString()} mph)`
+          : `0 km/s (Staging)`;
+        const remDesc = f.distanceRemainingKm > 0
+          ? `${Math.round(f.distanceRemainingKm).toLocaleString()} km · ${formatCountdownMSS(f.countdownSec)}`
+          : `At Checkpoint`;
         container.innerHTML = `
           <div class="adsb-header">
             <span class="adsb-callsign">&#9992; ${f.callsign} // SQUAWK ${f.squawk}</span>
@@ -11060,14 +11602,14 @@
           </div>
           <div class="adsb-grid">
             <div class="adsb-cell"><div class="adsb-k">Altitude / FL</div><div class="adsb-v">${f.flightLevel}</div></div>
-            <div class="adsb-cell"><div class="adsb-k">Ground Speed</div><div class="adsb-v">${f.groundSpeedKt.toLocaleString()} kt (${f.groundSpeedMph.toLocaleString()} mph)</div></div>
+            <div class="adsb-cell"><div class="adsb-k">Leg Speed (${f.secPerKm.toFixed(3)} s/km)</div><div class="adsb-v">${speedDesc}</div></div>
+            <div class="adsb-cell"><div class="adsb-k">Leg Remaining</div><div class="adsb-v">${remDesc}</div></div>
             <div class="adsb-cell"><div class="adsb-k">Track Heading</div><div class="adsb-v">${String(f.headingDeg).padStart(3, "0")}&deg; ${f.headingCardinal}</div></div>
-            <div class="adsb-cell"><div class="adsb-k">Vertical Rate</div><div class="adsb-v">${vRateStr}</div></div>
             <div class="adsb-cell"><div class="adsb-k">Mach / Mode-S</div><div class="adsb-v">M ${f.mach.toFixed(2)} &bull; ${f.signalDbm} dBm</div></div>
             <div class="adsb-cell"><div class="adsb-k">Live Coords</div><div class="adsb-v">${Math.abs(f.lat).toFixed(2)}&deg;${latHem}, ${Math.abs(f.lon).toFixed(2)}&deg;${lonHem}</div></div>
           </div>
           <div style="font-size:11.5px;color:var(--md-on-surface-variant);">
-            ICAO24: <strong>${f.icao24}</strong> &bull; Radar Sector: <strong>${f.sectorFir}</strong> &bull; Local clock telemetry (no map clutter)
+            ICAO24: <strong>${f.icao24}</strong> &bull; Radar Sector: <strong>${f.sectorFir}</strong> &bull; Drift-proof epoch telemetry
           </div>`;
       }
     }
@@ -11122,39 +11664,111 @@
       return WMO_CODES[closest] || WMO_CODES[0];
     }
 
-    function getWeatherSvgIcon(code, tempF, cls = "wx-svg") {
+    function resolveWeatherIconKey(code, localHour24 = 12) {
       const c = Number(code) || 0;
-      let inner = "";
-      if (c >= 95) {
-        // Thunderstorm
-        inner = `<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 0 1 2 8.53"/><polyline points="13 12 10 17 14 17 11 22"/>`;
-      } else if ((c >= 71 && c <= 77) || c === 85 || c === 86) {
-        // Cloud + Falling Snowflakes (distinct from sun/asterisk)
-        inner = `<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><circle cx="8" cy="19.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="21" r="0.9" fill="currentColor" stroke="none"/><circle cx="16" cy="19.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="0.9" fill="currentColor" stroke="none"/>`;
-      } else if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) {
-        // Rain / Drizzle
-        inner = `<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><line x1="8" y1="19" x2="8" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="16" y1="19" x2="16" y2="21"/>`;
-      } else if (c === 45 || c === 48) {
-        // Fog / Mist
-        inner = `<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><line x1="5" y1="18" x2="19" y2="18"/><line x1="7" y1="21" x2="17" y2="21"/>`;
-      } else if (c === 3) {
-        // Overcast Cloud (always cloud, even at sub-zero Arctic temperatures)
-        inner = `<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>`;
-      } else if (c === 1 || c === 2) {
-        // Partly Cloudy
-        inner = `<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>`;
-      } else {
-        // Clear Skies
-        inner = `<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`;
+      const h = Number.isFinite(Number(localHour24)) ? ((Number(localHour24) % 24) + 24) % 24 : 12;
+      const isNight = (h < 6 || h >= 20);
+      const isSunset = (h >= 17 && h < 20);
+
+      if (c >= 95) return "thunder";
+      if (c === 75 || c === 86) return "snow-heavy";
+      if ((c >= 71 && c <= 77) || c === 85) return "snow";
+      if (c === 56 || c === 57 || c === 66 || c === 67) return "sleet";
+      if (c === 65 || c === 82) return "rain-heavy";
+      if ((c >= 61 && c <= 63) || (c >= 80 && c <= 81)) return "rain";
+      if (c >= 51 && c <= 55) return "drizzle";
+      if (c === 45 || c === 48) return "fog";
+      if (c === 3) return "cloudy";
+      if (c === 1 || c === 2) return isNight ? "partly-cloudy-night" : "partly-cloudy-day";
+      if (isNight) return "clear-night";
+      if (isSunset) return "sunset";
+      return "clear-day";
+    }
+
+    function getLocalWeatherIconUrl(code, localHour24 = 12, animatedOverride = null) {
+      const useAnim = animatedOverride === null
+        ? (state.prefs.animatedWeatherIcons !== false)
+        : Boolean(animatedOverride);
+      const key = resolveWeatherIconKey(code, localHour24);
+      return `./assets/weather/${useAnim ? "animated" : "static"}/${key}.svg`;
+    }
+
+    function getWeatherSvgIcon(code, tempF, cls = "wx-svg", localHour24 = null) {
+      let hr = localHour24;
+      if (hr === null || hr === undefined) {
+        const fs = state.flightState;
+        const stop = (fs && (fs.phase === "enroute" || fs.phase === "dwelling"))
+          ? (fs.nextMajorStop || fs.toStop || ROUTE_STOPS[0])
+          : ROUTE_STOPS[0];
+        hr = typeof getStopLocalHour24 === "function"
+          ? getStopLocalHour24(stop.ianaTz, getActiveSimulationEpochMs(), stop.lon)
+          : 23;
       }
-      return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+      const url = getLocalWeatherIconUrl(code, hr);
+      const imgCls = cls === "wx-svg-sm"
+        ? "wx-asset-img sm"
+        : (cls === "wx-svg-hero" ? "wx-asset-img hero" : "wx-asset-img");
+      return `<img class="${imgCls}" src="${url}" alt="" decoding="async" />`;
+    }
+
+    function applyWeatherAnimationPreference(animated) {
+      const isAnim = Boolean(animated);
+      state.prefs.animatedWeatherIcons = isAnim;
+      saveLocalPrefs();
+
+      const chk = document.getElementById("chkAnimatedWeather");
+      if (chk) chk.checked = isAnim;
+
+      const previewImg = document.getElementById("settingsWxPreviewImg");
+      if (previewImg) {
+        const code = state.lastWxRender && state.lastWxRender.data ? state.lastWxRender.data.code : 73;
+        previewImg.src = getLocalWeatherIconUrl(code, 22, isAnim);
+      }
+      const previewLbl = document.getElementById("settingsWxPreviewLabel");
+      if (previewLbl) {
+        previewLbl.textContent = isAnim
+          ? "Animated: moving clouds, rain & drifting snow"
+          : "Static: crisp, clean non-moving weather icons";
+      }
+
+      const setupAnimBtn = document.getElementById("setupWxAnimatedBtn");
+      const setupStatBtn = document.getElementById("setupWxStaticBtn");
+      if (setupAnimBtn) {
+        setupAnimBtn.classList.toggle("active", isAnim);
+        setupAnimBtn.setAttribute("aria-pressed", String(isAnim));
+      }
+      if (setupStatBtn) {
+        setupStatBtn.classList.toggle("active", !isAnim);
+        setupStatBtn.setAttribute("aria-pressed", String(!isAnim));
+      }
+
+      if (state.lastWxRender) {
+        applyWeatherUI(
+          state.lastWxRender.wxContext,
+          state.lastWxRender.data,
+          state.lastWxRender.fromCache,
+          state.lastWxRender.isOffline
+        );
+      }
+      try {
+        renderWmoReferenceList(state.lastWxRender && state.lastWxRender.data ? state.lastWxRender.data.code : 0);
+      } catch (_) {}
     }
 
     function applyWeatherUI(wxContext, data, fromCache, isOffline = false) {
+      state.lastWxRender = { wxContext, data, fromCache, isOffline };
       const wmo = getWmoInfo(data.code);
       const condShort = wmo.short || wmo.label;
-      const iconSvg = getWeatherSvgIcon(data.code, data.tempF, "wx-svg");
-      const iconSvgSm = getWeatherSvgIcon(data.code, data.tempF, "wx-svg-sm");
+      const simMs = getActiveSimulationEpochMs();
+      const localHour24 = typeof getStopLocalHour24 === "function"
+        ? getStopLocalHour24(wxContext.ianaTz || null, simMs, wxContext.lon)
+        : 23;
+      const solarLabel = (localHour24 < 6 || localHour24 >= 20)
+        ? "Nighttime"
+        : (localHour24 >= 17 ? "Sunset" : "Daytime");
+      const iconSvg = getWeatherSvgIcon(data.code, data.tempF, "wx-svg", localHour24);
+      const iconSvgSm = getWeatherSvgIcon(data.code, data.tempF, "wx-svg-sm", localHour24);
+      const iconSvgHero = getWeatherSvgIcon(data.code, data.tempF, "wx-svg-hero", localHour24);
       const isSunnyCode = Number(data.code) === 0 || Number(data.code) === 1 || Number(data.code) === 2;
       const chipPrefix = wxContext.isEnRoute ? "In Flight \u00B7 " : "";
 
@@ -11175,19 +11789,28 @@
       }
 
       const dockWxEl = document.getElementById("dockNextWx");
-      if (dockWxEl) dockWxEl.innerHTML = `${iconSvgSm} ${data.tempF}&deg;F`;
+      if (dockWxEl) dockWxEl.innerHTML = `${iconSvgSm} <span>${data.tempF}&deg;F</span>`;
 
       const drawerWxEl = document.getElementById("drawerWxShort");
       if (drawerWxEl) drawerWxEl.textContent = `${data.tempF}\u00B0F \u00B7 ${condShort}`;
 
       const stopDisplay = (wxContext.displayName || "North Pole").replace(/\s+Command$/i, "");
       const stopEl = document.getElementById("wxModalStop");
+      const heroIconEl = document.getElementById("wxModalHeroIcon");
+      const heroCondEl = document.getElementById("wxModalHeroCond");
+      const styleNoteEl = document.getElementById("wxModalStyleNote");
       const tempEl = document.getElementById("wxModalTemp");
       const windEl = document.getElementById("wxModalWind");
       const condEl = document.getElementById("wxModalCond");
       const metaEl = document.getElementById("wxModalMeta");
       if (stopEl) {
         stopEl.textContent = wxContext.displayRegion ? `${stopDisplay} (${wxContext.displayRegion})` : stopDisplay;
+      }
+      if (heroIconEl) heroIconEl.innerHTML = iconSvgHero;
+      if (heroCondEl) heroCondEl.textContent = `${data.tempF}\u00B0F \u00B7 ${condShort}`;
+      if (styleNoteEl) {
+        const modeTxt = state.prefs.animatedWeatherIcons !== false ? "Animated" : "Static";
+        styleNoteEl.textContent = `${modeTxt} local weather icons \u2022 ${solarLabel} sky match`;
       }
       if (tempEl) tempEl.textContent = `${data.tempF}\u00B0F`;
       if (windEl) windEl.textContent = `${data.windMph} mph`;
@@ -11311,14 +11934,17 @@
       return `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
     }
 
-    function formatEtaDuration(simSeconds) {
-      const total = Math.max(0, Math.ceil(simSeconds));
+    function formatCountdownMSS(seconds) {
+      const total = Math.max(0, Math.ceil(Number(seconds) || 0));
       const h = Math.floor(total / 3600);
       const m = Math.floor((total % 3600) / 60);
       const s = total % 60;
-      if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
-      if (m > 0) return `${m}m ${String(s).padStart(2, "0")}s`;
-      return `${s}s`;
+      if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function formatEtaDuration(simSeconds) {
+      return formatCountdownMSS(simSeconds);
     }
 
     const _uiCache = {};
@@ -11388,6 +12014,38 @@
       return getEffectiveClockMs(Date.now());
     }
 
+    let _lastPassingStripKey = "";
+    function renderPassingOverNextStrip(phase, activeIdx, flyoverText) {
+      const stripEl = document.getElementById("dockPassingStrip");
+      if (!stripEl) return;
+      if (phase !== "enroute" && phase !== "dwelling") {
+        if (_lastPassingStripKey !== "hidden") {
+          _lastPassingStripKey = "hidden";
+          stripEl.style.display = "none";
+        }
+        return;
+      }
+      const shortLbl = (name) => String(name || "").split(",")[0].trim();
+      const prevStop = ROUTE_STOPS[Math.max(0, activeIdx)];
+      const next1 = ROUTE_STOPS[Math.min(activeIdx + 1, ROUTE_STOPS.length - 1)];
+      const next2 = ROUTE_STOPS[Math.min(activeIdx + 2, ROUTE_STOPS.length - 1)];
+      const prevText = shortLbl(prevStop ? prevStop.name : "");
+      const nowText = shortLbl(flyoverText || prevText);
+      const n1Text = next1 && next1 !== prevStop ? shortLbl(next1.name) : "";
+      const n2Text = next2 && next2 !== next1 ? shortLbl(next2.name) : "";
+      const key = `${prevText}|${nowText}|${n1Text}|${n2Text}`;
+      if (_lastPassingStripKey === key) return;
+      _lastPassingStripKey = key;
+
+      const chips = [];
+      if (prevText) chips.push(`<span class="pass-chip passed">\u2713 ${prevText}</span>`);
+      if (nowText) chips.push(`<span class="pass-chip now">\u2726 ${nowText}</span>`);
+      if (n1Text) chips.push(`<span class="pass-chip next">\u2192 ${n1Text}</span>`);
+      if (n2Text && n2Text !== n1Text) chips.push(`<span class="pass-chip next">${n2Text}</span>`);
+      stripEl.innerHTML = chips.join("");
+      stripEl.style.display = chips.length ? "flex" : "none";
+    }
+
     function renderLiveHeaderAndDock() {
       const simMs = getActiveSimulationEpochMs();
       const dot = document.getElementById("statusDot");
@@ -11402,6 +12060,9 @@
 
       const fs = state.flightState;
       setTextIfChanged("dockGiftsVal", fs.gifts.toLocaleString());
+      setTextIfChanged("covCountriesVal", `${fs.visitedCountriesCount || 0} / 195`);
+      const totalCounties = (US_COUNTIES_INDEX && US_COUNTIES_INDEX.length) ? US_COUNTIES_INDEX.length : 3144;
+      setTextIfChanged("covCountiesVal", `${(fs.visitedUsCountiesCount || 0).toLocaleString()} / ${totalCounties.toLocaleString()}`);
 
       const lastMaj = fs.lastMajorStop || fs.fromStop || ROUTE_STOPS[0];
       const nextMaj = fs.nextMajorStop || fs.toStop || ROUTE_STOPS[1];
@@ -11410,27 +12071,42 @@
       // Native Intl local time & Bedtime Window status for active/next major hub
       const tzStop = isActiveFlight ? nextMaj : ROUTE_STOPS[0];
       const localTimeStr = formatStopLocalTime(tzStop.ianaTz, simMs);
-      const bedtime = getBedtimeWindowStatus(tzStop.ianaTz, simMs);
+      const bedtime = getBedtimeWindowStatus(tzStop.ianaTz, simMs, tzStop.lon);
       setTextIfChanged("dockLocalTimePill", localTimeStr);
       const btEl = document.getElementById("dockBedtimeBadge");
       if (btEl) {
         if (btEl.textContent !== bedtime.label) btEl.textContent = bedtime.label;
         btEl.classList.toggle("in-window", bedtime.inWindow);
       }
+      renderPassingOverNextStrip(fs.phase, state.currentStopIdx, fs.flyoverText);
 
       if (isActiveFlight && (fs.phase === "dwelling" || fs.phase === "enroute")) {
         dot.className = "status-dot live";
-        const majorEtaStr = formatEtaDuration(fs.majorEtaSimSec != null ? fs.majorEtaSimSec : fs.etaSimSec);
+        // Drift-proof epoch-derived m:ss countdown & remaining distance
+        const liveMajorCountdownSec = fs.majorArrivalEpochMs
+          ? Math.max(0, (fs.majorArrivalEpochMs - simMs) / 1000)
+          : (fs.majorEtaSimSec != null ? fs.majorEtaSimSec : fs.etaSimSec);
+        const liveLegCountdownSec = fs.legArrivalEpochMs
+          ? Math.max(0, (fs.legArrivalEpochMs - simMs) / 1000)
+          : fs.etaSimSec;
+        const activeSpk = (fs.legSecPerKm && fs.legSecPerKm > 0) ? fs.legSecPerKm : DEFAULT_SEC_PER_KM;
+        const liveLegRemKm = liveLegCountdownSec / activeSpk;
+        const majorRemKm = Number.isFinite(fs.majorDistanceRemainingKm)
+          ? Math.max(0, fs.majorDistanceRemainingKm)
+          : liveLegRemKm;
+        const majorEtaStr = formatCountdownMSS(liveMajorCountdownSec);
+        const remKmText = `${Math.round(majorRemKm).toLocaleString()} km`;
+        const speedKmSText = `${(1 / activeSpk).toFixed(2)} km/s`;
         const flyover = fs.flyoverText || fs.fromStop.name;
 
         setTextIfChanged("headerTitle", `Heading for ${nextMaj.name}`);
-        setTextIfChanged("headerSubText", `Last seen: ${lastMaj.name} · ETA ${majorEtaStr}`);
+        setTextIfChanged("headerSubText", `ETA ${majorEtaStr} · ${remKmText} · ${speedKmSText}`);
         setTextIfChanged("dockLastSeenSub", `Last Seen: ${lastMaj.name}`);
         setTextIfChanged("dockLocK", "Heading For");
         setTextIfChanged("dockLocVal", nextMaj.name);
-        setTextIfChanged("dockEtaSub", `ETA ${majorEtaStr}`);
+        setTextIfChanged("dockEtaSub", `ETA ${majorEtaStr} · ${remKmText}`);
         setTextIfChanged("dockFlyoverText", flyover);
-        setTextIfChanged("drawerNextStop", `Heading for ${nextMaj.name} · ETA ${majorEtaStr}`);
+        setTextIfChanged("drawerNextStop", `Heading for ${nextMaj.name} · ETA ${majorEtaStr} (${remKmText})`);
       } else if (fs.phase === "complete" || (!state.testFlightMode && simMs >= SCHEDULE_UTC.TOUCHDOWN)) {
         dot.className = "status-dot live";
         setTextIfChanged("headerTitle", "At the North Pole");
@@ -12400,6 +13076,7 @@
           cacheKey: `city:${s1.name}`,
           lat: s1.lat,
           lon: s1.lon,
+          ianaTz: s1.ianaTz || null,
           displayName: s1.name,
           displayRegion: s1.region,
           isEnRoute: false
@@ -12409,6 +13086,7 @@
           cacheKey: `city:${s2.name}`,
           lat: s2.lat,
           lon: s2.lon,
+          ianaTz: s2.ianaTz || null,
           displayName: s2.name,
           displayRegion: `${s2.region} · Arrival Approach`,
           isEnRoute: false
@@ -12423,6 +13101,7 @@
           cacheKey: `air:${gridLat},${gridLon}`,
           lat,
           lon,
+          ianaTz: s2.ianaTz || null,
           displayName: `En Route to ${s2.name}`,
           displayRegion: `Live Airspace · ${Math.abs(lat).toFixed(1)}°${latHem}, ${Math.abs(lon).toFixed(1)}°${lonHem}`,
           isEnRoute: true
@@ -12470,6 +13149,12 @@
       let dwellRemSimSec = 0;
       let isApproaching = false;
       let gifts = s1.gifts;
+      const activeLeg = ROUTE_LEGS[idx] || null;
+      const legSecPerKm = activeLeg ? activeLeg.secPerKm : DEFAULT_SEC_PER_KM;
+      const legArrivalEpochMs = activeLeg ? activeLeg.arrivalEpochMs : s2.epochMs;
+      const majorArrivalEpochMs = nextMajorStop.epochMs;
+      let distanceRemainingKm = 0;
+      let majorDistanceRemainingKm = 0;
 
       if (clamped <= 0) {
         phase = "preflight";
@@ -12485,8 +13170,9 @@
         gifts = ROUTE_STOPS[ROUTE_STOPS.length - 1].gifts;
       } else {
         phase = "enroute";
-        const legSpan = Math.max(1e-9, s2.progress - s1.progress);
-        flightT = Math.max(0, Math.min(1, (clamped - s1.progress) / legSpan));
+        const legStartMs = activeLeg ? activeLeg.legStartEpochMs : s1.epochMs;
+        const legDurMs = Math.max(1, legArrivalEpochMs - legStartMs);
+        flightT = Math.max(0, Math.min(1, (simMs - legStartMs) / legDurMs));
         // Smooth great-circle interpolation with gentle cruise easing
         easedT = 0.85 * flightT + 0.15 * (flightT * flightT * (3 - 2 * flightT));
         const startLon = idx === 0 ? getSantaStagingLngLat()[0] : s1.lon;
@@ -12494,16 +13180,37 @@
         const pos = interpolateGreatCircle(startLat, startLon, s2.lat, s2.lon, easedT);
         lon = pos[0];
         lat = pos[1];
-        etaSimSec = Math.max(0, (s2.epochMs - simMs) / 1000);
-        majorEtaSimSec = Math.max(0, (nextMajorStop.epochMs - simMs) / 1000);
+        // Drift-proof epoch-derived countdowns & remaining distance (countdownSec / secPerKm)
+        etaSimSec = Math.max(0, (legArrivalEpochMs - simMs) / 1000);
+        majorEtaSimSec = Math.max(0, (majorArrivalEpochMs - simMs) / 1000);
+        distanceRemainingKm = etaSimSec / legSecPerKm;
+        majorDistanceRemainingKm = distanceRemainingKm;
+        for (let k = idx + 1; k < nextMajorIdx && k < ROUTE_LEGS.length; k++) {
+          majorDistanceRemainingKm += ROUTE_LEGS[k].distanceKm;
+        }
         isApproaching = flightT >= 0.85 || majorEtaSimSec <= 90;
-        // Exact smooth linear gift interpolation between consecutive checkpoints (~96k-100k gifts/sec in logged corridor)
+        // Exact smooth linear gift interpolation between consecutive checkpoints
         gifts = Math.round(s1.gifts + (s2.gifts - s1.gifts) * flightT);
       }
 
       const flyoverInfo = phase === "enroute"
         ? resolveLiveFlyover(lat, lon, idx, lastMajorIdx, nextMajorIdx)
-        : { text: phase === "complete" ? "North Pole Command (Mission Complete)" : "North Pole Command", microStop: null };
+        : { text: phase === "complete" ? "North Pole Command (Mission Complete)" : "North Pole Command", microStop: null, usCounty: null };
+
+      // Apply local U.S. county population & owner-occupied housing burst weighting (bounded smoothly within leg)
+      if (phase === "enroute" && flyoverInfo.usCounty && s2.gifts > s1.gifts) {
+        const c = flyoverInfo.usCounty;
+        const hubFactor = Math.min(1, ((c.population || 0) / 10000000) * 0.6 + ((c.ownerOccupiedHomes || 0) / 1600000) * 0.4);
+        const boostedT = Math.min(1, flightT + (1 - flightT) * flightT * hubFactor * 0.14);
+        gifts = Math.round(s1.gifts + (s2.gifts - s1.gifts) * boostedT);
+      }
+
+      const visitedCountriesCount = phase === "preflight"
+        ? 0
+        : (phase === "complete"
+          ? 195
+          : Math.min(195, Math.round((s1.countriesCum || 0) + ((s2.countriesCum || 0) - (s1.countriesCum || 0)) * flightT)));
+      const visitedUsCountiesCount = computeVisitedUsCountiesCount(simMs, lat, lon, phase);
 
       const prevLngLat = state.currentLngLat;
       const posMoved = !prevLngLat ||
@@ -12524,8 +13231,8 @@
         } catch (_) {}
       }
 
-      // Sync active-leg micro waypoint trail pins on the map
-      syncActiveLegMicroPins(phase, lastMajorIdx, nextMajorIdx, flyoverInfo.microStop ? flyoverInfo.microStop.id : null);
+      // Sync zoom-responsive active-leg micro waypoint trail pins on the map
+      syncActiveLegMicroPins(phase, lastMajorIdx, nextMajorIdx, flyoverInfo.microStop ? flyoverInfo.microStop.id : null, idx);
 
       // Update curved visited flight ribbon cleanly (throttled to meaningful deltas)
       if (clamped > 0.0005) {
@@ -12559,16 +13266,23 @@
       const activeCountryStop = (phase === "enroute" && isApproaching) ? nextMajorStop : lastMajorStop;
       state.currentCountry = activeCountryStop.country;
       syncWeatherForFlightPosition(phase, lastMajorStop, nextMajorStop, lat, lon, flightT, isApproaching);
+      if (phase === "enroute" && typeof confirmTimeApiCoordinateAsync === "function") {
+        confirmTimeApiCoordinateAsync(nextMajorStop.lat, nextMajorStop.lon, nextMajorStop.id);
+      }
 
-      // Update background airport-style ADS-B telemetry (NOEL-01) without map dot clutter
-      const adsbFrame = noelAdsb.update(phase, lat, lon, s1, s2, flightT, isApproaching);
+      // Update background airport-style ADS-B telemetry (NOEL-01) synced with per-leg secPerKm & remaining distance
+      const adsbFrame = noelAdsb.update(phase, lat, lon, s1, s2, flightT, isApproaching, {
+        secPerKm: legSecPerKm,
+        distanceRemainingKm,
+        countdownSec: etaSimSec
+      });
 
       if (idx !== lastRenderedVisitedCount) {
         lastRenderedVisitedCount = idx;
         state.currentStopIdx = idx;
         rebuildGiftMarkers(idx);
         generateContextualSensorLog(s1);
-        pushTelemetryLog("AIR", `NOEL-01 ADS-B handoff to ${adsbFrame.sectorFir} (${adsbFrame.flightLevel}, ${adsbFrame.groundSpeedKt} kt, HDG ${String(adsbFrame.headingDeg).padStart(3, "0")}°)`);
+        pushTelemetryLog("AIR", `NOEL-01 ADS-B handoff to ${adsbFrame.sectorFir} (${adsbFrame.flightLevel}, ${adsbFrame.groundSpeedKmS.toFixed(2)} km/s, HDG ${String(adsbFrame.headingDeg).padStart(3, "0")}°)`);
       }
 
       state.flightState = {
@@ -12581,8 +13295,16 @@
         nextMajorIdx,
         flyoverText: flyoverInfo.text,
         flyoverMicroId: flyoverInfo.microStop ? flyoverInfo.microStop.id : null,
+        overheadUsCounty: flyoverInfo.usCounty || null,
+        visitedCountriesCount,
+        visitedUsCountiesCount,
         etaSimSec,
         majorEtaSimSec,
+        legSecPerKm,
+        legArrivalEpochMs,
+        majorArrivalEpochMs,
+        distanceRemainingKm,
+        majorDistanceRemainingKm,
         dwellRemSimSec,
         isApproaching,
         gifts,
@@ -13112,6 +13834,23 @@
       };
     }
 
+    function resolveHomeCountyMeta(loc) {
+      if (!loc) return null;
+      if (loc.fips && US_COUNTIES_INDEX.length) {
+        const hit = US_COUNTIES_INDEX.find(c => c.fips === loc.fips);
+        if (hit) return hit;
+      }
+      if (loc.population && loc.ownerOccupiedHomes != null && loc.nationalRank) {
+        return loc;
+      }
+      if (loc.name && US_COUNTIES_INDEX.length) {
+        const lower = String(loc.name).toLowerCase();
+        const exact = US_COUNTIES_INDEX.find(c => c.name.toLowerCase() === lower);
+        if (exact) return exact;
+      }
+      return null;
+    }
+
     function renderHomeEtaUi(simMs = getActiveSimulationEpochMs()) {
       const dockTextEl = document.getElementById("dockHouseEtaText");
       const dockActionEl = document.getElementById("dockHouseEtaAction");
@@ -13119,31 +13858,47 @@
       const heroMsgEl = document.getElementById("homeEtaHeroMsg");
       const heroMetaEl = document.getElementById("homeEtaHeroMeta");
       const clearBtn = document.getElementById("homeEtaClearBtn");
+      const statsGrid = document.getElementById("homeCountyStatsGrid");
 
       const res = computeYourHouseEta(simMs);
       if (!res) {
-        setTextIfChanged("dockHouseEtaText", "Your House ETA: Tap to set your home city (local only)");
+        setTextIfChanged("dockHouseEtaText", "Your House ETA: Tap to set your home city or U.S. county");
         setTextIfChanged("dockHouseEtaAction", "Set Home");
-        setTextIfChanged("drawerHomeEtaShort", "Set City");
+        setTextIfChanged("drawerHomeEtaShort", "Set Home");
         if (dockBtnEl) dockBtnEl.classList.remove("is-active-area");
-        if (heroMsgEl) heroMsgEl.textContent = "Set your home city below to see exactly when Santa reaches your area.";
-        if (heroMetaEl) heroMetaEl.textContent = "Uses local Haversine distance to the nearest NORAD route checkpoint — never sent to any server.";
+        if (heroMsgEl) heroMsgEl.textContent = "Pick your U.S. state & county or enter any city below to see Santa\u2019s arrival.";
+        if (heroMetaEl) heroMetaEl.textContent = "Uses straight-line Haversine distance & offline 3,144-county dataset \u2014 never sent to any server.";
         if (clearBtn) clearBtn.style.display = "none";
+        if (statsGrid) statsGrid.style.display = "none";
         return;
       }
 
       setTextIfChanged("dockHouseEtaText", res.message);
       setTextIfChanged("dockHouseEtaAction", res.status === "active" ? "Overhead!" : "Change");
       const shortArea = res.areaLabel.split(",")[0];
-      setTextIfChanged("drawerHomeEtaShort", res.status === "active" ? "Overhead!" : (shortArea.length > 14 ? shortArea.slice(0, 13) + "…" : shortArea));
+      setTextIfChanged("drawerHomeEtaShort", res.status === "active" ? "Overhead!" : (shortArea.length > 14 ? shortArea.slice(0, 13) + "\u2026" : shortArea));
       if (dockBtnEl) dockBtnEl.classList.toggle("is-active-area", res.status === "active");
       if (heroMsgEl) heroMsgEl.textContent = res.message;
       if (heroMetaEl) {
         const localEtaStr = formatStopLocalTime(state.prefs.timeZone || res.match.nearestStop.ianaTz, res.match.targetEtaMs);
         const distMi = Math.round(res.match.distanceKm * 0.621371);
-        heroMetaEl.textContent = `Nearest NORAD checkpoint: ${res.match.nearestStop.name} (${distMi.toLocaleString()} mi) • Est. local arrival: ${localEtaStr}`;
+        const distKm = Math.round(res.match.distanceKm);
+        heroMetaEl.textContent = `Straight-line distance to ${res.match.nearestStop.name}: ${distMi.toLocaleString()} mi (${distKm.toLocaleString()} km) \u2022 Est. local arrival: ${localEtaStr}`;
       }
       if (clearBtn) clearBtn.style.display = "inline-flex";
+
+      const countyMeta = resolveHomeCountyMeta(state.homeLocation);
+      if (statsGrid) {
+        if (countyMeta) {
+          statsGrid.style.display = "grid";
+          setTextIfChanged("homeStatPop", Number(countyMeta.population || 0).toLocaleString());
+          setTextIfChanged("homeStatHomes", Number(countyMeta.ownerOccupiedHomes || 0).toLocaleString());
+          const totalC = US_COUNTIES_INDEX.length || 3144;
+          setTextIfChanged("homeStatRank", `#${Number(countyMeta.nationalRank || 1).toLocaleString()} / ${totalC.toLocaleString()}`);
+        } else {
+          statsGrid.style.display = "none";
+        }
+      }
     }
 
     function saveHomeLocation(loc) {
@@ -13153,6 +13908,251 @@
         else localStorage.removeItem(HOME_ETA_STORAGE_KEY);
       } catch (_) {}
       renderHomeEtaUi(getActiveSimulationEpochMs());
+    }
+
+    /* =========================================================================
+       OFFLINE 3,144 U.S. COUNTIES CSV DATASET (ZERO EXTERNAL APIs)
+       Loaded locally from ./assets/uscounties.csv (334,922,499 pop + 84,207,491 owner homes)
+       ========================================================================= */
+    let US_COUNTIES_INDEX = [];
+    let US_COUNTIES_LOADED = false;
+    const US_OWNER_HOMES_TARGET = 84207491;
+    const US_OWNER_HOMES_ANCHORS = {
+      "06037": 1561940, // Los Angeles County, CA
+      "17031": 1210805, // Cook County, IL
+      "48301": 3,       // Loving County, TX
+      "15005": 0        // Kalawao County, HI
+    };
+
+    function parseCsvLineSimple(line) {
+      const cols = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          cols.push(cur);
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      cols.push(cur);
+      return cols;
+    }
+
+    function parseUsCountiesCsv(csvText) {
+      const lines = String(csvText || "").split(/\r?\n/);
+      const out = [];
+      for (let i = 1; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        const cols = parseCsvLineSimple(line);
+        if (cols.length < 8) continue;
+        const county = cols[0].trim();
+        const countyAscii = cols[1].trim() || county;
+        const countyFull = cols[2].trim() || `${county} County`;
+        const fips = cols[3].trim().padStart(5, "0");
+        const stateId = cols[4].trim();
+        const stateName = cols[5].trim();
+        const lat = Number(cols[6]);
+        const lng = Number(cols[7]);
+        const population = Number(cols[8]) || 0;
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+        const displayName = `${countyFull}, ${stateId}`;
+        out.push({
+          county,
+          countyAscii,
+          countyFull,
+          fips,
+          stateId,
+          stateName,
+          name: displayName,
+          region: `${stateName}, USA`,
+          searchKey: `${countyFull} ${countyAscii} ${stateId} ${stateName} ${fips}`.toLowerCase(),
+          shortKey: `${countyAscii} ${stateId}`.toLowerCase(),
+          lat,
+          lng,
+          population,
+          ownerOccupiedHomes: 0,
+          nationalRank: 0,
+          isUsCounty: true
+        });
+      }
+
+      // Rank descending by population and calibrate owner-occupied homes to exact 84,207,491 national total
+      out.sort((a, b) => b.population - a.population);
+      let anchoredHomes = 0;
+      let unanchoredPop = 0;
+      const unanchored = [];
+      for (let i = 0; i < out.length; i++) {
+        const c = out[i];
+        c.nationalRank = i + 1;
+        if (Object.prototype.hasOwnProperty.call(US_OWNER_HOMES_ANCHORS, c.fips)) {
+          c.ownerOccupiedHomes = US_OWNER_HOMES_ANCHORS[c.fips];
+          anchoredHomes += c.ownerOccupiedHomes;
+        } else {
+          unanchoredPop += c.population;
+          unanchored.push(c);
+        }
+      }
+      const remainingTarget = Math.max(0, US_OWNER_HOMES_TARGET - anchoredHomes);
+      if (unanchored.length > 0 && unanchoredPop > 0) {
+        let assigned = 0;
+        for (let i = 0; i < unanchored.length; i++) {
+          const c = unanchored[i];
+          const val = Math.round((c.population / unanchoredPop) * remainingTarget);
+          c.ownerOccupiedHomes = val;
+          assigned += val;
+        }
+        let delta = remainingTarget - assigned;
+        let cursor = 0;
+        while (delta !== 0 && cursor < unanchored.length) {
+          if (delta > 0) {
+            unanchored[cursor].ownerOccupiedHomes += 1;
+            delta -= 1;
+          } else if (unanchored[cursor].ownerOccupiedHomes > 0) {
+            unanchored[cursor].ownerOccupiedHomes -= 1;
+            delta += 1;
+          }
+          cursor = (cursor + 1) % unanchored.length;
+        }
+      }
+      return out;
+    }
+
+    function populateHomeStateCountyDropdowns() {
+      const stateSel = document.getElementById("homeStateSelect");
+      const countySel = document.getElementById("homeCountySelect");
+      if (!stateSel || !countySel || !US_COUNTIES_INDEX.length) return;
+
+      const stateMap = new Map();
+      for (let i = 0; i < US_COUNTIES_INDEX.length; i++) {
+        const c = US_COUNTIES_INDEX[i];
+        if (!stateMap.has(c.stateId)) stateMap.set(c.stateId, c.stateName);
+      }
+      const sortedStates = Array.from(stateMap.entries()).sort((a, b) => a[1].localeCompare(b[1]));
+      stateSel.innerHTML = `<option value="">Select U.S. State\u2026</option>` +
+        sortedStates.map(([id, name]) => `<option value="${id}">${name} (${id})</option>`).join("");
+
+      const fillCountiesForState = (stateId, preselectFips = null) => {
+        if (!stateId) {
+          countySel.innerHTML = `<option value="">Select County\u2026</option>`;
+          countySel.disabled = true;
+          return;
+        }
+        const rows = US_COUNTIES_INDEX
+          .filter(c => c.stateId === stateId)
+          .sort((a, b) => a.countyFull.localeCompare(b.countyFull));
+        countySel.innerHTML = `<option value="">Select County (${rows.length})\u2026</option>` +
+          rows.map(c => `<option value="${c.fips}">${c.countyFull} (Pop. ${c.population.toLocaleString()})</option>`).join("");
+        countySel.disabled = false;
+        if (preselectFips) countySel.value = preselectFips;
+      };
+
+      if (!stateSel.dataset.wired) {
+        stateSel.dataset.wired = "1";
+        stateSel.addEventListener("change", () => {
+          fillCountiesForState(stateSel.value);
+        });
+      }
+      if (!countySel.dataset.wired) {
+        countySel.dataset.wired = "1";
+        countySel.addEventListener("change", () => {
+          const fips = countySel.value;
+          if (!fips) return;
+          const match = US_COUNTIES_INDEX.find(c => c.fips === fips);
+          if (!match) return;
+          saveHomeLocation({
+            name: match.name,
+            lat: match.lat,
+            lng: match.lng,
+            fips: match.fips,
+            stateId: match.stateId,
+            population: match.population,
+            ownerOccupiedHomes: match.ownerOccupiedHomes,
+            nationalRank: match.nationalRank,
+            source: "us-county"
+          });
+          const inp = document.getElementById("homeEtaInput");
+          if (inp) inp.value = match.name;
+          const st = document.getElementById("homeEtaInputStatus");
+          if (st) st.textContent = `Saved ${match.name} locally (Rank #${match.nationalRank.toLocaleString()} \u2022 ${match.ownerOccupiedHomes.toLocaleString()} owner homes).`;
+        });
+      }
+
+      const curMeta = resolveHomeCountyMeta(state.homeLocation);
+      if (curMeta && curMeta.stateId) {
+        stateSel.value = curMeta.stateId;
+        fillCountiesForState(curMeta.stateId, curMeta.fips);
+      }
+    }
+
+    function searchOfflineUsCounties(rawQuery, limit = 8) {
+      if (!US_COUNTIES_INDEX.length) return [];
+      const q = String(rawQuery || "").trim().toLowerCase().replace(/,/g, " ").replace(/\s+/g, " ");
+      if (!q) return [];
+      const tokens = q.split(" ").filter(Boolean);
+      const exactMatches = [];
+      const prefixMatches = [];
+      const partialMatches = [];
+
+      for (let i = 0; i < US_COUNTIES_INDEX.length; i++) {
+        const c = US_COUNTIES_INDEX[i];
+        if (c.fips === q || c.name.toLowerCase().replace(/,/g, "") === q || c.shortKey === q) {
+          exactMatches.push(c);
+          continue;
+        }
+        let allHit = true;
+        for (let t = 0; t < tokens.length; t++) {
+          if (!c.searchKey.includes(tokens[t])) {
+            allHit = false;
+            break;
+          }
+        }
+        if (!allHit) continue;
+        if (c.countyAscii.toLowerCase().startsWith(tokens[0]) || c.countyFull.toLowerCase().startsWith(tokens[0])) {
+          prefixMatches.push(c);
+        } else {
+          partialMatches.push(c);
+        }
+        if (exactMatches.length + prefixMatches.length >= limit * 3) {
+          // CSV is already sorted descending by population; early exit keeps typing instant
+          break;
+        }
+      }
+      return [...exactMatches, ...prefixMatches, ...partialMatches].slice(0, limit);
+    }
+
+    async function loadOfflineUsCountiesIndex() {
+      if (US_COUNTIES_LOADED) return US_COUNTIES_INDEX;
+      try {
+        const res = await fetch("./assets/uscounties.csv");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const csvText = await res.text();
+        US_COUNTIES_INDEX = parseUsCountiesCsv(csvText);
+        US_COUNTIES_LOADED = true;
+        populateHomeStateCountyDropdowns();
+        renderHomeEtaUi(getActiveSimulationEpochMs());
+        const homeModal = document.getElementById("homeEtaModal");
+        if (homeModal && homeModal.classList.contains("open")) {
+          renderHomeCitySuggestions(document.getElementById("homeEtaInput")?.value || "");
+        }
+        const statusEl = document.getElementById("homeEtaInputStatus");
+        if (statusEl && !state.homeLocation) {
+          statusEl.textContent = `Offline search ready: ${LOCAL_CITY_INDEX.length} global cities + ${US_COUNTIES_INDEX.length.toLocaleString()} U.S. counties built in \u2014 zero external calls.`;
+        }
+      } catch (err) {
+        console.warn("[S.O.A.R. Counties] Offline CSV load skipped:", err);
+      }
+      return US_COUNTIES_INDEX;
     }
 
     function renderHomeCitySuggestions(query) {
@@ -13165,23 +14165,37 @@
           ["New York City, NY", "Toronto, Ontario", "London, United Kingdom", "Chicago, Illinois", "Los Angeles, CA", "Sydney, Australia", "Tokyo, Japan", "St. John's, Newfoundland"].includes(c.name)
         );
       } else {
-        matches = LOCAL_CITY_INDEX.filter(c =>
+        const cityHits = LOCAL_CITY_INDEX.filter(c =>
           c.name.toLowerCase().includes(q) || (c.region && c.region.toLowerCase().includes(q))
-        ).slice(0, 8);
+        ).slice(0, 4);
+        const countyHits = searchOfflineUsCounties(q, 6);
+        const seen = new Set();
+        matches = [];
+        // Prioritize U.S. county matches when user types "county" or a 2-letter state code, otherwise blend cleanly
+        const preferCounty = /\bcounty\b|\bparish\b|\bborough\b|\b[a-z]{2}\b$/i.test(q);
+        const ordered = preferCounty ? [...countyHits, ...cityHits] : [...cityHits, ...countyHits];
+        for (const item of ordered) {
+          const k = item.name.toLowerCase();
+          if (seen.has(k)) continue;
+          seen.add(k);
+          matches.push(item);
+          if (matches.length >= 8) break;
+        }
       }
       box.innerHTML = matches.map(c =>
-        `<button type="button" class="home-city-chip" data-city-name="${c.name.replace(/"/g, "&quot;")}" data-lat="${c.lat}" data-lng="${c.lng}">${c.name}</button>`
+        `<button type="button" class="home-city-chip" data-city-name="${c.name.replace(/"/g, "&quot;")}" data-lat="${c.lat}" data-lng="${c.lng}" data-source="${c.isUsCounty ? "us-county" : "city"}">${c.name}</button>`
       ).join("");
       box.querySelectorAll(".home-city-chip").forEach(btn => {
         btn.addEventListener("click", () => {
           const name = btn.dataset.cityName;
           const lat = Number(btn.dataset.lat);
           const lng = Number(btn.dataset.lng);
-          saveHomeLocation({ name, lat, lng, source: "city" });
+          const source = btn.dataset.source || "city";
+          saveHomeLocation({ name, lat, lng, source });
           const inp = document.getElementById("homeEtaInput");
           if (inp) inp.value = name;
           const st = document.getElementById("homeEtaInputStatus");
-          if (st) st.textContent = `Saved ${name} locally on this device.`;
+          if (st) st.textContent = `Saved ${name} locally on this device (zero external APIs).`;
         });
       });
     }
@@ -13200,10 +14214,15 @@
       const q = text.toLowerCase();
       const exact = LOCAL_CITY_INDEX.find(c => c.name.toLowerCase() === q);
       if (exact) return { name: exact.name, lat: exact.lat, lng: exact.lng, source: "city" };
+      const countyHit = searchOfflineUsCounties(text, 1)[0];
       const partial = LOCAL_CITY_INDEX.find(c =>
         c.name.toLowerCase().includes(q) || (c.region && c.region.toLowerCase().includes(q))
       );
+      if (countyHit && (/\bcounty\b|\bparish\b|\bborough\b/i.test(text) || !partial)) {
+        return { name: countyHit.name, lat: countyHit.lat, lng: countyHit.lng, fips: countyHit.fips, stateId: countyHit.stateId, source: "us-county" };
+      }
       if (partial) return { name: partial.name, lat: partial.lat, lng: partial.lng, source: "city" };
+      if (countyHit) return { name: countyHit.name, lat: countyHit.lat, lng: countyHit.lng, fips: countyHit.fips, stateId: countyHit.stateId, source: "us-county" };
       return null;
     }
 
@@ -13217,7 +14236,7 @@
       const statusEl = document.getElementById("homeEtaInputStatus");
       const parsed = parseManualHomeInput(inp ? inp.value : "");
       if (!parsed) {
-        if (statusEl) statusEl.textContent = "City not found in built-in index — pick a nearby major city above or enter lat, lng (e.g., 40.71, -74.01).";
+        if (statusEl) statusEl.textContent = "City or U.S. county not found in offline index — pick a suggestion above or enter lat, lng (e.g., 40.71, -74.01).";
         return;
       }
       saveHomeLocation(parsed);
@@ -14038,6 +15057,65 @@
       );
     }
 
+    async function applyOfflineUsCountySelection(countyObj) {
+      const input = document.getElementById("manualRegionInput");
+      const statusEl = document.getElementById("countyLocationStatus");
+      const suggestBox = document.getElementById("manualRegionSuggestions");
+      const roundedLat = roundCoord1Dec(countyObj.lat);
+      const roundedLon = roundCoord1Dec(countyObj.lng);
+      const record = {
+        lat: roundedLat,
+        lon: roundedLon,
+        countyShort: countyObj.countyFull,
+        countyLabel: countyObj.name,
+        adminRegion: countyObj.stateName,
+        stateCode: countyObj.stateId,
+        nwsZoneId: "",
+        nwsCountyCode: countyObj.fips ? `${countyObj.stateId}C${countyObj.fips.slice(-3)}` : "",
+        countryName: "United States",
+        countryCode: "US",
+        source: "offline-us-county",
+        updatedAt: Date.now()
+      };
+      saveCountyLocationRecord(record);
+      if (input) input.value = "";
+      if (suggestBox) suggestBox.innerHTML = "";
+      if (statusEl) {
+        statusEl.textContent = `Saved ${record.countyLabel} from offline U.S. counties database (rounded locally to ${record.lat.toFixed(1)}°, ${record.lon.toFixed(1)}° ~7-mile grid).`;
+      }
+      await fetchCountyWeatherAndAlerts(true);
+      computeAndPersistJourneySnapshot();
+      renderLocalJourneyModal();
+    }
+
+    function renderManualRegionSuggestions(query) {
+      const box = document.getElementById("manualRegionSuggestions");
+      if (!box) return;
+      const q = String(query || "").trim();
+      if (q.length < 2 || /^\d{5}$/.test(q)) {
+        box.innerHTML = "";
+        return;
+      }
+      const hits = searchOfflineUsCounties(q, 6);
+      if (!hits.length) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = hits.map((c, idx) =>
+        `<button type="button" class="home-city-chip" data-county-idx="${idx}">${c.name}</button>`
+      ).join("");
+      box.querySelectorAll(".home-city-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const picked = hits[Number(btn.dataset.countyIdx)];
+          if (picked) applyOfflineUsCountySelection(picked);
+        });
+      });
+    }
+
+    document.getElementById("manualRegionInput")?.addEventListener("input", (e) => {
+      renderManualRegionSuggestions(e.target.value);
+    });
+
     async function handleManualRegionSubmit(e) {
       e.preventDefault();
       const input = document.getElementById("manualRegionInput");
@@ -14045,13 +15123,28 @@
       const submitBtn = document.getElementById("manualRegionSubmitBtn");
       const query = (input ? input.value : "").trim();
       if (!query) {
-        if (statusEl) statusEl.textContent = "Enter a town, ZIP/postal code, county, or region name first.";
+        if (statusEl) statusEl.textContent = "Enter a town, ZIP/postal code, U.S. county, or region name first.";
         return;
       }
       if (submitBtn) submitBtn.disabled = true;
-      if (statusEl) statusEl.textContent = `Converting "${query}" locally to a rounded ~7-mile county grid...`;
 
       try {
+        // 0. Instant 100% offline U.S. Counties CSV lookup (all 3,144 counties, zero external geocoding)
+        if (!/^\d{5}(?:-\d{4})?$/.test(query)) {
+          const offlineCounty = searchOfflineUsCounties(query, 1)[0];
+          const looksLikeUsCounty = offlineCounty && (
+            /\bcounty\b|\bparish\b|\bborough\b/i.test(query) ||
+            offlineCounty.name.toLowerCase().replace(/,/g, "") === query.toLowerCase().replace(/,/g, "") ||
+            offlineCounty.shortKey === query.toLowerCase().replace(/,/g, "").trim()
+          );
+          if (looksLikeUsCounty) {
+            await applyOfflineUsCountySelection(offlineCounty);
+            return;
+          }
+        }
+
+        if (statusEl) statusEl.textContent = `Converting "${query}" locally to a rounded ~7-mile county grid...`;
+
         let matchedLat = null;
         let matchedLon = null;
 
@@ -14083,8 +15176,17 @@
           } catch (_) {}
         }
 
+        // 3. Offline U.S. county fallback when network is unavailable or query is a county name
         if (!Number.isFinite(matchedLat) || !Number.isFinite(matchedLon)) {
-          if (statusEl) statusEl.textContent = `Could not find "${query}". Try adding a state, province, or country (e.g., "Ulster County NY" or "12401 US").`;
+          const fallbackCounty = searchOfflineUsCounties(query, 1)[0];
+          if (fallbackCounty) {
+            await applyOfflineUsCountySelection(fallbackCounty);
+            return;
+          }
+        }
+
+        if (!Number.isFinite(matchedLat) || !Number.isFinite(matchedLon)) {
+          if (statusEl) statusEl.textContent = `Could not find "${query}". Try a U.S. county (e.g., "Cook County, IL") or ZIP code.`;
           return;
         }
 
@@ -14092,6 +15194,8 @@
         const record = await resolveCountyFromRoundedCoords(matchedLat, matchedLon, "manual");
         saveCountyLocationRecord(record);
         if (input) input.value = "";
+        const suggestBox = document.getElementById("manualRegionSuggestions");
+        if (suggestBox) suggestBox.innerHTML = "";
         if (statusEl) {
           statusEl.textContent = `Saved county area: ${record.countyLabel} (rounded locally to ${record.lat.toFixed(1)}°, ${record.lon.toFixed(1)}° ~7-mile grid).`;
         }
@@ -15572,6 +16676,10 @@
       document.getElementById("snowLayer").classList.toggle("hidden", !state.prefs.snowEnabled);
     });
 
+    document.getElementById("chkAnimatedWeather")?.addEventListener("change", e => {
+      applyWeatherAnimationPreference(e.target.checked);
+    });
+
     document.getElementById("projBtn").addEventListener("click", () => {
       const btn = document.getElementById("projBtn");
       if (mapEngine.kind === "maplibre" && map) {
@@ -15849,6 +16957,7 @@
        ========================================================================= */
     try { syncScreeningCountBadges(); } catch (_) {}
     try { initSnowfall(); } catch (_) {}
+    try { applyWeatherAnimationPreference(state.prefs.animatedWeatherIcons !== false); } catch (_) {}
     try { renderWmoReferenceList(0); } catch (_) {}
     try { populateRegionAndSchedule(); } catch (_) {}
     try { renderNorthPoleLive(); } catch (_) {}
@@ -15895,6 +17004,7 @@
     try { updateDrawerCountyBadges(); } catch (_) {}
     try { renderRegionalAlertCard(); } catch (_) {}
     try { if (state.countyLocation) fetchCountyWeatherAndAlerts(false); } catch (_) {}
+    try { loadOfflineUsCountiesIndex(); } catch (_) {}
     try { updateFlightPosition(getLiveMissionProgress(getEffectiveClockMs(Date.now()))); } catch (_) {}
     requestAnimationFrame(tickLoop);
 
@@ -15940,6 +17050,8 @@
 
     document.getElementById("setupChkLiveUpdates")?.addEventListener("change", updateFirstRunSetupButtonLabel);
     document.getElementById("setupChkLocalWeather")?.addEventListener("change", updateFirstRunSetupButtonLabel);
+    document.getElementById("setupWxAnimatedBtn")?.addEventListener("click", () => applyWeatherAnimationPreference(true));
+    document.getElementById("setupWxStaticBtn")?.addEventListener("click", () => applyWeatherAnimationPreference(false));
 
     document.getElementById("setupSkipBtn")?.addEventListener("click", () => {
       try { localStorage.setItem(FIRST_RUN_SETUP_KEY, "done"); } catch (_) {}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <filter id="blur" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="0" dy="3" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE066"/><stop offset="100%" stop-color="#FFA500"/>
+    </linearGradient>
+    <linearGradient id="sunsetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD166"/><stop offset="55%" stop-color="#FF7B54"/><stop offset="100%" stop-color="#D42426"/>
+    </linearGradient>
+    <linearGradient id="moonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5C2"/><stop offset="100%" stop-color="#FFD700"/>
+    </linearGradient>
+    <linearGradient id="cloudLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#CFE4FA"/>
+    </linearGradient>
+    <linearGradient id="cloudDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#91B4D8"/><stop offset="100%" stop-color="#577599"/>
+    </linearGradient>
+  </defs>
+  
+  <g filter="url(#blur)"><g class="sun-spin" style="transform-origin:32px 32px"><line x1="32" y1="15" x2="32" y2="18.5" stroke="#FFA500" stroke-width="2.4" stroke-linecap="round" transform="rotate(0 32 32)"/><line x1="32" y1="15" x2="32" y2="18.5" stroke="#FFA500" stroke-width="2.4" stroke-linecap="round" transform="rotate(45 32 32)"/><line x1="32" y1="15" x2="32" y2="18.5" stroke="#FFA500" stroke-width="2.4" stroke-linecap="round" transform="rotate(90 32 32)"/><line x1="32" y1="15" x2="32" y2="18.5" stroke="#FFA500" stroke-width="2.4" stroke-linecap="round" transform="rotate(135 32 32)"/><line x1="32" y1="15" x2="32" y2="18.5" stroke="#FFA500" stroke-width="2.4" stroke-linecap="round" transform="rotate(180 32 32)"/><line x1="32" y1="15" x2="32" y2="18.5" stroke="#FFA500" stroke-width="2.4" stroke-linecap="round" transform="rotate(225 32 32)"/><line x1="32" y1="15" x2="32" y2="18.5" stroke="#FFA500" stroke-width="2.4" stroke-linecap="round" transform="rotate(270 32 32)"/><line x1="32" y1="15" x2="32" y2="18.5" stroke="#FFA500" stroke-width="2.4" stroke-linecap="round" transform="rotate(315 32 32)"/></g><circle cx="32" cy="32" r="11" fill="url(#sunGrad)" stroke="#FF9F1C" stroke-width="1.5"/></g>
+</svg>

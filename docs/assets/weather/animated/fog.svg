@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <filter id="blur" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="0" dy="3" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE066"/><stop offset="100%" stop-color="#FFA500"/>
+    </linearGradient>
+    <linearGradient id="sunsetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD166"/><stop offset="55%" stop-color="#FF7B54"/><stop offset="100%" stop-color="#D42426"/>
+    </linearGradient>
+    <linearGradient id="moonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5C2"/><stop offset="100%" stop-color="#FFD700"/>
+    </linearGradient>
+    <linearGradient id="cloudLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#CFE4FA"/>
+    </linearGradient>
+    <linearGradient id="cloudDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#91B4D8"/><stop offset="100%" stop-color="#577599"/>
+    </linearGradient>
+  </defs>
+  <style>@keyframes fogSlide{0%,100%{transform:translateX(-2.5px);opacity:0.75}50%{transform:translateX(2.5px);opacity:1}} .f1{animation:fogSlide 3.8s ease-in-out infinite;} .f2{animation:fogSlide 4.6s ease-in-out 0.8s infinite;}</style>
+  <g filter="url(#blur)"><g transform="translate(0,-2)"><path d="M47.7 35.4c0-4.6-3.7-8.2-8.2-8.2-1 0-1.9.2-2.8.5-.3-3.4-3.1-6.2-6.6-6.2-3.7 0-6.7 3-6.7 6.7 0 .8.2 1.6.4 2.3-.3-.1-.7-.1-1-.1-3.7 0-6.7 3-6.7 6.7 0 3.6 2.9 6.6 6.5 6.7h17.2c4.4-.5 7.9-4 7.9-8.4z" fill="url(#cloudLight)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/></g>
+      <line class="f1" x1="14" y1="47" x2="50" y2="47" stroke="#CBE3FA" stroke-width="3" stroke-linecap="round"/>
+      <line class="f2" x1="18" y1="53" x2="46" y2="53" stroke="#9EC5EC" stroke-width="2.8" stroke-linecap="round"/>
+    </g>
+</svg>
