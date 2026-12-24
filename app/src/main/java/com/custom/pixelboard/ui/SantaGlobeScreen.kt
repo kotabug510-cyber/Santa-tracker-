@@ -7,6 +7,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color as AndroidColor
+import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.util.Log
@@ -16,6 +17,7 @@ import android.webkit.ConsoleMessage
 import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
+import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -254,6 +256,14 @@ fun SantaGlobeScreen(
         pendingGeoCallback = null
     }
 
+    var pendingFilePathCallback by remember { mutableStateOf<ValueCallback<Array<Uri>>?>(null) }
+    val csvFilePickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri: Uri? ->
+        pendingFilePathCallback?.onReceiveValue(if (uri != null) arrayOf(uri) else null)
+        pendingFilePathCallback = null
+    }
+
     val initialSetupPermissionsLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
     ) { results ->
@@ -297,7 +307,7 @@ fun SantaGlobeScreen(
 
     val activeGlobeUrl = buildString {
         append(LOCAL_GLOBE_BASE_URL)
-        append("?v=21&st=").append(safeTopDp)
+        append("?v=23&st=").append(safeTopDp)
         append("&sb=").append(safeBottomDp)
         append("&sl=").append(safeLeftDp)
         append("&sr=").append(safeRightDp)
@@ -565,6 +575,24 @@ fun SantaGlobeScreen(
                                     pendingGeoOrigin = origin
                                     pendingGeoCallback = callback
                                     coarseLocationLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+                                }
+                            }
+
+                            override fun onShowFileChooser(
+                                webView: WebView?,
+                                filePathCallback: ValueCallback<Array<Uri>>?,
+                                fileChooserParams: FileChooserParams?
+                            ): Boolean {
+                                pendingFilePathCallback?.onReceiveValue(null)
+                                pendingFilePathCallback = filePathCallback
+                                return try {
+                                    csvFilePickerLauncher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "*/*"))
+                                    true
+                                } catch (e: Exception) {
+                                    Log.w("SantaGlobeWebView", "Unable to open CSV file picker", e)
+                                    pendingFilePathCallback?.onReceiveValue(null)
+                                    pendingFilePathCallback = null
+                                    false
                                 }
                             }
 
