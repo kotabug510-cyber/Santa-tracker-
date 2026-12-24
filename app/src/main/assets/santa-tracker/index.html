@@ -1445,18 +1445,17 @@
 
     .status-dot.live { background: var(--md-primary); }
 
-    /* Festive Dark Green / Red Material 3 Expressive Top Header Card */
-    .norad-starry-card {
+    /* Festive Dark Green / Red Material 3 Expressive Slim Single-Row Top Header Bar */
+    .soar-header-bar {
       position: relative;
       overflow: hidden;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: center;
       width: 100%;
       max-width: 520px;
       margin: 0 auto;
-      padding: 7px 9px 8px;
-      border-radius: 24px;
+      padding: 6px 9px;
+      border-radius: 26px;
       background: linear-gradient(155deg, rgba(25, 65, 52, 0.96) 0%, rgba(16, 44, 35, 0.97) 58%, rgba(12, 34, 27, 0.97) 100%);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -1469,19 +1468,19 @@
       pointer-events: auto;
     }
 
-    [data-theme="light"] .norad-starry-card {
+    [data-theme="light"] .soar-header-bar {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 248, 245, 0.96) 100%);
       border-color: rgba(27, 77, 62, 0.16);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -2px 0 rgba(27, 77, 62, 0.10), var(--elev-md);
       color: var(--md-on-surface);
     }
 
-    .norad-starry-card::before {
+    .soar-header-bar::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.45;
+      opacity: 0.4;
       background-image:
         radial-gradient(1.2px 1.2px at 14% 24%, rgba(255, 215, 0, 0.72) 0%, transparent 100%),
         radial-gradient(1.1px 1.1px at 46% 18%, rgba(255, 255, 255, 0.65) 0%, transparent 100%),
@@ -1489,22 +1488,23 @@
         radial-gradient(1.0px 1.0px at 90% 68%, rgba(255, 255, 255, 0.60) 0%, transparent 100%);
     }
 
-    [data-theme="light"] .norad-starry-card::before { opacity: 0.12; }
+    [data-theme="light"] .soar-header-bar::before { opacity: 0.12; }
 
-    .norad-card-topbar {
+    .soar-header-row {
       position: relative;
       z-index: 1;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      width: 100%;
       min-width: 0;
     }
 
-    .norad-starry-card .m3-icon-btn {
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      min-height: 36px;
+    .soar-header-bar .m3-icon-btn {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
       border-radius: var(--r-pill);
       background: var(--md-container);
       border-color: var(--md-outline-variant);
@@ -1512,160 +1512,33 @@
       box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip);
     }
 
-    .norad-starry-card .m3-icon-btn::after {
+    .soar-header-bar .m3-icon-btn::after {
       content: "";
       position: absolute;
-      inset: -6px;
+      inset: -5px;
       border-radius: 50%;
     }
 
-    .norad-starry-card .m3-icon-btn svg {
-      width: 17px;
-      height: 17px;
+    .soar-header-bar .m3-icon-btn svg {
+      width: 18px;
+      height: 18px;
     }
 
-    .norad-starry-card .m3-icon-btn:hover {
+    .soar-header-bar .m3-icon-btn:hover {
       background: var(--md-container-high);
     }
 
-    .norad-starry-card .m3-icon-btn.active {
+    .soar-header-bar .m3-icon-btn.active {
       background: var(--md-primary);
       color: var(--md-on-primary);
       border-color: var(--holly-border);
     }
 
-    .norad-starry-card .header-line-1 { color: var(--md-on-surface); }
-    .norad-starry-card .header-line-2 { color: var(--md-on-surface-variant); }
-
-    .norad-telemetry-rows {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    [data-theme="light"] .norad-telemetry-rows {
-      border-top-color: rgba(27, 77, 62, 0.12);
-    }
-
-    .norad-heading-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .norad-t-row {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 4px 6px;
-      min-width: 0;
-      flex: 1 1 auto;
-      font-size: clamp(11px, 3vw, 12px);
-      line-height: 1.3;
-    }
-
-    .norad-t-k {
-      flex-shrink: 0;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--holiday-gold);
-    }
-
-    [data-theme="light"] .norad-t-k { color: var(--holiday-red); }
-
-    .norad-t-v {
-      flex: 1 1 auto;
-      min-width: 0;
-      font-weight: 700;
-      color: var(--md-on-surface);
-      white-space: normal;
-      overflow-wrap: break-word;
-    }
-
-    .norad-mph-toggle {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: var(--r-pill);
-      border: 1px solid rgba(255, 215, 0, 0.34);
-      background: rgba(255, 215, 0, 0.10);
-      color: var(--md-on-surface);
-      font-family: var(--font);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.2s var(--spring-bouncy);
-    }
-
-    .norad-mph-toggle::after {
-      content: "";
-      position: absolute;
-      inset: -12px -6px;
-    }
-
-    .norad-mph-toggle.active {
-      background: rgba(212, 36, 38, 0.88);
-      border-color: rgba(255, 215, 0, 0.45);
-      color: #FAFAFA;
-    }
-
-    .norad-mph-toggle:active { transform: scale(0.95); }
-
-    .norad-speed-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 4px 8px;
-      padding: 4px 8px;
-      border-radius: 10px;
-      background: rgba(9, 28, 22, 0.52);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: clamp(10.5px, 2.9vw, 11.5px);
-      line-height: 1.25;
-    }
-
-    [data-theme="light"] .norad-speed-row {
-      background: rgba(27, 77, 62, 0.08);
-      border-color: rgba(27, 77, 62, 0.14);
-    }
-
-    .norad-speed-row.hidden { display: none; }
-
-    .norad-speed-val {
-      font-family: var(--mono);
-      font-weight: 800;
-      color: var(--holiday-gold);
-      white-space: nowrap;
-    }
-
-    [data-theme="light"] .norad-speed-val { color: var(--holiday-red); }
-
-    .norad-speed-band {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--md-on-surface-variant);
-      white-space: normal;
-      overflow-wrap: break-word;
-      text-align: right;
-    }
+    .soar-header-bar .header-line-1 { color: var(--md-on-surface); }
 
     @media (max-width: 400px) {
-      .norad-starry-card { padding: 6px 8px 7px; gap: 5px; border-radius: 20px; }
-      .norad-starry-card .m3-icon-btn { width: 34px; height: 34px; min-width: 34px; min-height: 34px; }
+      .soar-header-bar { padding: 5px 8px; border-radius: 22px; }
+      .soar-header-bar .m3-icon-btn { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
     }
 
     .top-weather-chip {
@@ -1977,7 +1850,7 @@
     .right-controls {
       position: fixed;
       right: calc(var(--inset-right) + 12px);
-      bottom: calc(var(--inset-bottom) + 232px);
+      bottom: calc(var(--inset-bottom) + 178px);
       z-index: 300;
       display: flex;
       flex-direction: column;
@@ -2154,7 +2027,7 @@
 
     .dock-metrics-pair {
       display: grid;
-      grid-template-columns: 0.94fr 1.36fr;
+      grid-template-columns: 1.04fr 1.16fr;
       gap: 8px;
       flex: 1;
       min-width: 0;
@@ -2163,10 +2036,10 @@
     .dock-metric-cell {
       position: relative;
       overflow: hidden;
-      border-radius: 24px;
-      padding: 12px 15px;
+      border-radius: 22px;
+      padding: 11px 13px;
       min-width: 0;
-      min-height: 78px;
+      min-height: 76px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -2277,7 +2150,7 @@
 
     .dock-metric-v {
       font-family: var(--font-display);
-      font-size: clamp(14px, 4.1vw, 18px);
+      font-size: clamp(14px, 3.9vw, 17.5px);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: inherit;
@@ -2285,14 +2158,16 @@
       overflow: visible;
       text-overflow: clip;
       overflow-wrap: break-word;
-      margin-top: 4px;
+      margin-top: 3px;
       line-height: 1.18;
       font-variant-numeric: tabular-nums;
     }
 
     .dock-metric-v.gold {
-      font-size: clamp(16px, 4.8vw, 22px);
+      font-size: clamp(0.98rem, 4.3vw, 1.42rem);
       font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: -0.03em;
       color: #ffd700;
       text-shadow: 0 1px 2px rgba(80, 0, 0, 0.35);
       font-variant-numeric: tabular-nums;
@@ -2301,6 +2176,17 @@
     [data-theme="light"] .dock-metric-v.gold {
       color: #fff2a6;
       text-shadow: 0 1px 2px rgba(90, 0, 0, 0.30);
+    }
+
+    .dock-wx-time-line {
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.78;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
     }
 
     .dock-metric-sub {
@@ -2506,7 +2392,7 @@
     .dock-cov-pill strong { color: #ffd700; font-weight: 800; }
     [data-theme="light"] .dock-cov-pill strong { color: #b81e21; }
 
-    .norad-status-banner {
+    .soar-status-banner {
       width: 100%;
       text-align: left;
       display: flex;
@@ -2524,13 +2410,13 @@
       min-height: 40px;
       transition: background 0.16s ease, border-color 0.16s ease;
     }
-    .norad-status-banner:hover { border-color: rgba(255, 215, 0, 0.48); }
-    [data-theme="light"] .norad-status-banner {
+    .soar-status-banner:hover { border-color: rgba(255, 215, 0, 0.48); }
+    [data-theme="light"] .soar-status-banner {
       background: rgba(255, 250, 245, 0.94);
       border-color: rgba(212, 36, 38, 0.24);
       color: #16372c;
     }
-    .norad-banner-dot {
+    .soar-banner-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -2539,11 +2425,11 @@
       margin-top: 4px;
       flex: 0 0 auto;
     }
-    .norad-banner-dot.blocked {
+    .soar-banner-dot.blocked {
       background: #fbbf24;
       box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
     }
-    .norad-banner-text {
+    .soar-banner-text {
       flex: 1 1 auto;
       min-width: 0;
       display: -webkit-box;
@@ -2551,11 +2437,11 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .norad-status-banner.expanded .norad-banner-text {
+    .soar-status-banner.expanded .soar-banner-text {
       display: block;
       -webkit-line-clamp: unset;
     }
-    .norad-banner-src {
+    .soar-banner-src {
       flex: 0 0 auto;
       font-size: 9.5px;
       font-weight: 800;
@@ -2568,7 +2454,7 @@
       white-space: nowrap;
       margin-top: 1px;
     }
-    [data-theme="light"] .norad-banner-src {
+    [data-theme="light"] .soar-banner-src {
       background: rgba(212, 36, 38, 0.12);
       color: #b81e21;
     }
@@ -3473,10 +3359,10 @@
       color: var(--md-on-surface-variant);
     }
 
-    /* Comparison Table (Our Micro Mesh vs NORAD — pure tonal zebra stepping, zero 1px lines) */
+    /* S.O.A.R. Signal Summary Table (two-column mobile-native layout) */
     .table-wrap {
       overflow-x: auto;
-      border-radius: 26px;
+      border-radius: 24px;
       border: none;
       background: var(--md-container);
     }
@@ -3487,13 +3373,13 @@
       border-collapse: separate;
       border-spacing: 0 3px;
       padding: 4px;
-      font-size: 11.5px;
-      line-height: 1.35;
+      font-size: 12px;
+      line-height: 1.38;
       min-width: 0;
     }
 
     .compare-table th, .compare-table td {
-      padding: 8px 6px;
+      padding: 9px 8px;
       text-align: left;
       border: none;
       vertical-align: top;
@@ -3502,9 +3388,8 @@
       white-space: normal;
     }
 
-    .compare-table th:nth-child(1), .compare-table td:nth-child(1) { width: 28%; }
-    .compare-table th:nth-child(2), .compare-table td:nth-child(2) { width: 39%; }
-    .compare-table th:nth-child(3), .compare-table td:nth-child(3) { width: 33%; }
+    .compare-table th:nth-child(1), .compare-table td:nth-child(1) { width: 34%; }
+    .compare-table th:nth-child(2), .compare-table td:nth-child(2) { width: 66%; }
 
     .compare-table th {
       background: var(--md-container-highest);
@@ -5360,11 +5245,11 @@
   <!-- Optional Subtle Edge Snowfall -->
   <div id="snowLayer" class="snow-edge-layer" aria-hidden="true"></div>
 
-  <!-- Map-First Top Bar + Floating S.O.A.R. Badge & Weather Pill -->
+  <!-- Slim Single-Row S.O.A.R. Top Header Bar -->
   <header class="top-overlay">
     <div class="top-row-primary">
-      <div class="norad-starry-card" role="region" aria-label="NORAD Live Telemetry Header">
-        <div class="norad-card-topbar">
+      <div class="soar-header-bar" role="region" aria-label="S.O.A.R. Live Tracker Header">
+        <div class="soar-header-row">
           <button id="menuBtn" class="m3-icon-btn" type="button" aria-label="Open S.O.A.R. menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
           </button>
@@ -5372,11 +5257,7 @@
           <div id="statusClickArea" class="header-status-click" title="S.O.A.R. — Open menu &amp; schedule">
             <div class="header-line-1">
               <span class="santa-hero-scallop"><img id="brandSantaImg" src="./assets/santa-head.png?v=3" alt="S.O.A.R. Santa" /></span>
-              <span id="headerTitle">At the North Pole</span>
-            </div>
-            <div class="header-line-2 tabular">
-              <span class="status-dot" id="statusDot"></span>
-              <span id="headerSubText">NORAD Track &middot; 4:00 a.m. MST Launch</span>
+              <span id="headerTitle">S.O.A.R.</span>
             </div>
           </div>
 
@@ -5393,35 +5274,11 @@
             <span id="settingsAlertDot" class="settings-alert-dot" aria-hidden="true"></span>
           </button>
         </div>
-
-        <div class="norad-telemetry-rows" aria-live="polite">
-          <div class="norad-heading-strip">
-            <div class="norad-t-row">
-              <span class="norad-t-k">LIVE ETA:</span>
-              <span id="noradHeadingForVal" class="norad-t-v tabular">Kiritimati, Kiribati &middot; Liftoff at 11:00 UTC</span>
-            </div>
-            <button id="mphToggleBtn" class="norad-mph-toggle active" type="button" aria-pressed="true" aria-label="Toggle live ground speed in mph">
-              <span aria-hidden="true">&#9889;</span>
-              <span id="mphToggleLabel">MPH ON</span>
-            </button>
-          </div>
-          <div id="noradSpeedRow" class="norad-speed-row tabular">
-            <span id="noradSpeedVal" class="norad-speed-val">SPEED: 0 mph</span>
-            <span id="noradSpeedBand" class="norad-speed-band">Pre-Flight Staging &middot; 11:00 UTC</span>
-          </div>
-        </div>
       </div>
     </div>
 
-    <!-- Centered Live North Pole / Sleigh Weather Pill + Dynamic ISS Proximity Badge -->
+    <!-- Dynamic ISS Proximity Badge (Only visible when Santa is passing the ISS) -->
     <div class="top-weather-row">
-      <button id="npWeatherPill" class="np-weather-pill tabular" type="button" aria-label="View live North Pole and sleigh weather details" title="Tap for live weather details">
-        <span id="npWeatherIcon" class="np-weather-icon" aria-hidden="true">
-          <svg class="wx-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-        </span>
-        <span id="npWeatherText" class="np-weather-text">Checking North Pole weather&hellip;</span>
-        <span id="npWeatherBadge" class="np-weather-loc">North Pole</span>
-      </button>
       <button id="issProximityPill" class="iss-proximity-pill" type="button" onclick="focusIssOnMap()" aria-label="Santa is passing the International Space Station">
         <span aria-hidden="true">&#10022;</span>
         <span>Passing the ISS!</span>
@@ -5465,12 +5322,12 @@
     </button>
   </div>
 
-  <!-- Expressive Tone-Layered Bottom Telemetry Dock -->
+  <!-- Clean, Spacious Bottom Telemetry Dock (2 Cards + 1 Slim Home ETA Bar) -->
   <div class="bottom-dock-wrap">
     <section class="telemetry-dock" aria-label="Live Santa Tracking Summary">
       <div class="dock-top-row">
         <div class="dock-metrics-pair">
-          <button class="dock-metric-cell card-gifts" id="dockGiftsCell" type="button" title="View Season Timeline &amp; Delivery Stats">
+          <button class="dock-metric-cell card-gifts" id="dockGiftsCell" type="button" title="View Journey Snapshot &amp; Delivery Stats">
             <div class="dock-metric-k">
               <span class="dock-k-lead">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
@@ -5478,50 +5335,27 @@
               </span>
             </div>
             <div class="dock-metric-v gold tabular" id="dockGiftsVal">0</div>
-            <div class="dock-metric-sub" id="dockLastSeenSub">Last Seen: North Pole</div>
+            <div class="dock-metric-sub" id="dockLastSeenSub">Last: North Pole</div>
           </button>
           <button class="dock-metric-cell card-next" id="dockLocCell" type="button" title="View 2026 Westward Flight Route">
             <div class="dock-metric-k">
               <span class="dock-k-lead">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                <span id="dockLocK">Heading For</span>
-              </span>
-              <span class="dock-k-badges">
-                <span class="dock-next-wx tabular" id="dockNextWx" aria-label="Weather at Santa's stop"></span>
-                <span class="dock-next-wx tabular" id="dockLocalTimePill">--:-- UTC</span>
+                <span id="dockLocK">Next Stop</span>
               </span>
             </div>
-            <div class="dock-metric-v" id="dockLocVal">At the North Pole</div>
-            <div class="dock-metric-sub tabular">
-              <span id="dockEtaSub">First stop: Kiritimati &middot; Dec 24</span>
-              <span id="dockBedtimeBadge" class="dock-bedtime-badge">Bedtime</span>
-            </div>
+            <div class="dock-metric-v" id="dockLocVal">Uelen, Russia</div>
+            <div class="dock-metric-sub tabular" id="dockEtaSub">Dec 24 &middot; 11:00 UTC</div>
+            <div class="dock-wx-time-line tabular" id="dockWxTimeSub">--&deg;F &middot; --:--</div>
           </button>
         </div>
       </div>
 
       <div class="dock-secondary-strip">
-        <div class="dock-flyover-row" id="dockFlyoverRow" aria-live="polite">
-          <span class="dock-flyover-lead">
-            <span class="dock-flyover-k">Flying Over</span>
-            <span id="dockFlyoverText" class="dock-flyover-v">North Pole Command</span>
-          </span>
-          <span id="dockIssBadge" class="dock-iss-inline">&#10022; Passing the ISS!</span>
-        </div>
-        <div class="dock-passing-strip" id="dockPassingStrip" aria-label="Passing over next landmarks" style="display:none;"></div>
-        <div class="dock-coverage-row tabular" id="dockCoverageRow">
-          <span class="dock-cov-pill">Countries <strong id="covCountriesVal">0 / 195</strong></span>
-          <span class="dock-cov-pill">U.S. Counties <strong id="covCountiesVal">0 / 3,144</strong></span>
-        </div>
-        <button id="noradStatusBanner" class="norad-status-banner" type="button" aria-expanded="false" aria-label="NORAD departure rule and TimeAPI bedtime status. Tap to expand.">
-          <span id="noradBannerDot" class="norad-banner-dot" aria-hidden="true"></span>
-          <span id="noradBannerText" class="norad-banner-text">According to NORAD, Santa starts his journey from the North Pole at 4:00 a.m. MST (11:00 UTC) and heads down the International Date Line first.</span>
-          <span id="noradBannerSrc" class="norad-banner-src">TimeAPI</span>
-        </button>
         <button id="dockHouseEtaBtn" class="dock-house-eta-btn tabular" type="button" onclick="openModal('homeEtaModal')" aria-label="Time until Santa reaches your house">
           <span class="dock-house-eta-lead">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            <span id="dockHouseEtaText" class="dock-house-eta-text">Your House / County ETA: Tap to pick your county or city</span>
+            <span id="dockHouseEtaText" class="dock-house-eta-text">Your House ETA: Tap to pick your county or city</span>
           </span>
           <span id="dockHouseEtaAction" class="dock-house-eta-action">Set Home</span>
         </button>
@@ -5772,7 +5606,7 @@
       </div>
       <div class="modal-body">
         <div class="tonal-card primary">
-          <strong>A Modern Complement to a Classic Tradition:</strong> NORAD is a wonderful, beloved holiday classic that has watched the skies for generations using older radar and tracking models. S.O.A.R. (Santa Orbital &amp; Airspace Relay) builds on that spirit with newer real-time data sources and modern partnerships&mdash;combining atmospheric weather stations, acoustic listening networks, open aviation feeds, and official weather agencies for a warm, believable look at Santa&rsquo;s Christmas Eve journey.
+          <strong>Multi-Signal Holiday Relay:</strong> S.O.A.R. (Santa Orbital &amp; Airspace Relay) follows Santa&rsquo;s Christmas Eve flight using a calm, modern relay network&mdash;blending backyard weather stations, opt-in smart-speaker acoustic filters, open aviation feeds, official national weather agencies, and your device&rsquo;s own clock for a warm, privacy-first look at every leg of the journey.
         </div>
 
         <div>
@@ -5821,49 +5655,73 @@
         </div>
 
         <div>
-          <div class="section-eyebrow">S.O.A.R. vs. Classic Radar Tracking</div>
+          <div class="section-eyebrow">How S.O.A.R. Uses Each Signal</div>
           <div class="table-wrap">
             <table class="compare-table">
               <thead>
                 <tr>
-                  <th>Signal &amp; Approach</th>
-                  <th>S.O.A.R.</th>
-                  <th>NORAD (Classic)</th>
+                  <th>Signal Source</th>
+                  <th>How S.O.A.R. Uses It</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Core Philosophy</strong></td>
-                  <td class="col-mesh">Newer real-time signals &amp; modern partnerships</td>
-                  <td>Classic legacy radar &amp; satellite model</td>
-                </tr>
-                <tr>
                   <td><strong>Atmospheric Flyby</strong></td>
-                  <td class="col-mesh">Tempest-compatible barometric &amp; flyby signatures</td>
-                  <td>High-altitude infrared only</td>
+                  <td class="col-mesh">Tempest-compatible barometric &amp; wind-shift signatures separated from real weather</td>
                 </tr>
                 <tr>
                   <td><strong>Acoustic Listening</strong></td>
-                  <td class="col-mesh">Amazon Echo &amp; Apple HomePod sleigh-bell filters</td>
-                  <td>None</td>
+                  <td class="col-mesh">Opt-in Amazon Echo &amp; Apple HomePod sleigh-bell acoustic pattern filters</td>
                 </tr>
                 <tr>
                   <td><strong>Airspace &amp; Weather</strong></td>
-                  <td class="col-mesh">Open aviation context (api.adsb.lol, KJFK, KEWR) + NWS / Open-Meteo</td>
-                  <td>Defense radar sweeps</td>
+                  <td class="col-mesh">Open aviation context (api.adsb.lol, KJFK, KEWR) + live NWS &amp; Open-Meteo feeds</td>
                 </tr>
                 <tr>
                   <td><strong>Route Continuity</strong></td>
-                  <td class="col-mesh">95&ndash;98% live network + 2&ndash;5% historical gap-fill</td>
-                  <td>Scheduled milestone model</td>
+                  <td class="col-mesh">95&ndash;98% live sensor relay + 2&ndash;5% historical corridor gap-fill over oceans</td>
+                </tr>
+                <tr>
+                  <td><strong>Offline County Clock</strong></td>
+                  <td class="col-mesh">Built-in 3,144 U.S. counties dataset &amp; device-clock bedtime pacing</td>
                 </tr>
                 <tr>
                   <td><strong>Family Privacy</strong></td>
-                  <td class="col-mesh">On-device clock &bull; No accounts &bull; No ads &bull; No tracking</td>
-                  <td>Standard web tracker</td>
+                  <td class="col-mesh">Location used for weather only &bull; No accounts &bull; No ads &bull; No tracking</td>
                 </tr>
               </tbody>
             </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-eyebrow">Santa&rsquo;s Sleigh Specs</div>
+          <div class="tonal-card secondary" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;">
+              <div style="padding:8px 10px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);">
+                <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.78;">Length</div>
+                <div style="font-size:13px;font-weight:800;margin-top:2px;">75 cc / 150 lp</div>
+                <div style="font-size:11px;opacity:0.75;">Candy canes / lollipops</div>
+              </div>
+              <div style="padding:8px 10px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);">
+                <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.78;">Width</div>
+                <div style="font-size:13px;font-weight:800;margin-top:2px;">40 cc / 80 lp</div>
+                <div style="font-size:11px;opacity:0.75;">Candy canes / lollipops</div>
+              </div>
+              <div style="padding:8px 10px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);">
+                <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.78;">Height</div>
+                <div style="font-size:13px;font-weight:800;margin-top:2px;">55 cc / 110 lp</div>
+                <div style="font-size:11px;opacity:0.75;">Candy canes / lollipops</div>
+              </div>
+              <div style="padding:8px 10px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);">
+                <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.78;">Takeoff Weight</div>
+                <div style="font-size:13px;font-weight:800;margin-top:2px;">75,000 gumdrops</div>
+                <div style="font-size:11px;opacity:0.75;">Before gift payload</div>
+              </div>
+            </div>
+            <div style="font-size:12.5px;line-height:1.45;">
+              <strong>Santa&rsquo;s Weight:</strong> 260 lbs at takeoff &rarr; <strong>1,260 lbs</strong> at landing (fueled by milk &amp; cookies worldwide).
+            </div>
           </div>
         </div>
 
@@ -6359,12 +6217,12 @@
                 <button class="speed-btn" data-speed="60" type="button">60x</button>
               </div>
             </div>
-            <div class="section-eyebrow" style="margin-top:4px;">Quick Jump Corridors (NORAD 11:00 UTC Master Clock)</div>
+            <div class="section-eyebrow" style="margin-top:4px;">Quick Jump Corridors (11:00 UTC Master Clock)</div>
             <div class="corridor-jump-grid">
-              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('gu_santa_rita')">12:08Z Guam &rarr; PNG &rarr; Outback</button>
-              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('vn_hanoi')">15:26Z Asia &rarr; Hanoi &rarr; Chiang Mai</button>
-              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('ru_volgograd')">17:31Z Yekaterinburg &rarr; Volgograd</button>
-              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('us_nyc')">03:54Z USA E&rarr;W County Sweep</button>
+              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('gu_santa_rita')">13:14Z Guam &rarr; PNG &rarr; Australia</button>
+              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('ru_moscow')">19:12Z Moscow &rarr; Pechora &rarr; Bethlehem</button>
+              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('za_cape_town')">20:40Z Cape Town &rarr; Windhoek &rarr; Europe</button>
+              <button type="button" class="corridor-jump-btn" onclick="jumpToCorridorStop('us_ulster_ny')">02:32Z New York / Ulster County &amp; U.S.</button>
             </div>
           </div>
         </details>
@@ -6709,7 +6567,7 @@
       return Date.UTC(2026, 11, 24, h + 5, m, s);
     }
 
-    // NORAD Official Departure Rule: Santa departs the North Pole (90° N) at 4:00 a.m. MST
+    // S.O.A.R. Official Departure Rule: Santa departs the North Pole (90° N) at 4:00 a.m. MST
     // (America/Denver / 11:00 UTC / 6:00 a.m. EST) on December 24, 2026 and heads down the
     // International Date Line first (Kiribati UTC+14, Samoa/Tonga UTC+13, Fiji/NZ, Far Eastern Russia UTC+12).
     const LONGITUDE_MS_PER_DEG = 4 * 60 * 1000; // 4 minutes per degree westward
@@ -9012,137 +8870,223 @@
     const SANTA_STAGING_LNGLAT      = [...SANTA_STAGING_3D_LNGLAT];
 
     /* =========================================================================
-       TIMEZONE-DRIVEN 23-HOUR GLOBAL TIMELINE (DEC 24 11:00Z -> DEC 25 10:00Z)
-       Launch: 11:00 UTC on Dec 24 (6:00 AM EST / 4:00 AM MST) — UTC+14 to UTC-12 bedtime sweep
-       End: 10:00 UTC on Dec 25 (5:00 AM EST / 3:00 AM MST) — Smoothly scales 0 -> 7.8B gifts + 195 countries + U.S. counties
+       COMPLETE VERIFIED 2026 S.O.A.R. GLOBAL TIMELINE (DEC 24 11:00Z -> DEC 25 10:00Z)
+       Phase A (11:00–20:42 UTC): Exact verified checkpoints, ETAs & gift counts
+       Phase B (20:44 UTC onward): NW Africa -> Central/Eastern/Western Europe -> UK/Ireland/Iceland
+         -> Atlantic/Greenland/Canada -> New York (Ulster County/NYC) & U.S. East/Central/Mountain/Pacific
+         -> Mexico/Central America/Caribbean/South America -> Alaska/Hawaii -> North Pole (10:00 UTC Dec 25)
        ========================================================================= */
-    const TOTAL_GLOBAL_GIFTS = 7800000000; // Smoothly scales 0 -> 7.8B from 11:00 UTC Dec 24 to 10:00 UTC Dec 25
+    const TOTAL_GLOBAL_GIFTS = 7800000000;
     const TOTAL_GLOBAL_COUNTRIES = 195;
+
+    // Monotonic piecewise-linear verified 2026 S.O.A.R. gift delivery curve (epochMs -> gifts)
+    const SOAR_GIFT_ANCHORS = [
+      [Date.UTC(2026, 11, 24, 11,  0,  0), 0],
+      [Date.UTC(2026, 11, 24, 11,  3,  0), 16500000],
+      [Date.UTC(2026, 11, 24, 11, 12,  0), 66000000],
+      [Date.UTC(2026, 11, 24, 13, 10,  0), 772000000],
+      [Date.UTC(2026, 11, 24, 13, 17,  0), 815525542],
+      [Date.UTC(2026, 11, 24, 13, 28,  0), 879994616],
+      [Date.UTC(2026, 11, 24, 13, 43,  0), 973449102],
+      [Date.UTC(2026, 11, 24, 13, 50,  0), 1015586285],
+      [Date.UTC(2026, 11, 24, 13, 51,  0), 1021785385],
+      [Date.UTC(2026, 11, 24, 14,  8,  0), 1120188297],
+      [Date.UTC(2026, 11, 24, 14, 20,  0), 1194306170],
+      [Date.UTC(2026, 11, 24, 14, 26,  0), 1228388742],
+      [Date.UTC(2026, 11, 24, 14, 31,  0), 1259530005],
+      [Date.UTC(2026, 11, 24, 14, 51,  0), 1382000000],
+      [Date.UTC(2026, 11, 24, 15, 33,  0), 1635000000],
+      [Date.UTC(2026, 11, 24, 16,  0,  0), 1745000000],
+      [Date.UTC(2026, 11, 24, 16, 39,  0), 2010000000],
+      [Date.UTC(2026, 11, 24, 17,  3,  0), 2340000000],
+      [Date.UTC(2026, 11, 24, 17, 17,  0), 2465000000],
+      [Date.UTC(2026, 11, 24, 17, 30,  0), 2515000000],
+      [Date.UTC(2026, 11, 24, 17, 50,  0), 2625000000],
+      [Date.UTC(2026, 11, 24, 18, 27,  0), 2785000000],
+      [Date.UTC(2026, 11, 24, 18, 46,  0), 2865000000],
+      [Date.UTC(2026, 11, 24, 19, 19,  0), 2966413761],
+      [Date.UTC(2026, 11, 24, 19, 19, 54), 2967263882],
+      [Date.UTC(2026, 11, 24, 19, 40,  0), 3090000000],
+      [Date.UTC(2026, 11, 24, 20,  0,  0), 3205000000],
+      [Date.UTC(2026, 11, 24, 20, 13,  0), 3288123892],
+      [Date.UTC(2026, 11, 24, 20, 26,  0), 3365233180],
+      [Date.UTC(2026, 11, 24, 20, 26, 47), 3365845346],
+      [Date.UTC(2026, 11, 24, 20, 39,  0), 3444041819],
+      [Date.UTC(2026, 11, 24, 20, 42,  0), 3462898364],
+      [Date.UTC(2026, 11, 24, 22,  0,  0), 4020000000],
+      [Date.UTC(2026, 11, 24, 23, 30,  0), 4650000000],
+      [Date.UTC(2026, 11, 25,  1, 30,  0), 5240000000],
+      [Date.UTC(2026, 11, 25,  3, 30,  0), 5950000000],
+      [Date.UTC(2026, 11, 25,  6, 30,  0), 6920000000],
+      [Date.UTC(2026, 11, 25,  8,  0,  0), 7540000000],
+      [Date.UTC(2026, 11, 25, 10,  0,  0), TOTAL_GLOBAL_GIFTS]
+    ];
+
+    function computeGiftsForEpochMs(simMs) {
+      if (!Number.isFinite(simMs) || simMs <= SOAR_GIFT_ANCHORS[0][0]) return 0;
+      const last = SOAR_GIFT_ANCHORS[SOAR_GIFT_ANCHORS.length - 1];
+      if (simMs >= last[0]) return last[1];
+      for (let i = 0; i < SOAR_GIFT_ANCHORS.length - 1; i++) {
+        const [t0, g0] = SOAR_GIFT_ANCHORS[i];
+        const [t1, g1] = SOAR_GIFT_ANCHORS[i + 1];
+        if (simMs >= t0 && simMs <= t1) {
+          const frac = (t1 > t0) ? ((simMs - t0) / (t1 - t0)) : 0;
+          return Math.round(g0 + (g1 - g0) * frac);
+        }
+      }
+      return TOTAL_GLOBAL_GIFTS;
+    }
 
     function computeGiftsForMissionProgress(progress) {
       const p = Math.max(0, Math.min(1, Number(progress) || 0));
       if (p <= 0) return 0;
       if (p >= 1) return TOTAL_GLOBAL_GIFTS;
-      // Smooth continuous monotonic gift curve anchored to global population density along the 23h westward sweep
-      return Math.round(TOTAL_GLOBAL_GIFTS * p);
+      const simMs = SCHEDULE_UTC.LIFTOFF + p * MISSION_DURATION_MS;
+      return computeGiftsForEpochMs(simMs);
     }
 
-    const NORAD_TIMELINE_RAW = [
-      // === BAND 1: 11:00–12:30 UTC (6:00–7:30 AM EST) — UTC+14 to UTC+12 ===
+    const SOAR_TIMELINE_RAW = [
+      // === PHASE A: VERIFIED MORNING & AFTERNOON CHECKPOINTS (11:00 – 20:42 UTC) ===
       { id: "north_pole_start", name: "North Pole Command", lat: 89.90, lng: 0.00, utcTime: "11:00:00", ianaTz: "America/Denver", type: "major", popWeight: 0, countriesCum: 0, country: "North Pole", region: "Arctic Launchpad (90° N)", sensor: "SAT-IR" },
-      { id: "ki_kiritimati", name: "Kiritimati, Kiribati", lat: 1.87, lng: -157.40, utcTime: "11:08:00", ianaTz: "Pacific/Kiritimati", type: "major", popWeight: 10, countriesCum: 1, country: "Kiribati", region: "Line Islands (UTC+14)", sensor: "SAT-IR" },
-      { id: "ws_apia", name: "Apia, Samoa", lat: -13.83, lng: -171.76, utcTime: "11:20:00", ianaTz: "Pacific/Apia", type: "major", popWeight: 14, countriesCum: 3, country: "Samoa", region: "Upolu Island (UTC+13)", sensor: "WX-TEMPEST" },
-      { id: "to_nukualofa", name: "Nuku'alofa, Tonga", lat: -21.14, lng: -175.20, utcTime: "11:32:00", ianaTz: "Pacific/Tongatapu", type: "major", popWeight: 12, countriesCum: 5, country: "Tonga", region: "Tongatapu (UTC+13)", sensor: "SAT-IR" },
-      { id: "fj_suva", name: "Suva, Fiji", lat: -18.14, lng: 178.44, utcTime: "11:46:00", ianaTz: "Pacific/Fiji", type: "major", popWeight: 20, countriesCum: 8, country: "Fiji", region: "Viti Levu (UTC+12)", sensor: "ADS-B" },
-      { id: "nz_auckland", name: "Auckland, New Zealand", lat: -36.85, lng: 174.76, utcTime: "12:00:00", ianaTz: "Pacific/Auckland", type: "major", popWeight: 48, countriesCum: 10, country: "New Zealand", region: "North Island (UTC+13)", sensor: "ADS-B" },
-      { id: "ru_provideniya", name: "Provideniya, Russia", lat: 64.43, lng: -173.23, utcTime: "12:14:00", ianaTz: "Asia/Anadyr", type: "major", popWeight: 16, countriesCum: 12, country: "Russia", region: "Chukotka (UTC+12)", sensor: "SAT-IR" },
-      { id: "ru_anadyr", name: "Anadyr, Russia", lat: 64.73, lng: 177.51, utcTime: "12:26:00", ianaTz: "Asia/Anadyr", type: "major", popWeight: 18, countriesCum: 13, country: "Russia", region: "Far Eastern Russia (UTC+12)", sensor: "SAT-IR" },
+      { id: "ru_uelen", name: "Uelen, Russia", lat: 66.16, lng: -169.82, utcTime: "11:12:00", ianaTz: "Asia/Anadyr", type: "major", popWeight: 18, countriesCum: 1, country: "Russia", region: "Chukotsky District (UTC+12)", sensor: "SAT-IR" },
+      { id: "ki_kiritimati", name: "Kiritimati, Kiribati", lat: 1.87, lng: -157.40, utcTime: "11:28:00", ianaTz: "Pacific/Kiritimati", type: "major", popWeight: 14, countriesCum: 3, country: "Kiribati", region: "Line Islands (UTC+14)", sensor: "SAT-IR" },
+      { id: "mh_majuro", name: "Majuro, Marshall Islands", lat: 7.09, lng: 171.38, utcTime: "11:44:00", ianaTz: "Pacific/Majuro", type: "major", popWeight: 16, countriesCum: 6, country: "Marshall Islands", region: "Micronesia (UTC+12)", sensor: "SAT-IR" },
+      { id: "ws_apia", name: "Apia, Samoa", lat: -13.83, lng: -171.76, utcTime: "12:02:00", ianaTz: "Pacific/Apia", type: "major", popWeight: 18, countriesCum: 9, country: "Samoa", region: "Upolu Island (UTC+13)", sensor: "WX-TEMPEST" },
+      { id: "fj_suva", name: "Suva, Fiji", lat: -18.14, lng: 178.44, utcTime: "12:22:00", ianaTz: "Pacific/Fiji", type: "major", popWeight: 24, countriesCum: 12, country: "Fiji", region: "Viti Levu (UTC+12)", sensor: "ADS-B" },
+      { id: "nz_auckland", name: "Auckland, New Zealand", lat: -36.85, lng: 174.76, utcTime: "12:44:00", ianaTz: "Pacific/Auckland", type: "major", popWeight: 54, countriesCum: 15, country: "New Zealand", region: "North Island (UTC+13)", sensor: "ADS-B" },
+      { id: "nz_christchurch", name: "Christchurch, New Zealand", lat: -43.53, lng: 172.64, utcTime: "13:00:00", ianaTz: "Pacific/Auckland", type: "major", popWeight: 42, countriesCum: 16, country: "New Zealand", region: "South Island (UTC+13)", sensor: "ADS-B" },
+      { id: "gu_santa_rita", name: "Santa Rita, Guam", lat: 13.39, lng: 144.67, utcTime: "13:14:30", ianaTz: "Pacific/Guam", type: "major", popWeight: 24, countriesCum: 19, country: "Guam", region: "Mariana Islands (UTC+10)", sensor: "ADS-B", secPerKm: 0.089 },
+      { id: "pg_kimbe", name: "Kimbe, Papua New Guinea", lat: -5.55, lng: 150.14, utcTime: "13:20:14", ianaTz: "Pacific/Port_Moresby", type: "major", popWeight: 22, countriesCum: 21, country: "Papua New Guinea", region: "West New Britain (UTC+10)", sensor: "SAT-IR", secPerKm: 0.164 },
+      { id: "au_cooktown", name: "Cooktown, Australia", lat: -15.48, lng: 145.25, utcTime: "13:26:00", ianaTz: "Australia/Brisbane", type: "major", popWeight: 24, countriesCum: 23, country: "Australia", region: "Far North Queensland (UTC+10)", sensor: "WX-TEMPEST" },
+      { id: "au_rockhampton", name: "Rockhampton, Australia", lat: -23.38, lng: 150.51, utcTime: "13:29:23", ianaTz: "Australia/Brisbane", type: "major", popWeight: 42, countriesCum: 23, country: "Australia", region: "Central Queensland (UTC+10)", sensor: "ADS-B" },
+      { id: "au_sydney", name: "Sydney, Australia", lat: -33.87, lng: 151.21, utcTime: "13:35:00", ianaTz: "Australia/Sydney", type: "major", popWeight: 92, countriesCum: 24, country: "Australia", region: "Eastern Australia (UTC+11)", sensor: "ADS-B" },
+      { id: "au_adelaide", name: "Adelaide, Australia", lat: -34.93, lng: 138.60, utcTime: "13:40:00", ianaTz: "Australia/Adelaide", type: "major", popWeight: 48, countriesCum: 24, country: "Australia", region: "South Australia (UTC+10:30)", sensor: "ADS-B" },
+      { id: "au_alice_springs", name: "Alice Springs, Australia", lat: -23.70, lng: 133.88, utcTime: "13:44:39", ianaTz: "Australia/Darwin", type: "major", popWeight: 22, countriesCum: 24, country: "Australia", region: "Red Centre (UTC+9:30)", sensor: "WX-TEMPEST" },
+      { id: "au_darwin", name: "Darwin, Australia", lat: -12.46, lng: 130.85, utcTime: "13:48:00", ianaTz: "Australia/Darwin", type: "major", popWeight: 26, countriesCum: 25, country: "Australia", region: "Northern Territory (UTC+9:30)", sensor: "ADS-B" },
+      { id: "tl_dili", name: "Dili, East Timor", lat: -8.56, lng: 125.56, utcTime: "13:50:04", ianaTz: "Asia/Dili", type: "major", popWeight: 28, countriesCum: 27, country: "East Timor", region: "Timor-Leste (UTC+9)", sensor: "SAT-IR" },
+      { id: "id_sorong", name: "Sorong, West Papua", lat: -0.88, lng: 131.26, utcTime: "13:54:01", ianaTz: "Asia/Jayapura", type: "major", popWeight: 36, countriesCum: 29, country: "Indonesia", region: "West Papua (UTC+9)", sensor: "SAT-IR" },
+      { id: "jp_iwo_jima", name: "Iwo Jima, Japan", lat: 24.79, lng: 141.32, utcTime: "14:03:00", ianaTz: "Asia/Tokyo", type: "major", popWeight: 20, countriesCum: 31, country: "Japan", region: "Volcano Islands (UTC+9)", sensor: "SAT-IR" },
+      { id: "jp_sapporo", name: "Sapporo, Japan", lat: 43.06, lng: 141.35, utcTime: "14:08:27", ianaTz: "Asia/Tokyo", type: "major", popWeight: 84, countriesCum: 31, country: "Japan", region: "Hokkaido (UTC+9)", sensor: "ADS-B" },
+      { id: "jp_tokyo", name: "Tokyo, Japan", lat: 35.68, lng: 139.76, utcTime: "14:12:45", ianaTz: "Asia/Tokyo", type: "major", popWeight: 195, countriesCum: 31, country: "Japan", region: "Kanto Region (UTC+9)", sensor: "ADS-B" },
+      { id: "jp_naha", name: "Naha, Okinawa, Japan", lat: 26.21, lng: 127.68, utcTime: "14:17:00", ianaTz: "Asia/Tokyo", type: "major", popWeight: 62, countriesCum: 31, country: "Japan", region: "Ryukyu Islands (UTC+9)", sensor: "ADS-B", secPerKm: 0.237 },
+      { id: "kr_jeju", name: "Jeju City, South Korea", lat: 33.50, lng: 126.53, utcTime: "14:23:14", ianaTz: "Asia/Seoul", type: "major", popWeight: 48, countriesCum: 32, country: "South Korea", region: "Jeju Island (UTC+9)", sensor: "ADS-B", secPerKm: 0.242 },
+      { id: "kr_daejeon", name: "Daejeon, South Korea", lat: 36.35, lng: 127.38, utcTime: "14:24:45", ianaTz: "Asia/Seoul", type: "major", popWeight: 68, countriesCum: 32, country: "South Korea", region: "Central South Korea (UTC+9)", sensor: "ADS-B", secPerKm: 0.245 },
+      { id: "kr_seoul", name: "Seoul, South Korea", lat: 37.57, lng: 126.98, utcTime: "14:26:15", ianaTz: "Asia/Seoul", type: "major", popWeight: 155, countriesCum: 32, country: "South Korea", region: "Seoul Capital Area (UTC+9)", sensor: "ADS-B", secPerKm: 0.267 },
+      { id: "cn_harbin", name: "Harbin, China", lat: 45.80, lng: 126.54, utcTime: "14:29:00", ianaTz: "Asia/Shanghai", type: "major", popWeight: 165, countriesCum: 34, country: "China", region: "Heilongjiang (UTC+8)", sensor: "SAT-IR" },
+      { id: "cn_mudanjiang", name: "Mudanjiang, China", lat: 44.55, lng: 129.63, utcTime: "14:31:00", ianaTz: "Asia/Shanghai", type: "major", popWeight: 92, countriesCum: 34, country: "China", region: "Northeast China (UTC+8)", sensor: "SAT-IR" },
+      { id: "kp_pyongyang", name: "Pyongyang, North Korea", lat: 39.04, lng: 125.76, utcTime: "14:33:00", ianaTz: "Asia/Pyongyang", type: "major", popWeight: 48, countriesCum: 35, country: "North Korea", region: "Korean Peninsula (UTC+9)", sensor: "SAT-IR" },
+      { id: "cn_beijing", name: "Beijing, China", lat: 39.90, lng: 116.41, utcTime: "14:42:00", ianaTz: "Asia/Shanghai", type: "major", popWeight: 265, countriesCum: 36, country: "China", region: "North China Plain (UTC+8)", sensor: "SAT-IR" },
+      { id: "cn_shanghai", name: "Shanghai, China", lat: 31.23, lng: 121.47, utcTime: "14:51:00", ianaTz: "Asia/Shanghai", type: "major", popWeight: 290, countriesCum: 38, country: "China", region: "Yangtze Delta (UTC+8)", sensor: "ADS-B" },
+      { id: "ph_manila", name: "Manila, Philippines", lat: 14.60, lng: 120.98, utcTime: "15:12:00", ianaTz: "Asia/Manila", type: "major", popWeight: 175, countriesCum: 43, country: "Philippines", region: "Luzon Archipelago (UTC+8)", sensor: "ADS-B" },
+      { id: "cx_christmas_island", name: "Flying Fish Cove, Christmas Island", lat: -10.42, lng: 105.68, utcTime: "15:33:00", ianaTz: "Indian/Christmas", type: "major", popWeight: 18, countriesCum: 48, country: "Christmas Island", region: "Indian Ocean (UTC+7)", sensor: "SAT-IR" },
+      { id: "id_jakarta", name: "Jakarta, Indonesia", lat: -6.21, lng: 106.85, utcTime: "15:46:00", ianaTz: "Asia/Jakarta", type: "major", popWeight: 220, countriesCum: 51, country: "Indonesia", region: "Java Archipelago (UTC+7)", sensor: "ADS-B" },
+      { id: "sg_singapore", name: "Singapore", lat: 1.35, lng: 103.82, utcTime: "16:00:00", ianaTz: "Asia/Singapore", type: "major", popWeight: 145, countriesCum: 55, country: "Singapore", region: "Malay Peninsula (UTC+8)", sensor: "ADS-B" },
+      { id: "th_bangkok", name: "Bangkok, Thailand", lat: 13.76, lng: 100.50, utcTime: "16:16:00", ianaTz: "Asia/Bangkok", type: "major", popWeight: 165, countriesCum: 60, country: "Thailand", region: "Southeast Asia (UTC+7)", sensor: "ADS-B" },
+      { id: "mn_ulaanbaatar", name: "Ulaanbaatar, Mongolia", lat: 47.89, lng: 106.91, utcTime: "16:33:00", ianaTz: "Asia/Ulaanbaatar", type: "major", popWeight: 62, countriesCum: 65, country: "Mongolia", region: "Central Asian Steppe (UTC+8)", sensor: "SAT-IR" },
+      { id: "kz_almaty", name: "Almaty, Kazakhstan", lat: 43.24, lng: 76.95, utcTime: "16:43:00", ianaTz: "Asia/Almaty", type: "major", popWeight: 95, countriesCum: 70, country: "Kazakhstan", region: "Central Asia (UTC+5)", sensor: "SAT-IR" },
+      { id: "in_new_delhi", name: "New Delhi, India", lat: 28.61, lng: 77.21, utcTime: "17:03:00", ianaTz: "Asia/Kolkata", type: "major", popWeight: 320, countriesCum: 76, country: "India", region: "Northern India (UTC+5:30)", sensor: "ADS-B" },
+      { id: "pk_lahore", name: "Lahore, Pakistan", lat: 31.52, lng: 74.36, utcTime: "17:17:00", ianaTz: "Asia/Karachi", type: "major", popWeight: 215, countriesCum: 80, country: "Pakistan", region: "Punjab Corridor (UTC+5)", sensor: "SAT-IR" },
+      { id: "mv_male", name: "Malé, Maldives", lat: 4.18, lng: 73.51, utcTime: "17:30:00", ianaTz: "Indian/Maldives", type: "major", popWeight: 48, countriesCum: 84, country: "Maldives", region: "Indian Ocean Corridor (UTC+5)", sensor: "SAT-IR" },
+      { id: "ir_tehran", name: "Tehran, Iran", lat: 35.69, lng: 51.39, utcTime: "17:50:00", ianaTz: "Asia/Tehran", type: "major", popWeight: 185, countriesCum: 90, country: "Iran", region: "Iran Corridor (UTC+3:30)", sensor: "SAT-IR" },
+      { id: "ae_dubai", name: "Dubai, UAE", lat: 25.20, lng: 55.27, utcTime: "18:08:00", ianaTz: "Asia/Dubai", type: "major", popWeight: 135, countriesCum: 95, country: "United Arab Emirates", region: "Arabian Gulf (UTC+4)", sensor: "ADS-B" },
+      { id: "mg_antananarivo", name: "Antananarivo, Madagascar", lat: -18.88, lng: 47.51, utcTime: "18:27:00", ianaTz: "Indian/Antananarivo", type: "major", popWeight: 105, countriesCum: 101, country: "Madagascar", region: "East African Islands (UTC+3)", sensor: "SAT-IR" },
+      { id: "tz_zanzibar", name: "Zanzibar, Tanzania", lat: -6.16, lng: 39.20, utcTime: "18:38:00", ianaTz: "Africa/Dar_es_Salaam", type: "major", popWeight: 120, countriesCum: 105, country: "Tanzania", region: "East Africa Coast (UTC+3)", sensor: "WX-TEMPEST" },
+      { id: "ke_nairobi", name: "Nairobi, Kenya", lat: -1.29, lng: 36.82, utcTime: "18:46:00", ianaTz: "Africa/Nairobi", type: "major", popWeight: 165, countriesCum: 109, country: "Kenya", region: "East Africa Highlands (UTC+3)", sensor: "WX-TEMPEST" },
+      { id: "ru_volgograd", name: "Volgograd, Russia", lat: 48.70, lng: 44.51, utcTime: "19:02:00", ianaTz: "Europe/Volgograd", type: "major", popWeight: 95, countriesCum: 113, country: "Russia", region: "Volga River (UTC+3)", sensor: "SAT-IR" },
+      { id: "ru_moscow", name: "Moscow, Russia", lat: 55.76, lng: 37.62, utcTime: "19:12:00", ianaTz: "Europe/Moscow", type: "major", popWeight: 195, countriesCum: 115, country: "Russia", region: "Western Russia (UTC+3)", sensor: "SAT-IR" },
+      { id: "ru_pechora", name: "Pechora, Russia", lat: 65.15, lng: 57.22, utcTime: "19:19:54", ianaTz: "Europe/Moscow", type: "major", popWeight: 38, countriesCum: 116, country: "Russia", region: "Komi Republic (UTC+3)", sensor: "SAT-IR" },
+      { id: "tr_izmir", name: "İzmir, Turkey", lat: 38.42, lng: 27.14, utcTime: "19:40:00", ianaTz: "Europe/Istanbul", type: "major", popWeight: 135, countriesCum: 121, country: "Turkey", region: "Aegean Corridor (UTC+3)", sensor: "ADS-B" },
+      { id: "jo_amman", name: "Amman, Jordan", lat: 31.95, lng: 35.93, utcTime: "19:46:13", ianaTz: "Asia/Amman", type: "major", popWeight: 92, countriesCum: 123, country: "Jordan", region: "Levant Corridor (UTC+3)", sensor: "SAT-IR" },
+      { id: "il_tel_aviv", name: "Tel Aviv, Israel", lat: 32.09, lng: 34.78, utcTime: "19:50:00", ianaTz: "Asia/Jerusalem", type: "major", popWeight: 88, countriesCum: 125, country: "Israel", region: "Eastern Mediterranean (UTC+2)", sensor: "ADS-B" },
+      { id: "cy_nicosia", name: "Nicosia, Cyprus", lat: 35.19, lng: 33.38, utcTime: "19:55:00", ianaTz: "Asia/Nicosia", type: "major", popWeight: 44, countriesCum: 127, country: "Cyprus", region: "Cyprus Island (UTC+2)", sensor: "ADS-B" },
+      { id: "ps_bethlehem", name: "Bethlehem", lat: 31.71, lng: 35.20, utcTime: "20:00:00", ianaTz: "Asia/Hebron", type: "major", popWeight: 68, countriesCum: 129, country: "Palestine", region: "Manger Square (UTC+2)", sensor: "SAT-IR" },
+      { id: "sd_khartoum", name: "Khartoum, Sudan", lat: 15.50, lng: 32.56, utcTime: "20:08:00", ianaTz: "Africa/Khartoum", type: "major", popWeight: 118, countriesCum: 131, country: "Sudan", region: "Nile Confluence (UTC+2)", sensor: "SAT-IR" },
+      { id: "ss_juba", name: "Juba, South Sudan", lat: 4.85, lng: 31.57, utcTime: "20:14:49", ianaTz: "Africa/Juba", type: "major", popWeight: 72, countriesCum: 133, country: "South Sudan", region: "White Nile (UTC+2)", sensor: "SAT-IR" },
+      { id: "zm_lusaka", name: "Lusaka, Zambia", lat: -15.39, lng: 28.32, utcTime: "20:21:00", ianaTz: "Africa/Lusaka", type: "major", popWeight: 92, countriesCum: 135, country: "Zambia", region: "Southern Africa (UTC+2)", sensor: "SAT-IR" },
+      { id: "mw_lilongwe", name: "Lilongwe, Malawi", lat: -13.96, lng: 33.77, utcTime: "20:26:47", ianaTz: "Africa/Blantyre", type: "major", popWeight: 78, countriesCum: 137, country: "Malawi", region: "Rift Valley (UTC+2)", sensor: "SAT-IR" },
+      { id: "ls_maseru", name: "Maseru, Lesotho", lat: -29.31, lng: 27.48, utcTime: "20:34:00", ianaTz: "Africa/Maseru", type: "major", popWeight: 46, countriesCum: 139, country: "Lesotho", region: "Maluti Highlands (UTC+2)", sensor: "SAT-IR" },
+      { id: "za_cape_town", name: "Cape Town, South Africa", lat: -33.92, lng: 18.42, utcTime: "20:40:35", ianaTz: "Africa/Johannesburg", type: "major", popWeight: 155, countriesCum: 141, country: "South Africa", region: "Cape Peninsula (UTC+2)", sensor: "ADS-B" },
+      { id: "na_windhoek", name: "Windhoek, Namibia", lat: -22.56, lng: 17.07, utcTime: "20:44:24", ianaTz: "Africa/Windhoek", type: "major", popWeight: 54, countriesCum: 142, country: "Namibia", region: "Khomas Highland (UTC+2)", sensor: "SAT-IR" },
 
-      // === BAND 2: 12:30–14:30 UTC (7:30–9:30 AM EST) — UTC+11 to UTC+9 ===
-      { id: "au_sydney", name: "Sydney, Australia", lat: -33.87, lng: 151.21, utcTime: "12:36:00", ianaTz: "Australia/Sydney", type: "major", popWeight: 88, countriesCum: 16, country: "Australia", region: "Eastern Australia (UTC+11)", sensor: "ADS-B" },
-      { id: "au_rockhampton", name: "Rockhampton, Australia", lat: -23.38, lng: 150.51, utcTime: "12:44:00", ianaTz: "Australia/Brisbane", type: "major", popWeight: 36, countriesCum: 17, country: "Australia", region: "Central Queensland (UTC+10)", sensor: "ADS-B" },
-      { id: "au_cooktown", name: "Cooktown, Australia", lat: -15.48, lng: 145.25, utcTime: "12:51:00", ianaTz: "Australia/Brisbane", type: "major", popWeight: 20, countriesCum: 18, country: "Australia", region: "Far North Queensland (UTC+10)", sensor: "WX-TEMPEST" },
-      { id: "gu_santa_rita", name: "Santa Rita, Guam", lat: 13.39, lng: 144.67, utcTime: "13:00:00", ianaTz: "Pacific/Guam", type: "major", popWeight: 18, countriesCum: 20, country: "Guam", region: "Mariana Islands (UTC+10)", sensor: "ADS-B", secPerKm: 0.089 },
-      { id: "pg_kimbe", name: "Kimbe, Papua New Guinea", lat: -5.55, lng: 150.14, utcTime: "13:08:00", ianaTz: "Pacific/Port_Moresby", type: "major", popWeight: 18, countriesCum: 21, country: "Papua New Guinea", region: "West New Britain (UTC+10)", sensor: "SAT-IR", secPerKm: 0.164 },
-      { id: "pg_port_moresby", name: "Port Moresby, Papua New Guinea", lat: -9.44, lng: 147.18, utcTime: "13:14:00", ianaTz: "Pacific/Port_Moresby", type: "major", popWeight: 32, countriesCum: 21, country: "Papua New Guinea", region: "Papuan Gulf (UTC+10)", sensor: "SAT-IR", secPerKm: 0.171 },
-      { id: "pg_daru", name: "Daru, Papua New Guinea", lat: -9.08, lng: 143.21, utcTime: "13:20:00", ianaTz: "Pacific/Port_Moresby", type: "micro", popWeight: 12, countriesCum: 22, country: "Papua New Guinea", region: "Western Province (UTC+10)", sensor: "WX-TEMPEST" },
-      { id: "au_adelaide", name: "Adelaide, Australia", lat: -34.93, lng: 138.60, utcTime: "13:27:00", ianaTz: "Australia/Adelaide", type: "major", popWeight: 42, countriesCum: 22, country: "Australia", region: "Central Australia (UTC+10:30)", sensor: "ADS-B" },
-      { id: "au_alice_springs", name: "Alice Springs, Australia", lat: -23.70, lng: 133.88, utcTime: "13:34:00", ianaTz: "Australia/Darwin", type: "major", popWeight: 16, countriesCum: 22, country: "Australia", region: "Red Centre (UTC+9:30)", sensor: "WX-TEMPEST" },
-      { id: "au_darwin", name: "Darwin, Australia", lat: -12.46, lng: 130.85, utcTime: "13:41:00", ianaTz: "Australia/Darwin", type: "major", popWeight: 22, countriesCum: 23, country: "Australia", region: "Northern Territory (UTC+9:30)", sensor: "ADS-B" },
-      { id: "tl_dili", name: "Dili, East Timor", lat: -8.56, lng: 125.56, utcTime: "13:48:00", ianaTz: "Asia/Dili", type: "major", popWeight: 24, countriesCum: 25, country: "East Timor", region: "Timor-Leste (UTC+9)", sensor: "SAT-IR" },
-      { id: "id_sorong", name: "Sorong, West Papua", lat: -0.88, lng: 131.26, utcTime: "13:55:00", ianaTz: "Asia/Jayapura", type: "major", popWeight: 32, countriesCum: 26, country: "Indonesia", region: "West Papua (UTC+9)", sensor: "SAT-IR" },
-      { id: "jp_iwo_jima", name: "Iwo Jima, Japan", lat: 24.79, lng: 141.32, utcTime: "14:02:00", ianaTz: "Asia/Tokyo", type: "micro", popWeight: 14, countriesCum: 27, country: "Japan", region: "Volcano Islands (UTC+9)", sensor: "SAT-IR" },
-      { id: "jp_tokyo", name: "Tokyo, Japan", lat: 35.68, lng: 139.76, utcTime: "14:09:00", ianaTz: "Asia/Tokyo", type: "major", popWeight: 195, countriesCum: 27, country: "Japan", region: "Kanto Region (UTC+9)", sensor: "ADS-B" },
-      { id: "jp_sapporo", name: "Sapporo, Japan", lat: 43.06, lng: 141.35, utcTime: "14:16:00", ianaTz: "Asia/Tokyo", type: "major", popWeight: 72, countriesCum: 27, country: "Japan", region: "Hokkaido (UTC+9)", sensor: "ADS-B" },
-      { id: "kr_seoul", name: "Seoul, South Korea", lat: 37.57, lng: 126.98, utcTime: "14:23:00", ianaTz: "Asia/Seoul", type: "major", popWeight: 155, countriesCum: 28, country: "South Korea", region: "Seoul Capital Area (UTC+9)", sensor: "ADS-B", secPerKm: 0.267 },
-      { id: "kp_pyongyang", name: "Pyongyang, North Korea", lat: 39.04, lng: 125.76, utcTime: "14:29:00", ianaTz: "Asia/Pyongyang", type: "major", popWeight: 42, countriesCum: 29, country: "North Korea", region: "Korean Peninsula (UTC+9)", sensor: "SAT-IR" },
+      // === PHASE B: NW AFRICA -> EUROPE -> ATLANTIC -> CANADA -> NEW YORK / U.S. -> AMERICAS -> NORTH POLE ===
+      // 20:44–22:00 UTC: Northwest Africa -> Central & Eastern Europe & Scandinavia
+      { id: "ng_lagos", name: "Lagos, Nigeria", lat: 6.52, lng: 3.38, utcTime: "20:52:00", ianaTz: "Africa/Lagos", type: "major", popWeight: 225, countriesCum: 146, country: "Nigeria", region: "West Africa (UTC+1)", sensor: "SAT-IR" },
+      { id: "ma_casablanca", name: "Casablanca, Morocco", lat: 33.57, lng: -7.59, utcTime: "21:00:00", ianaTz: "Africa/Casablanca", type: "major", popWeight: 130, countriesCum: 150, country: "Morocco", region: "Northwest Africa (UTC+1)", sensor: "ADS-B" },
+      { id: "sn_dakar", name: "Dakar, Senegal", lat: 14.72, lng: -17.47, utcTime: "21:07:00", ianaTz: "Africa/Dakar", type: "major", popWeight: 88, countriesCum: 153, country: "Senegal", region: "Northwest Africa Atlantic (UTC+0)", sensor: "SAT-IR" },
+      { id: "gr_athens", name: "Athens, Greece", lat: 37.98, lng: 23.73, utcTime: "21:16:00", ianaTz: "Europe/Athens", type: "major", popWeight: 105, countriesCum: 156, country: "Greece", region: "Southeastern Europe (UTC+2)", sensor: "ADS-B" },
+      { id: "it_rome", name: "Rome, Italy", lat: 41.90, lng: 12.50, utcTime: "21:24:00", ianaTz: "Europe/Rome", type: "major", popWeight: 165, countriesCum: 159, country: "Italy", region: "Italian Peninsula (UTC+1)", sensor: "ADS-B" },
+      { id: "at_vienna", name: "Vienna, Austria", lat: 48.21, lng: 16.37, utcTime: "21:32:00", ianaTz: "Europe/Vienna", type: "major", popWeight: 112, countriesCum: 162, country: "Austria", region: "Central Europe (UTC+1)", sensor: "ADS-B" },
+      { id: "de_berlin", name: "Berlin, Germany", lat: 52.52, lng: 13.40, utcTime: "21:40:00", ianaTz: "Europe/Berlin", type: "major", popWeight: 215, countriesCum: 165, country: "Germany", region: "Central Europe (UTC+1)", sensor: "ADS-B" },
+      { id: "pl_warsaw", name: "Warsaw, Poland", lat: 52.23, lng: 21.01, utcTime: "21:48:00", ianaTz: "Europe/Warsaw", type: "major", popWeight: 138, countriesCum: 168, country: "Poland", region: "Central & Eastern Europe (UTC+1)", sensor: "ADS-B" },
+      { id: "se_stockholm", name: "Stockholm, Sweden", lat: 59.33, lng: 18.07, utcTime: "21:55:00", ianaTz: "Europe/Stockholm", type: "major", popWeight: 92, countriesCum: 170, country: "Sweden", region: "Scandinavia (UTC+1)", sensor: "ADS-B" },
+      { id: "no_oslo", name: "Oslo, Norway", lat: 59.91, lng: 10.75, utcTime: "22:00:00", ianaTz: "Europe/Oslo", type: "major", popWeight: 78, countriesCum: 171, country: "Norway", region: "Scandinavia (UTC+1)", sensor: "ADS-B" },
 
-      // === BAND 3: 14:30–17:30 UTC (9:30 AM–12:30 PM EST) — UTC+8 to UTC+5 ===
-      { id: "cn_shenyang", name: "Shenyang, China", lat: 41.81, lng: 123.43, utcTime: "14:38:00", ianaTz: "Asia/Shanghai", type: "major", popWeight: 185, countriesCum: 31, country: "China", region: "Northeast China (UTC+8)", sensor: "SAT-IR" },
-      { id: "cn_harbin", name: "Harbin, China", lat: 45.80, lng: 126.54, utcTime: "14:46:00", ianaTz: "Asia/Shanghai", type: "major", popWeight: 175, countriesCum: 31, country: "China", region: "Heilongjiang (UTC+8)", sensor: "SAT-IR" },
-      { id: "cn_beijing", name: "Beijing, China", lat: 39.90, lng: 116.41, utcTime: "14:56:00", ianaTz: "Asia/Shanghai", type: "major", popWeight: 320, countriesCum: 34, country: "China", region: "North China Plain (UTC+8)", sensor: "SAT-IR" },
-      { id: "ph_manila", name: "Manila, Philippines", lat: 14.60, lng: 120.98, utcTime: "15:10:00", ianaTz: "Asia/Manila", type: "major", popWeight: 165, countriesCum: 38, country: "Philippines", region: "Luzon Archipelago (UTC+8)", sensor: "ADS-B" },
-      { id: "vn_hanoi", name: "Hanoi, Vietnam", lat: 21.03, lng: 105.85, utcTime: "15:24:00", ianaTz: "Asia/Ho_Chi_Minh", type: "major", popWeight: 130, countriesCum: 42, country: "Vietnam", region: "Southeast Asia (UTC+7)", sensor: "ADS-B" },
-      { id: "vn_dong_anh", name: "Đông Anh, Vietnam", lat: 21.14, lng: 105.85, utcTime: "15:27:00", ianaTz: "Asia/Ho_Chi_Minh", type: "micro", popWeight: 14, countriesCum: 42, country: "Vietnam", region: "Northern Hanoi Corridor (UTC+7)", sensor: "IOT-MESH" },
-      { id: "vn_ha_dong", name: "Hà Đông, Vietnam", lat: 20.97, lng: 105.78, utcTime: "15:30:00", ianaTz: "Asia/Ho_Chi_Minh", type: "micro", popWeight: 16, countriesCum: 42, country: "Vietnam", region: "Southwest Hanoi (UTC+7)", sensor: "IOT-MESH" },
-      { id: "th_chiang_mai", name: "Chiang Mai, Thailand", lat: 18.79, lng: 98.98, utcTime: "15:40:00", ianaTz: "Asia/Bangkok", type: "major", popWeight: 95, countriesCum: 46, country: "Thailand", region: "Northern Thailand (UTC+7)", sensor: "WX-TEMPEST" },
-      { id: "id_jakarta", name: "Jakarta, Indonesia", lat: -6.21, lng: 106.85, utcTime: "15:54:00", ianaTz: "Asia/Jakarta", type: "major", popWeight: 225, countriesCum: 50, country: "Indonesia", region: "Java Archipelago (UTC+7)", sensor: "ADS-B" },
-      { id: "ru_norilsk", name: "Norilsk, Russia", lat: 69.36, lng: 88.19, utcTime: "16:08:00", ianaTz: "Asia/Krasnoyarsk", type: "major", popWeight: 38, countriesCum: 53, country: "Russia", region: "Arctic Siberia (UTC+7)", sensor: "SAT-IR" },
-      { id: "in_kolkata", name: "Kolkata, India", lat: 22.57, lng: 88.36, utcTime: "16:22:00", ianaTz: "Asia/Kolkata", type: "major", popWeight: 310, countriesCum: 58, country: "India", region: "West Bengal (UTC+5:30)", sensor: "ADS-B" },
-      { id: "np_kathmandu", name: "Kathmandu, Nepal", lat: 27.72, lng: 85.32, utcTime: "16:34:00", ianaTz: "Asia/Kathmandu", type: "major", popWeight: 78, countriesCum: 62, country: "Nepal", region: "Himalayas (UTC+5:45)", sensor: "WX-TEMPEST" },
-      { id: "in_mussoorie", name: "Mussoorie, India", lat: 30.46, lng: 78.06, utcTime: "16:46:00", ianaTz: "Asia/Kolkata", type: "major", popWeight: 265, countriesCum: 66, country: "India", region: "Northern India (UTC+5:30)", sensor: "SAT-IR" },
-      { id: "uz_samarkand", name: "Samarkand, Uzbekistan", lat: 39.65, lng: 66.96, utcTime: "17:00:00", ianaTz: "Asia/Samarkand", type: "major", popWeight: 96, countriesCum: 71, country: "Uzbekistan", region: "Central Asia (UTC+5)", sensor: "SAT-IR" },
-      { id: "kz_karsakpay", name: "Karsakpay, Kazakhstan", lat: 47.83, lng: 66.75, utcTime: "17:14:00", ianaTz: "Asia/Almaty", type: "major", popWeight: 54, countriesCum: 75, country: "Kazakhstan", region: "Kazakh Steppe (UTC+5)", sensor: "SAT-IR" },
-      { id: "ru_yekaterinburg", name: "Yekaterinburg, Russia", lat: 56.84, lng: 60.60, utcTime: "17:28:00", ianaTz: "Asia/Yekaterinburg", type: "major", popWeight: 92, countriesCum: 78, country: "Russia", region: "Ural Mountains (UTC+5)", sensor: "ADS-B" },
+      // 22:00–23:30 UTC: Western Europe (Benelux, France, Spain, Portugal) -> UK & Ireland -> Iceland
+      { id: "nl_amsterdam", name: "Amsterdam, Netherlands", lat: 52.37, lng: 4.90, utcTime: "22:14:00", ianaTz: "Europe/Amsterdam", type: "major", popWeight: 115, countriesCum: 173, country: "Netherlands", region: "Benelux (UTC+1)", sensor: "ADS-B" },
+      { id: "fr_paris", name: "Paris, France", lat: 48.86, lng: 2.35, utcTime: "22:28:00", ianaTz: "Europe/Paris", type: "major", popWeight: 215, countriesCum: 175, country: "France", region: "Western Europe (UTC+1)", sensor: "ADS-B" },
+      { id: "es_madrid", name: "Madrid, Spain", lat: 40.42, lng: -3.70, utcTime: "22:42:00", ianaTz: "Europe/Madrid", type: "major", popWeight: 175, countriesCum: 176, country: "Spain", region: "Iberian Peninsula (UTC+1)", sensor: "ADS-B" },
+      { id: "pt_lisbon", name: "Lisbon, Portugal", lat: 38.72, lng: -9.14, utcTime: "22:54:00", ianaTz: "Europe/Lisbon", type: "major", popWeight: 92, countriesCum: 177, country: "Portugal", region: "Atlantic Iberia (UTC+0)", sensor: "ADS-B" },
+      { id: "gb_london", name: "London, United Kingdom", lat: 51.51, lng: -0.13, utcTime: "23:06:00", ianaTz: "Europe/London", type: "major", popWeight: 210, countriesCum: 178, country: "United Kingdom", region: "United Kingdom (UTC+0)", sensor: "ADS-B" },
+      { id: "ie_dublin", name: "Dublin, Ireland", lat: 53.35, lng: -6.26, utcTime: "23:16:00", ianaTz: "Europe/Dublin", type: "major", popWeight: 72, countriesCum: 179, country: "Ireland", region: "Emerald Isle (UTC+0)", sensor: "ADS-B" },
+      { id: "iss_station", name: "International Space Station (ISS)", lat: 51.64, lng: -20.00, utcTime: "23:24:00", ianaTz: "Etc/UTC", type: "orbital", popWeight: 0, countriesCum: 179, country: "Low Earth Orbit", region: "51.6° Inclined Orbit (~420 km)", sensor: "SAT-IR" },
+      { id: "is_reykjavik", name: "Reykjavik, Iceland", lat: 64.15, lng: -21.94, utcTime: "23:30:00", ianaTz: "Atlantic/Reykjavik", type: "major", popWeight: 34, countriesCum: 180, country: "Iceland", region: "North Atlantic (UTC+0)", sensor: "SAT-IR" },
 
-      // === BAND 4: 17:30–20:00 UTC (12:30–3:00 PM EST) — UTC+4 to UTC+2 ===
-      { id: "ae_dubai", name: "Dubai, UAE", lat: 25.20, lng: 55.27, utcTime: "17:40:00", ianaTz: "Asia/Dubai", type: "major", popWeight: 135, countriesCum: 84, country: "United Arab Emirates", region: "Middle East (UTC+4)", sensor: "ADS-B" },
-      { id: "sa_riyadh", name: "Riyadh, Saudi Arabia", lat: 24.71, lng: 46.68, utcTime: "17:54:00", ianaTz: "Asia/Riyadh", type: "major", popWeight: 145, countriesCum: 90, country: "Saudi Arabia", region: "Arabian Peninsula (UTC+3)", sensor: "SAT-IR" },
-      { id: "mg_antananarivo", name: "Antananarivo, Madagascar", lat: -18.88, lng: 47.51, utcTime: "18:08:00", ianaTz: "Indian/Antananarivo", type: "major", popWeight: 95, countriesCum: 96, country: "Madagascar", region: "East African Islands (UTC+3)", sensor: "SAT-IR" },
-      { id: "tz_dar_es_salaam", name: "Dar es Salaam, Tanzania", lat: -6.79, lng: 39.21, utcTime: "18:22:00", ianaTz: "Africa/Dar_es_Salaam", type: "major", popWeight: 140, countriesCum: 102, country: "Tanzania", region: "East Africa Coast (UTC+3)", sensor: "WX-TEMPEST" },
-      { id: "ke_nairobi", name: "Nairobi, Kenya", lat: -1.29, lng: 36.82, utcTime: "18:36:00", ianaTz: "Africa/Nairobi", type: "major", popWeight: 175, countriesCum: 108, country: "Kenya", region: "East Africa Highlands (UTC+3)", sensor: "WX-TEMPEST" },
-      { id: "ru_volgograd", name: "Volgograd, Russia", lat: 48.70, lng: 44.51, utcTime: "18:50:00", ianaTz: "Europe/Volgograd", type: "major", popWeight: 85, countriesCum: 112, country: "Russia", region: "Volga River (UTC+3)", sensor: "SAT-IR" },
-      { id: "ru_moscow", name: "Moscow, Russia", lat: 55.76, lng: 37.62, utcTime: "19:02:00", ianaTz: "Europe/Moscow", type: "major", popWeight: 185, countriesCum: 115, country: "Russia", region: "Western Russia (UTC+3)", sensor: "SAT-IR" },
-      { id: "ru_pechora", name: "Pechora, Russia", lat: 65.15, lng: 57.22, utcTime: "19:14:00", ianaTz: "Europe/Moscow", type: "major", popWeight: 32, countriesCum: 116, country: "Russia", region: "Komi Republic (UTC+3)", sensor: "SAT-IR" },
-      { id: "ru_saint_petersburg", name: "Saint Petersburg, Russia", lat: 59.93, lng: 30.36, utcTime: "19:26:00", ianaTz: "Europe/Moscow", type: "major", popWeight: 145, countriesCum: 118, country: "Russia", region: "Gulf of Finland (UTC+3)", sensor: "SAT-IR" },
-      { id: "ua_kyiv", name: "Kyiv, Ukraine", lat: 50.45, lng: 30.52, utcTime: "19:38:00", ianaTz: "Europe/Kyiv", type: "major", popWeight: 115, countriesCum: 124, country: "Ukraine", region: "Eastern Europe (UTC+2)", sensor: "SAT-IR" },
-      { id: "gr_athens", name: "Athens, Greece", lat: 37.98, lng: 23.73, utcTime: "19:49:00", ianaTz: "Europe/Athens", type: "major", popWeight: 95, countriesCum: 129, country: "Greece", region: "Eastern Mediterranean (UTC+2)", sensor: "ADS-B" },
-      { id: "eg_cairo", name: "Cairo, Egypt", lat: 30.04, lng: 31.24, utcTime: "19:59:00", ianaTz: "Africa/Cairo", type: "major", popWeight: 185, countriesCum: 134, country: "Egypt", region: "Nile Delta (UTC+2)", sensor: "SAT-IR" },
+      // 23:30–01:30 UTC: Cross Atlantic -> Greenland -> Atlantic Canada -> Quebec / Ontario
+      { id: "pt_azores", name: "Ponta Delgada, Azores", lat: 37.74, lng: -25.68, utcTime: "23:48:00", ianaTz: "Atlantic/Azores", type: "major", popWeight: 28, countriesCum: 180, country: "Portugal", region: "Mid-Atlantic Azores (UTC-1)", sensor: "SAT-IR" },
+      { id: "gl_nuuk", name: "Nuuk, Greenland", lat: 64.18, lng: -51.72, utcTime: "+1 00:08:00", ianaTz: "America/Nuuk", type: "major", popWeight: 22, countriesCum: 181, country: "Greenland", region: "Arctic Atlantic (UTC-2)", sensor: "SAT-IR" },
+      { id: "ca_st_johns", name: "St. John's, Newfoundland", lat: 47.56, lng: -52.71, utcTime: "+1 00:32:00", ianaTz: "America/St_Johns", type: "major", popWeight: 44, countriesCum: 182, country: "Canada", region: "Atlantic Canada (NST UTC-3:30)", sensor: "SAT-IR" },
+      { id: "ca_halifax", name: "Halifax, Nova Scotia", lat: 44.65, lng: -63.57, utcTime: "+1 00:48:00", ianaTz: "America/Halifax", type: "major", popWeight: 56, countriesCum: 182, country: "Canada", region: "Maritime Provinces (UTC-4)", sensor: "WX-TEMPEST" },
+      { id: "ca_moncton", name: "Moncton, New Brunswick", lat: 46.09, lng: -64.78, utcTime: "+1 00:58:00", ianaTz: "America/Moncton", type: "major", popWeight: 38, countriesCum: 182, country: "Canada", region: "Maritime Provinces (UTC-4)", sensor: "WX-TEMPEST" },
+      { id: "ca_quebec_city", name: "Quebec City, Quebec", lat: 46.81, lng: -71.21, utcTime: "+1 01:08:00", ianaTz: "America/Toronto", type: "major", popWeight: 68, countriesCum: 182, country: "Canada", region: "St. Lawrence Valley (UTC-5)", sensor: "ADS-B" },
+      { id: "ca_montreal", name: "Montreal, Quebec", lat: 45.50, lng: -73.57, utcTime: "+1 01:18:00", ianaTz: "America/Toronto", type: "major", popWeight: 118, countriesCum: 182, country: "Canada", region: "Southern Quebec (UTC-5)", sensor: "ADS-B" },
+      { id: "ca_toronto", name: "Toronto, Ontario", lat: 43.65, lng: -79.38, utcTime: "+1 01:30:00", ianaTz: "America/Toronto", type: "major", popWeight: 148, countriesCum: 182, country: "Canada", region: "Eastern Canada (UTC-5)", sensor: "ADS-B" },
 
-      // === BAND 5: 20:00–23:30 UTC (3:00–6:30 PM EST) — UTC+1 to UTC+0 ===
-      { id: "pl_warsaw", name: "Warsaw, Poland", lat: 52.23, lng: 21.01, utcTime: "20:14:00", ianaTz: "Europe/Warsaw", type: "major", popWeight: 125, countriesCum: 140, country: "Poland", region: "Central Europe (UTC+1)", sensor: "ADS-B" },
-      { id: "de_berlin", name: "Berlin, Germany", lat: 52.52, lng: 13.40, utcTime: "20:32:00", ianaTz: "Europe/Berlin", type: "major", popWeight: 210, countriesCum: 145, country: "Germany", region: "Central Europe (UTC+1)", sensor: "ADS-B" },
-      { id: "it_rome", name: "Rome, Italy", lat: 41.90, lng: 12.50, utcTime: "20:52:00", ianaTz: "Europe/Rome", type: "major", popWeight: 155, countriesCum: 149, country: "Italy", region: "Italian Peninsula (UTC+1)", sensor: "ADS-B" },
-      { id: "fr_paris", name: "Paris, France", lat: 48.86, lng: 2.35, utcTime: "21:14:00", ianaTz: "Europe/Paris", type: "major", popWeight: 205, countriesCum: 154, country: "France", region: "Western Europe (UTC+1)", sensor: "ADS-B" },
-      { id: "es_madrid", name: "Madrid, Spain", lat: 40.42, lng: -3.70, utcTime: "21:36:00", ianaTz: "Europe/Madrid", type: "major", popWeight: 165, countriesCum: 158, country: "Spain", region: "Iberian Peninsula (UTC+1)", sensor: "ADS-B" },
-      { id: "ng_lagos", name: "Lagos, Nigeria", lat: 6.52, lng: 3.38, utcTime: "21:58:00", ianaTz: "Africa/Lagos", type: "major", popWeight: 245, countriesCum: 163, country: "Nigeria", region: "West Africa (UTC+1)", sensor: "SAT-IR" },
-      { id: "gb_london", name: "London, United Kingdom", lat: 51.51, lng: -0.13, utcTime: "22:22:00", ianaTz: "Europe/London", type: "major", popWeight: 195, countriesCum: 165, country: "United Kingdom", region: "United Kingdom (UTC+0)", sensor: "ADS-B" },
-      { id: "ie_dublin", name: "Dublin, Ireland", lat: 53.35, lng: -6.26, utcTime: "22:42:00", ianaTz: "Europe/Dublin", type: "major", popWeight: 62, countriesCum: 167, country: "Ireland", region: "Emerald Isle (UTC+0)", sensor: "ADS-B" },
-      { id: "gh_accra", name: "Accra, Ghana", lat: 5.60, lng: -0.19, utcTime: "22:58:00", ianaTz: "Africa/Accra", type: "major", popWeight: 110, countriesCum: 170, country: "Ghana", region: "West Africa (UTC+0)", sensor: "SAT-IR" },
-      { id: "sn_dakar", name: "Dakar, Senegal", lat: 14.72, lng: -17.47, utcTime: "23:12:00", ianaTz: "Africa/Dakar", type: "major", popWeight: 84, countriesCum: 173, country: "Senegal", region: "West Africa Atlantic (UTC+0)", sensor: "SAT-IR" },
-      { id: "iss_station", name: "International Space Station (ISS)", lat: 51.64, lng: -20.00, utcTime: "23:24:00", ianaTz: "Etc/UTC", type: "orbital", popWeight: 0, countriesCum: 173, country: "Low Earth Orbit", region: "51.6° Inclined Orbit (~420 km)", sensor: "SAT-IR" },
-      { id: "is_reykjavik", name: "Reykjavik, Iceland", lat: 64.15, lng: -21.94, utcTime: "23:28:00", ianaTz: "Atlantic/Reykjavik", type: "major", popWeight: 28, countriesCum: 174, country: "Iceland", region: "North Atlantic (UTC+0)", sensor: "SAT-IR" },
+      // 01:30–03:30 UTC: Eastern Canada & New England -> New York State (Hudson Valley / Ulster County / NYC) -> U.S. East Coast (UTC-5)
+      { id: "us_boston", name: "Boston, Massachusetts", lat: 42.36, lng: -71.06, utcTime: "+1 01:54:00", ianaTz: "America/New_York", type: "major", popWeight: 115, countriesCum: 183, country: "United States", region: "New England (UTC-5)", sensor: "ADS-B" },
+      { id: "us_albany", name: "Albany, New York", lat: 42.65, lng: -73.76, utcTime: "+1 02:14:00", ianaTz: "America/New_York", type: "major", popWeight: 78, countriesCum: 183, country: "United States", region: "New York Capital District (UTC-5)", sensor: "WX-TEMPEST" },
+      { id: "us_ulster_ny", name: "Ulster County (Hudson Valley), NY", lat: 41.89, lng: -74.26, utcTime: "+1 02:32:00", ianaTz: "America/New_York", type: "major", popWeight: 86, countriesCum: 183, country: "United States", region: "Hudson Valley · NY Bedtime Pass (UTC-5)", sensor: "IOT-MESH" },
+      { id: "us_nyc", name: "New York City, NY", lat: 40.71, lng: -74.01, utcTime: "+1 02:48:00", ianaTz: "America/New_York", type: "major", popWeight: 295, countriesCum: 183, country: "United States", region: "New York Metro (UTC-5)", sensor: "ADS-B" },
+      { id: "us_philadelphia", name: "Philadelphia, Pennsylvania", lat: 39.95, lng: -75.17, utcTime: "+1 03:00:00", ianaTz: "America/New_York", type: "major", popWeight: 145, countriesCum: 183, country: "United States", region: "Mid-Atlantic (UTC-5)", sensor: "ADS-B" },
+      { id: "us_washington_dc", name: "Washington, D.C.", lat: 38.90, lng: -77.04, utcTime: "+1 03:10:00", ianaTz: "America/New_York", type: "major", popWeight: 165, countriesCum: 183, country: "United States", region: "Mid-Atlantic (UTC-5)", sensor: "ADS-B" },
+      { id: "us_atlanta", name: "Atlanta, Georgia", lat: 33.75, lng: -84.39, utcTime: "+1 03:20:00", ianaTz: "America/New_York", type: "major", popWeight: 155, countriesCum: 183, country: "United States", region: "Southeast U.S. (UTC-5)", sensor: "ADS-B" },
+      { id: "us_miami", name: "Miami, Florida", lat: 25.76, lng: -80.19, utcTime: "+1 03:30:00", ianaTz: "America/New_York", type: "major", popWeight: 175, countriesCum: 183, country: "United States", region: "South Florida (UTC-5)", sensor: "WX-TEMPEST" },
 
-      // === BAND 6: 23:30–03:00 UTC (6:30–10:00 PM EST) — UTC-1 to UTC-4 ===
-      { id: "pt_azores", name: "Ponta Delgada, Azores", lat: 37.74, lng: -25.68, utcTime: "23:44:00", ianaTz: "Atlantic/Azores", type: "major", popWeight: 24, countriesCum: 175, country: "Portugal", region: "Azores Islands (UTC-1)", sensor: "SAT-IR" },
-      { id: "gl_nuuk", name: "Nuuk, Greenland", lat: 64.18, lng: -51.72, utcTime: "+1 00:08:00", ianaTz: "America/Nuuk", type: "major", popWeight: 18, countriesCum: 176, country: "Greenland", region: "Arctic Atlantic (UTC-2)", sensor: "SAT-IR" },
-      { id: "br_rio", name: "Rio de Janeiro, Brazil", lat: -22.91, lng: -43.17, utcTime: "+1 00:34:00", ianaTz: "America/Sao_Paulo", type: "major", popWeight: 215, countriesCum: 179, country: "Brazil", region: "South America East Coast (UTC-3)", sensor: "SAT-IR" },
-      { id: "br_sao_paulo", name: "São Paulo, Brazil", lat: -23.55, lng: -46.63, utcTime: "+1 00:58:00", ianaTz: "America/Sao_Paulo", type: "major", popWeight: 255, countriesCum: 181, country: "Brazil", region: "Southeast Brazil (UTC-3)", sensor: "ADS-B" },
-      { id: "ar_buenos_aires", name: "Buenos Aires, Argentina", lat: -34.60, lng: -58.38, utcTime: "+1 01:26:00", ianaTz: "America/Argentina/Buenos_Aires", type: "major", popWeight: 175, countriesCum: 184, country: "Argentina", region: "Rio de la Plata (UTC-3)", sensor: "ADS-B" },
-      { id: "ca_st_johns", name: "St. John's, Newfoundland", lat: 47.56, lng: -52.71, utcTime: "+1 01:52:00", ianaTz: "America/St_Johns", type: "major", popWeight: 38, countriesCum: 186, country: "Canada", region: "Atlantic Canada (NST UTC-3:30)", sensor: "SAT-IR" },
-      { id: "ca_halifax", name: "Halifax, Nova Scotia", lat: 44.65, lng: -63.57, utcTime: "+1 02:12:00", ianaTz: "America/Halifax", type: "major", popWeight: 48, countriesCum: 187, country: "Canada", region: "Atlantic Canada (UTC-4)", sensor: "WX-TEMPEST" },
-      { id: "ve_caracas", name: "Caracas, Venezuela", lat: 10.48, lng: -66.90, utcTime: "+1 02:34:00", ianaTz: "America/Caracas", type: "major", popWeight: 105, countriesCum: 189, country: "Venezuela", region: "Caribbean South America (UTC-4)", sensor: "SAT-IR" },
-      { id: "bo_la_paz", name: "La Paz, Bolivia", lat: -16.50, lng: -68.15, utcTime: "+1 02:54:00", ianaTz: "America/La_Paz", type: "major", popWeight: 88, countriesCum: 190, country: "Bolivia", region: "Andes Altiplano (UTC-4)", sensor: "WX-TEMPEST" },
+      // 03:30–06:30 UTC: U.S. Central (UTC-6) -> U.S. Mountain (UTC-7) -> U.S. Pacific (UTC-8)
+      { id: "us_chicago", name: "Chicago, Illinois", lat: 41.88, lng: -87.63, utcTime: "+1 03:54:00", ianaTz: "America/Chicago", type: "major", popWeight: 235, countriesCum: 183, country: "United States", region: "U.S. Central Band (UTC-6)", sensor: "ADS-B" },
+      { id: "us_st_louis", name: "St. Louis, Missouri", lat: 38.63, lng: -90.20, utcTime: "+1 04:12:00", ianaTz: "America/Chicago", type: "major", popWeight: 135, countriesCum: 183, country: "United States", region: "Mississippi Corridor (UTC-6)", sensor: "WX-TEMPEST" },
+      { id: "us_dallas", name: "Dallas, Texas", lat: 32.78, lng: -96.80, utcTime: "+1 04:30:00", ianaTz: "America/Chicago", type: "major", popWeight: 215, countriesCum: 183, country: "United States", region: "Texas Corridor (UTC-6)", sensor: "ADS-B" },
+      { id: "us_denver", name: "Denver, Colorado", lat: 39.74, lng: -104.99, utcTime: "+1 04:50:00", ianaTz: "America/Denver", type: "major", popWeight: 130, countriesCum: 183, country: "United States", region: "U.S. Mountain Band (UTC-7)", sensor: "WX-TEMPEST" },
+      { id: "us_colorado_springs", name: "Colorado Springs, CO", lat: 38.83, lng: -104.82, utcTime: "+1 05:06:00", ianaTz: "America/Denver", type: "major", popWeight: 82, countriesCum: 183, country: "United States", region: "Front Range Rockies (UTC-7)", sensor: "ADS-B" },
+      { id: "us_salt_lake_city", name: "Salt Lake City, Utah", lat: 40.76, lng: -111.89, utcTime: "+1 05:20:00", ianaTz: "America/Denver", type: "major", popWeight: 95, countriesCum: 183, country: "United States", region: "Wasatch Front (UTC-7)", sensor: "WX-TEMPEST" },
+      { id: "us_phoenix", name: "Phoenix, Arizona", lat: 33.45, lng: -112.07, utcTime: "+1 05:30:00", ianaTz: "America/Phoenix", type: "major", popWeight: 165, countriesCum: 183, country: "United States", region: "Desert Southwest (UTC-7)", sensor: "ADS-B" },
+      { id: "us_seattle", name: "Seattle, Washington", lat: 47.61, lng: -122.33, utcTime: "+1 05:50:00", ianaTz: "America/Los_Angeles", type: "major", popWeight: 142, countriesCum: 183, country: "United States", region: "U.S. Pacific Northwest (UTC-8)", sensor: "WX-TEMPEST" },
+      { id: "us_san_francisco", name: "San Francisco, CA", lat: 37.77, lng: -122.42, utcTime: "+1 06:10:00", ianaTz: "America/Los_Angeles", type: "major", popWeight: 165, countriesCum: 183, country: "United States", region: "Bay Area (UTC-8)", sensor: "IOT-MESH" },
+      { id: "us_los_angeles", name: "Los Angeles, CA", lat: 34.05, lng: -118.24, utcTime: "+1 06:30:00", ianaTz: "America/Los_Angeles", type: "major", popWeight: 315, countriesCum: 183, country: "United States", region: "Southern California (UTC-8)", sensor: "ADS-B" },
 
-      // === BAND 7: 03:00–08:00 UTC (10:00 PM–3:00 AM EST) — UTC-5 to UTC-10 + UTC-11/12 Return ===
-      { id: "co_bogota", name: "Bogotá, Colombia", lat: 4.71, lng: -74.07, utcTime: "+1 03:06:00", ianaTz: "America/Bogota", type: "major", popWeight: 125, countriesCum: 191, country: "Colombia", region: "Northern Andes (UTC-5)", sensor: "ADS-B" },
-      { id: "ca_toronto", name: "Toronto, Ontario", lat: 43.65, lng: -79.38, utcTime: "+1 03:18:00", ianaTz: "America/Toronto", type: "major", popWeight: 135, countriesCum: 191, country: "Canada", region: "Eastern Canada (UTC-5)", sensor: "ADS-B" },
-      { id: "us_boston", name: "Boston, Massachusetts", lat: 42.36, lng: -71.06, utcTime: "+1 03:30:00", ianaTz: "America/New_York", type: "micro", popWeight: 92, countriesCum: 192, country: "United States", region: "New England (UTC-5)", sensor: "ADS-B" },
-      { id: "us_nyc", name: "New York City, NY", lat: 40.71, lng: -74.01, utcTime: "+1 03:42:00", ianaTz: "America/New_York", type: "major", popWeight: 285, countriesCum: 192, country: "United States", region: "Eastern Band (UTC-5)", sensor: "ADS-B" },
-      { id: "us_washington_dc", name: "Washington, D.C.", lat: 38.90, lng: -77.04, utcTime: "+1 03:54:00", ianaTz: "America/New_York", type: "major", popWeight: 165, countriesCum: 192, country: "United States", region: "Mid-Atlantic (UTC-5)", sensor: "ADS-B" },
-      { id: "us_miami", name: "Miami, Florida", lat: 25.76, lng: -80.19, utcTime: "+1 04:08:00", ianaTz: "America/New_York", type: "major", popWeight: 175, countriesCum: 193, country: "United States", region: "South Florida (UTC-5)", sensor: "WX-TEMPEST" },
-      { id: "us_chicago", name: "Chicago, Illinois", lat: 41.88, lng: -87.63, utcTime: "+1 04:26:00", ianaTz: "America/Chicago", type: "major", popWeight: 235, countriesCum: 193, country: "United States", region: "Central Band (UTC-6)", sensor: "ADS-B" },
-      { id: "us_dallas", name: "Dallas, Texas", lat: 32.78, lng: -96.80, utcTime: "+1 04:46:00", ianaTz: "America/Chicago", type: "major", popWeight: 215, countriesCum: 193, country: "United States", region: "Texas Corridor (UTC-6)", sensor: "ADS-B" },
-      { id: "mx_mexico_city", name: "Mexico City, Mexico", lat: 19.43, lng: -99.13, utcTime: "+1 05:06:00", ianaTz: "America/Mexico_City", type: "major", popWeight: 255, countriesCum: 194, country: "Mexico", region: "Valley of Mexico (UTC-6)", sensor: "ADS-B" },
-      { id: "us_denver", name: "Denver, Colorado", lat: 39.74, lng: -104.99, utcTime: "+1 05:24:00", ianaTz: "America/Denver", type: "major", popWeight: 118, countriesCum: 194, country: "United States", region: "Mountain Band (UTC-7)", sensor: "WX-TEMPEST" },
-      { id: "us_colorado_springs", name: "Colorado Springs, CO", lat: 38.83, lng: -104.82, utcTime: "+1 05:38:00", ianaTz: "America/Denver", type: "major", popWeight: 72, countriesCum: 194, country: "United States", region: "Cheyenne Mountain (UTC-7)", sensor: "ADS-B" },
-      { id: "ca_calgary", name: "Calgary, Alberta", lat: 51.05, lng: -114.07, utcTime: "+1 05:54:00", ianaTz: "America/Edmonton", type: "major", popWeight: 78, countriesCum: 194, country: "Canada", region: "Mountain Canada (UTC-7)", sensor: "WX-TEMPEST" },
-      { id: "us_los_angeles", name: "Los Angeles, CA", lat: 34.05, lng: -118.24, utcTime: "+1 06:14:00", ianaTz: "America/Los_Angeles", type: "major", popWeight: 315, countriesCum: 194, country: "United States", region: "Pacific Band (UTC-8)", sensor: "ADS-B" },
-      { id: "us_san_francisco", name: "San Francisco, CA", lat: 37.77, lng: -122.42, utcTime: "+1 06:28:00", ianaTz: "America/Los_Angeles", type: "micro", popWeight: 128, countriesCum: 194, country: "United States", region: "Bay Area (UTC-8)", sensor: "IOT-MESH" },
-      { id: "us_seattle", name: "Seattle, Washington", lat: 47.61, lng: -122.33, utcTime: "+1 06:40:00", ianaTz: "America/Los_Angeles", type: "major", popWeight: 122, countriesCum: 194, country: "United States", region: "Pacific Northwest (UTC-8)", sensor: "WX-TEMPEST" },
-      { id: "ca_vancouver", name: "Vancouver, British Columbia", lat: 49.28, lng: -123.12, utcTime: "+1 06:52:00", ianaTz: "America/Vancouver", type: "major", popWeight: 82, countriesCum: 194, country: "Canada", region: "Pacific Canada (UTC-8)", sensor: "IOT-MESH" },
-      { id: "us_juneau", name: "Juneau, Alaska", lat: 58.30, lng: -134.42, utcTime: "+1 07:10:00", ianaTz: "America/Juneau", type: "major", popWeight: 28, countriesCum: 194, country: "United States", region: "Alaska Band (UTC-9)", sensor: "SAT-IR" },
-      { id: "us_anchorage", name: "Anchorage, Alaska", lat: 61.22, lng: -149.90, utcTime: "+1 07:26:00", ianaTz: "America/Anchorage", type: "major", popWeight: 56, countriesCum: 194, country: "United States", region: "Alaska Band (UTC-9)", sensor: "SAT-IR" },
-      { id: "us_honolulu", name: "Honolulu, Hawaii", lat: 21.31, lng: -157.86, utcTime: "+1 07:54:00", ianaTz: "Pacific/Honolulu", type: "major", popWeight: 74, countriesCum: 195, country: "United States", region: "Hawaii Band (UTC-10)", sensor: "ADS-B" },
-      { id: "pf_papeete", name: "Papeete, French Polynesia", lat: -17.55, lng: -149.57, utcTime: "+1 08:20:00", ianaTz: "Pacific/Tahiti", type: "major", popWeight: 32, countriesCum: 195, country: "French Polynesia", region: "Society Islands (UTC-10)", sensor: "SAT-IR" },
-      { id: "as_pago_pago", name: "Pago Pago, American Samoa", lat: -14.28, lng: -170.70, utcTime: "+1 08:48:00", ianaTz: "Pacific/Pago_Pago", type: "major", popWeight: 24, countriesCum: 195, country: "American Samoa", region: "South Pacific (UTC-11)", sensor: "SAT-IR" },
-      { id: "um_midway", name: "Midway Atoll, Pacific", lat: 28.21, lng: -177.38, utcTime: "+1 09:14:00", ianaTz: "Pacific/Midway", type: "major", popWeight: 14, countriesCum: 195, country: "United States", region: "North Pacific Date Line (UTC-11)", sensor: "SAT-IR" },
-      { id: "um_baker_island", name: "Baker Island (Date Line West)", lat: 0.19, lng: -176.48, utcTime: "+1 09:38:00", ianaTz: "Etc/GMT+12", type: "major", popWeight: 12, countriesCum: 195, country: "United States", region: "International Date Line West (UTC-12)", sensor: "SAT-IR" },
+      // 06:30–08:00 UTC: Mexico -> Central America -> Caribbean -> South America (North -> South to Tierra del Fuego)
+      { id: "mx_mexico_city", name: "Mexico City, Mexico", lat: 19.43, lng: -99.13, utcTime: "+1 06:44:00", ianaTz: "America/Mexico_City", type: "major", popWeight: 255, countriesCum: 184, country: "Mexico", region: "Valley of Mexico (UTC-6)", sensor: "ADS-B" },
+      { id: "gt_guatemala_city", name: "Guatemala City, Guatemala", lat: 14.63, lng: -90.51, utcTime: "+1 06:54:00", ianaTz: "America/Guatemala", type: "major", popWeight: 95, countriesCum: 186, country: "Guatemala", region: "Central America (UTC-6)", sensor: "SAT-IR" },
+      { id: "pa_panama_city", name: "Panama City, Panama", lat: 8.98, lng: -79.52, utcTime: "+1 07:04:00", ianaTz: "America/Panama", type: "major", popWeight: 78, countriesCum: 188, country: "Panama", region: "Isthmus of Panama (UTC-5)", sensor: "ADS-B" },
+      { id: "cu_havana", name: "Havana, Cuba", lat: 23.11, lng: -82.37, utcTime: "+1 07:12:00", ianaTz: "America/Havana", type: "major", popWeight: 82, countriesCum: 189, country: "Cuba", region: "Caribbean (UTC-5)", sensor: "SAT-IR" },
+      { id: "pr_san_juan", name: "San Juan, Puerto Rico", lat: 18.47, lng: -66.11, utcTime: "+1 07:18:00", ianaTz: "America/Puerto_Rico", type: "major", popWeight: 68, countriesCum: 190, country: "Puerto Rico", region: "Eastern Caribbean (UTC-4)", sensor: "ADS-B" },
+      { id: "co_bogota", name: "Bogotá, Colombia", lat: 4.71, lng: -74.07, utcTime: "+1 07:26:00", ianaTz: "America/Bogota", type: "major", popWeight: 135, countriesCum: 191, country: "Colombia", region: "Northern South America (UTC-5)", sensor: "ADS-B" },
+      { id: "pe_lima", name: "Lima, Peru", lat: -12.05, lng: -77.04, utcTime: "+1 07:34:00", ianaTz: "America/Lima", type: "major", popWeight: 145, countriesCum: 192, country: "Peru", region: "Andean Pacific (UTC-5)", sensor: "SAT-IR" },
+      { id: "br_rio", name: "Rio de Janeiro, Brazil", lat: -22.91, lng: -43.17, utcTime: "+1 07:42:00", ianaTz: "America/Sao_Paulo", type: "major", popWeight: 215, countriesCum: 193, country: "Brazil", region: "Brazil Atlantic (UTC-3)", sensor: "ADS-B" },
+      { id: "br_sao_paulo", name: "São Paulo, Brazil", lat: -23.55, lng: -46.63, utcTime: "+1 07:48:00", ianaTz: "America/Sao_Paulo", type: "major", popWeight: 255, countriesCum: 193, country: "Brazil", region: "Southeast Brazil (UTC-3)", sensor: "ADS-B" },
+      { id: "ar_buenos_aires", name: "Buenos Aires, Argentina", lat: -34.60, lng: -58.38, utcTime: "+1 07:54:00", ianaTz: "America/Argentina/Buenos_Aires", type: "major", popWeight: 175, countriesCum: 194, country: "Argentina", region: "Rio de la Plata (UTC-3)", sensor: "ADS-B" },
+      { id: "ar_ushuaia", name: "Ushuaia, Tierra del Fuego", lat: -54.80, lng: -68.30, utcTime: "+1 08:00:00", ianaTz: "America/Argentina/Ushuaia", type: "major", popWeight: 32, countriesCum: 194, country: "Argentina", region: "Southern Tip of South America (UTC-3)", sensor: "SAT-IR" },
+
+      // 08:00–10:00 UTC (Dec 25): Alaska (UTC-9) -> Hawaii (UTC-10) -> Final Return Arc to North Pole
+      { id: "us_juneau", name: "Juneau, Alaska", lat: 58.30, lng: -134.42, utcTime: "+1 08:22:00", ianaTz: "America/Juneau", type: "major", popWeight: 34, countriesCum: 194, country: "United States", region: "Alaska Band (UTC-9)", sensor: "SAT-IR" },
+      { id: "us_anchorage", name: "Anchorage, Alaska", lat: 61.22, lng: -149.90, utcTime: "+1 08:42:00", ianaTz: "America/Anchorage", type: "major", popWeight: 62, countriesCum: 194, country: "United States", region: "Alaska Band (UTC-9)", sensor: "SAT-IR" },
+      { id: "us_honolulu", name: "Honolulu, Hawaii", lat: 21.31, lng: -157.86, utcTime: "+1 09:06:00", ianaTz: "Pacific/Honolulu", type: "major", popWeight: 82, countriesCum: 195, country: "United States", region: "Hawaii Band (UTC-10)", sensor: "ADS-B" },
+      { id: "as_pago_pago", name: "Pago Pago, American Samoa", lat: -14.28, lng: -170.70, utcTime: "+1 09:26:00", ianaTz: "Pacific/Pago_Pago", type: "major", popWeight: 26, countriesCum: 195, country: "American Samoa", region: "South Pacific Date Line (UTC-11)", sensor: "SAT-IR" },
+      { id: "um_midway", name: "Midway Atoll, Pacific", lat: 28.21, lng: -177.38, utcTime: "+1 09:44:00", ianaTz: "Pacific/Midway", type: "major", popWeight: 14, countriesCum: 195, country: "United States", region: "North Pacific Return Corridor (UTC-11)", sensor: "SAT-IR" },
       { id: "north_pole_return", name: "North Pole Command", lat: 89.90, lng: 0.00, utcTime: "+1 10:00:00", ianaTz: "America/Denver", type: "major", popWeight: 18, countriesCum: 195, country: "North Pole", region: "Mission Complete — 10:00 UTC Safe Return", sensor: "SAT-IR" }
     ];
 
     const ISS_ORBITAL_SPEC = (() => {
-      const raw = NORAD_TIMELINE_RAW.find(item => item.type === "orbital") || {
+      const raw = SOAR_TIMELINE_RAW.find(item => item.type === "orbital") || {
         id: "iss_station",
         name: "International Space Station (ISS)",
         lat: 51.64,
@@ -9164,7 +9108,7 @@
     const GLOBAL_TZ_BAND_COUNTS = {};
     const KM_TO_MILES = 0.621371;
     const ROUTE_STOPS = (() => {
-      const sleighRaw = NORAD_TIMELINE_RAW.filter(item => item.type !== "orbital");
+      const sleighRaw = SOAR_TIMELINE_RAW.filter(item => item.type !== "orbital");
       let lastEpochMs = -Infinity;
 
       // Group global stops by UTC offset band (UTC+14 down to UTC-12) for 3600s/band pacing
@@ -9535,8 +9479,8 @@
       const total = queue.length || 3144;
       if (phase === "preflight") return 0;
       if (phase === "complete") return total;
-      const US_SWEEP_START_MS = Date.UTC(2026, 11, 25, 3, 0, 0); // Band 7 UTC-5 Eastern begins (10:00 PM EST)
-      const US_SWEEP_END_MS = Date.UTC(2026, 11, 25, 8, 0, 0);   // Band 7 UTC-10 Hawaii completes (10:00 PM HST)
+      const US_SWEEP_START_MS = Date.UTC(2026, 11, 25, 2, 0, 0);  // UTC-5 Eastern Band begins (9:00 PM EST — New England / NY / Ulster County)
+      const US_SWEEP_END_MS = Date.UTC(2026, 11, 25, 9, 20, 0);   // UTC-10 Hawaii Band completes (11:20 PM HST)
       if (simMs < US_SWEEP_START_MS) return 0;
       if (simMs >= US_SWEEP_END_MS) return total;
 
@@ -12359,6 +12303,7 @@
         npBadgeEl.textContent = stopLabel.length > 16 ? stopLabel.slice(0, 15) + "\u2026" : stopLabel;
       }
 
+      state.lastStopTempF = Number.isFinite(Number(data.tempF)) ? Number(data.tempF) : null;
       const dockWxEl = document.getElementById("dockNextWx");
       if (dockWxEl) dockWxEl.innerHTML = `${iconSvgSm} <span>${data.tempF}&deg;F</span>`;
 
@@ -12514,11 +12459,21 @@
       return `${m}:${String(s).padStart(2, "0")}`;
     }
 
-    function formatNoradMinutesSeconds(seconds) {
+    function formatCountdownMinutesSeconds(seconds) {
       const total = Math.max(0, Math.floor(Number(seconds) || 0));
       const m = Math.floor(total / 60);
       const s = total % 60;
       return `${m} ${m === 1 ? "minute" : "minutes"}, ${s} ${s === 1 ? "second" : "seconds"}`;
+    }
+
+    function formatCompactEta(seconds) {
+      const total = Math.max(0, Math.floor(Number(seconds) || 0));
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      if (h > 0) return `${h}h ${m}m`;
+      if (m > 0) return `${m}m ${s}s`;
+      return `${s}s`;
     }
 
     function formatEtaDuration(simSeconds) {
@@ -12626,7 +12581,6 @@
 
     function renderLiveHeaderAndDock() {
       const simMs = getActiveSimulationEpochMs();
-      const dot = document.getElementById("statusDot");
       const diffMs = Math.max(0, LIFTOFF_UTC_MS - simMs);
       const liftoffClockStr = formatCountdownParts(diffMs);
       const drawerTargetMs = (simMs >= LIFTOFF_UTC_MS && simMs < SCHEDULE_UTC.TOUCHDOWN)
@@ -12637,65 +12591,29 @@
       if (typeof renderHomeEtaUi === "function") renderHomeEtaUi(simMs);
 
       const fs = state.flightState;
+      setTextIfChanged("headerTitle", "S.O.A.R.");
       setTextIfChanged("dockGiftsVal", fs.gifts.toLocaleString());
-      setTextIfChanged("covCountriesVal", `${fs.visitedCountriesCount || 0} / 195`);
-      const totalCounties = (US_COUNTIES_INDEX && US_COUNTIES_INDEX.length) ? US_COUNTIES_INDEX.length : 3144;
-      setTextIfChanged("covCountiesVal", `${(fs.visitedUsCountiesCount || 0).toLocaleString()} / ${totalCounties.toLocaleString()}`);
 
       const lastMaj = fs.lastMajorStop || fs.fromStop || ROUTE_STOPS[0];
       const nextMaj = fs.nextMajorStop || fs.toStop || ROUTE_STOPS[1];
       const isActiveFlight = state.testFlightMode || (fs.phase === "dwelling" || fs.phase === "enroute");
 
-      // Native Intl + live TimeAPI.io local time & strict 9:00 PM–12:00 AM Bedtime Window status
       const activeCounty = isActiveFlight ? fs.overheadUsCounty : null;
       const tzStop = isActiveFlight ? (activeCounty || nextMaj) : ROUTE_STOPS[0];
       const tzStopKey = activeCounty ? `county:${activeCounty.fips}` : (tzStop.id || null);
       const tzStopLon = activeCounty ? activeCounty.lng : tzStop.lon;
       const tzStopLat = activeCounty ? activeCounty.lat : tzStop.lat;
       const bedtime = getBedtimeWindowStatus(tzStop.ianaTz, simMs, tzStopLon, tzStopKey, tzStopLat);
-      setTextIfChanged("dockLocalTimePill", bedtime.formattedTime);
-      const btEl = document.getElementById("dockBedtimeBadge");
-      if (btEl) {
-        const badgeText = bedtime.shortLabel || bedtime.label;
-        if (btEl.textContent !== badgeText) btEl.textContent = badgeText;
-        btEl.classList.toggle("in-window", bedtime.inWindow);
-      }
-      renderPassingOverNextStrip(fs.phase, state.currentStopIdx, fs.flyoverText);
 
-      // Render Timezone-Driven Bedtime Status Banner
-      const userTz = (state.prefs && state.prefs.timeZone)
-        ? state.prefs.timeZone
-        : (Intl.DateTimeFormat().resolvedOptions().timeZone || "America/New_York");
-      let bannerMsg = "";
-      if (isActiveFlight && (fs.phase === "dwelling" || fs.phase === "enroute")) {
-        const btPhrase = bedtime.inWindow
-          ? "children asleep (9:00 p.m.\u201312:00 a.m. window)"
-          : (bedtime.tone === "after"
-            ? "post-midnight completion sweep"
-            : "daytime blocked \u2014 holding for 9:00 p.m.\u201312:00 a.m. bedtime window");
-        bannerMsg = `S.O.A.R. departs the North Pole at 11:00 UTC (6:00 a.m. EST / 4:00 a.m. MST). Currently in ${bedtime.timeZone} (${bedtime.formattedTime}) \u2014 ${btPhrase}. Estimated arrival in your timezone (${userTz}): tonight between 9:00 p.m. and midnight.`;
-      } else if (fs.phase === "complete" || (!state.testFlightMode && simMs >= SCHEDULE_UTC.TOUCHDOWN)) {
-        bannerMsg = `S.O.A.R. departed at 11:00 UTC Dec 24 and completed all ${TOTAL_GLOBAL_GIFTS.toLocaleString()} deliveries worldwide across ${totalCounties.toLocaleString()} U.S. counties and 195 countries by 10:00 UTC Dec 25 (5:00 a.m. EST / 3:00 a.m. MST).`;
-      } else {
-        bannerMsg = `S.O.A.R. departs the North Pole at 11:00 UTC (6:00 a.m. EST / 4:00 a.m. MST) on a 23-hour westward bedtime sweep. Currently staging (${bedtime.formattedTime}) \u2014 awaiting 11:00 UTC liftoff. Estimated arrival in your timezone (${userTz}): tonight between 9:00 p.m. and midnight.`;
-      }
-      setTextIfChanged("noradBannerText", bannerMsg);
-      setTextIfChanged("noradBannerSrc", bedtime.source || "TimeAPI");
-      const bannerDot = document.getElementById("noradBannerDot");
-      if (bannerDot) bannerDot.classList.toggle("blocked", Boolean(bedtime.blocked && isActiveFlight));
-
-      // Sync ground speed (mph) toggle visibility (Gifts Delivered & Last Seen live once in the bottom dock cards)
-      const speedRowEl = document.getElementById("noradSpeedRow");
-      if (speedRowEl) speedRowEl.classList.toggle("hidden", !state.showGroundSpeedMph);
-      const mphBtnEl = document.getElementById("mphToggleBtn");
-      if (mphBtnEl) {
-        mphBtnEl.classList.toggle("active", Boolean(state.showGroundSpeedMph));
-        mphBtnEl.setAttribute("aria-pressed", String(Boolean(state.showGroundSpeedMph)));
-      }
-      setTextIfChanged("mphToggleLabel", state.showGroundSpeedMph ? "MPH ON" : "MPH OFF");
+      const shortCity = (name) => String(name || "").split(",")[0].replace(/\s+Command$/i, "").trim();
+      const cleanLocalTime = (() => {
+        const raw = String(bedtime.formattedTime || "").trim();
+        const m = raw.match(/^\d{1,2}:\d{2}\s*(?:AM|PM)/i);
+        return m ? m[0].toUpperCase() : raw;
+      })();
+      const tempPart = Number.isFinite(state.lastStopTempF) ? `${state.lastStopTempF}\u00B0F` : "--\u00B0F";
 
       if (isActiveFlight && (fs.phase === "dwelling" || fs.phase === "enroute")) {
-        dot.className = "status-dot live";
         const cLeg = fs.activeCountyLeg || null;
         const liveMajorCountdownSec = fs.majorArrivalEpochMs
           ? Math.max(0, (fs.majorArrivalEpochMs - simMs) / 1000)
@@ -12703,61 +12621,32 @@
         const liveLegCountdownSec = cLeg
           ? Math.max(0, (cLeg.arrivalEpochMs - simMs) / 1000)
           : (fs.legArrivalEpochMs ? Math.max(0, (fs.legArrivalEpochMs - simMs) / 1000) : fs.etaSimSec);
-        const activeSpk = (fs.legSecPerKm && fs.legSecPerKm > 0) ? fs.legSecPerKm : DEFAULT_SEC_PER_KM;
-        const liveLegRemKm = cLeg ? cLeg.distanceRemainingKm : (liveLegCountdownSec / activeSpk);
-        const majorRemKm = Number.isFinite(fs.majorDistanceRemainingKm)
-          ? Math.max(0, fs.majorDistanceRemainingKm)
-          : liveLegRemKm;
 
         const lastSeenLabel = cLeg ? cLeg.fromCounty.name : lastMaj.name;
         const headingTargetLabel = cLeg ? cLeg.toCounty.name : nextMaj.name;
         const headingCountdownSec = cLeg ? liveLegCountdownSec : liveMajorCountdownSec;
-        const noradMinSecStr = formatNoradMinutesSeconds(headingCountdownSec);
-        const remKmText = `${Math.round(cLeg ? liveLegRemKm : majorRemKm).toLocaleString()} km`;
-        const liveMph = Math.round(Number(fs.groundSpeedMph) || 0);
-        const speedBandLabel = fs.speedContextLabel || (cLeg ? `${cLeg.bandLabel} County Sweep` : "Ocean / Continental Cruise");
-        const flyover = fs.flyoverText || fs.fromStop.name;
-        const pctStr = `${((fs.progress || 0) * 100).toFixed(1)}%`;
+        const compactEtaStr = formatCompactEta(headingCountdownSec);
+        const longEtaStr = formatCountdownMinutesSeconds(headingCountdownSec);
 
-        setTextIfChanged("headerTitle", "S.O.A.R. · Live Tracker");
-        setTextIfChanged("headerSubText", `${pctStr} Complete · ${bedtime.formattedTime}`);
-        setTextIfChanged("noradHeadingForVal", `${headingTargetLabel} in ${noradMinSecStr}`);
-        setTextIfChanged("noradSpeedVal", `LIVE SPEED: ${liveMph.toLocaleString()} mph`);
-        setTextIfChanged("noradSpeedBand", speedBandLabel);
-
-        setTextIfChanged("dockLastSeenSub", `Last Seen: ${lastSeenLabel}`);
-        setTextIfChanged("dockLocK", "Heading For");
+        setTextIfChanged("dockLastSeenSub", `Last: ${shortCity(lastSeenLabel)}`);
+        setTextIfChanged("dockLocK", "Next Stop");
         setTextIfChanged("dockLocVal", headingTargetLabel);
-        setTextIfChanged("dockEtaSub", `In ${noradMinSecStr} · ${remKmText}`);
-        setTextIfChanged("dockFlyoverText", flyover);
-        setTextIfChanged("drawerNextStop", `Heading for ${headingTargetLabel} in ${noradMinSecStr}`);
+        setTextIfChanged("dockEtaSub", `In ${compactEtaStr}`);
+        setTextIfChanged("dockWxTimeSub", `${tempPart} \u00B7 ${cleanLocalTime}`);
+        setTextIfChanged("drawerNextStop", `Heading for ${headingTargetLabel} in ${longEtaStr}`);
       } else if (fs.phase === "complete" || (!state.testFlightMode && simMs >= SCHEDULE_UTC.TOUCHDOWN)) {
-        dot.className = "status-dot live";
-        setTextIfChanged("headerTitle", "S.O.A.R. · Live Tracker");
-        setTextIfChanged("headerSubText", "Mission Complete · 10:00 UTC Dec 25");
-        setTextIfChanged("noradHeadingForVal", "North Pole Command — Mission Complete");
-        setTextIfChanged("noradSpeedVal", "LIVE SPEED: 0 mph");
-        setTextIfChanged("noradSpeedBand", "Safe Return · 10:00 UTC (5:00 AM EST)");
-
-        setTextIfChanged("dockLastSeenSub", "Last Seen: Baker Island (UTC-12)");
-        setTextIfChanged("dockLocK", "Santa's Status");
-        setTextIfChanged("dockLocVal", "At the North Pole");
-        setTextIfChanged("dockEtaSub", "All 2026 deliveries complete");
-        setTextIfChanged("dockFlyoverText", "North Pole Command (Mission Complete)");
+        setTextIfChanged("dockLastSeenSub", "Last: Midway Atoll");
+        setTextIfChanged("dockLocK", "Next Stop");
+        setTextIfChanged("dockLocVal", "North Pole");
+        setTextIfChanged("dockEtaSub", "Mission Complete");
+        setTextIfChanged("dockWxTimeSub", `${tempPart} \u00B7 ${cleanLocalTime}`);
         setTextIfChanged("drawerNextStop", "Returned safely to the North Pole");
       } else {
-        dot.className = "status-dot";
-        setTextIfChanged("headerTitle", "S.O.A.R. · Live Tracker");
-        setTextIfChanged("headerSubText", `Liftoff in ${liftoffClockStr}`);
-        setTextIfChanged("noradHeadingForVal", `${ROUTE_STOPS[1].name} · Liftoff in ${liftoffClockStr}`);
-        setTextIfChanged("noradSpeedVal", "LIVE SPEED: 0 mph");
-        setTextIfChanged("noradSpeedBand", "Staging · 11:00 UTC (6:00 AM EST)");
-
-        setTextIfChanged("dockLastSeenSub", "Last Seen: North Pole Command");
-        setTextIfChanged("dockLocK", "Heading For");
+        setTextIfChanged("dockLastSeenSub", "Last: North Pole");
+        setTextIfChanged("dockLocK", "Next Stop");
         setTextIfChanged("dockLocVal", ROUTE_STOPS[1].name);
         setTextIfChanged("dockEtaSub", `Liftoff in ${liftoffClockStr}`);
-        setTextIfChanged("dockFlyoverText", "North Pole Command (Pre-Flight)");
+        setTextIfChanged("dockWxTimeSub", `${tempPart} \u00B7 ${cleanLocalTime}`);
         setTextIfChanged("drawerNextStop", `First stop: ${ROUTE_STOPS[1].name}`);
       }
     }
@@ -13813,7 +13702,7 @@
         const legStartMs = activeLeg ? activeLeg.legStartEpochMs : s1.epochMs;
         const legDurMs = Math.max(1, legArrivalEpochMs - legStartMs);
         flightT = Math.max(0, Math.min(1, (simMs - legStartMs) / legDurMs));
-        // Pure NORAD Continuous Flight: strictly linear continuous motion with ZERO stopping pauses
+        // Pure Continuous Flight: strictly linear continuous motion with ZERO stopping pauses
         easedT = flightT;
         const startLon = idx === 0 ? getSantaStagingLngLat()[0] : s1.lon;
         const startLat = idx === 0 ? getSantaStagingLngLat()[1] : s1.lat;
@@ -14229,9 +14118,9 @@
       const tz = state.prefs.timeZone;
       const items = [
         { name: "Pre-Flight Readiness", note: "Dec 24, 2026 · 05:00 EST (10:00 UTC)", ms: SCHEDULE_UTC.PREFLIGHT },
-        { name: "Official Liftoff & NORAD Corridor", note: "Dec 24, 2026 · 06:30 EST (11:30 UTC)", ms: SCHEDULE_UTC.LIFTOFF },
-        { name: "ISS Orbital Pass (51.6° Inclined)", note: "Dec 24, 2026 · 11:05 EST (16:05 UTC)", ms: ISS_ORBITAL_SPEC.anchorEpochMs },
-        { name: "Return to North Pole Command", note: "Dec 24, 2026 · 12:28 EST (17:28 UTC)", ms: SCHEDULE_UTC.TOUCHDOWN }
+        { name: "North Pole Departure", note: "Dec 24, 2026 · 06:00 EST (11:00 UTC)", ms: SCHEDULE_UTC.LIFTOFF },
+        { name: "ISS Orbital Pass (51.6° Inclined)", note: "Dec 24, 2026 · 18:24 EST (23:24 UTC)", ms: ISS_ORBITAL_SPEC.anchorEpochMs },
+        { name: "Return to North Pole Command", note: "Dec 25, 2026 · 05:00 EST (10:00 UTC)", ms: SCHEDULE_UTC.TOUCHDOWN }
       ];
       document.getElementById("scheduleList").innerHTML = items.map(it => `
         <div class="schedule-row">
@@ -14624,14 +14513,14 @@
       "15005": 0        // Kalawao County, HI
     };
 
-    // Exact Band 7 (03:00–08:00 UTC) U.S. timezone-band windows locked to Dec 24 9:00 PM–12:00 AM local time
+    // Exact 2026 S.O.A.R. Phase B U.S. timezone-band windows locked to Dec 24 9:00 PM–12:00 AM local bedtime window
     const US_TZ_BAND_WINDOWS = {
-      "-5":  { label: "UTC-5 Eastern",  iana: "America/New_York",    startMs: Date.UTC(2026, 11, 25, 3, 0, 0),  endMs: Date.UTC(2026, 11, 25, 4, 10, 0) },
-      "-6":  { label: "UTC-6 Central",  iana: "America/Chicago",     startMs: Date.UTC(2026, 11, 25, 4, 10, 0), endMs: Date.UTC(2026, 11, 25, 5, 10, 0) },
-      "-7":  { label: "UTC-7 Mountain", iana: "America/Denver",      startMs: Date.UTC(2026, 11, 25, 5, 10, 0), endMs: Date.UTC(2026, 11, 25, 6, 0, 0) },
-      "-8":  { label: "UTC-8 Pacific",  iana: "America/Los_Angeles", startMs: Date.UTC(2026, 11, 25, 6, 0, 0),  endMs: Date.UTC(2026, 11, 25, 6, 55, 0) },
-      "-9":  { label: "UTC-9 Alaska",   iana: "America/Anchorage",   startMs: Date.UTC(2026, 11, 25, 6, 55, 0), endMs: Date.UTC(2026, 11, 25, 7, 30, 0) },
-      "-10": { label: "UTC-10 Hawaii",  iana: "Pacific/Honolulu",    startMs: Date.UTC(2026, 11, 25, 7, 30, 0), endMs: Date.UTC(2026, 11, 25, 8, 0, 0) }
+      "-5":  { label: "UTC-5 Eastern",  iana: "America/New_York",    startMs: Date.UTC(2026, 11, 25, 2, 0, 0),  endMs: Date.UTC(2026, 11, 25, 3, 30, 0) },
+      "-6":  { label: "UTC-6 Central",  iana: "America/Chicago",     startMs: Date.UTC(2026, 11, 25, 3, 30, 0), endMs: Date.UTC(2026, 11, 25, 4, 30, 0) },
+      "-7":  { label: "UTC-7 Mountain", iana: "America/Denver",      startMs: Date.UTC(2026, 11, 25, 4, 30, 0), endMs: Date.UTC(2026, 11, 25, 5, 30, 0) },
+      "-8":  { label: "UTC-8 Pacific",  iana: "America/Los_Angeles", startMs: Date.UTC(2026, 11, 25, 5, 30, 0), endMs: Date.UTC(2026, 11, 25, 6, 30, 0) },
+      "-9":  { label: "UTC-9 Alaska",   iana: "America/Anchorage",   startMs: Date.UTC(2026, 11, 25, 8, 0, 0),  endMs: Date.UTC(2026, 11, 25, 8, 50, 0) },
+      "-10": { label: "UTC-10 Hawaii",  iana: "Pacific/Honolulu",    startMs: Date.UTC(2026, 11, 25, 8, 50, 0), endMs: Date.UTC(2026, 11, 25, 9, 20, 0) }
     };
 
     const STATE_NAME_BY_ABBR = {
@@ -15120,7 +15009,7 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const csvText = await res.text();
         const parsed = parseUsCountiesCsv(csvText, false);
-        applyParsedCountiesDataset(parsed, "Built-in Starter CSV", false);
+        applyParsedCountiesDataset(parsed, "Built-in uscounties.csv", false);
       } catch (err) {
         console.warn("[S.O.A.R. Counties] Offline CSV load skipped:", err);
       }
@@ -15164,20 +15053,7 @@
       loadOfflineUsCountiesIndex(true);
     });
 
-    document.getElementById("noradStatusBanner")?.addEventListener("click", () => {
-      const el = document.getElementById("noradStatusBanner");
-      if (!el) return;
-      const expanded = el.classList.toggle("expanded");
-      el.setAttribute("aria-expanded", String(expanded));
-    });
-
-    document.getElementById("mphToggleBtn")?.addEventListener("click", () => {
-      state.showGroundSpeedMph = !state.showGroundSpeedMph;
-      try {
-        localStorage.setItem("soar_show_mph", String(state.showGroundSpeedMph));
-      } catch (_) {}
-      renderLiveHeaderAndDock();
-    });
+    // Detailed speed & status banner now live inside the Journey Snapshot modal
 
     function renderHomeCitySuggestions(query) {
       const box = document.getElementById("homeCitySuggestions");
@@ -15503,7 +15379,7 @@
     });
 
     document.getElementById("openPrivacyBox")?.addEventListener("click", () => openModal("privacyModal"));
-    document.getElementById("dockGiftsCell").addEventListener("click", () => openModal("timelineModal"));
+    document.getElementById("dockGiftsCell").addEventListener("click", () => window.openLocalJourneyModal("journey"));
     document.getElementById("dockLocCell").addEventListener("click", () => openModal("routeModal"));
 
     document.querySelectorAll("#npTabs .sub-tab-btn").forEach(btn => {
@@ -17597,13 +17473,34 @@
       const quickClear = document.getElementById("journeyQuickClearBtn");
       if (!globalCard || !countyBody) return;
 
-      // Always read live Gifts Delivered & progress from state.flightState so Main Map, Top Bar, and Journey Snapshot stay 100% unified
-      const liveGifts = (state.flightState && Number.isFinite(state.flightState.gifts))
-        ? state.flightState.gifts
+      // Single source of truth: pull Last Seen, Heading For, Gifts Delivered, and progress directly from live state.flightState
+      const liveFs = state.flightState || null;
+      const liveGifts = (liveFs && Number.isFinite(liveFs.gifts))
+        ? liveFs.gifts
         : Number(snap.giftsDelivered || 0);
-      const livePct = (state.flightState && Number.isFinite(state.flightState.progress))
-        ? (state.flightState.progress * 100)
+      const livePct = (liveFs && Number.isFinite(liveFs.progress))
+        ? (liveFs.progress * 100)
         : Number(snap.progressPct || 0);
+      const liveLastSeenName = (liveFs && liveFs.lastMajorStop && liveFs.lastMajorStop.name)
+        ? liveFs.lastMajorStop.name
+        : snap.currentStopName;
+      const liveHeadingForName = (liveFs && liveFs.nextMajorStop && liveFs.nextMajorStop.name)
+        ? liveFs.nextMajorStop.name
+        : snap.nextStopName;
+      const liveFlyoverName = (liveFs && liveFs.flyoverText)
+        ? liveFs.flyoverText
+        : liveLastSeenName;
+      const liveSpeedMph = (liveFs && Number.isFinite(liveFs.groundSpeedMph))
+        ? Math.round(liveFs.groundSpeedMph)
+        : 0;
+      const liveCountries = (liveFs && Number.isFinite(liveFs.visitedCountriesCount))
+        ? liveFs.visitedCountriesCount
+        : (snap.visitedRegions ? snap.visitedRegions.length : 0);
+      const totalUsCounties = (US_COUNTIES_INDEX && US_COUNTIES_INDEX.length) ? US_COUNTIES_INDEX.length : 3144;
+      const liveUsCounties = (liveFs && Number.isFinite(liveFs.visitedUsCountiesCount))
+        ? liveFs.visitedUsCountiesCount
+        : 0;
+      const shortStopLbl = (n) => String(n || "").split(",")[0].replace(/\s+Command$/i, "").trim();
 
       const visitedHtml = snap.visitedRegions && snap.visitedRegions.length > 0
         ? snap.visitedRegions.slice(-14).map(r => `<span class="journey-chip">${escapeHtmlSafe(r)}</span>`).join("")
@@ -17617,14 +17514,32 @@
           <span class="pill-tag secondary tabular">${livePct.toFixed(1)}% Complete</span>
         </div>
         <div style="font-size:20px;font-weight:900;letter-spacing:-0.02em;margin-top:4px;">
-          ${livePct <= 0 ? "Staging at North Pole Command" : (livePct >= 100 ? "Mission Complete — Returned to North Pole!" : `Latest Stop: ${escapeHtmlSafe(snap.currentStopName)}`)}
+          ${livePct <= 0 ? "Staging at North Pole Command" : (livePct >= 100 ? "Mission Complete — Returned to North Pole!" : `Last Seen: ${escapeHtmlSafe(liveLastSeenName)}`)}
         </div>
         <div class="journey-progress-track" aria-label="Route completion progress">
           <div class="journey-progress-fill" style="width:${Math.max(2, livePct)}%;"></div>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;opacity:0.9;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;opacity:0.92;gap:10px;flex-wrap:wrap;">
           <span>Gifts Delivered: <strong class="tabular">${liveGifts.toLocaleString()}</strong></span>
-          <span>Next Corridor: <strong>${escapeHtmlSafe(snap.nextStopName)}</strong></span>
+          <span>Next Stop: <strong>${escapeHtmlSafe(liveHeadingForName)}</strong></span>
+        </div>
+        <div class="dock-passing-strip" style="display:flex;margin-top:8px;">
+          <span class="pass-chip passed">\u2713 ${escapeHtmlSafe(shortStopLbl(liveLastSeenName))}</span>
+          <span class="pass-chip now">\u2726 ${escapeHtmlSafe(shortStopLbl(liveFlyoverName))}</span>
+          <span class="pass-chip next">\u2192 ${escapeHtmlSafe(shortStopLbl(liveHeadingForName))}</span>
+        </div>
+        <div class="county-wx-metrics" style="margin-top:8px;">
+          <div class="county-metric-tile">
+            <div class="county-metric-k">Live Ground Speed</div>
+            <div class="county-metric-v tabular">${liveSpeedMph.toLocaleString()} mph</div>
+          </div>
+          <div class="county-metric-tile">
+            <div class="county-metric-k">Countries / U.S. Counties</div>
+            <div class="county-metric-v tabular" style="font-size:13.5px;">${liveCountries} / 195 &middot; ${liveUsCounties.toLocaleString()} / ${totalUsCounties.toLocaleString()}</div>
+          </div>
+        </div>
+        <div class="soar-status-banner" style="margin-top:8px;">
+          <span>Santa departs the North Pole at 11:00 UTC (6:00 AM EST / 4:00 AM MST) on Dec 24 and completes his global bedtime sweep by 10:00 UTC (5:00 AM EST) on Dec 25.</span>
         </div>
         <div style="margin-top:10px;">
           <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;">Regions Already Visited (${snap.visitedRegions.length})</div>

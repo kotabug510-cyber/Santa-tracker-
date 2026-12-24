@@ -1,7 +1,7 @@
 package com.custom.pixelboard.data
 
 /**
- * Regions 7–10 of the sequential 10-region NORAD-modeled westward flight corridor,
+ * Regions 7–10 of the sequential 10-region S.O.A.R. westward flight corridor,
  * plus the combined [RouteDatabase] helper with cumulative great-circle telemetry.
  */
 internal object RouteDatabasePart2 {
@@ -180,7 +180,7 @@ object RouteDatabase {
     val baseCheckpoints: List<Checkpoint> = RouteDatabasePart1.checkpoints + RouteDatabasePart2.checkpoints
 
     /**
-     * Generates realistic NORAD-inspired regional weather advisories when
+     * Generates realistic S.O.A.R. regional weather advisories when
      * "Dynamic Weather Conditions" is enabled. Also applies minor local stop
      * reordering on affected adjacent corridor pairs to simulate active rerouting.
      */

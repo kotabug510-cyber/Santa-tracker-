@@ -1,7 +1,7 @@
 package com.custom.pixelboard.data
 
 /**
- * Regions 1–6 of the sequential 10-region NORAD-modeled westward flight corridor.
+ * Regions 1–6 of the sequential 10-region S.O.A.R. westward flight corridor.
  * Combined with [RouteDatabasePart2] (Regions 7–10), provides 252 verified worldwide checkpoints.
  */
 internal object RouteDatabasePart1 {

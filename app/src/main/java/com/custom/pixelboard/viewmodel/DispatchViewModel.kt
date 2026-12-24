@@ -270,7 +270,7 @@ data class DispatchUiState(
         }
 
     companion object {
-        // Master NORAD-style schedule locked to Dec 24, 2026 at 11:00:00 UTC (06:00 EST / 04:00 MST)
+        // Master S.O.A.R. schedule locked to Dec 24, 2026 at 11:00:00 UTC (06:00 EST / 04:00 MST)
         val DEPARTURE_UTC: ZonedDateTime = ZonedDateTime.of(2026, 12, 24, 11, 0, 0, 0, ZoneOffset.UTC)
         const val TOTAL_FLIGHT_DURATION_SEC = 86_400.0
     }
