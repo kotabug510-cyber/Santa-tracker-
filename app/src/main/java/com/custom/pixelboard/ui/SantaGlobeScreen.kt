@@ -297,7 +297,7 @@ fun SantaGlobeScreen(
 
     val activeGlobeUrl = buildString {
         append(LOCAL_GLOBE_BASE_URL)
-        append("?v=18&st=").append(safeTopDp)
+        append("?v=19&st=").append(safeTopDp)
         append("&sb=").append(safeBottomDp)
         append("&sl=").append(safeLeftDp)
         append("&sr=").append(safeRightDp)
