@@ -149,6 +149,8 @@ fun SantaGlobeScreen(
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var pendingGeoOrigin by remember { mutableStateOf<String?>(null) }
     var pendingGeoCallback by remember { mutableStateOf<GeolocationPermissions.Callback?>(null) }
+    var pendingSetupWantsLive by remember { mutableStateOf(false) }
+    var pendingSetupWantsLocation by remember { mutableStateOf(false) }
 
     val injectSafeInsets: (WebView?) -> Unit = { wv ->
         wv?.post {
@@ -252,9 +254,50 @@ fun SantaGlobeScreen(
         pendingGeoCallback = null
     }
 
+    val initialSetupPermissionsLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) { results ->
+        val wantsLive = pendingSetupWantsLive
+        val wantsLoc = pendingSetupWantsLocation
+        pendingSetupWantsLive = false
+        pendingSetupWantsLocation = false
+
+        val liveGranted = wantsLive && (
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                results[Manifest.permission.POST_NOTIFICATIONS] == true ||
+                ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) == PackageManager.PERMISSION_GRANTED
+            )
+        val locGranted = wantsLoc && (
+            results[Manifest.permission.ACCESS_COARSE_LOCATION] == true ||
+                ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                ) == PackageManager.PERMISSION_GRANTED
+            )
+
+        if (wantsLive) {
+            if (liveGranted) {
+                startLiveUpdatesServiceNow()
+            } else {
+                SantaLiveUpdateService.saveUserEnabledPreference(context, false)
+                notifyJsLiveUpdateState(false)
+            }
+        }
+
+        webViewRef?.post {
+            webViewRef?.evaluateJavascript(
+                "if (typeof window.onAndroidSetupPermissionsResult === 'function') { window.onAndroidSetupPermissionsResult($liveGranted, $locGranted); }",
+                null
+            )
+        }
+    }
+
     val activeGlobeUrl = buildString {
         append(LOCAL_GLOBE_BASE_URL)
-        append("?v=17&st=").append(safeTopDp)
+        append("?v=18&st=").append(safeTopDp)
         append("&sb=").append(safeBottomDp)
         append("&sl=").append(safeLeftDp)
         append("&sr=").append(safeRightDp)
@@ -460,6 +503,48 @@ fun SantaGlobeScreen(
                                 @JavascriptInterface
                                 fun openNotificationSettings() {
                                     post { openPromotedSettingsSafely() }
+                                }
+
+                                @JavascriptInterface
+                                fun requestInitialSetupPermissions(
+                                    enableLiveUpdates: Boolean,
+                                    enableWeatherLocation: Boolean
+                                ) {
+                                    post {
+                                        val needed = mutableListOf<String>()
+                                        if (enableLiveUpdates && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                            val hasNotif = ContextCompat.checkSelfPermission(
+                                                ctx,
+                                                Manifest.permission.POST_NOTIFICATIONS
+                                            ) == PackageManager.PERMISSION_GRANTED
+                                            if (!hasNotif) {
+                                                needed.add(Manifest.permission.POST_NOTIFICATIONS)
+                                            }
+                                        }
+                                        if (enableWeatherLocation) {
+                                            val hasCoarse = ContextCompat.checkSelfPermission(
+                                                ctx,
+                                                Manifest.permission.ACCESS_COARSE_LOCATION
+                                            ) == PackageManager.PERMISSION_GRANTED
+                                            if (!hasCoarse) {
+                                                needed.add(Manifest.permission.ACCESS_COARSE_LOCATION)
+                                            }
+                                        }
+
+                                        if (needed.isEmpty()) {
+                                            if (enableLiveUpdates) {
+                                                startLiveUpdatesServiceNow()
+                                            }
+                                            evaluateJavascript(
+                                                "if (typeof window.onAndroidSetupPermissionsResult === 'function') { window.onAndroidSetupPermissionsResult($enableLiveUpdates, $enableWeatherLocation); }",
+                                                null
+                                            )
+                                        } else {
+                                            pendingSetupWantsLive = enableLiveUpdates
+                                            pendingSetupWantsLocation = enableWeatherLocation
+                                            initialSetupPermissionsLauncher.launch(needed.toTypedArray())
+                                        }
+                                    }
                                 }
                             },
                             "AndroidLiveUpdates"

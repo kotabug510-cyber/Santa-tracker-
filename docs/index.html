@@ -855,45 +855,159 @@
       pointer-events: none;
     }
 
-    .soar-header-badge {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      min-height: 44px;
-      padding: 0 12px;
-      border-radius: var(--r-pill);
-      border: 1px solid rgba(255, 215, 0, 0.24);
-      background: linear-gradient(180deg, rgba(28, 72, 57, 0.94) 0%, rgba(17, 46, 37, 0.96) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.24), var(--elev-sm);
-      color: #fafafa;
-      font-family: var(--font-display);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      white-space: nowrap;
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: transform 0.28s var(--spring-bouncy), box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    [data-theme="light"] .soar-header-badge {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 247, 243, 0.95) 100%);
-      color: var(--md-on-surface);
-      border-color: rgba(27, 77, 62, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -2px 0 rgba(27, 77, 62, 0.10), var(--elev-sm);
-    }
-
-    .soar-header-badge:hover { transform: translateY(-1px); border-color: rgba(255, 215, 0, 0.44); }
-    .soar-header-badge:active { transform: translateY(1px) scale(0.96); }
-
     @media (max-width: 400px) {
-      .soar-header-badge { padding: 0 10px; font-size: 11px; min-height: 40px; }
       .np-weather-pill { padding: 6px 11px; gap: 6px; font-size: 12px; min-height: 40px; }
       .np-weather-loc { padding: 2px 8px; font-size: 10.5px; }
+    }
+
+    /* First-Launch Quick Setup Modal (M3 Expressive Festive Depth) */
+    .setup-hero-card {
+      position: relative;
+      overflow: hidden;
+      padding: 18px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #d42426 0%, #981518 100%);
+      border: 1px solid rgba(255, 215, 0, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(105, 8, 10, 0.42), 0 12px 26px rgba(139, 0, 0, 0.28);
+      color: #fafafa;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setup-hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .setup-hero-crest {
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 215, 0, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .setup-hero-crest img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .setup-hero-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fafafa;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .setup-hero-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(250, 250, 250, 0.88);
+    }
+
+    .setup-hero-copy {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(250, 250, 250, 0.96);
+    }
+
+    .setup-option-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 22px;
+      background: var(--md-surface-2);
+      border: 1px solid var(--md-outline-variant);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -2px 0 rgba(0, 0, 0, 0.18), var(--elev-xs);
+      cursor: pointer;
+      min-height: 68px;
+      transition: transform 0.2s var(--spring), border-color 0.2s ease, background 0.2s ease;
+    }
+
+    [data-theme="light"] .setup-option-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -2px 0 rgba(27, 77, 62, 0.08), var(--elev-xs);
+    }
+
+    .setup-option-card:active {
+      transform: scale(0.985);
+    }
+
+    .setup-option-lead {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .setup-option-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 215, 0, 0.22);
+    }
+
+    .setup-option-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--md-on-surface);
+      line-height: 1.25;
+    }
+
+    .setup-option-desc {
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: var(--md-on-surface-variant);
+      margin-top: 3px;
+    }
+
+    .setup-option-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: #d42426;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .setup-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .setup-actions .m3-primary-btn {
+      width: 100%;
+      min-height: 52px;
+      font-size: 15px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(105, 8, 10, 0.36), 0 8px 18px rgba(139, 0, 0, 0.24);
+    }
+
+    .setup-actions .m3-tonal-btn {
+      width: 100%;
+      min-height: 48px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.16), var(--elev-xs);
     }
 
     .np-weather-pill {
@@ -4378,14 +4492,8 @@
       </div>
     </div>
 
-    <!-- Floating S.O.A.R. Header Badge + Live North Pole / Sleigh Weather Pill -->
+    <!-- Centered Live North Pole / Sleigh Weather Pill -->
     <div class="top-weather-row">
-      <button id="soarBrandPill" class="soar-header-badge" type="button" onclick="openDrawer()" aria-label="S.O.A.R. — Santa Orbital and Airspace Relay" title="S.O.A.R. — Santa Orbital &amp; Airspace Relay">
-        <span>S.O.A.R.</span>
-        <span class="soar-star-accent" aria-hidden="true">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4-6.4-2.1 6.4-2.1L12 2z"/></svg>
-        </span>
-      </button>
       <button id="npWeatherPill" class="np-weather-pill tabular" type="button" aria-label="View live North Pole and sleigh weather details" title="Tap for live weather details">
         <span id="npWeatherIcon" class="np-weather-icon" aria-hidden="true">
           <svg class="wx-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
@@ -4597,7 +4705,7 @@
       </div>
 
       <div class="soar-footer-note">
-        S.O.A.R. runs entirely on your device&rsquo;s local clock&mdash;no accounts, no ads, no tracking.
+        Location is used for weather only&mdash;everything else stays on your device. No accounts, no ads, no tracking.
       </div>
     </div>
   </aside>
@@ -5009,7 +5117,7 @@
         </div>
         <div class="soar-footer-note">
           <strong>S.O.A.R. &middot; Santa Orbital &amp; Airspace Relay</strong><br/>
-          S.O.A.R. runs entirely on your device&rsquo;s local clock&mdash;no accounts, no ads, no tracking.
+          Location is used for weather only&mdash;everything else stays on your device. No accounts, no ads, no tracking.
         </div>
       </div>
     </div>
@@ -5286,9 +5394,77 @@
 
         <div class="soar-footer-note">
           <strong>S.O.A.R.</strong> &middot; Santa Orbital &amp; Airspace Relay<br/>
-          S.O.A.R. runs entirely on your device&rsquo;s local clock&mdash;no accounts, no ads, no tracking.
+          Location is used for weather only&mdash;everything else stays on your device. No accounts, no ads, no tracking.
         </div>
 
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 11: FIRST-LAUNCH QUICK SETUP (AUTOMATIC ON FRESH INSTALL)
+       ========================================================================= -->
+  <div id="firstRunSetupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="firstRunSetupHeading">
+    <div class="modal-sheet" data-no-auto-footer="true">
+      <div class="modal-header">
+        <h2 id="firstRunSetupHeading" class="modal-title">Quick Setup</h2>
+        <button class="m3-icon-btn" data-close="firstRunSetupModal" aria-label="Close setup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="setup-hero-card">
+          <div class="setup-hero-brand">
+            <div class="setup-hero-crest">
+              <img src="./assets/santa-head.png?v=3" alt="S.O.A.R. Santa Emblem" />
+            </div>
+            <div>
+              <div class="setup-hero-title">
+                <span>S.O.A.R.</span>
+                <span class="soar-star-accent" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4-6.4-2.1 6.4-2.1L12 2z"/></svg>
+                </span>
+              </div>
+              <div class="setup-hero-sub">Santa Orbital &amp; Airspace Relay</div>
+            </div>
+          </div>
+          <div class="setup-hero-copy">
+            Welcome aboard! Turn on live Santa tracking and local weather automatically in one tap&mdash;you can adjust these anytime in Settings.
+          </div>
+        </div>
+
+        <label id="setupLiveUpdatesCard" class="setup-option-card" for="setupChkLiveUpdates">
+          <span class="setup-option-lead">
+            <span class="setup-option-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </span>
+            <span>
+              <span class="setup-option-title" style="display:block;">Live Tracking Updates</span>
+              <span class="setup-option-desc" style="display:block;">Pin Santa&rsquo;s live countdown, next stop, and progress card to your status bar &amp; lock screen.</span>
+            </span>
+          </span>
+          <input id="setupChkLiveUpdates" type="checkbox" checked />
+        </label>
+
+        <label id="setupLocalWeatherCard" class="setup-option-card" for="setupChkLocalWeather">
+          <span class="setup-option-lead">
+            <span class="setup-option-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </span>
+            <span>
+              <span class="setup-option-title" style="display:block;">Local Weather &amp; Alerts</span>
+              <span class="setup-option-desc" style="display:block;">Uses your approximate area strictly for regional weather and official alerts.</span>
+            </span>
+          </span>
+          <input id="setupChkLocalWeather" type="checkbox" checked />
+        </label>
+
+        <div class="setup-actions">
+          <button id="setupEnableAllBtn" class="m3-primary-btn" type="button">Turn On &amp; Start Tracking</button>
+          <button id="setupSkipBtn" class="m3-tonal-btn" type="button">Maybe Later</button>
+        </div>
+
+        <div class="soar-footer-note">
+          Location is used for weather only&mdash;everything else stays on your device. No accounts, no ads, no tracking.
+        </div>
       </div>
     </div>
   </div>
@@ -11745,7 +11921,7 @@
       const el = document.getElementById(id);
       if (el) {
         const sheet = el.querySelector(".modal-sheet");
-        if (sheet && !sheet.querySelector(".modal-footer-close")) {
+        if (sheet && !sheet.hasAttribute("data-no-auto-footer") && !sheet.querySelector(".modal-footer-close")) {
           const footer = document.createElement("div");
           footer.className = "modal-footer-close";
           footer.innerHTML = `<button type="button" class="modal-footer-btn">Return to Map</button>`;
@@ -11761,7 +11937,12 @@
 
     function closeModal(id) {
       const el = id ? document.getElementById(id) : document.querySelector(".modal-backdrop.open");
-      if (el) el.classList.remove("open");
+      if (el) {
+        if (el.id === "firstRunSetupModal") {
+          try { localStorage.setItem(FIRST_RUN_SETUP_KEY, "done"); } catch (_) {}
+        }
+        el.classList.remove("open");
+      }
       syncDocumentScrollMode();
       syncConnectedButtons(null);
     }
@@ -14539,6 +14720,115 @@
 
     // Boot 3D Globe / Keyless OSM Map asynchronously AFTER all UI controls are live & clickable
     bootMapEngine();
+
+    /* =========================================================================
+       FIRST-LAUNCH AUTOMATIC QUICK SETUP (LIVE TRACKING & WEATHER-ONLY LOCATION)
+       ========================================================================= */
+    const FIRST_RUN_SETUP_KEY = "soar_first_run_setup_v1";
+
+    function updateFirstRunSetupButtonLabel() {
+      const btn = document.getElementById("setupEnableAllBtn");
+      const liveCard = document.getElementById("setupLiveUpdatesCard");
+      const liveChk = document.getElementById("setupChkLiveUpdates");
+      const wxChk = document.getElementById("setupChkLocalWeather");
+      if (!btn) return;
+      const liveVisible = liveCard && liveCard.style.display !== "none";
+      const wantLive = Boolean(liveVisible && liveChk && liveChk.checked);
+      const wantWx = Boolean(wxChk && wxChk.checked);
+      if (wantLive && wantWx) {
+        btn.textContent = "Turn On & Start Tracking";
+      } else if (wantLive) {
+        btn.textContent = "Turn On Live Tracking";
+      } else if (wantWx) {
+        btn.textContent = "Turn On Local Weather";
+      } else {
+        btn.textContent = "Continue to Map";
+      }
+    }
+
+    window.onAndroidSetupPermissionsResult = function(liveGranted, locationGranted) {
+      try { syncLiveUpdatesUiFromNative(); } catch (_) {}
+      if (liveGranted && state.flightState) {
+        lastLiveUpdateKey = "";
+        const p = state.testFlightMode ? state.testProgress : getLiveMissionProgress(Date.now());
+        syncAndroidLiveUpdate(state.flightState.phase, state.flightState.fromStop, state.flightState.toStop, state.flightState.gifts || 0, p);
+      }
+      if (locationGranted && !state.countyLocation) {
+        requestApproxBrowserLocation();
+      }
+    };
+
+    document.getElementById("setupChkLiveUpdates")?.addEventListener("change", updateFirstRunSetupButtonLabel);
+    document.getElementById("setupChkLocalWeather")?.addEventListener("change", updateFirstRunSetupButtonLabel);
+
+    document.getElementById("setupSkipBtn")?.addEventListener("click", () => {
+      try { localStorage.setItem(FIRST_RUN_SETUP_KEY, "done"); } catch (_) {}
+      closeModal("firstRunSetupModal");
+    });
+
+    document.getElementById("setupEnableAllBtn")?.addEventListener("click", () => {
+      try { localStorage.setItem(FIRST_RUN_SETUP_KEY, "done"); } catch (_) {}
+      const liveCard = document.getElementById("setupLiveUpdatesCard");
+      const liveChk = document.getElementById("setupChkLiveUpdates");
+      const wxChk = document.getElementById("setupChkLocalWeather");
+      const liveVisible = liveCard && liveCard.style.display !== "none";
+      const wantLive = Boolean(liveVisible && liveChk && liveChk.checked);
+      const wantWx = Boolean(wxChk && wxChk.checked);
+
+      closeModal("firstRunSetupModal");
+
+      if (!wantLive && !wantWx) return;
+
+      const bridge = window.AndroidLiveUpdates;
+      if (bridge && typeof bridge.requestInitialSetupPermissions === "function") {
+        try {
+          bridge.requestInitialSetupPermissions(wantLive, wantWx);
+          return;
+        } catch (_) {}
+      }
+
+      if (wantLive && bridge && typeof bridge.setEnabled === "function") {
+        try { bridge.setEnabled(true); } catch (_) {}
+      }
+      if (wantWx && !state.countyLocation) {
+        requestApproxBrowserLocation();
+      }
+    });
+
+    function maybeShowFirstRunSetup() {
+      let alreadySeen = false;
+      try { alreadySeen = localStorage.getItem(FIRST_RUN_SETUP_KEY) === "done"; } catch (_) {}
+      if (alreadySeen) return;
+
+      const bridge = window.AndroidLiveUpdates;
+      const hasAndroidLive = Boolean(bridge && typeof bridge.isSupported === "function" && bridge.isSupported());
+      const liveCard = document.getElementById("setupLiveUpdatesCard");
+      const liveChk = document.getElementById("setupChkLiveUpdates");
+      if (liveCard) {
+        liveCard.style.display = hasAndroidLive ? "flex" : "none";
+      }
+      if (liveChk) {
+        liveChk.checked = hasAndroidLive;
+      }
+
+      const liveAlreadyOn = Boolean(hasAndroidLive && typeof bridge.isEnabled === "function" && bridge.isEnabled());
+      const locAlreadySet = Boolean(state.countyLocation);
+      if ((!hasAndroidLive || liveAlreadyOn) && locAlreadySet) {
+        try { localStorage.setItem(FIRST_RUN_SETUP_KEY, "done"); } catch (_) {}
+        return;
+      }
+
+      updateFirstRunSetupButtonLabel();
+      openModal("firstRunSetupModal");
+    }
+
+    setTimeout(() => {
+      try {
+        if (!document.querySelector(".modal-backdrop.open")) {
+          maybeShowFirstRunSetup();
+        }
+      } catch (_) {}
+    }, 650);
   </script>
 </body>
 </html>
