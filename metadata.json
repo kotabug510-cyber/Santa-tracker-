@@ -1,6 +1,6 @@
 {
-  "name": "North Pole Dispatch",
-  "description": "Continuous real-time worldwide Santa Tracker modeled after NORAD's westward flight corridor, featuring 240+ global checkpoints, dynamic weather rerouting, and live Open-Meteo telemetry.",
+  "name": "S.O.A.R.",
+  "description": "S.O.A.R. (Santa Orbital & Airspace Relay) — Real-time 3D Santa Tracker with westward flight routing, live ISS orbital relay, and privacy-first regional weather.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

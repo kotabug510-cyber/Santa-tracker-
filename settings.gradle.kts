@@ -21,5 +21,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "North Pole Dispatch"
+rootProject.name = "SOAR"
 include(":app")

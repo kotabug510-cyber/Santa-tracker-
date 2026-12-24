@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">North Pole Dispatch</string>
-    <string name="dispatch_subtitle">NORAD Westward Flight Corridor</string>
+    <string name="app_name">S.O.A.R.</string>
+    <string name="dispatch_subtitle">Santa Orbital &amp; Airspace Relay</string>
     <string name="mode_countdown">Countdown</string>
     <string name="mode_simulate">Simulate Live Flight</string>
     <string name="corridor_label">Active Corridor</string>
@@ -40,8 +40,9 @@
     <string name="heading_altitude_label">Heading / Altitude</string>
     <string name="groundspeed_label">Groundspeed (Wind-Adj.)</string>
     <string name="adsb_callsign_line">NOEL-01 · SLEIGH-9 · SQUAWK 1225</string>
-    <string name="globe_loading_title">Loading 3D Santa Globe…</string>
-    <string name="globe_loading_privacy">Preparing your live North Pole map…</string>
+    <string name="globe_loading_title">S.O.A.R.</string>
+    <string name="globe_loading_privacy">Santa Orbital &amp; Airspace Relay</string>
+    <string name="globe_loading_footer">S.O.A.R. runs entirely on your device\u2019s local clock\u2014no accounts, no ads, no tracking.</string>
     <string name="globe_error_title">Unable to Load Map</string>
     <string name="globe_error_desc">Please check your internet connection and try again.</string>
     <string name="globe_retry_action">Reload Globe</string>

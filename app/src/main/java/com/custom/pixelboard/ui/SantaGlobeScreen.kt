@@ -40,7 +40,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -106,6 +108,7 @@ private const val ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS =
 private val M3EDarkSurface = Color(0xFF0E241D)
 private val M3EDarkContainer = Color(0xFF1B4D3E)
 private val M3EDarkPrimary = Color(0xFFD42426)
+private val M3EDarkGold = Color(0xFFFFD700)
 private val M3EDarkOnPrimary = Color(0xFFFAFAFA)
 private val M3EDarkOnSurface = Color(0xFFFAFAFA)
 private val M3EDarkOnSurfaceVariant = Color(0xFFC4DDD2)
@@ -251,7 +254,7 @@ fun SantaGlobeScreen(
 
     val activeGlobeUrl = buildString {
         append(LOCAL_GLOBE_BASE_URL)
-        append("?v=14&st=").append(safeTopDp)
+        append("?v=16&st=").append(safeTopDp)
         append("&sb=").append(safeBottomDp)
         append("&sl=").append(safeLeftDp)
         append("&sr=").append(safeRightDp)
@@ -600,20 +603,43 @@ fun SantaGlobeScreen(
                     polygonColor = M3EDarkPrimary
                 )
                 Spacer(modifier = Modifier.height(18.dp))
-                Text(
-                    text = stringResource(id = R.string.globe_loading_title),
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = (-0.3).sp
-                    ),
-                    color = M3EDarkOnSurface,
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.globe_loading_title),
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontWeight = FontWeight.ExtraBold,
+                            letterSpacing = 1.6.sp
+                        ),
+                        color = M3EDarkOnSurface,
+                        textAlign = TextAlign.Center
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "\u2726",
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            fontWeight = FontWeight.Bold
+                        ),
+                        color = M3EDarkGold
+                    )
+                }
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = stringResource(id = R.string.globe_loading_privacy),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 0.2.sp
+                    ),
                     color = M3EDarkOnSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(14.dp))
+                Text(
+                    text = stringResource(id = R.string.globe_loading_footer),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = M3EDarkOnSurfaceVariant.copy(alpha = 0.82f),
                     textAlign = TextAlign.Center
                 )
             }

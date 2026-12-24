@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.sp
 import com.custom.pixelboard.R
 
 /**
- * Material 3 Expressive festive holiday palette for NorthMesh Santa Tracker:
+ * Material 3 Expressive festive holiday palette for S.O.A.R. (Santa Orbital & Airspace Relay):
  * Deep Evergreen tonal containers (#1B4D3E / #0E241D), Candy Cane Red primary (#D42426),
  * Warm Gold starlight secondary (#FFD700), and crisp Snow White typography (#FAFAFA).
  */

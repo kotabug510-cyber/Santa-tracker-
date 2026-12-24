@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0e241d" />
   <link rel="icon" type="image/png" href="./assets/santa-head.png?v=3" />
   <link rel="apple-touch-icon" href="./assets/santa-head.png?v=3" />
-  <title>NorthMesh Santa Tracker 2026</title>
+  <title>S.O.A.R. &mdash; Santa Orbital &amp; Airspace Relay</title>
 
   <script>
     /* Synchronous edge-to-edge WindowInsets hydration from Android query params before first paint */
@@ -48,7 +48,7 @@
     }
 
     /* =========================================================================
-       NORTHMESH SANTA — WARM CHRISTMAS PALETTE × MATERIAL 3 EXPRESSIVE
+       S.O.A.R. (SANTA ORBITAL & AIRSPACE RELAY) — WARM CHRISTMAS PALETTE × M3E
        - Candy Cane Red (#D42426): Primary brand actions & interactive highlights
        - Deep Evergreen (#1B4D3E): Rich tonal backgrounds & containers
        - Warm Gold / Starlight (#FFD700): Badges, active states & accents
@@ -306,14 +306,49 @@
       transition: background 0.35s var(--ease-out);
     }
 
+    .maplibregl-ctrl-bottom-right,
+    .leaflet-bottom.leaflet-right {
+      bottom: calc(var(--inset-bottom) + 114px) !important;
+      right: calc(var(--inset-right) + 14px) !important;
+      z-index: 280 !important;
+    }
+
+    @media (min-width: 680px) {
+      .maplibregl-ctrl-bottom-right,
+      .leaflet-bottom.leaflet-right {
+        bottom: calc(var(--inset-bottom) + 18px) !important;
+        right: calc(var(--inset-right) + 18px) !important;
+      }
+    }
+
     .maplibregl-ctrl-attrib,
     .leaflet-control-attribution {
       font-size: 10px !important;
       background: var(--glass-surface) !important;
       color: var(--md-on-surface-variant) !important;
-      border-top-left-radius: 14px;
-      padding: 2px 10px !important;
-      box-shadow: var(--elev-sm);
+      border: 1px solid var(--md-outline-variant) !important;
+      border-radius: 999px !important;
+      padding: 3px 10px !important;
+      margin: 0 !important;
+      box-shadow: var(--tactile-top-highlight), var(--elev-sm) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .maplibregl-ctrl-attrib.maplibregl-compact {
+      min-height: 28px;
+      padding: 2px 6px !important;
+    }
+
+    .maplibregl-ctrl-attrib-button {
+      background-color: transparent !important;
+      filter: invert(1) brightness(1.6);
+      opacity: 0.85;
+    }
+
+    [data-theme="light"] .maplibregl-ctrl-attrib-button {
+      filter: none;
+      opacity: 0.78;
     }
 
     .maplibregl-ctrl-attrib a,
@@ -563,29 +598,54 @@
       display: block;
     }
 
-    /* Live ISS Orbital Marker */
+    /* Live ISS Orbital Marker — Soft Warm Gold M3 Tonal Pill + Satellite Icon */
     .iss-pin {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 12px;
+      padding: 5px 11px 5px 9px;
       border-radius: var(--r-pill);
-      background: var(--glass-container);
+      background: linear-gradient(180deg, rgba(29, 68, 54, 0.94) 0%, rgba(18, 45, 36, 0.95) 100%);
       color: var(--md-on-surface);
-      border: 1.5px solid var(--holiday-gold);
-      font-family: var(--mono);
-      font-size: 11px;
+      border: 1px solid rgba(255, 215, 0, 0.34);
+      font-family: var(--font);
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       white-space: nowrap;
       cursor: pointer;
-      box-shadow: var(--tactile-top-highlight), var(--elev-sm);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -2px 0 rgba(0, 0, 0, 0.28), 0 4px 12px rgba(6, 18, 13, 0.38);
+      transition: transform 0.28s var(--spring-bouncy), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    [data-theme="light"] .iss-pin {
+      background: linear-gradient(180deg, rgba(255, 251, 236, 0.96) 0%, rgba(252, 241, 206, 0.96) 100%);
+      color: #453000;
+      border-color: rgba(138, 98, 0, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -2px 0 rgba(138, 98, 0, 0.12), 0 4px 12px rgba(27, 77, 62, 0.16);
+    }
+    .iss-pin:hover { transform: translateY(-1px) scale(1.03); border-color: rgba(255, 215, 0, 0.54); }
+    .iss-pin:active { transform: scale(0.96); }
+    .iss-sat-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--holiday-gold);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    [data-theme="light"] .iss-sat-icon {
+      color: #9e6f00;
     }
     .iss-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--holiday-gold);
+      box-shadow: 0 0 6px rgba(255, 215, 0, 0.55);
+      flex-shrink: 0;
     }
 
     /* Clickable Route Stop Weather Pin */
@@ -759,10 +819,10 @@
        ========================================================================= */
     .top-overlay {
       position: fixed;
-      top: calc(var(--inset-top) + 12px);
-      left: calc(var(--inset-left) + 12px);
-      right: calc(var(--inset-right) + 12px);
-      z-index: 300;
+      top: calc(var(--inset-top) + 10px);
+      left: calc(var(--inset-left) + 8px);
+      right: calc(var(--inset-right) + 8px);
+      z-index: 320;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -774,7 +834,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
       pointer-events: none;
     }
@@ -789,23 +849,68 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       width: 100%;
-      max-width: 440px;
+      max-width: 492px;
       pointer-events: none;
     }
 
-    .np-weather-pill {
+    .soar-header-badge {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      min-height: 48px;
-      padding: 8px 16px;
+      gap: 5px;
+      min-height: 44px;
+      padding: 0 12px;
       border-radius: var(--r-pill);
-      border: 1px solid var(--glass-hairline);
-      background: var(--glass-surface);
+      border: 1px solid rgba(255, 215, 0, 0.24);
+      background: linear-gradient(180deg, rgba(28, 72, 57, 0.94) 0%, rgba(17, 46, 37, 0.96) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-sm);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.24), var(--elev-sm);
+      color: #fafafa;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.28s var(--spring-bouncy), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    [data-theme="light"] .soar-header-badge {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 247, 243, 0.95) 100%);
+      color: var(--md-on-surface);
+      border-color: rgba(27, 77, 62, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -2px 0 rgba(27, 77, 62, 0.10), var(--elev-sm);
+    }
+
+    .soar-header-badge:hover { transform: translateY(-1px); border-color: rgba(255, 215, 0, 0.44); }
+    .soar-header-badge:active { transform: translateY(1px) scale(0.96); }
+
+    @media (max-width: 400px) {
+      .soar-header-badge { padding: 0 10px; font-size: 11px; min-height: 40px; }
+      .np-weather-pill { padding: 6px 11px; gap: 6px; font-size: 12px; min-height: 40px; }
+      .np-weather-loc { padding: 2px 8px; font-size: 10.5px; }
+    }
+
+    .np-weather-pill {
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--glass-hairline);
+      background: linear-gradient(180deg, rgba(28, 72, 57, 0.94) 0%, rgba(17, 46, 37, 0.95) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.24), var(--elev-sm);
       color: var(--md-on-surface);
       font-family: var(--font);
       font-size: 13px;
@@ -813,11 +918,28 @@
       letter-spacing: -0.01em;
       cursor: pointer;
       max-width: 100%;
-      transition: transform 0.32s var(--spring-bouncy), background 0.2s var(--ease-out), box-shadow 0.2s ease, border-radius 0.3s var(--spring);
+      transition: transform 0.3s var(--spring-bouncy), background 0.2s var(--ease-out), box-shadow 0.2s ease, border-radius 0.3s var(--spring);
     }
 
-    .np-weather-pill:hover { transform: translateY(-1px); background: var(--md-container-high); box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-md); }
-    .np-weather-pill:active { transform: translateY(1px) scale(0.96); border-radius: 18px; }
+    [data-theme="light"] .np-weather-pill {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 247, 243, 0.95) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -2px 0 rgba(27, 77, 62, 0.10), var(--elev-sm);
+    }
+
+    .np-weather-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.16) 0%, transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .np-weather-pill:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -2px 0 rgba(0, 0, 0, 0.26), var(--elev-md); }
+    .np-weather-pill:active { transform: translateY(1px) scale(0.96); }
+    .np-weather-pill:active::before { opacity: 1; }
 
     .np-weather-icon {
       display: inline-flex;
@@ -825,8 +947,20 @@
       justify-content: center;
       width: 20px;
       height: 20px;
-      color: var(--holiday-gold);
+      color: #d6eef8;
       flex-shrink: 0;
+    }
+
+    [data-theme="light"] .np-weather-icon {
+      color: #355a6e;
+    }
+
+    .np-weather-icon.wx-tone-sun {
+      color: var(--holiday-gold);
+    }
+
+    [data-theme="light"] .np-weather-icon.wx-tone-sun {
+      color: #c98600;
     }
 
     .wx-svg {
@@ -885,6 +1019,7 @@
       align-items: center;
       gap: 7px;
       padding: 6px 15px;
+      margin-top: 2px;
       min-height: 36px;
       border-radius: var(--r-pill);
       background: var(--md-primary-container);
@@ -904,27 +1039,33 @@
     }
 
     .music-now-pill.playing { display: inline-flex; }
-    .music-now-pill:active { transform: translateY(1px) scale(0.95); }
+    .music-now-pill:active { transform: translateY(1px) scale(0.96); }
 
     .header-pill {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: var(--glass-surface);
+      gap: 4px;
+      background: linear-gradient(180deg, rgba(25, 65, 52, 0.94) 0%, rgba(16, 44, 35, 0.96) 100%);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-hairline);
-      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-md);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.24), var(--elev-md);
       border-radius: var(--r-pill);
-      padding: 6px 7px;
-      min-height: 60px;
-      max-width: 472px;
+      padding: 5px 6px;
+      min-height: 56px;
+      max-width: 492px;
       width: 100%;
       margin: 0 auto;
       transition: transform 0.34s var(--spring), background 0.24s var(--ease-out), box-shadow 0.24s ease;
     }
 
+    [data-theme="light"] .header-pill {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 248, 245, 0.95) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -2px 0 rgba(27, 77, 62, 0.10), var(--elev-md);
+    }
+
     .m3-icon-btn {
+      position: relative;
       width: 48px;
       height: 48px;
       min-width: 48px;
@@ -944,15 +1085,44 @@
         color 0.22s var(--ease-out),
         box-shadow 0.22s ease,
         border-radius 0.36s var(--spring-bouncy),
-        transform 0.32s var(--spring);
+        transform 0.3s var(--spring-bouncy);
     }
 
+    .m3-icon-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.18) 0%, transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+
+    /* Compact visual circle in the top header with invisible 48px accessible hit-slop */
     .header-pill .m3-icon-btn {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
       border-radius: var(--r-pill);
     }
 
+    .header-pill .m3-icon-btn::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+    }
+
+    .header-pill .m3-icon-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
     .m3-icon-btn:hover { background: var(--md-container-high); transform: translateY(-1px) scale(1.03); }
-    .m3-icon-btn:active { transform: translateY(1px) scale(0.92); border-radius: 15px; }
+    .m3-icon-btn:active { transform: translateY(1px) scale(0.96); }
+    .m3-icon-btn:active::before { opacity: 1; }
     .m3-icon-btn.active {
       background: var(--md-primary);
       color: var(--md-on-primary);
@@ -962,43 +1132,54 @@
     }
 
     .header-status-click {
-      flex: 1;
+      flex: 1 1 auto;
       min-width: 0;
       cursor: pointer;
-      padding: 4px 10px;
-      border-radius: var(--r-pill);
+      padding: 2px 5px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       transition: background 0.18s ease, transform 0.28s var(--spring);
     }
 
-    .header-status-click:hover { background: var(--md-container); }
+    .header-status-click:hover { background: rgba(255, 255, 255, 0.06); }
+    [data-theme="light"] .header-status-click:hover { background: rgba(27, 77, 62, 0.06); }
     .header-status-click:active { transform: scale(0.98); }
 
     .header-line-1 {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 6px;
+      min-width: 0;
       font-family: var(--font-display);
-      font-size: 16.5px;
+      font-size: 14.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
+      line-height: 1.15;
       color: var(--md-on-surface);
+    }
+
+    #headerTitle {
+      flex: 1 1 auto;
+      min-width: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Playful Candy-Cane Holiday Seal behind Santa Avatar */
+    /* Playful Holiday Seal behind Santa Avatar */
     .santa-hero-scallop {
-      width: 34px;
-      height: 34px;
-      padding: 3px;
+      width: 25px;
+      height: 25px;
+      padding: 2px;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       background: var(--md-secondary-container);
       border-radius: 50%;
-      box-shadow: inset 0 0 0 1.5px rgba(217, 48, 37, 0.22);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 215, 0, 0.28);
       transition: transform 0.4s var(--spring-bouncy), background 0.25s ease;
     }
 
@@ -1011,21 +1192,40 @@
     }
 
     .header-line-2 {
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
       color: var(--md-on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      margin-top: 2px;
+    }
+
+    #headerSubText {
+      flex: 1 1 auto;
+      min-width: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 1px;
+    }
+
+    @media (max-width: 400px) {
+      .header-pill { gap: 3px; padding: 4px 5px; min-height: 52px; }
+      .header-pill .m3-icon-btn { width: 35px; height: 35px; min-width: 35px; min-height: 35px; }
+      .header-pill .m3-icon-btn::after { inset: -6px; }
+      .header-pill .m3-icon-btn svg { width: 16px; height: 16px; }
+      .header-status-click { padding: 2px 3px; }
+      .santa-hero-scallop { width: 22px; height: 22px; }
+      .header-line-1 { font-size: 13.5px; gap: 5px; }
+      .header-line-2 { font-size: 10.25px; gap: 4px; }
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--holiday-gold);
       flex-shrink: 0;
@@ -1342,7 +1542,7 @@
     .right-controls {
       position: fixed;
       right: calc(var(--inset-right) + 12px);
-      bottom: calc(var(--inset-bottom) + 122px);
+      bottom: calc(var(--inset-bottom) + 150px);
       z-index: 300;
       display: flex;
       flex-direction: column;
@@ -1353,28 +1553,35 @@
 
     .ctrl-stack {
       pointer-events: auto;
-      background: var(--glass-surface);
+      background: linear-gradient(180deg, rgba(25, 65, 52, 0.94) 0%, rgba(16, 44, 35, 0.96) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--glass-hairline);
-      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-md);
-      border-radius: 26px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.26), var(--elev-md);
+      border-radius: 28px;
       padding: 5px;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
+    [data-theme="light"] .ctrl-stack {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 246, 242, 0.95) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -2px 0 rgba(27, 77, 62, 0.10), var(--elev-md);
+    }
+
     .ctrl-btn {
+      position: relative;
+      overflow: hidden;
       width: 48px;
       height: 48px;
       min-width: 48px;
       min-height: 48px;
       border: 1px solid var(--md-outline-variant);
       border-radius: 18px;
-      background: var(--md-container);
+      background: linear-gradient(180deg, var(--md-container-high) 0%, var(--md-container) 100%);
       color: var(--md-on-surface);
-      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.24);
       font-family: var(--font-display);
       font-size: 13.5px;
       font-weight: 800;
@@ -1382,32 +1589,46 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), box-shadow 0.2s ease, transform 0.34s var(--spring-bouncy), border-radius 0.34s var(--spring-bouncy);
+      transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), box-shadow 0.2s ease, transform 0.3s var(--spring-bouncy), border-radius 0.32s var(--spring-bouncy);
     }
 
-    .ctrl-stack .ctrl-btn:first-child { border-radius: 21px 21px 12px 12px; }
-    .ctrl-stack .ctrl-btn:last-child { border-radius: 12px 12px 21px 21px; }
+    .ctrl-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.20) 0%, transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
 
-    .ctrl-btn:hover { background: var(--md-container-high); transform: translateY(-1px) scale(1.03); }
-    .ctrl-btn:active { transform: translateY(1px) scale(0.92); border-radius: 14px; }
+    .ctrl-stack .ctrl-btn:first-child { border-radius: 22px 22px 12px 12px; }
+    .ctrl-stack .ctrl-btn:last-child { border-radius: 12px 12px 22px 22px; }
+
+    .ctrl-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .ctrl-btn:active { transform: translateY(1px) scale(0.96); }
+    .ctrl-btn:active::before { opacity: 1; }
     .ctrl-btn.active {
-      background: var(--md-primary);
+      background: linear-gradient(180deg, #e02d2f 0%, #c11e20 100%);
       color: var(--md-on-primary);
       border-color: var(--holly-border);
-      box-shadow: var(--tactile-primary-lip), var(--elev-sm);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -2px 0 #8b0000, var(--elev-sm);
     }
 
     /* Shape-Morphing Follow / Free Roam Toggle Pill */
     .follow-toggle-pill {
+      position: relative;
+      overflow: hidden;
       pointer-events: auto;
       min-height: 48px;
       padding: 0 18px;
       border: 1px solid var(--glass-hairline);
       border-radius: var(--r-pill);
-      background: var(--glass-surface);
+      background: linear-gradient(180deg, rgba(28, 72, 57, 0.94) 0%, rgba(17, 46, 37, 0.96) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-md);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.26), var(--elev-md);
       color: var(--md-on-surface);
       font-family: var(--font);
       font-size: 13px;
@@ -1421,25 +1642,42 @@
         background 0.24s var(--ease-out),
         color 0.24s var(--ease-out),
         box-shadow 0.22s ease,
-        border-radius 0.38s var(--spring-bouncy),
-        transform 0.34s var(--spring-bouncy);
+        border-radius 0.36s var(--spring-bouncy),
+        transform 0.3s var(--spring-bouncy);
     }
 
-    .follow-toggle-pill:hover { background: var(--md-container-high); transform: translateY(-1px); }
-    .follow-toggle-pill:active { transform: translateY(1px) scale(0.95); }
+    [data-theme="light"] .follow-toggle-pill {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 246, 242, 0.95) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -2px 0 rgba(27, 77, 62, 0.10), var(--elev-md);
+    }
+
+    .follow-toggle-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.18) 0%, transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+
+    .follow-toggle-pill:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .follow-toggle-pill:active { transform: translateY(1px) scale(0.96); }
+    .follow-toggle-pill:active::before { opacity: 1; }
     .follow-toggle-pill.active {
-      background: var(--md-primary);
+      background: linear-gradient(180deg, #e02d2f 0%, #c11e20 100%);
       color: var(--md-on-primary);
       border-color: var(--holly-border);
-      box-shadow: var(--tactile-primary-lip), var(--elev-md);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -2px 0 #8b0000, var(--elev-md);
       border-radius: var(--r-pill);
     }
 
     /* Floating Bottom Telemetry Dock — Tactile Google Santa Tracker × M3 Expressive */
     .bottom-dock-wrap {
       position: fixed;
-      left: calc(var(--inset-left) + 12px);
-      right: calc(var(--inset-right) + 12px);
+      left: calc(var(--inset-left) + 10px);
+      right: calc(var(--inset-right) + 10px);
       bottom: calc(var(--inset-bottom) + 12px);
       z-index: 310;
       display: flex;
@@ -1453,18 +1691,23 @@
     .telemetry-dock {
       pointer-events: auto;
       width: 100%;
-      max-width: 472px;
-      background: var(--glass-surface);
+      max-width: 484px;
+      background: linear-gradient(180deg, rgba(22, 56, 45, 0.94) 0%, rgba(13, 36, 29, 0.96) 100%);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-hairline);
-      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-lg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.28), var(--elev-lg);
       border-radius: 30px;
       padding: 8px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       transition: border-radius 0.38s var(--spring-settle), background 0.24s var(--ease-out), box-shadow 0.24s ease;
+    }
+
+    [data-theme="light"] .telemetry-dock {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 248, 244, 0.96) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 0 rgba(27, 77, 62, 0.10), var(--elev-lg);
     }
 
     .dock-top-row {
@@ -1483,7 +1726,9 @@
     }
 
     .dock-metric-cell {
-      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
       padding: 12px 15px;
       min-width: 0;
       min-height: 78px;
@@ -1492,32 +1737,59 @@
       justify-content: center;
       cursor: pointer;
       border: 1px solid var(--md-outline-variant);
-      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-sm);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.28), var(--elev-sm);
       text-align: left;
-      transition: filter 0.18s ease, transform 0.3s var(--spring-bouncy), background 0.2s ease, box-shadow 0.2s ease;
+      transition: filter 0.18s ease, transform 0.28s var(--spring-bouncy), background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dock-metric-cell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.16) 0%, transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
     }
 
     .dock-metric-cell.card-gifts {
-      background: var(--md-primary-container);
-      color: var(--md-on-primary-container);
-      border-color: var(--holly-border);
-      border-radius: 22px;
+      background: linear-gradient(180deg, #b81e21 0%, #8b1316 100%);
+      color: #fafafa;
+      border-color: rgba(255, 215, 0, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -2px 0 #5e080a, 0 5px 14px rgba(100, 8, 10, 0.34);
+    }
+
+    [data-theme="light"] .dock-metric-cell.card-gifts {
+      background: linear-gradient(180deg, #d42426 0%, #b11a1d 100%);
+      color: #fafafa;
+      border-color: rgba(139, 0, 0, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 #8b0000, 0 4px 12px rgba(139, 0, 0, 0.20);
     }
 
     .dock-metric-cell.card-next {
-      background: var(--md-container-high);
-      color: var(--md-on-surface);
-      border-radius: 22px;
+      background: linear-gradient(180deg, #235f4d 0%, #174436 100%);
+      color: #fafafa;
+      border-color: rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -2px 0 rgba(0, 0, 0, 0.30), var(--elev-sm);
     }
 
-    .dock-metric-cell:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    [data-theme="light"] .dock-metric-cell.card-next {
+      background: linear-gradient(180deg, #ffffff 0%, #e9f3ee 100%);
+      color: #12261e;
+      border-color: rgba(27, 77, 62, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -2px 0 rgba(27, 77, 62, 0.10), var(--elev-sm);
+    }
+
+    .dock-metric-cell:hover { filter: brightness(1.05); transform: translateY(-1px); }
     .dock-metric-cell:active { transform: translateY(1px) scale(0.97); }
+    .dock-metric-cell:active::before { opacity: 1; }
 
     .dock-metric-k {
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.02em;
-      opacity: 0.90;
+      opacity: 0.92;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1532,19 +1804,34 @@
     }
 
     .dock-next-wx {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0;
       padding: 2px 8px;
       border-radius: var(--r-pill);
-      background: var(--holiday-gold-container);
-      color: var(--holiday-on-gold-container);
+      background: rgba(11, 31, 24, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e6f4fb;
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    [data-theme="light"] .dock-next-wx {
+      background: #e1efe9;
+      border-color: rgba(27, 77, 62, 0.14);
+      color: #1b4d3e;
+    }
+
+    .dock-next-wx .wx-svg-sm {
+      vertical-align: 0;
     }
 
     .dock-metric-v {
       font-family: var(--font-display);
-      font-size: 18.5px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: inherit;
@@ -1558,17 +1845,19 @@
     .dock-metric-v.gold {
       font-size: 23px;
       font-weight: 800;
-      color: var(--holiday-gold);
+      color: #ffd700;
+      text-shadow: 0 1px 2px rgba(80, 0, 0, 0.35);
     }
 
     [data-theme="light"] .dock-metric-v.gold {
-      color: var(--holiday-red);
+      color: #fff2a6;
+      text-shadow: 0 1px 2px rgba(90, 0, 0, 0.30);
     }
 
     .dock-metric-sub {
       font-size: 11.5px;
       font-weight: 600;
-      opacity: 0.86;
+      opacity: 0.88;
       color: inherit;
       white-space: nowrap;
       overflow: hidden;
@@ -1762,16 +2051,64 @@
       display: flex;
       align-items: center;
       gap: 11px;
-      font-family: var(--font-display);
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
       color: var(--md-on-surface);
     }
 
+    .soar-brand-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .soar-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      color: #fafafa;
+    }
+
+    [data-theme="light"] .soar-wordmark {
+      color: var(--md-on-surface);
+    }
+
+    .soar-star-accent {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--holiday-gold);
+      filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.36));
+      flex-shrink: 0;
+    }
+
+    .soar-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--md-on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .soar-footer-note {
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: var(--md-on-surface-variant);
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: var(--md-surface-recessed);
+      text-align: center;
+    }
+
     .drawer-brand img {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       padding: 1px;
       box-sizing: border-box;
       object-fit: contain;
@@ -3050,7 +3387,7 @@
       .m3e-split-btn { width: 100%; }
       .test-flight-toggle { flex: 1; height: 42px; }
       .split-chevron-btn { height: 42px; }
-      .layers-anchor, .right-controls { bottom: calc(var(--inset-bottom) + 128px); }
+      .layers-anchor, .right-controls { bottom: calc(var(--inset-bottom) + 150px); }
       .header-pill { max-width: none; }
       .top-chip-cluster { width: 100%; justify-content: space-between; }
       .top-weather-chip { height: 48px; padding: 0 14px; font-size: 12.5px; }
@@ -3918,22 +4255,22 @@
 <body>
 
   <!-- Interactive Keyless 3D Globe (MapLibre GL JS v5) -->
-  <div id="map" role="application" aria-label="Interactive 3D Santa Tracker Mission Control Globe"></div>
+  <div id="map" role="application" aria-label="S.O.A.R. — Santa Orbital and Airspace Relay Interactive 3D Globe"></div>
 
   <!-- Optional Subtle Edge Snowfall -->
   <div id="snowLayer" class="snow-edge-layer" aria-hidden="true"></div>
 
-  <!-- Map-First Top Bar + Floating North Pole Weather & Soundtrack Pills -->
+  <!-- Map-First Top Bar + Floating S.O.A.R. Badge & Weather Pill -->
   <header class="top-overlay">
     <div class="top-row-primary">
       <div class="header-pill">
-        <button id="menuBtn" class="m3-icon-btn" type="button" aria-label="Open menu">
+        <button id="menuBtn" class="m3-icon-btn" type="button" aria-label="Open S.O.A.R. menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
 
-        <div id="statusClickArea" class="header-status-click" title="Open menu &amp; schedule">
+        <div id="statusClickArea" class="header-status-click" title="S.O.A.R. — Open menu &amp; schedule">
           <div class="header-line-1">
-            <span class="santa-hero-scallop"><img id="brandSantaImg" src="./assets/santa-head.png?v=3" alt="Santa" /></span>
+            <span class="santa-hero-scallop"><img id="brandSantaImg" src="./assets/santa-head.png?v=3" alt="S.O.A.R. Santa" /></span>
             <span id="headerTitle">At the North Pole</span>
           </div>
           <div class="header-line-2 tabular">
@@ -3957,11 +4294,17 @@
       </div>
     </div>
 
-    <!-- Floating Live North Pole / Sleigh Weather Pill -->
+    <!-- Floating S.O.A.R. Header Badge + Live North Pole / Sleigh Weather Pill -->
     <div class="top-weather-row">
+      <button id="soarBrandPill" class="soar-header-badge" type="button" onclick="openDrawer()" aria-label="S.O.A.R. — Santa Orbital and Airspace Relay" title="S.O.A.R. — Santa Orbital &amp; Airspace Relay">
+        <span>S.O.A.R.</span>
+        <span class="soar-star-accent" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4-6.4-2.1 6.4-2.1L12 2z"/></svg>
+        </span>
+      </button>
       <button id="npWeatherPill" class="np-weather-pill tabular" type="button" aria-label="View live North Pole and sleigh weather details" title="Tap for live weather details">
         <span id="npWeatherIcon" class="np-weather-icon" aria-hidden="true">
-          <svg class="wx-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>
+          <svg class="wx-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
         </span>
         <span id="npWeatherText" class="np-weather-text">Checking North Pole weather&hellip;</span>
         <span id="npWeatherBadge" class="np-weather-loc">North Pole</span>
@@ -4054,8 +4397,16 @@
   <aside id="sideDrawer" class="side-drawer" aria-label="Navigation Drawer">
     <div class="drawer-header">
       <div class="drawer-brand">
-        <img id="drawerSantaImg" src="./assets/santa-head.png?v=3" alt="Santa" />
-        <span>NorthMesh Santa</span>
+        <img id="drawerSantaImg" src="./assets/santa-head.png?v=3" alt="S.O.A.R. Santa Emblem" />
+        <div class="soar-brand-stack">
+          <span class="soar-wordmark">
+            <span>S.O.A.R.</span>
+            <span class="soar-star-accent" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4-6.4-2.1 6.4-2.1L12 2z"/></svg>
+            </span>
+          </span>
+          <span class="soar-subtitle">Santa Orbital &amp; Airspace Relay</span>
+        </div>
       </div>
       <button id="drawerCloseBtn" class="m3-icon-btn" type="button" aria-label="Close menu">&times;</button>
     </div>
@@ -4160,6 +4511,10 @@
           </button>
         </div>
       </div>
+
+      <div class="soar-footer-note">
+        S.O.A.R. runs entirely on your device&rsquo;s local clock&mdash;no accounts, no ads, no tracking.
+      </div>
     </div>
   </aside>
 
@@ -4262,7 +4617,7 @@
       </div>
       <div class="modal-body">
         <div class="tonal-card primary">
-          <strong>A Modern Complement to a Classic Tradition:</strong> NORAD is a wonderful, beloved holiday classic that has watched the skies for generations using older radar and tracking models. NorthMesh builds on that spirit with newer real-time data sources and modern partnerships&mdash;combining atmospheric weather stations, acoustic listening networks, open aviation feeds, and official weather agencies for a warm, believable look at Santa&rsquo;s Christmas Eve journey.
+          <strong>A Modern Complement to a Classic Tradition:</strong> NORAD is a wonderful, beloved holiday classic that has watched the skies for generations using older radar and tracking models. S.O.A.R. (Santa Orbital &amp; Airspace Relay) builds on that spirit with newer real-time data sources and modern partnerships&mdash;combining atmospheric weather stations, acoustic listening networks, open aviation feeds, and official weather agencies for a warm, believable look at Santa&rsquo;s Christmas Eve journey.
         </div>
 
         <div>
@@ -4311,13 +4666,13 @@
         </div>
 
         <div>
-          <div class="section-eyebrow">NorthMesh vs. Classic Radar Tracking</div>
+          <div class="section-eyebrow">S.O.A.R. vs. Classic Radar Tracking</div>
           <div class="table-wrap">
             <table class="compare-table">
               <thead>
                 <tr>
                   <th>Signal &amp; Approach</th>
-                  <th>NorthMesh</th>
+                  <th>S.O.A.R.</th>
                   <th>NORAD (Classic)</th>
                 </tr>
               </thead>
@@ -4589,6 +4944,10 @@
             <div class="privacy-pipeline-row"><span>&bull;</span><span><strong>Official Alerts (NWS api.weather.gov):</strong> U.S. alerts are queried using only your public NWS forecast zone or county FIPS code (never raw coordinates), with official international agencies for other regions.</span></div>
             <div class="privacy-pipeline-row"><span>&bull;</span><span><strong>Time Zone:</strong> Read directly from your device OS IANA time zone setting&mdash;no GPS lookup required.</span></div>
           </div>
+        </div>
+        <div class="soar-footer-note">
+          <strong>S.O.A.R. &middot; Santa Orbital &amp; Airspace Relay</strong><br/>
+          S.O.A.R. runs entirely on your device&rsquo;s local clock&mdash;no accounts, no ads, no tracking.
         </div>
       </div>
     </div>
@@ -4862,6 +5221,11 @@
             <button type="button" class="m3-tonal-btn" style="width:100%;min-height:48px;margin-top:4px;" onclick="openModal('privacyModal')">Privacy Details</button>
           </div>
         </details>
+
+        <div class="soar-footer-note">
+          <strong>S.O.A.R.</strong> &middot; Santa Orbital &amp; Airspace Relay<br/>
+          S.O.A.R. runs entirely on your device&rsquo;s local clock&mdash;no accounts, no ads, no tracking.
+        </div>
 
       </div>
     </div>
@@ -7754,7 +8118,7 @@
        3. Safety:   Zero-Dependency Built-in HTML5 Canvas 3D Globe (Offline)
        UI buttons, modals, drawer, clocks & telemetry NEVER freeze on map error!
        ========================================================================= */
-    const SAFE_VIEW_PADDING = { top: 88, bottom: 108, left: 16, right: 16 };
+    const SAFE_VIEW_PADDING = { top: 176, bottom: 136, left: 16, right: 16 };
     let map = null;
     let northPolePopup = null;
     let northPoleMarker = null;
@@ -8221,7 +8585,7 @@
         map = new window.maplibregl.Map({
           container: "map",
           style: getMapStyleSpec(state.prefs.mapStyle || "snowy-dark"),
-          center: [-18, 42],
+          center: [-18, 62],
           zoom: 1.85,
           minZoom: 1.2,
           maxZoom: 16,
@@ -8394,7 +8758,7 @@
       try {
         const L = window.L;
         lfState.map = L.map("map", {
-          center: [42, -18],
+          center: [58, -18],
           zoom: 2,
           minZoom: 2,
           maxZoom: 16,
@@ -9402,9 +9766,10 @@
         if (mapEngine.kind === "maplibre" && map && typeof window.maplibregl !== "undefined") {
           const src = map.getSource("iss-orbit-src");
           if (src) src.setData(state.issOrbitGeoJson);
+          const issSatSvg = `<span class="iss-sat-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/><path d="m16 8 3-3"/><path d="M9 21a6 6 0 0 0-6-6"/></svg></span>`;
           const issEl = document.createElement("div");
           issEl.className = "iss-pin";
-          issEl.innerHTML = `<span class="iss-dot"></span><span>ISS</span>`;
+          issEl.innerHTML = `${issSatSvg}<span class="iss-dot"></span><span>ISS</span>`;
           const issPopup = new window.maplibregl.Popup({ offset: 14, maxWidth: "280px" }).setHTML(issHtml);
           issMarker = new window.maplibregl.Marker({ element: issEl, anchor: "center" })
             .setLngLat([iss.lon, iss.lat])
@@ -9415,11 +9780,12 @@
             lfState.issOrbitLayer.clearLayers();
             lfState.issOrbitLayer.addData(state.issOrbitGeoJson);
           }
+          const issSatSvg = `<span class="iss-sat-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/><path d="m16 8 3-3"/><path d="M9 21a6 6 0 0 0-6-6"/></svg></span>`;
           const icon = window.L.divIcon({
             className: "",
-            iconSize: [52, 24],
-            iconAnchor: [26, 12],
-            html: `<div class="iss-pin"><span class="iss-dot"></span><span>ISS</span></div>`
+            iconSize: [72, 26],
+            iconAnchor: [36, 13],
+            html: `<div class="iss-pin">${issSatSvg}<span class="iss-dot"></span><span>ISS</span></div>`
           });
           lfState.issMarker = window.L.marker([iss.lat, iss.lon], { icon })
             .bindPopup(issHtml, { maxWidth: 280 })
@@ -9717,9 +10083,9 @@
       if (c >= 95) {
         // Thunderstorm
         inner = `<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 0 1 2 8.53"/><polyline points="13 12 10 17 14 17 11 22"/>`;
-      } else if ((c >= 71 && c <= 77) || c === 85 || c === 86 || (c === 3 && typeof tempF === "number" && tempF <= 32)) {
-        // Snow / Polar Snowflake
-        inner = `<line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>`;
+      } else if ((c >= 71 && c <= 77) || c === 85 || c === 86) {
+        // Cloud + Falling Snowflakes (distinct from sun/asterisk)
+        inner = `<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><circle cx="8" cy="19.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="21" r="0.9" fill="currentColor" stroke="none"/><circle cx="16" cy="19.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="0.9" fill="currentColor" stroke="none"/>`;
       } else if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) {
         // Rain / Drizzle
         inner = `<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><line x1="8" y1="19" x2="8" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="16" y1="19" x2="16" y2="21"/>`;
@@ -9727,14 +10093,11 @@
         // Fog / Mist
         inner = `<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><line x1="5" y1="18" x2="19" y2="18"/><line x1="7" y1="21" x2="17" y2="21"/>`;
       } else if (c === 3) {
-        // Overcast Cloud
+        // Overcast Cloud (always cloud, even at sub-zero Arctic temperatures)
         inner = `<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>`;
       } else if (c === 1 || c === 2) {
         // Partly Cloudy
         inner = `<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>`;
-      } else if (typeof tempF === "number" && tempF <= 25) {
-        // Crisp Freezing Clear
-        inner = `<line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>`;
       } else {
         // Clear Skies
         inner = `<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`;
@@ -9747,6 +10110,7 @@
       const condShort = wmo.short || wmo.label;
       const iconSvg = getWeatherSvgIcon(data.code, data.tempF, "wx-svg");
       const iconSvgSm = getWeatherSvgIcon(data.code, data.tempF, "wx-svg-sm");
+      const isSunnyCode = Number(data.code) === 0 || Number(data.code) === 1 || Number(data.code) === 2;
       const chipPrefix = wxContext.isEnRoute ? "In Flight \u00B7 " : "";
 
       const wxChipEl = document.getElementById("wxChipLabel");
@@ -9755,7 +10119,10 @@
       const npIconEl = document.getElementById("npWeatherIcon");
       const npTextEl = document.getElementById("npWeatherText");
       const npBadgeEl = document.getElementById("npWeatherBadge");
-      if (npIconEl) npIconEl.innerHTML = iconSvg;
+      if (npIconEl) {
+        npIconEl.innerHTML = iconSvg;
+        npIconEl.classList.toggle("wx-tone-sun", isSunnyCode);
+      }
       if (npTextEl) npTextEl.textContent = `${data.tempF}\u00B0F \u00B7 ${condShort}`;
       if (npBadgeEl) {
         const stopLabel = (wxContext.displayName || "North Pole").replace(/\s+Command$/i, "");
@@ -10022,10 +10389,7 @@
       } else {
         dot.className = "status-dot";
         setTextIfChanged("headerTitle", "At the North Pole");
-        setTextIfChanged(
-          "headerSubText",
-          nowMs < SCHEDULE_UTC.PREFLIGHT ? `Liftoff in ${liftoffClockStr}` : `Getting Ready · Liftoff in ${liftoffClockStr}`
-        );
+        setTextIfChanged("headerSubText", `Liftoff in ${liftoffClockStr}`);
         setTextIfChanged("dockLocK", "Santa's Status");
         setTextIfChanged("dockLocVal", "At the North Pole");
         setTextIfChanged("dockEtaSub", "First stop: Kiritimati · Dec 24");
@@ -12202,14 +12566,14 @@
             computeAndPersistJourneySnapshot();
             renderLocalJourneyModal();
           } catch (err) {
-            console.warn("[NorthMesh County] Reverse lookup fallback:", err);
+            console.warn("[S.O.A.R. Region] Reverse lookup fallback:", err);
             if (statusEl) statusEl.textContent = "Could not resolve general area right now. Please try entering a county or ZIP code below.";
           } finally {
             if (btn) btn.disabled = false;
           }
         },
         err => {
-          console.warn("[NorthMesh County] Approximate location declined or unavailable:", err);
+          console.warn("[S.O.A.R. Region] Approximate location declined or unavailable:", err);
           if (statusEl) {
             statusEl.textContent = "Location permission was not granted or unavailable. You can enter any county or ZIP code below with zero permissions.";
           }
@@ -12280,7 +12644,7 @@
         computeAndPersistJourneySnapshot();
         renderLocalJourneyModal();
       } catch (err) {
-        console.warn("[NorthMesh County] Manual lookup failed:", err);
+        console.warn("[S.O.A.R. Region] Manual lookup failed:", err);
         if (statusEl) statusEl.textContent = "Unable to look up that region right now (check network connection).";
       } finally {
         if (submitBtn) submitBtn.disabled = false;
@@ -12439,7 +12803,7 @@
           symbol
         };
       } catch (err) {
-        console.warn("[NorthMesh Alerts] MET Norway fallback check skipped:", err);
+        console.warn("[S.O.A.R. Alerts] MET Norway fallback check skipped:", err);
         return null;
       }
     }
@@ -12667,7 +13031,7 @@
           });
           return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
         } catch (err) {
-          console.warn("[NorthMesh Alerts] NWS query failed; using MET Norway + Open-Meteo fallback:", err);
+          console.warn("[S.O.A.R. Alerts] NWS query failed; using MET Norway + Open-Meteo fallback:", err);
         }
       }
 
@@ -12701,7 +13065,7 @@
           });
           return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
         } catch (err) {
-          console.warn("[NorthMesh Alerts] ECCC feed unavailable from browser; falling back:", err);
+          console.warn("[S.O.A.R. Alerts] ECCC feed unavailable from browser; falling back:", err);
         }
       }
 
@@ -12734,7 +13098,7 @@
             return { agencyChecked: sourceAttr, usedFallback: false, alerts: matched };
           }
         } catch (err) {
-          console.warn("[NorthMesh Alerts] SMN Mexico CORS/feed unavailable; falling back:", err);
+          console.warn("[S.O.A.R. Alerts] SMN Mexico CORS/feed unavailable; falling back:", err);
         }
       }
 
@@ -12764,7 +13128,7 @@
             return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
           }
         } catch (err) {
-          console.warn("[NorthMesh Alerts] SMHI feed failed; falling back to MeteoAlarm:", err);
+          console.warn("[S.O.A.R. Alerts] SMHI feed failed; falling back to MeteoAlarm:", err);
         }
       }
 
@@ -12800,7 +13164,7 @@
             return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed.slice(0, 5) };
           }
         } catch (err) {
-          console.warn("[NorthMesh Alerts] DWD Open Data CORS/unavailable; falling back to MeteoAlarm:", err);
+          console.warn("[S.O.A.R. Alerts] DWD Open Data CORS/unavailable; falling back to MeteoAlarm:", err);
         }
       }
 
@@ -12817,7 +13181,7 @@
             };
           }
         } catch (err) {
-          console.warn("[NorthMesh Alerts] FMI Open Data unavailable; falling back to MeteoAlarm:", err);
+          console.warn("[S.O.A.R. Alerts] FMI Open Data unavailable; falling back to MeteoAlarm:", err);
         }
       }
 
@@ -12846,7 +13210,7 @@
             return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
           }
         } catch (err) {
-          console.warn("[NorthMesh Alerts] GeoSphere Austria feed unavailable; falling back to MeteoAlarm:", err);
+          console.warn("[S.O.A.R. Alerts] GeoSphere Austria feed unavailable; falling back to MeteoAlarm:", err);
         }
       }
 
@@ -12880,7 +13244,7 @@
             return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
           }
         } catch (err) {
-          console.warn("[NorthMesh Alerts] MeteoSwiss OGD unavailable; falling back to MeteoAlarm:", err);
+          console.warn("[S.O.A.R. Alerts] MeteoSwiss OGD unavailable; falling back to MeteoAlarm:", err);
         }
       }
 
@@ -12911,7 +13275,7 @@
             };
           }
         } catch (err) {
-          console.warn("[NorthMesh Alerts] Australia BOM CORS/feed unavailable; falling back:", err);
+          console.warn("[S.O.A.R. Alerts] Australia BOM CORS/feed unavailable; falling back:", err);
         }
       }
 
@@ -12929,7 +13293,7 @@
             };
           }
         } catch (err) {
-          console.warn("[NorthMesh Alerts] NZ MetService CAP unavailable; falling back:", err);
+          console.warn("[S.O.A.R. Alerts] NZ MetService CAP unavailable; falling back:", err);
         }
       }
 
@@ -12967,7 +13331,7 @@
             return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
           }
         } catch (err) {
-          console.warn("[NorthMesh Alerts] JMA Bosai feed unavailable; falling back:", err);
+          console.warn("[S.O.A.R. Alerts] JMA Bosai feed unavailable; falling back:", err);
         }
       }
 
@@ -12996,7 +13360,7 @@
             return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
           }
         } catch (err) {
-          console.warn("[NorthMesh Alerts] Singapore NEA unavailable; falling back:", err);
+          console.warn("[S.O.A.R. Alerts] Singapore NEA unavailable; falling back:", err);
         }
       }
 
@@ -13021,7 +13385,7 @@
             return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
           }
         } catch (err) {
-          console.warn("[NorthMesh Alerts] Hong Kong HKO unavailable; falling back:", err);
+          console.warn("[S.O.A.R. Alerts] Hong Kong HKO unavailable; falling back:", err);
         }
       }
 
@@ -13047,7 +13411,7 @@
             return { agencyChecked: sourceAttr, usedFallback: false, alerts: parsed };
           }
         } catch (err) {
-          console.warn("[NorthMesh Alerts] Türkiye MGM CORS/unavailable; falling back:", err);
+          console.warn("[S.O.A.R. Alerts] Türkiye MGM CORS/unavailable; falling back:", err);
         }
       }
 
@@ -13057,7 +13421,7 @@
         ? "Source: MET Norway (api.met.no) + Open-Meteo fallback"
         : "Source: Open-Meteo fallback";
       if (KEY_REQUIRED_AGENCIES[cc]) {
-        console.info(`[NorthMesh Alerts] ${KEY_REQUIRED_AGENCIES[cc]}`);
+        console.info(`[S.O.A.R. Alerts] ${KEY_REQUIRED_AGENCIES[cc]}`);
       }
       return {
         agencyChecked: fallbackAttr,
@@ -13120,7 +13484,7 @@
           };
         } catch (omErr) {
           // If Open-Meteo is unreachable, fall back directly to MET Norway Locationforecast 2.0
-          console.warn("[NorthMesh County] Open-Meteo unreachable; trying MET Norway Locationforecast 2.0:", omErr);
+          console.warn("[S.O.A.R. Region] Open-Meteo unreachable; trying MET Norway Locationforecast 2.0:", omErr);
           const metNo = await fetchMetNorwayCurrent(latStr, lonStr);
           if (!metNo) throw omErr;
           const exactDateTime = formatExactDateTime(metNo.time, state.prefs.timeZone);
@@ -13166,7 +13530,7 @@
         try { localStorage.setItem(COUNTY_WX_STORAGE_KEY, JSON.stringify(bundle)); } catch (_) {}
         computeAndPersistJourneySnapshot();
       } catch (err) {
-        console.warn("[NorthMesh County] Weather/alerts fetch error:", err);
+        console.warn("[S.O.A.R. Region] Weather/alerts fetch error:", err);
         if (statusEl) statusEl.textContent = `Saved ${loc.countyLabel}, but live weather/alerts could not be reached right now.`;
       } finally {
         state.countyFetchInFlight = false;
