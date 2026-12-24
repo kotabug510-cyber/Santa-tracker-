@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#111b27" />
+  <meta name="theme-color" content="#0e241d" />
   <link rel="icon" type="image/png" href="./assets/santa-head.png?v=3" />
   <link rel="apple-touch-icon" href="./assets/santa-head.png?v=3" />
   <title>NorthMesh Santa Tracker 2026</title>
@@ -48,159 +48,180 @@
     }
 
     /* =========================================================================
-       NORTHMESH SANTA — GOOGLE SANTA TRACKER × NORAD × MATERIAL 3 EXPRESSIVE
-       - Playful, tactile holiday palette: crisp holly green, classic candy-cane
-         red, warm snowy whites, and winter-sky blues.
-       - Light Mode: Snowy sky-blue & warm off-white Material You tonal surfaces.
-       - Dark Mode: Deep midnight winter-navy & pine-tinted charcoal (never flat
-         pitch-black), with soft natural elevation shadows and zero neon glow.
+       NORTHMESH SANTA — WARM CHRISTMAS PALETTE × MATERIAL 3 EXPRESSIVE
+       - Candy Cane Red (#D42426): Primary brand actions & interactive highlights
+       - Deep Evergreen (#1B4D3E): Rich tonal backgrounds & containers
+       - Warm Gold / Starlight (#FFD700): Badges, active states & accents
+       - Snow White (#FAFAFA): High-contrast typography & clean surfaces
+       - Warm Holly Berry (#8B0000): Subtle borders, warm shadows & tactile depth
        ========================================================================= */
     :root,
     [data-theme="dark"] {
-      --md-surface: #111b27;
-      --md-surface-dim: #0d1520;
-      --md-container-lowest: #0e1722;
-      --md-container-low: #162332;
-      --md-container: #1c2c3d;
-      --md-container-high: #24364a;
-      --md-container-highest: #2d4259;
+      --md-surface: #0e241d;
+      --md-surface-dim: #0a1b16;
+      --md-surface-recessed: #0b1d17;
+      --md-container-lowest: #0d211b;
+      --md-container-low: #133228;
+      --md-container: #1b4d3e;
+      --md-container-high: #225e4c;
+      --md-container-highest: #2b705b;
 
-      --md-primary: #6dd58c;
-      --md-on-primary: #06381b;
-      --md-primary-container: #144d2b;
-      --md-on-primary-container: #c8f7d6;
+      --md-primary: #d42426;
+      --md-on-primary: #fafafa;
+      --md-primary-container: #7c1417;
+      --md-on-primary-container: #ffebea;
 
-      --md-secondary: #ff8a80;
-      --md-on-secondary: #5c110d;
-      --md-secondary-container: #6e201d;
-      --md-on-secondary-container: #ffdad6;
+      --md-secondary: #ffd700;
+      --md-on-secondary: #2b1f00;
+      --md-secondary-container: #5c4600;
+      --md-on-secondary-container: #fff3b0;
 
-      --md-tertiary: #8ec5ff;
-      --md-on-tertiary: #062e5c;
-      --md-tertiary-container: #184270;
-      --md-on-tertiary-container: #d8ebff;
+      --md-tertiary: #84dfb8;
+      --md-on-tertiary: #063322;
+      --md-tertiary-container: #144333;
+      --md-on-tertiary-container: #d8f8e8;
 
-      --holiday-gold: #f5c969;
-      --holiday-gold-container: #4a3914;
-      --holiday-on-gold-container: #ffebb8;
-      --holiday-red: #e54842;
-      --holiday-green: #1e8e3e;
-      --holiday-sky: #4da3ff;
+      --holiday-red: #d42426;
+      --holiday-berry: #8b0000;
+      --holiday-green: #1b4d3e;
+      --holiday-gold: #ffd700;
+      --holiday-gold-container: #4d3b04;
+      --holiday-on-gold-container: #fff2b2;
+      --holiday-sky: #84dfb8;
+      --holiday-snow: #fafafa;
 
-      --md-on-surface: #eef4fa;
-      --md-on-surface-variant: #adc0d4;
-      --md-outline: #435a72;
-      --md-outline-variant: rgba(186, 214, 242, 0.14);
+      --md-on-surface: #fafafa;
+      --md-on-surface-variant: #c4ddd2;
+      --md-outline: #487868;
+      --md-outline-variant: rgba(255, 250, 240, 0.12);
+      --holly-border: rgba(139, 0, 0, 0.36);
 
-      --glass-surface: rgba(22, 35, 50, 0.90);
-      --glass-container: rgba(28, 44, 61, 0.92);
-      --glass-hairline: rgba(186, 214, 242, 0.14);
-      --elev-sm: 0 3px 10px rgba(4, 10, 18, 0.28), 0 1px 2px rgba(4, 10, 18, 0.22);
-      --elev-md: 0 8px 24px rgba(4, 10, 18, 0.34), 0 2px 6px rgba(4, 10, 18, 0.20);
-      --elev-lg: 0 16px 40px rgba(4, 10, 18, 0.44), 0 4px 12px rgba(4, 10, 18, 0.24);
-      --blueprint-bg: #13283d;
-      --blueprint-grid: rgba(142, 197, 255, 0.14);
-      --blueprint-ink: #d8ebff;
-      --scrim: rgba(9, 15, 24, 0.62);
-      --map-backdrop: radial-gradient(circle at 50% 42%, #1b3452 0%, #12243a 62%, #0c1828 100%);
+      --tactile-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --tactile-bottom-lip: inset 0 -2px 0 rgba(0, 0, 0, 0.24);
+      --tactile-primary-lip: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -2px 0 #8b0000;
+      --glass-surface: rgba(17, 46, 37, 0.92);
+      --glass-container: rgba(27, 77, 62, 0.94);
+      --glass-hairline: rgba(255, 215, 0, 0.16);
+      --elev-sm: 0 3px 10px rgba(7, 18, 14, 0.34), 0 1px 2px rgba(139, 0, 0, 0.18);
+      --elev-md: 0 8px 22px rgba(6, 17, 13, 0.42), 0 2px 6px rgba(139, 0, 0, 0.20);
+      --elev-lg: 0 16px 38px rgba(5, 14, 10, 0.50), 0 4px 12px rgba(139, 0, 0, 0.22);
+      --blueprint-bg: #113429;
+      --blueprint-grid: rgba(255, 215, 0, 0.14);
+      --blueprint-ink: #fafafa;
+      --scrim: rgba(7, 20, 15, 0.66);
+      --map-backdrop: radial-gradient(circle at 50% 42%, #1b4d3e 0%, #123429 62%, #0a1f18 100%);
     }
 
     [data-theme="light"] {
-      --md-surface: #f4f8fc;
-      --md-surface-dim: #e5eef7;
+      --md-surface: #fafafa;
+      --md-surface-dim: #eef3f0;
+      --md-surface-recessed: #edf3ef;
       --md-container-lowest: #ffffff;
-      --md-container-low: #f8fbff;
-      --md-container: #edf4fb;
-      --md-container-high: #e1ecf8;
-      --md-container-highest: #d2e3f4;
+      --md-container-low: #f4f8f5;
+      --md-container: #e8f1ec;
+      --md-container-high: #dbe9e2;
+      --md-container-highest: #cce0d6;
 
-      --md-primary: #188038;
-      --md-on-primary: #ffffff;
-      --md-primary-container: #d3f2dd;
-      --md-on-primary-container: #073818;
+      --md-primary: #d42426;
+      --md-on-primary: #fafafa;
+      --md-primary-container: #fde2e2;
+      --md-on-primary-container: #690b0d;
 
-      --md-secondary: #d93025;
-      --md-on-secondary: #ffffff;
-      --md-secondary-container: #fde2e0;
-      --md-on-secondary-container: #5c100b;
+      --md-secondary: #8a6200;
+      --md-on-secondary: #fafafa;
+      --md-secondary-container: #fff2be;
+      --md-on-secondary-container: #453000;
 
-      --md-tertiary: #1a73e8;
-      --md-on-tertiary: #ffffff;
-      --md-tertiary-container: #d7e8ff;
-      --md-on-tertiary-container: #08306b;
+      --md-tertiary: #1b4d3e;
+      --md-on-tertiary: #fafafa;
+      --md-tertiary-container: #d3eee3;
+      --md-on-tertiary-container: #0c2e23;
 
-      --holiday-gold: #c9860a;
-      --holiday-gold-container: #fff0c7;
-      --holiday-on-gold-container: #4a3000;
-      --holiday-red: #d93025;
-      --holiday-green: #188038;
-      --holiday-sky: #1a73e8;
+      --holiday-red: #d42426;
+      --holiday-berry: #8b0000;
+      --holiday-green: #1b4d3e;
+      --holiday-gold: #c99200;
+      --holiday-gold-container: #fff3c4;
+      --holiday-on-gold-container: #4a3300;
+      --holiday-sky: #1b4d3e;
+      --holiday-snow: #fafafa;
 
-      --md-on-surface: #142230;
-      --md-on-surface-variant: #4a5f75;
-      --md-outline: #8ca2b8;
-      --md-outline-variant: rgba(20, 44, 72, 0.10);
+      --md-on-surface: #12261e;
+      --md-on-surface-variant: #425e52;
+      --md-outline: #85a395;
+      --md-outline-variant: rgba(27, 77, 62, 0.12);
+      --holly-border: rgba(139, 0, 0, 0.22);
 
-      --glass-surface: rgba(255, 255, 255, 0.90);
-      --glass-container: rgba(248, 251, 255, 0.92);
-      --glass-hairline: rgba(26, 78, 136, 0.12);
-      --elev-sm: 0 3px 10px rgba(15, 42, 74, 0.08), 0 1px 2px rgba(15, 42, 74, 0.06);
-      --elev-md: 0 8px 22px rgba(15, 42, 74, 0.12), 0 2px 6px rgba(15, 42, 74, 0.06);
-      --elev-lg: 0 16px 38px rgba(15, 42, 74, 0.16), 0 4px 12px rgba(15, 42, 74, 0.08);
-      --blueprint-bg: #153454;
-      --blueprint-grid: rgba(168, 213, 255, 0.18);
-      --blueprint-ink: #e4f2ff;
-      --scrim: rgba(16, 32, 52, 0.36);
-      --map-backdrop: radial-gradient(circle at 50% 42%, #d2e9fb 0%, #a9cff0 62%, #8ab8e2 100%);
+      --tactile-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --tactile-bottom-lip: inset 0 -2px 0 rgba(27, 77, 62, 0.12);
+      --tactile-primary-lip: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -2px 0 #8b0000;
+      --glass-surface: rgba(250, 250, 250, 0.93);
+      --glass-container: rgba(255, 255, 255, 0.95);
+      --glass-hairline: rgba(27, 77, 62, 0.14);
+      --elev-sm: 0 3px 10px rgba(27, 77, 62, 0.09), 0 1px 2px rgba(139, 0, 0, 0.06);
+      --elev-md: 0 8px 22px rgba(27, 77, 62, 0.13), 0 2px 6px rgba(139, 0, 0, 0.08);
+      --elev-lg: 0 16px 38px rgba(27, 77, 62, 0.16), 0 4px 12px rgba(139, 0, 0, 0.09);
+      --blueprint-bg: #1b4d3e;
+      --blueprint-grid: rgba(255, 215, 0, 0.18);
+      --blueprint-ink: #fafafa;
+      --scrim: rgba(16, 38, 30, 0.42);
+      --map-backdrop: radial-gradient(circle at 50% 42%, #e3f1ec 0%, #c6e0d7 62%, #aacbc0 100%);
     }
 
     [data-theme="muted-green"] {
-      --md-surface: #111d19;
-      --md-surface-dim: #0c1512;
-      --md-container-lowest: #0d1714;
-      --md-container-low: #162620;
-      --md-container: #1d3129;
-      --md-container-high: #253d34;
-      --md-container-highest: #2f4b41;
+      --md-surface: #122a22;
+      --md-surface-dim: #0d201a;
+      --md-surface-recessed: #0e221b;
+      --md-container-lowest: #10261f;
+      --md-container-low: #17382d;
+      --md-container: #1f5444;
+      --md-container-high: #276653;
+      --md-container-highest: #317a64;
 
-      --md-primary: #76de9b;
-      --md-on-primary: #04381c;
-      --md-primary-container: #155231;
-      --md-on-primary-container: #cafad9;
+      --md-primary: #d42426;
+      --md-on-primary: #fafafa;
+      --md-primary-container: #801518;
+      --md-on-primary-container: #ffebea;
 
-      --md-secondary: #ff8f87;
-      --md-on-secondary: #5c1012;
-      --md-secondary-container: #6e2224;
-      --md-on-secondary-container: #ffdad7;
+      --md-secondary: #ffd700;
+      --md-on-secondary: #2b1f00;
+      --md-secondary-container: #5c4600;
+      --md-on-secondary-container: #fff3b0;
 
-      --md-tertiary: #8cc9ff;
-      --md-on-tertiary: #062f59;
-      --md-tertiary-container: #18446c;
-      --md-on-tertiary-container: #d9ecff;
+      --md-tertiary: #8ee6bf;
+      --md-on-tertiary: #063322;
+      --md-tertiary-container: #164938;
+      --md-on-tertiary-container: #dafae9;
 
-      --holiday-gold: #f5c969;
-      --holiday-gold-container: #4d3b12;
-      --holiday-on-gold-container: #ffebb8;
-      --holiday-red: #e54842;
-      --holiday-green: #1e8e3e;
-      --holiday-sky: #4da3ff;
+      --holiday-red: #d42426;
+      --holiday-berry: #8b0000;
+      --holiday-green: #1b4d3e;
+      --holiday-gold: #ffd700;
+      --holiday-gold-container: #4f3d04;
+      --holiday-on-gold-container: #fff2b2;
+      --holiday-sky: #8ee6bf;
+      --holiday-snow: #fafafa;
 
-      --md-on-surface: #eaf3ee;
-      --md-on-surface-variant: #acc4b8;
-      --md-outline: #476256;
-      --md-outline-variant: rgba(176, 224, 198, 0.14);
+      --md-on-surface: #fafafa;
+      --md-on-surface-variant: #c6e0d5;
+      --md-outline: #4c806e;
+      --md-outline-variant: rgba(255, 250, 240, 0.12);
+      --holly-border: rgba(139, 0, 0, 0.34);
 
-      --glass-surface: rgba(22, 38, 32, 0.90);
-      --glass-container: rgba(29, 49, 41, 0.92);
-      --glass-hairline: rgba(164, 224, 190, 0.14);
-      --elev-sm: 0 3px 10px rgba(4, 12, 9, 0.28), 0 1px 2px rgba(4, 12, 9, 0.22);
-      --elev-md: 0 8px 24px rgba(4, 12, 9, 0.34), 0 2px 6px rgba(4, 12, 9, 0.20);
-      --elev-lg: 0 16px 40px rgba(4, 12, 9, 0.44), 0 4px 12px rgba(4, 12, 9, 0.24);
-      --blueprint-bg: #102a24;
-      --blueprint-grid: rgba(137, 217, 176, 0.16);
-      --blueprint-ink: #cafad9;
-      --scrim: rgba(8, 16, 13, 0.64);
-      --map-backdrop: radial-gradient(circle at 50% 42%, #193730 0%, #102521 62%, #0b1917 100%);
+      --tactile-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --tactile-bottom-lip: inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+      --tactile-primary-lip: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -2px 0 #8b0000;
+      --glass-surface: rgba(21, 53, 43, 0.92);
+      --glass-container: rgba(31, 84, 68, 0.94);
+      --glass-hairline: rgba(255, 215, 0, 0.18);
+      --elev-sm: 0 3px 10px rgba(6, 18, 14, 0.32), 0 1px 2px rgba(139, 0, 0, 0.16);
+      --elev-md: 0 8px 22px rgba(6, 17, 13, 0.40), 0 2px 6px rgba(139, 0, 0, 0.18);
+      --elev-lg: 0 16px 38px rgba(5, 14, 10, 0.48), 0 4px 12px rgba(139, 0, 0, 0.20);
+      --blueprint-bg: #133b2e;
+      --blueprint-grid: rgba(255, 215, 0, 0.16);
+      --blueprint-ink: #fafafa;
+      --scrim: rgba(8, 22, 17, 0.64);
+      --map-backdrop: radial-gradient(circle at 50% 42%, #1f5444 0%, #143a2e 62%, #0c241d 100%);
     }
 
     :root {
@@ -454,8 +475,9 @@
       width: 56px;
       height: 56px;
       border-radius: 20px;
-      background: #d93025;
-      border: 3px solid #ffffff;
+      background: #d42426;
+      border: 3px solid #fafafa;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 0 #8b0000;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -467,7 +489,7 @@
       width: 46px;
       height: 46px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.20);
+      background: rgba(250, 250, 250, 0.20);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -487,10 +509,10 @@
     .santa-pin-triangle {
       width: 0;
       height: 0;
-      margin-top: -2px;
+      margin-top: -1px;
       border-left: 9px solid transparent;
       border-right: 9px solid transparent;
-      border-top: 12px solid #ffffff;
+      border-top: 12px solid #fafafa;
       position: relative;
       z-index: 1;
     }
@@ -504,7 +526,7 @@
       height: 0;
       border-left: 6px solid transparent;
       border-right: 6px solid transparent;
-      border-top: 9px solid #d93025;
+      border-top: 9px solid #d42426;
     }
 
     /* Compact Exact-Center North Pole Base Emblem (No Overlapping Radar Cone) */
@@ -523,12 +545,12 @@
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.24);
-      border: 2px solid rgba(215, 238, 255, 0.85);
+      background: rgba(250, 250, 250, 0.22);
+      border: 2px solid rgba(255, 215, 0, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 4px 10px rgba(10, 26, 46, 0.30));
+      filter: drop-shadow(0 4px 10px rgba(10, 26, 20, 0.34));
       transition: transform 0.28s var(--spring);
     }
 
@@ -546,24 +568,24 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: var(--r-pill);
       background: var(--glass-container);
       color: var(--md-on-surface);
-      border: 1.5px solid var(--md-tertiary);
+      border: 1.5px solid var(--holiday-gold);
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.04em;
       white-space: nowrap;
       cursor: pointer;
-      box-shadow: var(--elev-sm);
+      box-shadow: var(--tactile-top-highlight), var(--elev-sm);
     }
     .iss-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--md-tertiary);
+      background: var(--holiday-gold);
     }
 
     /* Clickable Route Stop Weather Pin */
@@ -571,16 +593,17 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: #188038;
-      border: 2.5px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(10, 24, 42, 0.32);
+      background: #1b4d3e;
+      border: 2.5px solid #fafafa;
+      box-shadow: 0 2px 6px rgba(10, 24, 18, 0.36);
       cursor: pointer;
       transition: transform 0.2s var(--spring);
     }
     .route-town-pin.major {
       width: 16px;
       height: 16px;
-      background: #e8a317;
+      background: #ffd700;
+      border-color: #8b0000;
     }
     .route-town-pin:hover { transform: scale(1.25); }
 
@@ -782,7 +805,7 @@
       background: var(--glass-surface);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--elev-sm);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-sm);
       color: var(--md-on-surface);
       font-family: var(--font);
       font-size: 13px;
@@ -793,8 +816,8 @@
       transition: transform 0.32s var(--spring-bouncy), background 0.2s var(--ease-out), box-shadow 0.2s ease, border-radius 0.3s var(--spring);
     }
 
-    .np-weather-pill:hover { transform: translateY(-1px); background: var(--md-container-high); box-shadow: var(--elev-md); }
-    .np-weather-pill:active { transform: scale(0.96); border-radius: 18px; }
+    .np-weather-pill:hover { transform: translateY(-1px); background: var(--md-container-high); box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-md); }
+    .np-weather-pill:active { transform: translateY(1px) scale(0.96); border-radius: 18px; }
 
     .np-weather-icon {
       display: inline-flex;
@@ -802,7 +825,7 @@
       justify-content: center;
       width: 20px;
       height: 20px;
-      color: var(--md-tertiary);
+      color: var(--holiday-gold);
       flex-shrink: 0;
     }
 
@@ -848,12 +871,12 @@
 
     .np-weather-loc {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.02em;
       padding: 3px 10px;
       border-radius: var(--r-pill);
-      background: var(--md-tertiary-container);
-      color: var(--md-on-tertiary-container);
+      background: var(--holiday-gold-container);
+      color: var(--holiday-on-gold-container);
       flex-shrink: 0;
     }
 
@@ -864,9 +887,9 @@
       padding: 6px 15px;
       min-height: 36px;
       border-radius: var(--r-pill);
-      background: var(--md-secondary-container);
-      color: var(--md-on-secondary-container);
-      box-shadow: var(--elev-sm);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-sm);
       font-size: 12px;
       font-weight: 700;
       letter-spacing: -0.01em;
@@ -876,12 +899,12 @@
       text-overflow: ellipsis;
       pointer-events: auto;
       cursor: pointer;
-      border: 1px solid var(--glass-hairline);
+      border: 1px solid var(--holly-border);
       transition: transform 0.3s var(--spring-bouncy), opacity 0.22s ease;
     }
 
     .music-now-pill.playing { display: inline-flex; }
-    .music-now-pill:active { transform: scale(0.95); }
+    .music-now-pill:active { transform: translateY(1px) scale(0.95); }
 
     .header-pill {
       display: flex;
@@ -891,7 +914,7 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-hairline);
-      box-shadow: var(--elev-md);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-md);
       border-radius: var(--r-pill);
       padding: 6px 7px;
       min-height: 60px;
@@ -906,10 +929,11 @@
       height: 48px;
       min-width: 48px;
       min-height: 48px;
-      border: none;
-      border-radius: var(--r-pill);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 18px;
       background: var(--md-container);
       color: var(--md-on-surface);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -918,16 +942,23 @@
       transition:
         background 0.22s var(--ease-out),
         color 0.22s var(--ease-out),
+        box-shadow 0.22s ease,
         border-radius 0.36s var(--spring-bouncy),
         transform 0.32s var(--spring);
     }
 
-    .m3-icon-btn:hover { background: var(--md-container-high); transform: scale(1.03); }
-    .m3-icon-btn:active { transform: scale(0.92); border-radius: 16px; }
+    .header-pill .m3-icon-btn {
+      border-radius: var(--r-pill);
+    }
+
+    .m3-icon-btn:hover { background: var(--md-container-high); transform: translateY(-1px) scale(1.03); }
+    .m3-icon-btn:active { transform: translateY(1px) scale(0.92); border-radius: 15px; }
     .m3-icon-btn.active {
-      background: var(--md-secondary-container);
-      color: var(--md-on-secondary-container);
-      border-radius: 18px;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      border-color: var(--holly-border);
+      box-shadow: var(--tactile-primary-lip), var(--elev-sm);
+      border-radius: var(--r-pill);
     }
 
     .header-status-click {
@@ -1326,12 +1357,12 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--glass-hairline);
-      box-shadow: var(--elev-md);
-      border-radius: var(--r-pill);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-md);
+      border-radius: 26px;
       padding: 5px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .ctrl-btn {
@@ -1339,10 +1370,11 @@
       height: 48px;
       min-width: 48px;
       min-height: 48px;
-      border: none;
-      border-radius: var(--r-pill);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 18px;
       background: var(--md-container);
       color: var(--md-on-surface);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip);
       font-family: var(--font-display);
       font-size: 13.5px;
       font-weight: 800;
@@ -1350,15 +1382,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.34s var(--spring-bouncy), border-radius 0.34s var(--spring-bouncy);
+      transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), box-shadow 0.2s ease, transform 0.34s var(--spring-bouncy), border-radius 0.34s var(--spring-bouncy);
     }
 
-    .ctrl-btn:hover { background: var(--md-container-high); transform: scale(1.04); }
-    .ctrl-btn:active { transform: scale(0.92); border-radius: 16px; }
+    .ctrl-stack .ctrl-btn:first-child { border-radius: 21px 21px 12px 12px; }
+    .ctrl-stack .ctrl-btn:last-child { border-radius: 12px 12px 21px 21px; }
+
+    .ctrl-btn:hover { background: var(--md-container-high); transform: translateY(-1px) scale(1.03); }
+    .ctrl-btn:active { transform: translateY(1px) scale(0.92); border-radius: 14px; }
     .ctrl-btn.active {
-      background: var(--md-tertiary);
-      color: var(--md-on-tertiary);
-      border-radius: var(--r-pill);
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      border-color: var(--holly-border);
+      box-shadow: var(--tactile-primary-lip), var(--elev-sm);
     }
 
     /* Shape-Morphing Follow / Free Roam Toggle Pill */
@@ -1371,11 +1407,11 @@
       background: var(--glass-surface);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--elev-md);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-md);
       color: var(--md-on-surface);
       font-family: var(--font);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.01em;
       display: inline-flex;
       align-items: center;
@@ -1390,15 +1426,16 @@
     }
 
     .follow-toggle-pill:hover { background: var(--md-container-high); transform: translateY(-1px); }
-    .follow-toggle-pill:active { transform: scale(0.95); }
+    .follow-toggle-pill:active { transform: translateY(1px) scale(0.95); }
     .follow-toggle-pill.active {
       background: var(--md-primary);
       color: var(--md-on-primary);
-      border-color: transparent;
+      border-color: var(--holly-border);
+      box-shadow: var(--tactile-primary-lip), var(--elev-md);
       border-radius: var(--r-pill);
     }
 
-    /* Floating Bottom Telemetry Dock — Tactile Google Santa Tracker × NORAD Hybrid */
+    /* Floating Bottom Telemetry Dock — Tactile Google Santa Tracker × M3 Expressive */
     .bottom-dock-wrap {
       position: fixed;
       left: calc(var(--inset-left) + 12px);
@@ -1421,7 +1458,7 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-hairline);
-      box-shadow: var(--elev-lg);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-lg);
       border-radius: 30px;
       padding: 8px;
       display: flex;
@@ -1439,7 +1476,7 @@
 
     .dock-metrics-pair {
       display: grid;
-      grid-template-columns: 0.92fr 1.38fr;
+      grid-template-columns: 0.94fr 1.36fr;
       gap: 8px;
       flex: 1;
       min-width: 0;
@@ -1449,75 +1486,83 @@
       border-radius: 22px;
       padding: 12px 15px;
       min-width: 0;
-      min-height: 76px;
+      min-height: 78px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       cursor: pointer;
-      border: none;
+      border: 1px solid var(--md-outline-variant);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-sm);
       text-align: left;
-      transition: filter 0.18s ease, transform 0.3s var(--spring), background 0.2s ease;
+      transition: filter 0.18s ease, transform 0.3s var(--spring-bouncy), background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .dock-metric-cell.card-gifts {
-      background: var(--holiday-gold-container);
-      color: var(--holiday-on-gold-container);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-color: var(--holly-border);
       border-radius: 22px;
     }
 
     .dock-metric-cell.card-next {
-      background: var(--md-primary-container);
-      color: var(--md-on-primary-container);
+      background: var(--md-container-high);
+      color: var(--md-on-surface);
       border-radius: 22px;
     }
 
-    .dock-metric-cell:hover { filter: brightness(1.03); transform: translateY(-1px); }
-    .dock-metric-cell:active { transform: scale(0.97); }
+    .dock-metric-cell:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    .dock-metric-cell:active { transform: translateY(1px) scale(0.97); }
 
     .dock-metric-k {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.02em;
-      opacity: 0.86;
+      opacity: 0.90;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
     }
 
+    .dock-k-lead {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
     .dock-next-wx {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0;
       padding: 2px 8px;
       border-radius: var(--r-pill);
-      background: rgba(255, 255, 255, 0.22);
-      color: inherit;
+      background: var(--holiday-gold-container);
+      color: var(--holiday-on-gold-container);
       white-space: nowrap;
-    }
-
-    [data-theme="dark"] .dock-next-wx,
-    [data-theme="muted-green"] .dock-next-wx {
-      background: rgba(0, 0, 0, 0.22);
     }
 
     .dock-metric-v {
       font-family: var(--font-display);
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: inherit;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 2px;
+      margin-top: 3px;
       line-height: 1.14;
     }
 
     .dock-metric-v.gold {
       font-size: 23px;
       font-weight: 800;
-      color: inherit;
+      color: var(--holiday-gold);
+    }
+
+    [data-theme="light"] .dock-metric-v.gold {
+      color: var(--holiday-red);
     }
 
     .dock-metric-sub {
@@ -1801,21 +1846,42 @@
       padding: 16px 18px;
       border-radius: 24px;
       background: var(--md-container);
-      border: none;
+      border: 1px solid var(--md-outline-variant);
+      box-shadow: var(--tactile-top-highlight), var(--elev-sm);
       color: var(--md-on-surface);
       font-size: 13.5px;
       line-height: 1.5;
     }
 
+    /* Recessed, borderless passive informational boxes (Flight Plan, Cultural Routing Note, tips) */
+    .tonal-card.passive-note {
+      background: var(--md-surface-recessed);
+      border: none;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.14);
+      color: var(--md-on-surface-variant);
+      border-radius: 20px;
+      padding: 14px 16px;
+    }
+
+    [data-theme="light"] .tonal-card.passive-note {
+      box-shadow: inset 0 1px 4px rgba(27, 77, 62, 0.08);
+    }
+
+    .tonal-card.passive-note strong {
+      color: var(--md-on-surface);
+    }
+
     .tonal-card.primary {
       background: var(--md-primary-container);
       color: var(--md-on-primary-container);
+      border-color: var(--holly-border);
       border-radius: 26px;
     }
 
     .tonal-card.secondary {
       background: var(--md-secondary-container);
       color: var(--md-on-secondary-container);
+      border-color: rgba(255, 215, 0, 0.24);
       border-radius: 26px;
     }
 
@@ -1829,7 +1895,7 @@
     .drawer-group {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 4px;
       padding: 2px 0;
     }
 
@@ -1842,20 +1908,21 @@
     .drawer-nav-list {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 6px;
     }
 
     .drawer-nav-btn {
       width: 100%;
-      min-height: 48px;
+      min-height: 50px;
       padding: 10px 14px;
       border-radius: var(--r-pill);
-      border: none;
-      background: transparent;
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-container-low);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip);
       color: var(--md-on-surface);
       font-family: var(--font);
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.01em;
       text-align: left;
       cursor: pointer;
@@ -1863,7 +1930,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      transition: background 0.18s ease, transform 0.28s var(--spring);
+      transition: background 0.18s ease, transform 0.28s var(--spring-bouncy), box-shadow 0.2s ease;
     }
 
     .drawer-nav-lead {
@@ -1874,24 +1941,29 @@
     }
 
     .drawer-nav-ico {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: var(--md-container);
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: var(--md-container-high);
+      box-shadow: var(--tactile-top-highlight);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 16px;
-      color: var(--md-primary);
+      color: var(--holiday-gold);
       flex-shrink: 0;
     }
 
-    .drawer-nav-btn:hover { background: var(--md-container); }
+    [data-theme="light"] .drawer-nav-ico {
+      color: var(--holiday-red);
+    }
+
+    .drawer-nav-btn:hover { background: var(--md-container); transform: translateY(-1px); }
     .drawer-nav-btn:active { transform: scale(0.98); background: var(--md-primary-container); color: var(--md-on-primary-container); }
 
     .drawer-nav-sub {
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 3px 10px;
       border-radius: var(--r-pill);
       background: var(--md-container);
@@ -2915,21 +2987,26 @@
 
     .m3-primary-btn {
       min-height: 50px;
-      padding: 0 24px;
-      border: none;
+      padding: 0 22px;
+      border: 1px solid var(--holly-border);
       border-radius: var(--r-pill);
       background: var(--md-primary);
       color: var(--md-on-primary);
+      box-shadow: var(--tactile-primary-lip), var(--elev-sm);
       font-family: var(--font);
       font-size: 14.5px;
       font-weight: 800;
       letter-spacing: -0.01em;
       cursor: pointer;
-      transition: transform 0.32s var(--spring-bouncy), border-radius 0.28s var(--spring);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.32s var(--spring-bouncy), box-shadow 0.2s ease, border-radius 0.28s var(--spring), filter 0.18s ease;
     }
 
-    .m3-primary-btn:hover { transform: scale(1.02); }
-    .m3-primary-btn:active { transform: scale(0.95); border-radius: 18px; }
+    .m3-primary-btn:hover { transform: translateY(-1px) scale(1.015); filter: brightness(1.04); box-shadow: var(--tactile-primary-lip), var(--elev-md); }
+    .m3-primary-btn:active { transform: translateY(1px) scale(0.96); border-radius: 18px; }
 
     .schedule-row {
       display: flex;
@@ -3030,10 +3107,11 @@
     .m3-tonal-btn {
       min-height: 48px;
       padding: 0 20px;
-      border: none;
+      border: 1px solid var(--md-outline-variant);
       border-radius: var(--r-pill);
       background: var(--md-container-high);
       color: var(--md-on-surface);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-sm);
       font-family: var(--font);
       font-size: 13.5px;
       font-weight: 700;
@@ -3042,14 +3120,15 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: background 0.18s ease, transform 0.28s var(--spring-bouncy), border-radius 0.26s var(--spring);
+      transition: background 0.18s ease, transform 0.28s var(--spring-bouncy), box-shadow 0.2s ease, border-radius 0.26s var(--spring);
     }
 
-    .m3-tonal-btn:hover { background: var(--md-container-highest); transform: scale(1.01); }
-    .m3-tonal-btn:active { transform: scale(0.96); border-radius: 18px; }
+    .m3-tonal-btn:hover { background: var(--md-container-highest); transform: translateY(-1px) scale(1.01); }
+    .m3-tonal-btn:active { transform: translateY(1px) scale(0.96); border-radius: 18px; }
     .m3-tonal-btn.danger {
-      background: var(--md-secondary-container);
-      color: var(--md-on-secondary-container);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-color: var(--holly-border);
     }
 
     .county-privacy-note {
@@ -3510,6 +3589,329 @@
     .sub-tab-bar .sub-tab-btn.active {
       background: var(--md-primary);
       color: var(--md-on-primary);
+      box-shadow: var(--tactile-primary-lip);
+    }
+
+    /* Tactile Modal Return Button */
+    .modal-footer-btn {
+      border: 1px solid var(--md-outline-variant);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-sm);
+    }
+
+    /* Elevated Clickable Flight Stop Rows vs Passive Notes */
+    .route-stop-row {
+      display: grid;
+      grid-template-columns: 46px 1fr 24px;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 22px;
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-container-high);
+      color: var(--md-on-surface);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-sm);
+      font-family: var(--font);
+      font-size: 13.5px;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.26s var(--spring-bouncy), background 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .route-stop-row:hover {
+      background: var(--md-container-highest);
+      transform: translateY(-1px);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-md);
+    }
+
+    .route-stop-row:active {
+      transform: scale(0.98);
+      box-shadow: var(--tactile-top-highlight);
+    }
+
+    .route-stop-row.current {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-color: var(--holly-border);
+      box-shadow: var(--tactile-top-highlight), inset 0 -2px 0 var(--holiday-berry), var(--elev-md);
+    }
+
+    .route-stop-badge {
+      width: 42px;
+      height: 36px;
+      border-radius: 14px;
+      background: var(--md-container-low);
+      color: var(--holiday-gold);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="light"] .route-stop-badge {
+      background: var(--md-surface);
+      color: var(--holiday-red);
+    }
+
+    .route-stop-row.current .route-stop-badge {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+    }
+
+    .route-stop-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--md-on-surface-variant);
+      transition: transform 0.24s var(--spring-bouncy);
+    }
+
+    .route-stop-row:hover .route-stop-chevron {
+      transform: translateX(3px);
+      color: var(--md-on-surface);
+    }
+
+    /* Integrated ISS Orbital Route Card inside Westward Flight Route */
+    .iss-route-card {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 215, 0, 0.34);
+      background: var(--md-container-high);
+      box-shadow: var(--tactile-top-highlight), var(--tactile-bottom-lip), var(--elev-md);
+      color: var(--md-on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font);
+      transition: transform 0.28s var(--spring-bouncy), background 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .iss-route-card:hover {
+      background: var(--md-container-highest);
+      transform: translateY(-1px);
+    }
+
+    .iss-route-card:active {
+      transform: scale(0.98);
+    }
+
+    .iss-route-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .iss-route-lead {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .iss-route-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--holiday-gold-container);
+      color: var(--holiday-on-gold-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .iss-route-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .iss-route-stat {
+      padding: 9px 11px;
+      border-radius: 16px;
+      background: var(--md-surface-recessed);
+    }
+
+    .iss-route-stat-k {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--md-on-surface-variant);
+    }
+
+    .iss-route-stat-v {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--md-on-surface);
+      margin-top: 2px;
+    }
+
+    /* Expressive Vertical Slide Countdown Timer Digits */
+    .countdown-odometer {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cd-unit-group {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 1px;
+    }
+
+    .cd-digit-slot {
+      display: inline-block;
+      overflow: hidden;
+      height: 1.18em;
+      line-height: 1.18em;
+      vertical-align: bottom;
+    }
+
+    .cd-digit-val {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .cd-digit-val.slide-in {
+      animation: cd-digit-slide-up 0.34s var(--spring-bouncy);
+    }
+
+    .cd-unit-lbl {
+      font-size: 0.62em;
+      font-weight: 800;
+      opacity: 0.78;
+      margin-left: 1px;
+      margin-right: 2px;
+    }
+
+    @keyframes cd-digit-slide-up {
+      0% {
+        opacity: 0;
+        transform: translateY(72%);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Staggered Card Entrances inside Modals & Drawer */
+    @keyframes card-stagger-in {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-backdrop.open .modal-body > *,
+    .side-drawer.open .drawer-scroll > * {
+      animation: card-stagger-in 0.38s var(--spring-settle) both;
+    }
+
+    .modal-backdrop.open .modal-body > *:nth-child(1),
+    .side-drawer.open .drawer-scroll > *:nth-child(1) { animation-delay: 0.02s; }
+    .modal-backdrop.open .modal-body > *:nth-child(2),
+    .side-drawer.open .drawer-scroll > *:nth-child(2) { animation-delay: 0.06s; }
+    .modal-backdrop.open .modal-body > *:nth-child(3),
+    .side-drawer.open .drawer-scroll > *:nth-child(3) { animation-delay: 0.10s; }
+    .modal-backdrop.open .modal-body > *:nth-child(4),
+    .side-drawer.open .drawer-scroll > *:nth-child(4) { animation-delay: 0.14s; }
+    .modal-backdrop.open .modal-body > *:nth-child(5),
+    .side-drawer.open .drawer-scroll > *:nth-child(5) { animation-delay: 0.18s; }
+    .modal-backdrop.open .modal-body > *:nth-child(6),
+    .side-drawer.open .drawer-scroll > *:nth-child(6) { animation-delay: 0.22s; }
+
+    /* Minimal Live Weather at Santa's Stop Metric Grid */
+    .santa-wx-clean-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .santa-wx-clean-tile {
+      padding: 14px 12px;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    [data-theme="light"] .santa-wx-clean-tile {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .santa-wx-clean-k {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.82;
+    }
+
+    .santa-wx-clean-v {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .santa-wx-clean-grid {
+        grid-template-columns: 1fr;
+      }
+      .iss-route-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* On-Device Exact ETA Card */
+    .ondevice-eta-card {
+      padding: 14px 16px;
+      border-radius: 22px;
+      background: var(--holiday-gold-container);
+      color: var(--holiday-on-gold-container);
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      box-shadow: var(--tactile-top-highlight), var(--elev-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .privacy-pipeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .privacy-pipeline-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.45;
     }
   </style>
 </head>
@@ -3609,12 +4011,20 @@
       <div class="dock-top-row">
         <div class="dock-metrics-pair">
           <button class="dock-metric-cell card-gifts" id="dockGiftsCell" type="button" title="View Season Timeline &amp; Delivery Stats">
-            <div class="dock-metric-k">Gifts Delivered</div>
+            <div class="dock-metric-k">
+              <span class="dock-k-lead">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                <span>Gifts Delivered</span>
+              </span>
+            </div>
             <div class="dock-metric-v gold tabular" id="dockGiftsVal">0</div>
           </button>
           <button class="dock-metric-cell card-next" id="dockLocCell" type="button" title="View 2026 Westward Flight Route">
             <div class="dock-metric-k">
-              <span id="dockLocK">Next Stop</span>
+              <span class="dock-k-lead">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span id="dockLocK">Next Stop</span>
+              </span>
               <span class="dock-next-wx tabular" id="dockNextWx">--&deg;F</span>
             </div>
             <div class="dock-metric-v" id="dockLocVal">At the North Pole</div>
@@ -3664,8 +4074,8 @@
       <!-- Countdown Hero Card -->
       <div class="tonal-card primary tabular">
         <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.86;">Liftoff Countdown</div>
-        <div style="font-family:var(--font-display);font-size:27px;font-weight:800;letter-spacing:-0.025em;margin-top:2px;" id="drawerCountdown">--d --h --m --s</div>
-        <div style="font-size:12px;opacity:0.88;margin-top:3px;" id="drawerNextStop">Next: Kiritimati, Kiribati</div>
+        <div class="countdown-odometer" style="font-family:var(--font-display);font-size:27px;font-weight:800;letter-spacing:-0.025em;margin-top:3px;" id="drawerCountdown">--d --h --m --s</div>
+        <div style="font-size:12px;opacity:0.88;margin-top:4px;" id="drawerNextStop">Next: Kiritimati, Kiribati</div>
       </div>
 
       <!-- Bedtime Reminder Card -->
@@ -3947,15 +4357,6 @@
           </div>
         </div>
 
-        <div>
-          <div class="section-eyebrow">Sleigh Flight Instrument Readout (NOEL-01)</div>
-          <div id="noelAdsbConsole" class="adsb-console tabular"></div>
-        </div>
-
-        <div>
-          <div class="section-eyebrow">Recent Signal Activity</div>
-          <div id="modalTelemetryFeed" class="feed-stack" aria-live="polite"></div>
-        </div>
       </div>
     </div>
   </div>
@@ -4080,7 +4481,7 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 5: LIVE OPEN-METEO WEATHER & WMO 0-99 REFERENCE
+       MODAL 5: LIVE WEATHER AT SANTA'S STOP (MINIMAL: TEMP, WIND, CONDITIONS)
        ========================================================================= -->
   <div id="weatherModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
@@ -4090,27 +4491,24 @@
       </div>
       <div class="modal-body">
         <div class="tonal-card primary">
-          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;" id="wxModalStop">North Pole</div>
-          <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:6px 0;">
-            <span style="font-family:var(--font-display);font-size:48px;font-weight:700;letter-spacing:-0.02em;line-height:1;" class="tabular" id="wxModalTemp">--&deg;F</span>
-            <span id="wxModalWind" style="font-weight:700;">Wind: -- mph</span>
-            <span id="wxModalCond" style="font-weight:800;">Loading...</span>
+          <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;" id="wxModalStop">North Pole</div>
+          <div class="santa-wx-clean-grid">
+            <div class="santa-wx-clean-tile">
+              <div class="santa-wx-clean-k">Temperature</div>
+              <div class="santa-wx-clean-v tabular" id="wxModalTemp">--&deg;F</div>
+            </div>
+            <div class="santa-wx-clean-tile">
+              <div class="santa-wx-clean-k">Wind Speed</div>
+              <div class="santa-wx-clean-v tabular" id="wxModalWind">-- mph</div>
+            </div>
+            <div class="santa-wx-clean-tile">
+              <div class="santa-wx-clean-k">Conditions</div>
+              <div class="santa-wx-clean-v" id="wxModalCond">Loading&hellip;</div>
+            </div>
           </div>
-          <div style="font-size:15px;font-weight:700;letter-spacing:-0.01em;margin-top:8px;" id="wxModalJoke">Checking sleigh instruments...</div>
-          <div style="font-size:11.5px;opacity:0.85;margin-top:6px;" id="wxModalMeta">
+          <div style="font-size:11.5px;opacity:0.86;margin-top:12px;" id="wxModalMeta">
             Live weather along Santa&rsquo;s route &bull; updated automatically
           </div>
-        </div>
-
-        <div class="tonal-card">
-          <strong>Flying Conditions Guide:</strong><br/>
-          &bull; <strong>&lt; 0&deg;F:</strong> Polar glide &bull; <strong>0&ndash;32&deg;F:</strong> Crisp snowpack &bull; <strong>33&ndash;60&deg;F:</strong> Ideal rooftops &bull; <strong>&gt; 60&deg;F:</strong> Summer cruise.<br/>
-          &bull; <strong>&lt; 10 mph:</strong> Calm &bull; <strong>10&ndash;25 mph:</strong> Reindeer V-draft &bull; <strong>&gt; 25 mph:</strong> High-torque harness trim.
-        </div>
-
-        <div>
-          <div class="section-eyebrow">Weather Conditions Reference</div>
-          <div id="wmoListContainer" class="list-stack"></div>
         </div>
       </div>
     </div>
@@ -4171,24 +4569,26 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 8: PRIVACY & SECURITY
+       MODAL 8: PRIVACY & SECURITY (DECOUPLED PRIVACY-FIRST PIPELINES)
        ========================================================================= -->
   <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">Privacy</h2>
+        <h2 class="modal-title">Privacy-First Location Model</h2>
         <button class="m3-icon-btn" data-close="privacyModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="tonal-card primary">
-          <strong>Private &amp; Kid-Friendly:</strong> Your approximate area stays on this device and is only used for your time zone and local weather alerts. Exact locations and street addresses are never stored or shared.
+          <strong>Exact Coordinates Stay Strictly On-Device:</strong> Exact GPS coordinates are used strictly in memory on your device to calculate Santa&rsquo;s distance and arrival ETA to your home. They are never saved, logged, or transmitted.
         </div>
-        <div class="tonal-card">
-          <strong>Approximate Area Only:</strong><br/>
-          &bull; If you choose <em>Use Approximate Location</em> or enter a town or ZIP code, your position is rounded on your device to a broad regional area (~7 miles).<br/>
-          &bull; You can remove your saved area anytime with <em>Clear Saved Area</em>.<br/><br/>
-          <strong>Official Weather Sources:</strong><br/>
-          &bull; Regional weather and alerts come directly from official national weather agencies (NWS, ECCC, SMN, MeteoAlarm, BOM, MetService, JMA, NEA, HKO, MGM) along with Open-Meteo and MET Norway.
+        <div class="tonal-card passive-note">
+          <strong>How Each Pipeline Protects Your Privacy:</strong>
+          <div class="privacy-pipeline-list">
+            <div class="privacy-pipeline-row"><span>&bull;</span><span><strong>On-Device Distance &amp; ETA:</strong> Fine coordinates live strictly in temporary memory while you view the app and are cleared immediately on refresh or when you tap <em>Clear Saved Area</em>.</span></div>
+            <div class="privacy-pipeline-row"><span>&bull;</span><span><strong>Regional Weather (Open-Meteo):</strong> Your area is coarsened on-device to a county centroid / ~7-mile grid cell before querying, with all identifiers stripped and responses cached locally for 20 minutes.</span></div>
+            <div class="privacy-pipeline-row"><span>&bull;</span><span><strong>Official Alerts (NWS api.weather.gov):</strong> U.S. alerts are queried using only your public NWS forecast zone or county FIPS code (never raw coordinates), with official international agencies for other regions.</span></div>
+            <div class="privacy-pipeline-row"><span>&bull;</span><span><strong>Time Zone:</strong> Read directly from your device OS IANA time zone setting&mdash;no GPS lookup required.</span></div>
+          </div>
         </div>
       </div>
     </div>
@@ -4255,7 +4655,7 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 9: 2026 WESTWARD FLIGHT ROUTE
+       MODAL 9: 2026 WESTWARD FLIGHT ROUTE + INTEGRATED ISS ORBITAL TRACK
        ========================================================================= -->
   <div id="routeModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
@@ -4264,13 +4664,22 @@
         <button class="m3-icon-btn" data-close="routeModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
-        <div class="tonal-card">
-          <strong>Christmas Eve Flight Plan:</strong> Santa departs the North Pole at 10:00 UTC (5:00 AM EST) on Dec 24 and travels westward through each local bedtime window. Tap any stop to check its weather forecast.
+        <div class="tonal-card passive-note">
+          <strong>Christmas Eve Flight Plan:</strong> Santa departs the North Pole at 10:00 UTC (5:00 AM EST) on Dec 24 and travels westward through each local bedtime window. Tap any stop below to inspect its weather on the globe.
         </div>
-        <div class="tonal-card tertiary">
+        <div class="tonal-card passive-note">
           <strong>Cultural Routing Note:</strong> Regions where Christmas is not widely observed are respectfully flown over at high altitude while keeping the route on schedule.
         </div>
-        <div id="routeStopList" class="list-stack"></div>
+
+        <div>
+          <div class="section-eyebrow">Orbital Relay &amp; Special Flyover</div>
+          <div id="routeIssCardContainer"></div>
+        </div>
+
+        <div>
+          <div class="section-eyebrow">2026 Scheduled Stops</div>
+          <div id="routeStopList" class="list-stack"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -4315,7 +4724,8 @@
           <div class="options-accordion-body" style="padding-top:12px;">
             <div class="county-action-row">
               <button id="useApproxLocBtn" class="m3-primary-btn" type="button" style="flex:1 1 220px;">
-                Use Approximate Location
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
+                <span>Use Approximate Location</span>
               </button>
             </div>
 
@@ -4325,15 +4735,18 @@
                 class="m3-text-input"
                 type="text"
                 autocomplete="off"
-                placeholder="Town, ZIP, county, or region (e.g., 12401, Toronto, London)..."
+                placeholder="County, ZIP, or town (e.g., 12401, Toronto, London)..."
                 aria-label="Enter town, ZIP code, county, or region"
               />
               <button id="manualRegionSubmitBtn" class="m3-tonal-btn" type="submit">Set Area</button>
             </form>
 
             <div id="countyLocationStatus" style="font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.45;">
-              No area saved yet. Tap above or type a town, ZIP code, or region.
+              No area saved yet. Tap above or type a county or ZIP code to check local alerts immediately.
             </div>
+
+            <!-- On-Device Only Ephemeral Exact Distance & Arrival ETA Card (Never Stored or Transmitted) -->
+            <div id="onDeviceExactEtaCard" class="ondevice-eta-card" style="display:none;"></div>
 
             <div id="countySavedBar" class="county-action-row" style="display:none;">
               <button id="focusCountyMapBtn" class="m3-tonal-btn" type="button" style="flex:1 1 160px;">
@@ -4344,7 +4757,7 @@
               </button>
             </div>
 
-            <details id="regionalAlertCard" class="regional-alert-card sev-clear" aria-label="Regional Weather Alerts">
+            <details id="regionalAlertCard" class="regional-alert-card sev-clear" aria-label="Regional Weather Alerts" open>
               <summary class="regional-alert-summary">
                 <div class="regional-alert-summary-left">
                   <span id="regAlertRegionName" class="regional-alert-region">Local Area Alerts</span>
@@ -4362,8 +4775,8 @@
               <button type="button" class="m3-tonal-btn" style="flex:1 1 150px;min-height:48px;" onclick="window.openLocalJourneyModal('alerts')">View Local Alerts</button>
             </div>
             <button type="button" class="m3-tonal-btn" style="width:100%;min-height:48px;" onclick="openModal('regionModal')">Time Zone &amp; Schedule</button>
-            <div style="font-size:11.5px;color:var(--md-on-surface-variant);line-height:1.45;opacity:0.86;">
-              Your approximate area stays on this device (~7-mile regional grid) and is only used for your time zone and local weather alerts.
+            <div class="tonal-card passive-note" style="font-size:12px;line-height:1.48;">
+              <strong>Privacy Guarantee:</strong> Exact coordinates stay strictly on your device in memory to calculate Santa&rsquo;s distance and arrival ETA. Only your coarsened general region or public NWS zone/county code is sent for weather and official alerts, and your time zone is read directly from your device OS.
             </div>
           </div>
         </details>
@@ -7047,9 +7460,9 @@
       const mode = ["dark", "muted-green", "light"].includes(theme) ? theme : "dark";
       state.prefs.theme = mode;
       document.documentElement.setAttribute("data-theme", mode);
-      const themeColors = { dark: "#111b27", "muted-green": "#111d19", light: "#f4f8fc" };
+      const themeColors = { dark: "#0e241d", "muted-green": "#122a22", light: "#fafafa" };
       const metaColor = document.querySelector('meta[name="theme-color"]');
-      if (metaColor) metaColor.setAttribute("content", themeColors[mode] || "#111b27");
+      if (metaColor) metaColor.setAttribute("content", themeColors[mode] || "#0e241d");
       const darkBtn = document.getElementById("themeDarkBtn");
       const greenBtn = document.getElementById("themeGreenBtn");
       const lightBtn = document.getElementById("themeLightBtn");
@@ -8251,7 +8664,7 @@
         : (state.currentLngLat || SANTA_STAGING_3D_LNGLAT);
       const sp = project(sLon, sLat);
       if (sp.visible) {
-        ctx.fillStyle = "#d93025";
+        ctx.fillStyle = "#d42426";
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 2.5;
         ctx.beginPath();
@@ -8735,7 +9148,7 @@
         { lon: -47 + stepIdx * 3.5, lat: 47 + stepIdx * 0.6, r: 4.5, color: "#e8a317" },
         { lon: 8 + stepIdx * 2.8,   lat: 54 - stepIdx * 0.4, r: 8, color: "#4da3ff" },
         { lon: 138 + stepIdx * 3.0, lat: 36 + stepIdx * 0.5, r: 7.5, color: "#188038" },
-        { lon: 140 + stepIdx * 3.0, lat: 36.5 + stepIdx * 0.5, r: 3.5, color: "#d93025" },
+        { lon: 140 + stepIdx * 3.0, lat: 36.5 + stepIdx * 0.5, r: 3.5, color: "#d42426" },
         { lon: -128 + stepIdx * 3.2, lat: 48 - stepIdx * 0.5, r: 8.5, color: "#4da3ff" }
       ];
       const features = cells.map(c => {
@@ -9015,6 +9428,10 @@
           renderCanvas3DGlobe();
         }
       } catch (_) {}
+      if (typeof renderIssRouteCard === "function") {
+        const rm = document.getElementById("routeModal");
+        if (rm && rm.classList.contains("open")) renderIssRouteCard();
+      }
     }
 
     async function pollIssPosition() {
@@ -9352,17 +9769,22 @@
       if (drawerWxEl) drawerWxEl.textContent = `${data.tempF}\u00B0F \u00B7 ${condShort}`;
 
       const stopDisplay = (wxContext.displayName || "North Pole").replace(/\s+Command$/i, "");
-      document.getElementById("wxModalStop").textContent = wxContext.displayRegion
-        ? `${stopDisplay} (${wxContext.displayRegion})`
-        : stopDisplay;
-      document.getElementById("wxModalTemp").textContent = `${data.tempF}\u00B0F`;
-      document.getElementById("wxModalWind").textContent = `Wind: ${data.windMph} mph`;
-      document.getElementById("wxModalCond").innerHTML = `${iconSvg} <span>${condShort}</span>`;
-      document.getElementById("wxModalJoke").textContent = `\u201C${wmo.joke}\u201D`;
-      document.getElementById("wxModalMeta").textContent = isOffline
-        ? "Offline estimate \u2014 live weather updates automatically when online."
-        : `Live weather at Santa\u2019s stop \u2022 ${fromCache ? "recently updated" : "just updated"}`;
-      renderWmoReferenceList(data.code);
+      const stopEl = document.getElementById("wxModalStop");
+      const tempEl = document.getElementById("wxModalTemp");
+      const windEl = document.getElementById("wxModalWind");
+      const condEl = document.getElementById("wxModalCond");
+      const metaEl = document.getElementById("wxModalMeta");
+      if (stopEl) {
+        stopEl.textContent = wxContext.displayRegion ? `${stopDisplay} (${wxContext.displayRegion})` : stopDisplay;
+      }
+      if (tempEl) tempEl.textContent = `${data.tempF}\u00B0F`;
+      if (windEl) windEl.textContent = `${data.windMph} mph`;
+      if (condEl) condEl.innerHTML = `${iconSvg} <span>${condShort}</span>`;
+      if (metaEl) {
+        metaEl.textContent = isOffline
+          ? "Offline estimate \u2014 live weather updates automatically when online."
+          : `Live weather at Santa\u2019s stop \u2022 ${fromCache ? "recently updated" : "just updated"}`;
+      }
     }
 
     function renderWmoReferenceList(activeCode = null) {
@@ -9495,15 +9917,68 @@
       if (el) el.textContent = val;
     }
 
+    const _rollingPrevDigits = {};
+    function renderRollingCountdown(elId, ms) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const diff = Math.max(0, ms);
+      const d = String(Math.floor(diff / 86400000));
+      const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      const key = `${d}:${h}:${m}:${s}`;
+      if (_rollingPrevDigits[elId] === key) return;
+
+      const units = [
+        { k: "d", val: d, lbl: "d" },
+        { k: "h", val: h, lbl: "h" },
+        { k: "m", val: m, lbl: "m" },
+        { k: "s", val: s, lbl: "s" }
+      ];
+
+      if (!el.dataset.odometerInit) {
+        el.innerHTML = units.map(u => {
+          const slots = u.val.split("").map((ch, i) =>
+            `<span class="cd-digit-slot"><span class="cd-digit-val" data-cd="${u.k}${i}">${ch}</span></span>`
+          ).join("");
+          return `<span class="cd-unit-group">${slots}<span class="cd-unit-lbl">${u.lbl}</span></span>`;
+        }).join("");
+        el.dataset.odometerInit = d.length;
+        _rollingPrevDigits[elId] = key;
+        return;
+      }
+
+      // Rebuild cleanly if day digit count changes (e.g. 10d -> 9d)
+      if (String(d.length) !== el.dataset.odometerInit) {
+        el.dataset.odometerInit = "";
+        renderRollingCountdown(elId, ms);
+        return;
+      }
+
+      units.forEach(u => {
+        u.val.split("").forEach((ch, i) => {
+          const span = el.querySelector(`[data-cd="${u.k}${i}"]`);
+          if (span && span.textContent !== ch) {
+            span.textContent = ch;
+            span.classList.remove("slide-in");
+            void span.offsetWidth;
+            span.classList.add("slide-in");
+          }
+        });
+      });
+      _rollingPrevDigits[elId] = key;
+    }
+
     function renderLiveHeaderAndDock() {
       const nowMs = Date.now();
       const dot = document.getElementById("statusDot");
       const diffMs = Math.max(0, LIFTOFF_UTC_MS - nowMs);
       const liftoffClockStr = formatCountdownParts(diffMs);
-      const drawerClockStr = (nowMs >= LIFTOFF_UTC_MS && nowMs < SCHEDULE_UTC.TOUCHDOWN)
-        ? formatCountdownParts(Math.max(0, SCHEDULE_UTC.TOUCHDOWN - nowMs))
-        : liftoffClockStr;
-      setTextIfChanged("drawerCountdown", drawerClockStr);
+      const drawerTargetMs = (nowMs >= LIFTOFF_UTC_MS && nowMs < SCHEDULE_UTC.TOUCHDOWN)
+        ? Math.max(0, SCHEDULE_UTC.TOUCHDOWN - nowMs)
+        : diffMs;
+      renderRollingCountdown("drawerCountdown", drawerTargetMs);
+      if (typeof renderOnDeviceExactEtaCard === "function") renderOnDeviceExactEtaCard();
 
       const fs = state.flightState;
       setTextIfChanged("dockGiftsVal", fs.gifts.toLocaleString());
@@ -10794,7 +11269,10 @@
       if (id === "routeModal") populateRouteModal();
       if (id === "howItWorksModal") noelAdsb.renderConsole();
       if (id === "localJourneyModal") renderLocalJourneyModal();
-      if (id === "settingsModal") renderAlertsPane();
+      if (id === "settingsModal") {
+        renderAlertsPane();
+        renderOnDeviceExactEtaCard();
+      }
       const el = document.getElementById(id);
       if (el) {
         const sheet = el.querySelector(".modal-sheet");
@@ -10871,16 +11349,88 @@
       document.getElementById("drawerRegionShort").textContent = shortTz.length > 14 ? shortTz.slice(0, 13) + "…" : shortTz;
     }
 
+    function renderIssRouteCard() {
+      const box = document.getElementById("routeIssCardContainer");
+      if (!box) return;
+      const iss = state.issState || computeIssFallbackPosition(Date.now());
+      const altMi = Math.round((iss.altitudeKm || 420) * 0.621371);
+      const speedMph = Math.round((iss.velocityKmh || 27580) * 0.621371);
+      const latLabel = `${Math.abs(iss.lat).toFixed(1)}\u00B0 ${iss.lat >= 0 ? "N" : "S"}`;
+      const lonLabel = `${Math.abs(iss.lon).toFixed(1)}\u00B0 ${iss.lon >= 0 ? "E" : "W"}`;
+      box.innerHTML = `
+        <button type="button" class="iss-route-card" onclick="focusIssOnMap()">
+          <div class="iss-route-head">
+            <div class="iss-route-lead">
+              <span class="iss-route-ico" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M3 12h3"/><path d="M18 12h3"/><path d="m6.6 6.6 2.1 2.1"/><path d="m15.3 15.3 2.1 2.1"/><path d="m6.6 17.4 2.1-2.1"/><path d="m15.3 8.7 2.1-2.1"/></svg>
+              </span>
+              <div style="min-width:0;">
+                <div style="font-size:14.5px;font-weight:800;letter-spacing:-0.015em;display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                  <span>International Space Station (ISS)</span>
+                  <span class="pill-tag secondary">Orbital Stop</span>
+                </div>
+                <div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:2px;">
+                  Live orbital pass &bull; Santa waves to the astronaut crew on Christmas Eve &bull; Tap to track on globe
+                </div>
+              </div>
+            </div>
+            <span class="route-stop-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </div>
+          <div class="iss-route-stats">
+            <div class="iss-route-stat">
+              <div class="iss-route-stat-k">Position</div>
+              <div class="iss-route-stat-v tabular">${latLabel}, ${lonLabel}</div>
+            </div>
+            <div class="iss-route-stat">
+              <div class="iss-route-stat-k">Altitude</div>
+              <div class="iss-route-stat-v tabular">${altMi} mi (${Math.round(iss.altitudeKm || 420)} km)</div>
+            </div>
+            <div class="iss-route-stat">
+              <div class="iss-route-stat-k">Speed</div>
+              <div class="iss-route-stat-v tabular">${speedMph.toLocaleString()} mph</div>
+            </div>
+          </div>
+        </button>`;
+    }
+
+    window.focusIssOnMap = function() {
+      closeModal("routeModal");
+      if (!state.showIss) {
+        state.showIss = true;
+        const chk = document.getElementById("chkIss");
+        if (chk) chk.checked = true;
+        pollIssPosition();
+      }
+      const iss = state.issState || computeIssFallbackPosition(Date.now());
+      state.followSanta = false;
+      updateFollowUI();
+      flyCameraSmooth([iss.lon, iss.lat], 3.2, 850);
+      setTimeout(() => {
+        try {
+          if (mapEngine.kind === "maplibre" && issMarker) {
+            issMarker.togglePopup();
+          } else if (mapEngine.kind === "leaflet" && lfState.issMarker) {
+            lfState.issMarker.openPopup();
+          }
+        } catch (_) {}
+      }, 480);
+    };
+
     function populateRouteModal() {
+      renderIssRouteCard();
+      const chevronSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
       document.getElementById("routeStopList").innerHTML = ROUTE_STOPS.map((s, idx) => {
         const stopMs = SCHEDULE_UTC.LIFTOFF + s.progress * MISSION_DURATION_MS;
-        return `<div class="list-row-card ${idx === state.currentStopIdx ? "current" : ""}" style="cursor:pointer;" onclick="inspectRouteStopOnMap(${idx})">
-          <div style="font-family:var(--mono);font-weight:700;">#${idx + 1}</div>
-          <div>
-            <strong>${s.name}</strong>
-            <div style="opacity:0.85;font-size:11.5px;">${s.region} &bull; ${formatInZone(stopMs, state.prefs.timeZone)} &bull; Tap for weather &amp; impact</div>
-          </div>
-        </div>`;
+        return `<button type="button" class="route-stop-row ${idx === state.currentStopIdx ? "current" : ""}" onclick="inspectRouteStopOnMap(${idx})">
+          <span class="route-stop-badge tabular">#${idx + 1}</span>
+          <span style="min-width:0;display:flex;flex-direction:column;gap:2px;">
+            <strong style="font-size:14px;line-height:1.25;">${s.name}</strong>
+            <span style="opacity:0.84;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.region} &bull; ${formatInZone(stopMs, state.prefs.timeZone)}</span>
+          </span>
+          <span class="route-stop-chevron" aria-hidden="true">${chevronSvg}</span>
+        </button>`;
       }).join("");
     }
 
@@ -11205,7 +11755,66 @@
        - Taiwan CWA (opendata.cwa.gov.tw — Authorization key required)
        - India IMD (mausam.imd.gov.in — registration/CORS restricted)
        ========================================================================= */
-    const PRIVACY_BADGE_TEXT = "On-device only \u2014 strictly for local time zone & general area weather alerts.";
+    const PRIVACY_BADGE_TEXT = "Exact coordinates stay on-device in memory for distance & ETA. Only your general region or public NWS zone code is sent for weather & alerts.";
+    // Ephemeral in-memory exact coordinates strictly for on-device Santa distance & arrival ETA (NEVER persisted, logged, or transmitted)
+    let ephemeralExactLocation = null;
+
+    function computeOnDeviceSantaEtaToHome() {
+      if (!ephemeralExactLocation) return null;
+      const fs = state.flightState || {};
+      const santaLat = Number.isFinite(fs.lat) ? fs.lat : 90;
+      const santaLon = Number.isFinite(fs.lon) ? fs.lon : 0;
+      const distKm = haversineKm(santaLat, santaLon, ephemeralExactLocation.lat, ephemeralExactLocation.lon);
+      const distMi = Math.round(distKm * 0.621371);
+      // Estimate local Dec 24 bedtime arrival window using OS IANA time zone (no GPS timezone lookup)
+      const osTz = (() => {
+        try { return Intl.DateTimeFormat().resolvedOptions().timeZone || state.prefs.timeZone; }
+        catch (_) { return state.prefs.timeZone; }
+      })();
+      const dec24BedtimeStart = getEpochForWallClockInZone(2026, 12, 24, 21, 0, osTz);
+      const dec24BedtimeMid = getEpochForWallClockInZone(2026, 12, 24, 22, 45, osTz);
+      const nowMs = Date.now();
+      let etaLabel = "";
+      if (state.testFlightMode && fs.phase && fs.phase !== "staging") {
+        const cruiseMph = 1840;
+        const hrs = distMi / cruiseMph;
+        etaLabel = distMi < 60
+          ? "Right overhead in your neighborhood!"
+          : `~${formatEtaDuration(Math.max(60, Math.round(hrs * 3600)))} flight distance (Test Flight)`;
+      } else if (nowMs < dec24BedtimeStart) {
+        etaLabel = `${formatCountdownParts(dec24BedtimeMid - nowMs)} until estimated rooftop arrival`;
+      } else if (nowMs < dec24BedtimeMid + 90 * 60000) {
+        etaLabel = "Expected in your bedtime window tonight!";
+      } else {
+        etaLabel = "2026 visit window completed";
+      }
+      return { distMi, distKm: Math.round(distKm), etaLabel, osTz };
+    }
+
+    function renderOnDeviceExactEtaCard() {
+      const card = document.getElementById("onDeviceExactEtaCard");
+      if (!card) return;
+      const info = computeOnDeviceSantaEtaToHome();
+      if (!info) {
+        card.style.display = "none";
+        return;
+      }
+      card.style.display = "flex";
+      card.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;">On-Device Only &bull; Exact Distance &amp; ETA</span>
+          <span class="pill-tag" style="background:rgba(0,0,0,0.20);color:inherit;">RAM Only</span>
+        </div>
+        <div style="font-family:var(--font-display);font-size:20px;font-weight:800;letter-spacing:-0.02em;" class="tabular">
+          ${info.distMi.toLocaleString()} mi <span style="font-size:13px;font-weight:700;opacity:0.86;">(${info.distKm.toLocaleString()} km) from Santa</span>
+        </div>
+        <div style="font-size:12.5px;font-weight:700;opacity:0.92;" class="tabular">
+          ${escapeHtmlSafe(info.etaLabel)}
+        </div>
+        <div style="font-size:11px;opacity:0.84;">
+          Calculated strictly in device memory using OS time zone (${escapeHtmlSafe(info.osTz)}) &mdash; raw coordinates are never saved or sent.
+        </div>`;
+    }
 
     const KEY_REQUIRED_AGENCIES = {
       GB: "UK Met Office (API key required — routed via MeteoAlarm & MET Norway/Open-Meteo)",
@@ -11479,20 +12088,28 @@
         } catch (_) {}
       }
 
-      // 3. For US rounded points, verify official NOAA/NWS county zone & 2-letter state code
-      if (countryCode === "US" && (!/county|parish|borough|district/i.test(labelInfo.countyShort) || !labelInfo.stateCode)) {
+      // 3. For US rounded points, translate coarsened grid on-device to public NWS forecast zone & county FIPS/UGC code
+      let nwsZoneId = "";
+      let nwsCountyCode = "";
+      if (countryCode === "US") {
         try {
           const ptsRes = await fetchWithTimeout(`https://api.weather.gov/points/${lat.toFixed(1)},${lon.toFixed(1)}`, {
             headers: { "Accept": "application/geo+json" }
           }, 5500);
           if (ptsRes.ok) {
             const ptsJson = await ptsRes.json();
-            const countyUrl = ptsJson && ptsJson.properties ? ptsJson.properties.county : "";
-            const stateAbbr = ptsJson && ptsJson.properties && ptsJson.properties.relativeLocation && ptsJson.properties.relativeLocation.properties
-              ? ptsJson.properties.relativeLocation.properties.state
+            const props = (ptsJson && ptsJson.properties) || {};
+            const forecastZoneUrl = String(props.forecastZone || "");
+            const countyUrl = String(props.county || "");
+            const fzMatch = forecastZoneUrl.match(/\/([A-Z]{2}Z\d{3})$/i);
+            const cMatch = countyUrl.match(/\/([A-Z]{2}C\d{3})$/i);
+            if (fzMatch) nwsZoneId = fzMatch[1].toUpperCase();
+            if (cMatch) nwsCountyCode = cMatch[1].toUpperCase();
+            const stateAbbr = props.relativeLocation && props.relativeLocation.properties
+              ? props.relativeLocation.properties.state
               : labelInfo.stateCode;
             if (stateAbbr) labelInfo.stateCode = stateAbbr;
-            if (countyUrl) {
+            if (countyUrl && (!/county|parish|borough|district/i.test(labelInfo.countyShort) || !labelInfo.stateCode)) {
               const cRes = await fetchWithTimeout(countyUrl, { headers: { "Accept": "application/geo+json" } }, 5500);
               if (cRes.ok) {
                 const cJson = await cRes.json();
@@ -11515,6 +12132,8 @@
         countyLabel: labelInfo.countyLabel,
         adminRegion: labelInfo.adminRegion,
         stateCode: labelInfo.stateCode || "",
+        nwsZoneId,
+        nwsCountyCode,
         countryName: labelInfo.countryName,
         countryCode: countryCode || "INTL",
         source: sourceTag,
@@ -11553,7 +12172,7 @@
       const statusEl = document.getElementById("countyLocationStatus");
       const btn = document.getElementById("useApproxLocBtn");
       if (!navigator.geolocation) {
-        if (statusEl) statusEl.textContent = "Approximate browser geolocation is unavailable here. Use the town/ZIP/region box below instead.";
+        if (statusEl) statusEl.textContent = "Approximate browser geolocation is unavailable here. Use the county/ZIP box below instead.";
         return;
       }
       if (btn) btn.disabled = true;
@@ -11561,21 +12180,30 @@
 
       navigator.geolocation.getCurrentPosition(
         async pos => {
-          // Immediately round on-client to 1 decimal place (~7-mile / 11 km grid)
+          // Pipeline 1 (On-Device Only): Keep exact coordinates strictly in RAM for Santa distance & home ETA — never persist, log, or transmit
+          ephemeralExactLocation = {
+            lat: pos.coords.latitude,
+            lon: pos.coords.longitude,
+            capturedAt: Date.now()
+          };
+          renderOnDeviceExactEtaCard();
+
+          // Pipeline 2 & 3: Immediately coarsen on-device to 1-decimal (~7-mile / 11 km grid) before any region/weather/zone resolution
           const roundedLat = roundCoord1Dec(pos.coords.latitude);
           const roundedLon = roundCoord1Dec(pos.coords.longitude);
           try {
             const record = await resolveCountyFromRoundedCoords(roundedLat, roundedLon, "approx-browser");
             saveCountyLocationRecord(record);
             if (statusEl) {
-              statusEl.textContent = `Saved county area: ${record.countyLabel} (rounded locally to ${record.lat.toFixed(1)}°, ${record.lon.toFixed(1)}° ~7-mile grid).`;
+              const zoneSuffix = record.nwsZoneId ? ` • NWS Zone ${record.nwsZoneId}` : "";
+              statusEl.textContent = `General region set: ${record.countyLabel}${zoneSuffix} (rounded to ~7-mile grid; exact GPS kept in memory only).`;
             }
             await fetchCountyWeatherAndAlerts(true);
             computeAndPersistJourneySnapshot();
             renderLocalJourneyModal();
           } catch (err) {
             console.warn("[NorthMesh County] Reverse lookup fallback:", err);
-            if (statusEl) statusEl.textContent = "Could not resolve county name right now. Please try manual region entry below.";
+            if (statusEl) statusEl.textContent = "Could not resolve general area right now. Please try entering a county or ZIP code below.";
           } finally {
             if (btn) btn.disabled = false;
           }
@@ -11583,7 +12211,7 @@
         err => {
           console.warn("[NorthMesh County] Approximate location declined or unavailable:", err);
           if (statusEl) {
-            statusEl.textContent = "Location permission was not granted or unavailable. You can enter any town, ZIP, county, or region below with zero permissions.";
+            statusEl.textContent = "Location permission was not granted or unavailable. You can enter any county or ZIP code below with zero permissions.";
           }
           if (btn) btn.disabled = false;
         },
@@ -11975,18 +12603,35 @@
       const latStr = loc.lat.toFixed(1);
       const lonStr = loc.lon.toFixed(1);
 
-      // 1. UNITED STATES — Keyless National Weather Service (api.weather.gov GeoJSON by point & state)
+      // 1. UNITED STATES — Privacy-First NWS Query Strictly by Public Zone / County FIPS Code (never raw coordinates)
       if (cc === "US") {
-        const sourceAttr = "Source: NWS (api.weather.gov)";
+        const zoneCode = loc.nwsZoneId || loc.nwsCountyCode || "";
+        const sourceAttr = zoneCode
+          ? `Source: NWS Zone ${zoneCode} (api.weather.gov)`
+          : "Source: NWS (api.weather.gov)";
         try {
-          const res = await fetchWithTimeout(`https://api.weather.gov/alerts/active?point=${latStr},${lonStr}`, {
-            headers: { "Accept": "application/geo+json" }
-          }, 6500);
-          if (!res.ok) throw new Error("NWS HTTP " + res.status);
-          const json = await res.json();
-          let features = Array.isArray(json.features) ? json.features : [];
+          let features = [];
+          if (zoneCode) {
+            const zoneRes = await fetchWithTimeout(`https://api.weather.gov/alerts/active/zone/${encodeURIComponent(zoneCode)}`, {
+              headers: { "Accept": "application/geo+json" }
+            }, 6500);
+            if (zoneRes.ok) {
+              const zoneJson = await zoneRes.json();
+              features = Array.isArray(zoneJson.features) ? zoneJson.features : [];
+            }
+            // If forecast zone has no active alerts and a distinct county UGC code exists, check the county code too
+            if (!features.length && loc.nwsCountyCode && loc.nwsCountyCode !== zoneCode) {
+              const ctyRes = await fetchWithTimeout(`https://api.weather.gov/alerts/active/zone/${encodeURIComponent(loc.nwsCountyCode)}`, {
+                headers: { "Accept": "application/geo+json" }
+              }, 5500);
+              if (ctyRes.ok) {
+                const ctyJson = await ctyRes.json();
+                features = Array.isArray(ctyJson.features) ? ctyJson.features : [];
+              }
+            }
+          }
 
-          // If point query has 0 active alerts and we know the 2-letter state, check state-level alerts for surrounding zone context
+          // Fallback to 2-letter state area identifier (still zero raw coordinates)
           if (!features.length && loc.stateCode) {
             try {
               const stRes = await fetchWithTimeout(`https://api.weather.gov/alerts/active?area=${encodeURIComponent(loc.stateCode)}`, {
@@ -12000,7 +12645,7 @@
                   const area = String(f && f.properties && f.properties.areaDesc || "").toLowerCase();
                   return countyNeedle && area.includes(countyNeedle);
                 });
-                features = localMatches.length ? localMatches : stFeat.slice(0, 2);
+                features = localMatches.length ? localMatches : [];
               }
             } catch (_) {}
           }
@@ -12427,7 +13072,8 @@
       if (!loc || state.countyFetchInFlight) return;
 
       const cached = state.countyWeatherBundle;
-      const CACHE_TTL = 7 * 60 * 1000;
+      // Pipeline 2: Cache coarsened Open-Meteo regional weather locally for 20 minutes (within 15-30 min window)
+      const CACHE_TTL = 20 * 60 * 1000;
       if (!forceRefresh && cached && cached.lat === loc.lat && cached.lon === loc.lon && (Date.now() - cached.fetchedAt) < CACHE_TTL) {
         renderRegionalAlertCard();
         return;
@@ -12435,30 +13081,24 @@
 
       state.countyFetchInFlight = true;
       const statusEl = document.getElementById("countyLocationStatus");
-      if (statusEl) statusEl.textContent = `Checking live weather & official alerts for ${loc.countyLabel}…`;
+      if (statusEl) statusEl.textContent = `Checking regional weather & official alerts for ${loc.countyLabel}…`;
 
       try {
-        // Strictly send ONLY the 1-decimal rounded coordinates (~7-mile grid)
+        // Strictly send ONLY the 1-decimal coarsened grid cell (~7-mile county centroid) with zero identifiers
         const latStr = loc.lat.toFixed(1);
         const lonStr = loc.lon.toFixed(1);
         let wx = null;
 
         try {
-          const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latStr}&longitude=${lonStr}&current=temperature_2m,apparent_temperature,precipitation,rain,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto`;
-          const wxRes = await fetchWithTimeout(wxUrl, {}, 6500);
+          const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latStr}&longitude=${lonStr}&current=temperature_2m,apparent_temperature,precipitation,rain,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch`;
+          const wxRes = await fetchWithTimeout(wxUrl, { credentials: "omit" }, 6500);
           if (!wxRes.ok) throw new Error("Open-Meteo HTTP " + wxRes.status);
           const wxJson = await wxRes.json();
           const cur = wxJson.current || {};
-          const obsDate = cur.time ? new Date(cur.time) : new Date();
-          const exactDateTime = formatExactDateTime(obsDate, wxJson.timezone || state.prefs.timeZone);
+          const obsDate = cur.time ? new Date(cur.time + "Z") : new Date();
+          // Pipeline 4: Preserve device OS IANA time zone (never overwrite from GPS/weather API)
+          const exactDateTime = formatExactDateTime(obsDate, state.prefs.timeZone);
           const wmo = getWmoInfo(cur.weather_code ?? 0);
-
-          if (wxJson.timezone && wxJson.timezone !== state.prefs.timeZone) {
-            state.prefs.timeZone = wxJson.timezone;
-            saveLocalPrefs();
-            try { populateRegionAndSchedule(); } catch (_) {}
-            try { updateCountdownAndBedtime(); } catch (_) {}
-          }
 
           wx = {
             tempF: Math.round(cur.temperature_2m ?? 32),
@@ -12475,8 +13115,8 @@
             conditionLabel: wmo.label || wmo.short || "Clear",
             observationTimeRaw: cur.time || new Date().toISOString(),
             exactDateTime,
-            timeZone: wxJson.timezone || state.prefs.timeZone,
-            wxSource: "Open-Meteo"
+            timeZone: state.prefs.timeZone,
+            wxSource: "Open-Meteo (20-min cache)"
           };
         } catch (omErr) {
           // If Open-Meteo is unreachable, fall back directly to MET Norway Locationforecast 2.0
@@ -12723,6 +13363,7 @@
     }
 
     function clearSavedCountyLocation() {
+      ephemeralExactLocation = null;
       state.countyLocation = null;
       state.countyWeatherBundle = null;
       state.journeySnapshot = null;
@@ -12734,12 +13375,13 @@
 
       syncCountyOverlayOnMap();
       updateDrawerCountyBadges();
+      renderOnDeviceExactEtaCard();
 
       const input = document.getElementById("manualRegionInput");
       if (input) input.value = "";
       const statusEl = document.getElementById("countyLocationStatus");
       if (statusEl) {
-        statusEl.textContent = "Saved county location, cached weather, and Journey Update data cleared from this device.";
+        statusEl.textContent = "Saved general area, cached weather, and in-memory coordinates cleared from this device.";
       }
       renderLocalJourneyModal();
       renderRegionalAlertCard();
@@ -12805,25 +13447,30 @@
       }
 
       const alertsHtml = hasAny
-        ? alerts.slice(0, 3).map(a => {
+        ? alerts.slice(0, 4).map((a, idx) => {
             const sevLow = String(a.severity || "moderate").toLowerCase();
             const sevBadge = /extreme|severe/.test(sevLow) ? "sev-severe" : "sev-moderate";
             const p = a.plain || buildPlainEnglishAlertDetails(a.event, a.severity, a.description, a.instruction, a.agency, loc, wx, wx.exactDateTime);
             return `
-              <div class="regional-alert-item">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <strong>${escapeHtmlSafe(a.event)}</strong>
-                  <span class="alert-sev-badge ${sevBadge}">${escapeHtmlSafe(a.severity || "Advisory")}</span>
-                </div>
-                <div class="regional-alert-meta">
+              <details class="regional-alert-item"${idx === 0 ? " open" : ""}>
+                <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;flex-wrap:wrap;">
+                  <strong style="flex:1;min-width:140px;">${escapeHtmlSafe(a.event)}</strong>
+                  <span style="display:inline-flex;align-items:center;gap:6px;">
+                    <span class="alert-sev-badge ${sevBadge}">${escapeHtmlSafe(a.severity || "Advisory")}</span>
+                    <span style="font-size:11px;font-weight:800;color:var(--md-on-surface-variant);">Details &#9662;</span>
+                  </span>
+                </summary>
+                <div class="regional-alert-meta" style="margin-top:8px;">
+                  <span><strong>Severity:</strong> ${escapeHtmlSafe(a.severity || "Advisory")}</span>
                   <span><strong>Affected Area:</strong> ${escapeHtmlSafe(a.areaDesc || loc.countyLabel)}</span>
                   <span><strong>Effective:</strong> ${escapeHtmlSafe(a.effectiveDate || "Active now")} &bull; <strong>Expires:</strong> ${escapeHtmlSafe(a.expiresDate || "Until updated")}</span>
                   <span><strong>${escapeHtmlSafe(a.sourceAttribution || bundle.agencyChecked)}</strong></span>
                 </div>
+                ${p.groundSummary ? `<div style="margin-top:6px;font-size:12px;line-height:1.45;color:var(--md-on-surface);">${escapeHtmlSafe(p.groundSummary)}</div>` : ""}
                 <div class="regional-alert-note">
                   <strong>Santa&rsquo;s Route &amp; Viewing:</strong> ${escapeHtmlSafe(p.sleighNote)}. ${escapeHtmlSafe(p.viewingNote || "")}
                 </div>
-              </div>`;
+              </details>`;
           }).join("")
         : `
           <div class="regional-alert-item">
@@ -12879,8 +13526,12 @@
       if (savedBar) savedBar.style.display = "flex";
       if (refreshBtn) refreshBtn.style.display = "inline-flex";
       if (statusEl && !state.countyFetchInFlight) {
-        statusEl.innerHTML = `<strong>Generalized Region:</strong> ${escapeHtmlSafe(loc.countyLabel)} &bull; Rounded grid: <code>${loc.lat.toFixed(1)}°, ${loc.lon.toFixed(1)}°</code> (~7-mile / 11 km privacy radius)`;
+        const zoneTag = loc.nwsZoneId || loc.nwsCountyCode
+          ? ` &bull; NWS Zone: <code>${escapeHtmlSafe(loc.nwsZoneId || loc.nwsCountyCode)}</code>`
+          : "";
+        statusEl.innerHTML = `<strong>Generalized Region:</strong> ${escapeHtmlSafe(loc.countyLabel)} &bull; Rounded grid: <code>${loc.lat.toFixed(1)}°, ${loc.lon.toFixed(1)}°</code> (~7-mile / 11 km privacy radius)${zoneTag}`;
       }
+      renderOnDeviceExactEtaCard();
 
       if (bundle && bundle.weather) {
         const wx = bundle.weather;

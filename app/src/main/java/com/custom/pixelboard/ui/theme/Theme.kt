@@ -17,30 +17,29 @@ import com.custom.pixelboard.R
 
 /**
  * Material 3 Expressive festive holiday palette for NorthMesh Santa Tracker:
- * deep midnight winter-navy tonal containers (never flat pitch-black),
- * crisp holly green primary, candy-cane red secondary, and winter-sky blue
- * tertiary paired with Roboto Flex variable editorial typography.
+ * Deep Evergreen tonal containers (#1B4D3E / #0E241D), Candy Cane Red primary (#D42426),
+ * Warm Gold starlight secondary (#FFD700), and crisp Snow White typography (#FAFAFA).
  */
 object ExpressiveColors {
-    val Surface = Color(0xFF111B27)
-    val ContainerLow = Color(0xFF162332)
-    val Container = Color(0xFF1C2C3D)
-    val ContainerHigh = Color(0xFF24364A)
-    val Primary = Color(0xFF6DD58C)
-    val OnPrimary = Color(0xFF06381B)
-    val PrimaryContainer = Color(0xFF144D2B)
-    val OnPrimaryContainer = Color(0xFFC8F7D6)
-    val Secondary = Color(0xFFFF8A80)
-    val OnSecondary = Color(0xFF5C110D)
-    val SecondaryContainer = Color(0xFF6E201D)
-    val OnSecondaryContainer = Color(0xFFFFDAD6)
-    val Tertiary = Color(0xFF8EC5FF)
-    val OnTertiary = Color(0xFF062E5C)
-    val TertiaryContainer = Color(0xFF184270)
-    val OnTertiaryContainer = Color(0xFFD8EBFF)
-    val OnSurface = Color(0xFFEEF4FA)
-    val OnSurfaceVariant = Color(0xFFADC0D4)
-    val Outline = Color(0xFF435A72)
+    val Surface = Color(0xFF0E241D)
+    val ContainerLow = Color(0xFF133228)
+    val Container = Color(0xFF1B4D3E)
+    val ContainerHigh = Color(0xFF225E4C)
+    val Primary = Color(0xFFD42426)
+    val OnPrimary = Color(0xFFFAFAFA)
+    val PrimaryContainer = Color(0xFF8B0000)
+    val OnPrimaryContainer = Color(0xFFFFEBEA)
+    val Secondary = Color(0xFFFFD700)
+    val OnSecondary = Color(0xFF2B1F00)
+    val SecondaryContainer = Color(0xFF5C4600)
+    val OnSecondaryContainer = Color(0xFFFFF3B0)
+    val Tertiary = Color(0xFF84DFB8)
+    val OnTertiary = Color(0xFF063322)
+    val TertiaryContainer = Color(0xFF144333)
+    val OnTertiaryContainer = Color(0xFFD8F8E8)
+    val OnSurface = Color(0xFFFAFAFA)
+    val OnSurfaceVariant = Color(0xFFC4DDD2)
+    val Outline = Color(0xFF487868)
 }
 
 /** Semantic color tokens preserved for native dispatch map/telemetry components. */
@@ -53,12 +52,12 @@ object DispatchColors {
     val ForestAccent = ExpressiveColors.Primary
     val OnForestAccent = ExpressiveColors.OnPrimary
     val ForestAccentTint = ExpressiveColors.PrimaryContainer
-    val AdvisoryAmber = Color(0xFFFAD975)
-    val AdvisoryAmberBg = Color(0xFF4A3914)
-    val MapLand = Color(0xFF1C2C3D)
-    val MapCoastline = Color(0xFF3E5973)
-    val MapGraticule = Color(0xFF1E3044)
-    val RemainingRoute = Color(0xFF5A7490)
+    val AdvisoryAmber = Color(0xFFFFD700)
+    val AdvisoryAmberBg = Color(0xFF5C4600)
+    val MapLand = Color(0xFF1B4D3E)
+    val MapCoastline = Color(0xFF487868)
+    val MapGraticule = Color(0xFF163D31)
+    val RemainingRoute = Color(0xFF5C8B7A)
 }
 
 val JetBrainsMono: FontFamily = FontFamily.Monospace
