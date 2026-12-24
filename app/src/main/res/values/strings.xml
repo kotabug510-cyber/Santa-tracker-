@@ -27,7 +27,7 @@
     <string name="action_zoom_in">Zoom In</string>
     <string name="action_zoom_out">Zoom Out</string>
     <string name="countdown_heading">Departure Window — Dec 24, 2026</string>
-    <string name="countdown_launch_strip">11:00 UTC · 06:00 EST · 04:00 MST</string>
+    <string name="countdown_launch_strip">10:00 UTC · 05:00 EST · 03:00 MST</string>
     <string name="countdown_active_note">Master departure window active — live UTC corridor tracking engaged.</string>
     <string name="preflight_status_label">Pre-Flight Status</string>
     <string name="preview_stage_label">Preview Stage</string>

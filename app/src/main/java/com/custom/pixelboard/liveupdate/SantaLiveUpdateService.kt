@@ -405,7 +405,7 @@ class SantaLiveUpdateService : Service() {
 
         fun isJourneyImminentOrActive(nowMs: Long): Boolean {
             val liftoffMs = getLiftoffUtcMs()
-            val touchdownMs = liftoffMs + 24L * 3600L * 1000L
+            val touchdownMs = liftoffMs + 25L * 3600L * 1000L
             val imminentWindowStart = liftoffMs - 24L * 3600L * 1000L
             return nowMs in imminentWindowStart..touchdownMs
         }
@@ -438,26 +438,28 @@ class SantaLiveUpdateService : Service() {
         private data class Milestone(val progress: Double, val name: String)
 
         private val MILESTONES = listOf(
-            Milestone(0.00, "North Pole"),
-            Milestone(0.04, "Kiritimati"),
-            Milestone(0.11, "Auckland"),
-            Milestone(0.18, "Sydney"),
-            Milestone(0.26, "Tokyo"),
-            Milestone(0.35, "Singapore"),
-            Milestone(0.45, "New Delhi"),
-            Milestone(0.55, "Cairo"),
-            Milestone(0.63, "Paris"),
-            Milestone(0.69, "London"),
-            Milestone(0.77, "Rio de Janeiro"),
-            Milestone(0.84, "New York"),
-            Milestone(0.91, "Los Angeles"),
-            Milestone(0.96, "Honolulu"),
-            Milestone(1.00, "North Pole")
+            Milestone(0.00, "Santa's Village"),
+            Milestone(0.006, "Provideniya"),
+            Milestone(0.032, "Auckland"),
+            Milestone(0.125, "Sydney"),
+            Milestone(0.160, "Tokyo"),
+            Milestone(0.246, "Bangkok"),
+            Milestone(0.301, "New Delhi"),
+            Milestone(0.389, "Moscow"),
+            Milestone(0.442, "Cairo"),
+            Milestone(0.541, "Paris"),
+            Milestone(0.617, "London"),
+            Milestone(0.671, "Rio de Janeiro"),
+            Milestone(0.747, "New York"),
+            Milestone(0.829, "Chicago"),
+            Milestone(0.944, "Los Angeles"),
+            Milestone(0.994, "Hilo"),
+            Milestone(1.00, "Santa's Village")
         )
 
         fun computeDeterministicSnapshot(nowMs: Long): LiveTrackSnapshot {
             val liftoffMs = getLiftoffUtcMs()
-            val durationMs = 24L * 3600L * 1000L
+            val durationMs = 25L * 3600L * 1000L
 
             if (nowMs < liftoffMs) {
                 val remSec = max(0L, (liftoffMs - nowMs) / 1000L)
@@ -473,8 +475,8 @@ class SantaLiveUpdateService : Service() {
                 val countdown = if (days > 0L) "${days}d ${hrs}h" else "${hrs}h ${mins}m"
                 return LiveTrackSnapshot(
                     phase = "preflight",
-                    destination = "Kiritimati",
-                    subtitle = "Liftoff in $countdown · First stop: Kiritimati",
+                    destination = "Provideniya",
+                    subtitle = "Liftoff in $countdown · First stop: Provideniya",
                     chipText = sanitizeChipText(chip),
                     progress = 0,
                     etaEpochMs = if (remSec < 3600L) liftoffMs else 0L
@@ -485,8 +487,8 @@ class SantaLiveUpdateService : Service() {
             if (rawProgress >= 1.0) {
                 return LiveTrackSnapshot(
                     phase = "complete",
-                    destination = "North Pole",
-                    subtitle = "8.1B gifts delivered · Sleigh parked on Arctic ice",
+                    destination = "Santa's Village",
+                    subtitle = "7.06B gifts delivered · Sleigh back at Santa's Village",
                     chipText = "100%",
                     progress = MAX_PROGRESS,
                     etaEpochMs = 0L
@@ -501,7 +503,7 @@ class SantaLiveUpdateService : Service() {
             val giftsBillions = NumberFormat.getNumberInstance(Locale.US).apply {
                 maximumFractionDigits = 2
                 minimumFractionDigits = 2
-            }.format(clamped * 8.1)
+            }.format(clamped * 7.056)
 
             val chip = if (etaMins < 60L) "${etaMins}m" else "LIVE"
             return LiveTrackSnapshot(
