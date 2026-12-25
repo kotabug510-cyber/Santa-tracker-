@@ -42,7 +42,7 @@
     <string name="adsb_callsign_line">NOEL-01 · SLEIGH-9 · SQUAWK 1225</string>
     <string name="globe_loading_title">S.O.A.R.</string>
     <string name="globe_loading_privacy">Santa Orbital &amp; Airspace Relay</string>
-    <string name="globe_loading_footer">Location is used for weather only\u2014everything else stays on your device. No accounts, no ads, no tracking.</string>
+    <string name="globe_loading_footer">Location is used for weather and arrival time. Exact coordinates stay on your device.</string>
     <string name="globe_error_title">Unable to Load Map</string>
     <string name="globe_error_desc">Please check your internet connection and try again.</string>
     <string name="globe_retry_action">Reload Globe</string>
